@@ -9,7 +9,7 @@ These terms apply to your use of the Stepstones app (“the app”) on iOS and A
 
 ## 1. Who we are
 
-The app is provided by <span class="placeholder">[PROVIDER NAME]</span>, <span class="placeholder">[POSTAL ADDRESS]</span>, <span class="placeholder">[COUNTRY]</span> (“we”, “us”). Contact: <span class="placeholder">[CONTACT EMAIL]</span>.
+The app is provided by Adam Palinkas, Mészáros utca 28., 1016 Budapest, Hungary (“we”, “us”). Contact: [stepstones108@gmail.com](mailto:stepstones108@gmail.com).
 
 ## 2. What the app does
 
@@ -27,7 +27,7 @@ Stepstones is for general wellbeing. It is not a medical device and does not giv
 
 ## 5. Your account
 
-- You must be at least <span class="placeholder">[16]</span> years old to create an account.
+- You must be at least 16 years old to create an account.
 - Sign in with email and password, Google or Apple. Keep your sign-in details secure; you are responsible for activity on your account.
 - Give accurate information and keep it up to date.
 - One person per account. Accounts can’t be transferred.
@@ -55,11 +55,11 @@ We may remove content that breaks these terms.
 
 ## 9. Our content
 
-The app, its design, code, text, sounds and chant recordings belong to us or our licensors and are protected by copyright and other laws. We give you a personal, non-exclusive, non-transferable, revocable licence to use the app and its content for your own non-commercial practice. You may not copy, download outside the app, redistribute or sell the chants or other content. <span class="placeholder">[CONFIRM rights and licences for each chant recording and text.]</span>
+The app, its design, code, text and sounds belong to us. The chant recordings and texts belong to their respective rights holders. All of it is protected by copyright and other laws. We give you a personal, non-exclusive, non-transferable, revocable licence to use the app and its content for your own non-commercial practice. You may not copy, download outside the app, redistribute or sell the chants or other content.
 
 ## 10. Donations
 
-<span class="placeholder">[Donations are not active in the app yet. When they are, add how payments are processed, by whom, that donations are voluntary and don’t unlock features, and the refund policy.]</span>
+The app doesn’t accept donations or payments yet. If we add them, we will update these terms first.
 
 ## 11. Third-party services
 
@@ -87,10 +87,10 @@ We may update these terms, for example when we add features or the law changes. 
 
 ## 16. Governing law and disputes
 
-These terms are governed by the laws of <span class="placeholder">[COUNTRY]</span>. If you are a consumer living in the EU, you also benefit from the mandatory provisions of the law of your country of residence, and you can bring a claim in the courts of your country. We are not obliged or willing to take part in dispute resolution before a consumer arbitration board.
+These terms are governed by the laws of Hungary. If you are a consumer living in the EU, you also benefit from the mandatory provisions of the law of your country of residence, and you can bring a claim in the courts of your country. We are not obliged or willing to take part in dispute resolution before a consumer arbitration board.
 
 If any part of these terms is found invalid, the rest stays in effect.
 
 ## 17. Contact
 
-Questions about these terms: <span class="placeholder">[CONTACT EMAIL]</span>.
+Questions about these terms: [stepstones108@gmail.com](mailto:stepstones108@gmail.com).

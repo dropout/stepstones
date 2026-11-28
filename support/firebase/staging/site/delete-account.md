@@ -17,7 +17,7 @@ Your account is deleted right away, and your data is removed from our servers wi
 
 ## By email
 
-If you can’t use the app, email <span class="placeholder">[CONTACT EMAIL]</span> from the address linked to your account, with the subject “Delete my account”. We will confirm and delete your account within 30 days.
+If you can’t use the app, email [stepstones108@gmail.com](mailto:stepstones108@gmail.com) from the address linked to your account, with the subject “Delete my account”. We will confirm and delete your account within 30 days.
 
 ## What is deleted
 

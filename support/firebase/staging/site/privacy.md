@@ -9,9 +9,9 @@ This policy explains what personal data the Stepstones meditation app (“the ap
 
 ## 1. Who is responsible
 
-The data controller is <span class="placeholder">[CONTROLLER NAME]</span>, <span class="placeholder">[POSTAL ADDRESS]</span>, <span class="placeholder">[COUNTRY]</span>.
+The data controller is Adam Palinkas, Mészáros utca 28., 1016 Budapest, Hungary.
 
-Contact for privacy questions: <span class="placeholder">[CONTACT EMAIL]</span>.
+Contact for privacy questions: [stepstones108@gmail.com](mailto:stepstones108@gmail.com).
 
 We have not appointed a data protection officer, as we are not required to.
 
@@ -35,9 +35,7 @@ For each meditation or chanting session we store the session type, start and end
 
 ### “Practicing now” presence
 
-When you start a practice, the app publishes a presence entry so other signed-in users can see that someone is practicing. It contains your name, profile photo preview, the start time and, if you set one, your home city’s coordinates. Other signed-in users of the app can see this entry.
-
-<span class="placeholder">[CONFIRM: whether presence is shown by default or only when the user opts in, and how long entries stay visible.]</span>
+When you start a practice, the app publishes a presence entry so other signed-in users can see that someone is practicing. It contains your name, profile photo preview, the start time and, if you set one, your home city’s coordinates. Other signed-in users of the app can see this entry for 3 hours after you start. Presence is on by default; you can turn it off during sign-up or at any time in Settings, and then no new entries are published.
 
 ### Apple Health and Health Connect
 
@@ -45,7 +43,7 @@ If you allow it, the app writes your completed sessions as “mindful minutes”
 
 ### Usage analytics
 
-We use Google Analytics for Firebase to understand how the app is used, for example sign-ins, sign-outs and screen views. It collects an app instance ID, device and app information, approximate location derived from your IP address, and on Android the advertising ID (and on iOS the AdServices attribution data), which is included by the Firebase Analytics SDK. We link analytics to your user ID. We do not show ads and do not use this data for advertising.
+We use Google Analytics for Firebase to understand how the app is used, for example sign-ins, sign-outs and screen views. It collects an app instance ID, device and app information, and approximate location derived from your IP address. We link analytics to your user ID. We have turned off collection of the advertising ID (and Apple’s AdServices attribution data), Google signals and ad personalisation. We do not show ads and do not use this data for advertising. Analytics is on by default; you can turn it off at any time in the app’s Settings.
 
 ### Crash reports
 
@@ -57,7 +55,7 @@ Firebase Remote Config lets us change app settings without an update. It uses an
 
 ### Donations
 
-The app does not currently process payments or payment data. <span class="placeholder">[UPDATE if a payment provider is added.]</span>
+The app does not currently process payments or payment data. If we add donations, we will update this policy first.
 
 ## 3. Why we process it and on what legal basis
 
@@ -65,9 +63,9 @@ The app does not currently process payments or payment data. <span class="placeh
 |---|---|---|
 | Providing your account and the app’s features (sign-in, profile, session history, statistics) | Account, profile, practice data | Performance of a contract, Art. 6(1)(b) |
 | City search and showing nearby practitioners | Home city and coordinates | Consent, Art. 6(1)(a), given by choosing a city; you can remove it at any time |
-| Showing that you are practicing | Presence entry | <span class="placeholder">[Art. 6(1)(b) or (a) — depends on whether presence is opt-in]</span> |
+| Showing that you are practicing | Presence entry | Legitimate interest in a shared sense of practising together, Art. 6(1)(f); you can turn it off in Settings |
 | Writing mindful minutes to Apple Health / Health Connect | Session times | Explicit consent, Art. 6(1)(a) and Art. 9(2)(a), given in the system permission dialog |
-| Usage analytics | Analytics data | <span class="placeholder">[Consent, Art. 6(1)(a) — the app currently has no consent prompt]</span> |
+| Usage analytics | Analytics data | Legitimate interest in understanding and improving the app, Art. 6(1)(f); you can turn it off in Settings |
 | Crash reports and app stability | Crash data | Legitimate interest in a working, secure app, Art. 6(1)(f) |
 | Protecting statistics and security | Statistics log, auth data | Legitimate interest, Art. 6(1)(f) |
 
@@ -82,10 +80,9 @@ We do not sell your data or share it with anyone else, except where required by 
 ## 5. How long we keep it
 
 - Account, profile and practice data: until you delete your account.
-- Presence entries: <span class="placeholder">[RETENTION PERIOD]</span>.
-- Analytics data: <span class="placeholder">[2 / 14 months — set in Firebase Analytics settings]</span>.
+- Presence entry: one entry per user, replaced each time you start a practice, visible to others for 3 hours and deleted with your account.
+- Analytics data: 2 months.
 - Crash reports: 90 days.
-- Backups, if any: <span class="placeholder">[BACKUP RETENTION]</span>.
 
 ## 6. Deleting your account
 
@@ -102,11 +99,11 @@ Under the GDPR you have the right to:
 - data portability;
 - withdraw consent at any time, without affecting earlier processing.
 
-To use these rights, email <span class="placeholder">[CONTACT EMAIL]</span>. We reply within one month. You can also complain to a data protection authority, in particular in the EU country where you live or work. Our lead authority is <span class="placeholder">[SUPERVISORY AUTHORITY]</span>.
+To use these rights, email [stepstones108@gmail.com](mailto:stepstones108@gmail.com). We reply within one month. You can also complain to a data protection authority, in particular in the EU country where you live or work. In Hungary this is the Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH), Falk Miksa utca 9–11., 1055 Budapest, [naih.hu](https://naih.hu).
 
 ## 8. Children
 
-The app is not meant for children under 16. We do not knowingly collect data from them. <span class="placeholder">[CONFIRM minimum age.]</span>
+The app is not meant for children under 16. We do not knowingly collect data from them.
 
 ## 9. Security
 

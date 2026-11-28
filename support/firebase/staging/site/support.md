@@ -9,9 +9,9 @@ Stepstones is a meditation timer and chanting app. If something isn’t working,
 
 ## Contact
 
-Email: <span class="placeholder">[CONTACT EMAIL]</span>
+Email: [stepstones108@gmail.com](mailto:stepstones108@gmail.com)
 
-Please include your device model, operating system version and app version (shown in the app’s settings) if you are reporting a problem. We usually reply within <span class="placeholder">[N]</span> working days.
+Please include your device model, operating system version and app version (shown in the app’s settings) if you are reporting a problem. We usually reply within a few working days.
 
 ## Beta testing
 
