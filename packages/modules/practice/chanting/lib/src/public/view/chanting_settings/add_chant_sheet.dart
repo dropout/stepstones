@@ -151,7 +151,7 @@ class _AddChantButtonState extends State<_AddChantButton> {
         decoration: ShapeDecoration(shape: StadiumBorder()),
         child: TextButton.icon(
           style: TextButton.styleFrom(
-            backgroundColor: _showCheckIcon ? Colors.green : AppColors.gold,
+            backgroundColor: _showCheckIcon ? AppColors.buttonBackground : AppColors.gold,
             padding: const EdgeInsets.symmetric(
               horizontal: DesignSpec.space12,
               vertical: DesignSpec.space8,
@@ -167,7 +167,7 @@ class _AddChantButtonState extends State<_AddChantButton> {
                       .chantingAddChantListItemAddAction
                       .toUpperCase(),
             style: context.theme.textTheme.labelSmall!.copyWith(
-              color: _showCheckIcon ? Colors.white : Colors.black,
+              color: _showCheckIcon ? AppColors.buttonForeground : Colors.black,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -175,7 +175,7 @@ class _AddChantButtonState extends State<_AddChantButton> {
             _showCheckIcon
                 ? Icons.check_circle_rounded
                 : Icons.add_circle_outline_rounded,
-            color: _showCheckIcon ? Colors.white : Colors.black,
+            color: _showCheckIcon ? AppColors.buttonForeground : Colors.black,
           ),
           onPressed: _handleTap,
         ),

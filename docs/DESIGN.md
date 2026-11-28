@@ -41,7 +41,7 @@ Stepstones reads like a page from a temple manuscript: a warm, procedurally text
 |---|---|---|---|
 | Error | `#BA1B1A` | `--color-error` | Validation and error states; input error border at 50% alpha. Always paired with text, since it sits close to Seal Crimson. |
 
-**Contrast:** Ink on Parchment 13.3:1, Charcoal on Parchment 5.6:1, Vellum on Seal Crimson 5.7:1, Vellum on Ember 4.1:1 (large bold only). Gilt *text* on paper fails (1.5:1 on Vellum, 1.1:1 on Parchment); `interval_input.dart` and `warmup_input_view.dart` use it that way today. Error on bare Parchment is 4.1:1, so error text sits on Vellum.
+**Contrast:** Ink on Parchment 13.3:1, Charcoal on Parchment 5.6:1, Vellum on Seal Crimson 5.7:1, Vellum on Ember 4.1:1 (large bold only). Gilt on Ink 12.1:1; Gilt on paper fails (1.5:1 on Vellum, 1.1:1 on Parchment), so Gilt is only ever set on Ink or dark grounds, or used as a fill under Ink text. Error on bare Parchment is 4.1:1, so error text sits on Vellum.
 
 **Target — remove unused palette entries:** `ecru` (same value as Parchment), `navyBlue`, `burgundy`, `parchment #F1E9D2`, `midnightBlue`, `armyGreen`, `lavender`, `mintGreen`, `blushPink`. None are referenced outside `design_spec.dart`.
 
@@ -156,6 +156,14 @@ Fill Ochre Well, radius 8, inner shadow `3px 6px 20px` at 20% black.
 **Role:** Single-line entry.
 48 tall, filled Vellum, 2px Vellum border (no focus color change), radius 8, 8px content padding, label never floats. Icons and hints in Charcoal. Error border Error at 50% alpha.
 
+### Selection Card
+**Role:** One choice in a set (warm-up length, interval count).
+Unselected: Vellum fill, Ink text. Selected: Ink fill, Gilt text (12.1:1). Radius 16, `shadow-card`, 12×16 padding; the fill and text color cross-fade over ~300ms. Seen in `warmup_input_view.dart` and `interval_input.dart`.
+
+### Add Chant Button
+**Role:** Adds a chant to the playlist from the add-chant sheet.
+Small pill, `labelSmall` bold caps with an icon. Add: Gilt fill, Ink label and add icon. Added (1.5s after tap): Ink fill, Vellum label and check icon (17.9:1). Confirmation is carried by the icon and word, not by a status color.
+
 ### Separator Gem
 **Role:** Ornamental divider between sections.
 A row of N diamonds, 12px, Ink, spaced 12px, 24px vertical padding.
@@ -233,7 +241,7 @@ Single column, centered, max 480px. Primary action pinned at the bottom with 92p
 
 **Example component prompts**
 - "Build a settings card: `AppCard` with a `title-sm` bold title, rows of `body-md` Ink text with Charcoal helper text, 16px padding, separated by `Gap.medium()`."
-- "Add a duration picker inside an `InsetSurface`; numbers in Roboto Condensed, the selected value in Gilt, others Ink."
+- "Add a duration picker as a row of selection cards; numbers in Roboto Condensed, the selected card Ink with Gilt text, the rest Vellum with Ink text."
 - "Bottom of the timer setup screen: one `SessionStartButton`, full width within 480px, with `DesignSpec.bottomActionSpacingSliver` above the scroll end."
 - "Stats list: each item an `AppCard`, revealed with `.reveal(index)`; empty state centered `body-lg` Charcoal text with a 3-gem `SeparatorGem` above."
 
