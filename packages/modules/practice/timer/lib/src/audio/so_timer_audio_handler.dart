@@ -1,8 +1,12 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:assets/assets.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:core/core.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:timer/src/public/model/timer_settings.dart';
 
 enum SoTimerHandlerCustomAction { start, playSound }
@@ -13,10 +17,13 @@ enum SoTimerHandlerCustomAction { start, playSound }
 /// It also serves as a source of truth for the timer.
 ///
 /// Uses [flutter_soloud] for audio playback instead of just_audio.
-class SoTimerAudioHandler extends BaseAudioHandler {
+class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
   static const handlerId = 'TimerAudioHandler';
 
   final SoLoud soloud;
+  final AssetBundle _assetBundle;
+  final Future<Directory> Function() temporaryDirectoryProvider;
+  Future<Uri?>? _artworkUri;
 
   /// Cached [AudioSource] for the silent background audio used to hold
   /// the OS media session open. Kept across sessions to avoid reloading.
@@ -35,11 +42,15 @@ class SoTimerAudioHandler extends BaseAudioHandler {
   DateTime? _lastPositionUpdateTime;
   Duration _sessionDuration = Duration.zero;
 
-  SoTimerAudioHandler({required this.soloud})
-    : assert(
-      soloud.isInitialized,
-      'SoLoud instance must be initialized before creating the handler',
-    );
+  SoTimerAudioHandler({
+    required this.soloud,
+    AssetBundle? assetBundle,
+    this.temporaryDirectoryProvider = getTemporaryDirectory,
+  }) : _assetBundle = assetBundle ?? rootBundle,
+       assert(
+         soloud.isInitialized,
+         'SoLoud instance must be initialized before creating the handler',
+       );
 
   @override
   Future<dynamic> customAction(
@@ -128,16 +139,15 @@ class SoTimerAudioHandler extends BaseAudioHandler {
       _soundSources[sound] ??= await soloud.loadAsset(sound.assetPath);
     }
 
+    final artworkUri = await _getArtworkUri();
     mediaItem.add(
       MediaItem(
         id: DateTime.now().millisecondsSinceEpoch.toString(),
-        title: 'Timer Session',
+        title: 'Sitting',
         artist: AppInfo.name,
-        album: 'Current Timer Session',
+        album: 'Timed Sessions',
         duration: timerSettings.totalTime,
-        artUri: Uri.parse(
-          'https://media.wnyc.org/i/1400/1400/l/80/1/ScienceFriday_WNYCStudios_1400.jpg',
-        ),
+        artUri: artworkUri,
       ),
     );
 
@@ -153,6 +163,42 @@ class SoTimerAudioHandler extends BaseAudioHandler {
         updatePosition: Duration.zero,
       ),
     );
+  }
+
+  Future<Uri?> _getArtworkUri() async {
+    final cachedArtwork = _artworkUri;
+    if (cachedArtwork != null) {
+      final uri = await cachedArtwork;
+      if (uri != null && await File.fromUri(uri).exists()) return uri;
+    }
+
+    final materialization = _materializeArtwork();
+    _artworkUri = materialization;
+    final uri = await materialization;
+    if (uri == null && identical(_artworkUri, materialization)) {
+      _artworkUri = null;
+    }
+    return uri;
+  }
+
+  Future<Uri?> _materializeArtwork() async {
+    try {
+      final bytes = await _assetBundle.load(Assets.timerSessionArtwork);
+      final directory = await temporaryDirectoryProvider();
+      final file = File('${directory.path}/timer_session_artwork.jpg');
+      await file.writeAsBytes(
+        bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
+        flush: true,
+      );
+      return file.uri;
+    } catch (e, stack) {
+      logger.w(
+        'Timer artwork unavailable; continuing without lock-screen artwork',
+        error: e,
+        stackTrace: stack,
+      );
+      return null;
+    }
   }
 
   Future<void> _playSound(Sound sound) async {

@@ -4,16 +4,23 @@ library;
 /// Assets should be not referenced directly in the code with inline strings,
 /// but instead should be referenced through this class.
 class Assets {
+
   // Images
   static const String avatarPlaceholder =
       'packages/assets/images/avatar_placeholder.png';
   static const String appleLogo = 'packages/assets/images/apple_logo.png';
   static const String googleLogo = 'packages/assets/images/google_logo.png';
   static const String qMark = 'packages/assets/images/q.png';
+  static const String timerSessionArtwork =
+      'packages/assets/images/timer_session_artwork.jpg';
 
   // Sounds
   static const String noSoundResourceUrl =
       'asset:///packages/assets/audio/silent_meditation.mp3';
+  static const String smallBellSoundResourceUrl =
+      'asset:///packages/assets/audio/small_bell.mp3';
+  static const String triangleSoundResourceUrl = 
+      'asset:///packages/assets/audio/triangle.mp3';
 
   // Shaders
   static const String shaderGradientFlow =
