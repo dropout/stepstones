@@ -1,18 +1,37 @@
+{%- set isHome = title == "Stepstones" -%}
+{%- set links = [
+  {href: "/privacy", url: "/privacy.html", label: "Privacy"},
+  {href: "/support", url: "/support.html", label: "Support"},
+  {href: "/delete-account", url: "/delete-account.html", label: "Delete account"}
+] -%}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ title }}{% if title != "Stepstones" %} – Stepstones{% endif %}</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e0cd95" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<title>{{ title }}{% if not isHome %} – Stepstones{% endif %}</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" href="/fonts/RobotoSlab.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body{% if isHome %} class="home"{% endif %}>
+<header class="masthead">
+<a class="brand" href="/"><img src="/icon.png" alt="" width="32" height="32"><span>Stepstones</span></a>
+<nav aria-label="Pages">{% for l in links %}<a href="{{ l.href }}"{% if page.url == l.url %} aria-current="page"{% endif %}>{{ l.label }}</a>{% endfor %}</nav>
+</header>
 <main>
-<nav><a href="/">Stepstones</a><a href="/privacy">Privacy</a><a href="/support">Support</a><a href="/delete-account">Delete account</a></nav>
+{% if isHome %}<img class="home-icon" src="/icon.png" alt="" width="96" height="96">{% endif %}
 <h1>{{ heading or title }}</h1>
-{% if updated %}<p class="updated">Last updated: {{ updated | longDate }}</p>{% elif subtitle %}<p class="updated">{{ subtitle }}</p>{% endif %}
+{% if updated %}<p class="updated">Last updated <time datetime="{{ updated | isoDate }}">{{ updated | longDate }}</time></p>{% elif subtitle %}<p class="updated">{{ subtitle }}</p>{% endif %}
 {{ content | safe }}
-<footer>Stepstones · <a href="/privacy">Privacy Policy</a> · <a href="/support">Support</a></footer>
 </main>
+<footer>
+<div class="gems" aria-hidden="true"><i></i><i></i><i></i></div>
+<p>Stepstones · <a href="/privacy">Privacy Policy</a> · <a href="/support">Support</a></p>
+</footer>
 </body>
 </html>
