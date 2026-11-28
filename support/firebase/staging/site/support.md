@@ -27,6 +27,10 @@ Check that you allowed Stepstones to write mindful minutes in the Health app (iO
 
 See [Delete your account](/delete-account).
 
+### What are the terms of use?
+
+See our [Terms of Service](/terms).
+
 ### How is my data used?
 
 See our [Privacy Policy](/privacy).
