@@ -76,12 +76,13 @@ class const SignedInCompletedView({
                         );
                       },
                       builder: (context, state, area) {
-                        // final hasPresence = switch (state) {
-                        //   PresenceLoadedState(:final presenceList) ||
-                        //   PresenceLoadingMoreState(:final presenceList) => presenceList.isNotEmpty,
-                        //   _ => false,
-                        // };
-                        final hasPresence = true;
+                        final hasPresence = switch (state) {
+                          PresenceLoadedState(:final presenceList) ||
+                          PresenceLoadingMoreState(
+                            :final presenceList,
+                          ) => presenceList.isNotEmpty,
+                          _ => false,
+                        };
                         return Column(
                           children: [
                             if (hasPresence)
