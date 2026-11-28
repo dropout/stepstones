@@ -92,7 +92,8 @@ class _CitySelectorInputState extends State<CitySelectorInput> {
     } else if (hasInitialValue && hasSelectedValue == false) {
       return widget.initialLocation!.name;
     } else {
-      return widget.placeholderText ?? context.coreL10n.locationInputPlaceholder;
+      return widget.placeholderText ??
+          context.coreL10n.locationInputPlaceholder;
     }
   }
 
@@ -210,6 +211,7 @@ class _CitySelectorInputState extends State<CitySelectorInput> {
         );
       },
     );
+    context.hapticsTap();
   }
 
   // Determine text style based on whether value is empty
@@ -270,7 +272,11 @@ class _CitySelectorSheetState extends State<CitySelectorSheet> {
     debouncer(() => searchCities(context, value, generation));
   }
 
-  void searchCities(BuildContext context, String queryString, int generation) async {
+  void searchCities(
+    BuildContext context,
+    String queryString,
+    int generation,
+  ) async {
     setState(() {
       loadingState = .searching;
     });
@@ -307,11 +313,13 @@ class _CitySelectorSheetState extends State<CitySelectorSheet> {
     setState(() {
       loadingState = .saving;
     });
+    context.hapticsTap();
 
     late final CitySearchResult fullResult;
     try {
-      fullResult = await context.services.functionsService
-        .getCityLocation(citySearchResult: citySearchResult);
+      fullResult = await context.services.functionsService.getCityLocation(
+        citySearchResult: citySearchResult,
+      );
     } catch (_) {
       if (!mounted || generation != searchGeneration) return;
       setState(() {
@@ -362,6 +370,7 @@ class _CitySelectorSheetState extends State<CitySelectorSheet> {
 
   void clearSelection(BuildContext context) {
     widget.onCitySelected?.call(null);
+    context.hapticsTap();
   }
 
   @override
@@ -459,10 +468,8 @@ class _CitySelectorSheetState extends State<CitySelectorSheet> {
       return Center(
         child: Text(
           context.coreL10n.locationInputNoSelection,
-          style: context.theme.textTheme.bodyLarge?.copyWith(
-            fontWeight: .bold,
-          ),
-        )
+          style: context.theme.textTheme.bodyLarge?.copyWith(fontWeight: .bold),
+        ),
       );
     } else {
       return Center(
@@ -483,7 +490,8 @@ class _CitySelectorSheetState extends State<CitySelectorSheet> {
             ),
             Gap.medium(),
             AppButton.small(
-              text: context.coreL10n.locationInputClearSelectionButton.toUpperCase(),
+              text: context.coreL10n.locationInputClearSelectionButton
+                  .toUpperCase(),
               onTap: () => clearSelection(context),
             ),
           ],
@@ -505,7 +513,7 @@ class _CitySelectorSheetState extends State<CitySelectorSheet> {
             ),
           ),
           Gap.medium(),
-          CircularProgressIndicator()
+          CircularProgressIndicator(),
         ],
       ),
     );
@@ -544,11 +552,9 @@ class _CitySelectorSheetState extends State<CitySelectorSheet> {
               fontWeight: .bold,
             ),
           ),
-        ]
+        ],
       ),
-
     );
-
   }
 
   @override
