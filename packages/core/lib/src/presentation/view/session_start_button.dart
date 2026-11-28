@@ -12,11 +12,23 @@ class SessionStartButton extends StatefulWidget {
   final Color colorB;
   final Color textColor;
 
+  /// Animation speed multiplier for the silk shader.
+  final double speed;
+
+  /// Swirl size multiplier: above 1 enlarges, below 1 shrinks.
+  final double swirlScale;
+
+  /// How far [colorA] is darkened toward black for the deep folds (0-1).
+  final double darkShade;
+
   const SessionStartButton({
     required this.onTap,
     this.colorA = AppColors.red,
     this.colorB = AppColors.redAccent,
     this.textColor = AppColors.buttonForeground,
+    this.speed = 0.25,
+    this.swirlScale = 3.0,
+    this.darkShade = 0.25,
     super.key,
   });
 
@@ -30,7 +42,7 @@ class _SessionStartButtonState extends State<SessionStartButton>
   late final AnimationController _animationController;
   late final int _startTime;
   double get _elapsedTimeInSeconds =>
-      (_startTime - DateTime.now().millisecondsSinceEpoch) / 1000;
+      (DateTime.now().millisecondsSinceEpoch - _startTime) / 1000;
 
   @override
   void initState() {
@@ -55,7 +67,7 @@ class _SessionStartButtonState extends State<SessionStartButton>
     }
 
     final shader = context.services.shaderService.shader(
-      Assets.shaderGradientFlow,
+      Assets.shaderSilkFlow,
     );
 
     return RepaintBoundary(
@@ -66,6 +78,9 @@ class _SessionStartButtonState extends State<SessionStartButton>
             painter: ShaderPainter(
               colorA: widget.colorA,
               colorB: widget.colorB,
+              speed: widget.speed,
+              swirlScale: widget.swirlScale,
+              darkShade: widget.darkShade,
               shader: shader,
               time: _elapsedTimeInSeconds,
             ),
@@ -84,7 +99,7 @@ class _SessionStartButtonState extends State<SessionStartButton>
       ),
       child: Stack(
         children: [
-          // Background shape with gradient_flow shader
+          // Background shape with silk_flow shader
           // Positioned.fill will make the size of its child the same as its
           // siblings size, which is in this case the padding with text
           Positioned.fill(child: buildBg(context)),
@@ -133,6 +148,9 @@ class ShaderPainter extends CustomPainter {
   final double time;
   final Color colorA;
   final Color colorB;
+  final double speed;
+  final double swirlScale;
+  final double darkShade;
   late final Paint _paint;
 
   ShaderPainter({
@@ -140,27 +158,27 @@ class ShaderPainter extends CustomPainter {
     required this.time,
     required this.colorA,
     required this.colorB,
+    required this.speed,
+    required this.swirlScale,
+    required this.darkShade,
   }) {
     _paint = Paint()..shader = shader;
   }
 
   @override
   void paint(Canvas canvas, Size size) {
-    // we will only use 2 colors for now
-    // primary red color
-    Color color = colorA;
-    Color colorAccent = colorB;
+    // Deep folds of the silk get a darkened shade of the primary color.
+    final colorDark = Color.lerp(colorA, Colors.black, darkShade)!;
 
     shader.setFloatUniforms((setter) {
       setter.setVector(vm.Vector2(size.width, size.height));
       setter.setFloat(time);
-
-      // colors: 0.0 - 1.0
+      setter.setFloat(speed);
+      setter.setFloat(swirlScale);
       setter.setVectors([
-        vm.Vector3(color.r, color.g, color.b),
-        vm.Vector3(colorAccent.r, colorAccent.g, colorAccent.b),
-        vm.Vector3(color.r, color.g, color.b),
-        vm.Vector3(colorAccent.r, colorAccent.g, colorAccent.b),
+        vm.Vector3(colorDark.r, colorDark.g, colorDark.b),
+        vm.Vector3(colorA.r, colorA.g, colorA.b),
+        vm.Vector3(colorB.r, colorB.g, colorB.b),
       ]);
     });
 
@@ -175,7 +193,13 @@ class ShaderPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(ShaderPainter oldDelegate) =>
-      shader != oldDelegate.shader || time != oldDelegate.time;
+      shader != oldDelegate.shader ||
+      time != oldDelegate.time ||
+      speed != oldDelegate.speed ||
+      swirlScale != oldDelegate.swirlScale ||
+      darkShade != oldDelegate.darkShade ||
+      colorA != oldDelegate.colorA ||
+      colorB != oldDelegate.colorB;
 }
 
 class StartButtonText extends LeafRenderObjectWidget {

@@ -22,7 +22,7 @@ void main() async {
   configureOnboardingWizardUseCase();
 
   await shaderService.loadShader(Assets.shaderLinearGradientMask);
-  await shaderService.loadShader(Assets.shaderGradientFlow);
+  await shaderService.loadShader(Assets.shaderSilkFlow);
   await shaderService.loadShader(Assets.shaderParchment);
 
   registerFallbackValue(Duration.zero);

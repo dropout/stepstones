@@ -23,8 +23,8 @@ class Assets {
       'asset:///packages/assets/audio/triangle.mp3';
 
   // Shaders
-  static const String shaderGradientFlow =
-      'packages/assets/shaders/gradient_flow.frag';
+  static const String shaderSilkFlow =
+      'packages/assets/shaders/silk_flow.frag';
   static const String shaderLinearGradientMask =
       'packages/assets/shaders/linear_gradient_mask.frag';
   static const String shaderParchment =
@@ -35,7 +35,7 @@ class Assets {
       'packages/assets/shaders/gradient_transition_mask.frag';
 
   static const List<String> allShaders = [
-    shaderGradientFlow,
+    shaderSilkFlow,
     shaderLinearGradientMask,
     shaderParchment,
     shaderExponentialGradient,
