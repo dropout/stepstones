@@ -175,6 +175,37 @@ void main() {
       });
     });
 
+    testWidgets('caps content width on wide screens', (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1024, 768);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await mockNetworkImages(() async {
+        final profile = Faker().createProfile();
+        when(() => mockProfileEditCubit.state).thenReturn(ProfileEditState.loaded(profile: profile));
+        when(() => mockProfileEditCubit.stream)
+            .thenAnswer((_) => Stream<ProfileEditState>.fromIterable([ProfileEditState.loaded(profile: profile)]));
+
+        await tester.pumpWidget(
+          ProfileTestHelper.withLocalizationProvider(
+            MultiProvider(
+              providers: [
+                Provider<Services>.value(value: mockServices),
+                BlocProvider<ProfileEditCubit>(create: (context) => mockProfileEditCubit),
+              ],
+              child: ShaderRenderingScope(enabled: false, child: OnboardingWizardScreen(profileId: 'test_profile_id')),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final card = tester.getRect(find.byType(AppCard).first);
+        // Content column is maxContentWidth wide, inset by the screen padding on both sides.
+        expect(card.width, DesignSpec.maxContentWidth - 2 * DesignSpec.space16);
+        expect(card.center.dx, 512);
+      });
+    });
+
     testWidgets('indicator navigation preserves edits and requires saving basics', (WidgetTester tester) async {
       tester.view.physicalSize = const Size(360, 600);
       tester.view.devicePixelRatio = 1;
@@ -597,13 +628,23 @@ void main() {
             l10n.onboardingBenefitStatsTitle,
             l10n.onboardingBenefitStats,
           ];
+          final wizardSteps = [
+            l10n.profileWizardStepBasicsTitle,
+            l10n.profileWizardStepBasics,
+            l10n.profileWizardStepFeaturesTitle,
+            l10n.profileWizardStepFeatures,
+            l10n.profileWizardStepLocationTitle,
+            l10n.profileWizardStepLocation,
+          ];
+          final isFirstSignIn = intent == OnboardingIntent.firstSignIn;
           for (final benefit in benefits) {
-            expect(find.text(benefit), intent == OnboardingIntent.firstSignIn ? findsOneWidget : findsNothing);
+            expect(find.text(benefit), isFirstSignIn ? findsOneWidget : findsNothing);
           }
-          expect(
-            find.text(l10n.onboardingCheckProfilePrompt),
-            intent == OnboardingIntent.firstSignIn ? findsOneWidget : findsNothing,
-          );
+          for (final wizardStep in wizardSteps) {
+            expect(find.text(wizardStep), isFirstSignIn ? findsNothing : findsOneWidget);
+          }
+          expect(find.text(l10n.onboardingCheckProfilePrompt), isFirstSignIn ? findsOneWidget : findsNothing);
+          expect(find.text(l10n.profileWizardDuration), isFirstSignIn ? findsNothing : findsOneWidget);
           if (intent == OnboardingIntent.firstSignIn) {
             expect(
               tester.getTopLeft(find.text(l10n.onboardingCheckProfilePrompt)).dy,

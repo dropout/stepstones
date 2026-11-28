@@ -63,11 +63,35 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
       'Először ellenőrizd, hogy helyesek-e a profilod adatai.';
 
   @override
-  String get profileWizardTitle => 'Véglegesítsd a profilodat!';
+  String get profileWizardTitle => 'Fejezd be a profilodat';
 
   @override
   String get profileWizardDescription =>
-      'Add meg a nevedet és profil fotódat a profil befejezéséhez és az alkalmazás teljes potenciáljának feloldásához.';
+      'Még néhány adat hiányzik. Ezeket kérjük:';
+
+  @override
+  String get profileWizardStepBasicsTitle => 'Név és fotó';
+
+  @override
+  String get profileWizardStepBasics =>
+      'Ellenőrizd a neved. A fotó opcionális.';
+
+  @override
+  String get profileWizardStepFeaturesTitle => 'Statisztikák és Jelenlét';
+
+  @override
+  String get profileWizardStepFeatures =>
+      'Válaszd ki, mely funkciókat kapcsolod be.';
+
+  @override
+  String get profileWizardStepLocationTitle => 'Város';
+
+  @override
+  String get profileWizardStepLocation =>
+      'Csak ha használod a Jelenlétet. Opcionális.';
+
+  @override
+  String get profileWizardDuration => 'Kevesebb mint egy perc.';
 
   @override
   String get profileBasicsTitle => 'Tegyük teljessé a profilodat!';

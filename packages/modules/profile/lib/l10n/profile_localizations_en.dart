@@ -63,11 +63,32 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
       'First, check that your profile details are correct.';
 
   @override
-  String get profileWizardTitle => 'Just a moment!';
+  String get profileWizardTitle => 'Finish your profile';
 
   @override
   String get profileWizardDescription =>
-      'It seems like your profile information have not been verified yet.\n\nCan you help us and check if everything we received about you is correct?\n\nIt takes less than a minute.';
+      'A few details are still missing. We\'ll ask for:';
+
+  @override
+  String get profileWizardStepBasicsTitle => 'Name and photo';
+
+  @override
+  String get profileWizardStepBasics => 'Check your name. A photo is optional.';
+
+  @override
+  String get profileWizardStepFeaturesTitle => 'Statistics and Presence';
+
+  @override
+  String get profileWizardStepFeatures => 'Choose which features to turn on.';
+
+  @override
+  String get profileWizardStepLocationTitle => 'City';
+
+  @override
+  String get profileWizardStepLocation => 'Only if you use Presence. Optional.';
+
+  @override
+  String get profileWizardDuration => 'Takes less than a minute.';
 
   @override
   String get profileBasicsTitle => 'Let\'s see your basic information first!';

@@ -214,33 +214,35 @@ class _OnboardingWizardScreenState extends State<OnboardingWizardScreen> with De
       enableAppBar: _showBackButton,
       enableBackButton: _showBackButton,
       slivers: [
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AnimatedSwitcher(
-                  duration: Durations.medium1,
-                  layoutBuilder: (currentChild, previousChildren) => Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      for (final child in previousChildren) IgnorePointer(child: ExcludeSemantics(child: child)),
-                      ?currentChild,
-                    ],
+        SliverMaxwidthConstraints(
+          sliver: SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AnimatedSwitcher(
+                    duration: Durations.medium1,
+                    layoutBuilder: (currentChild, previousChildren) => Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        for (final child in previousChildren) IgnorePointer(child: ExcludeSemantics(child: child)),
+                        ?currentChild,
+                      ],
+                    ),
+                    child: KeyedSubtree(
+                      key: ValueKey(step),
+                      child: switch (step) {
+                        .intro => _buildIntro(context),
+                        .basics => _buildBasics(context, profile, wizardState),
+                        .features => _buildFeatures(context, profile, wizardState),
+                        .location => _buildLocation(context, profile, wizardState),
+                      },
+                    ),
                   ),
-                  child: KeyedSubtree(
-                    key: ValueKey(step),
-                    child: switch (step) {
-                      .intro => _buildIntro(context),
-                      .basics => _buildBasics(context, profile, wizardState),
-                      .features => _buildFeatures(context, profile, wizardState),
-                      .location => _buildLocation(context, profile, wizardState),
-                    },
-                  ),
-                ),
-                Gap.medium(),
-              ],
+                  Gap.medium(),
+                ],
+              ),
             ),
           ),
         ),
@@ -292,6 +294,23 @@ class _OnboardingWizardScreenState extends State<OnboardingWizardScreen> with De
       .firstSignIn => l10n.onboardingWelcomeDescription,
       .completeProfile => l10n.profileWizardDescription,
     };
+    // First sign-in sells the account; completing a profile previews the wizard steps.
+    final cards = switch (widget.intent) {
+      .firstSignIn => [
+        (l10n.onboardingBenefitChantingTitle, l10n.onboardingBenefitChanting),
+        (l10n.onboardingBenefitPresenceTitle, l10n.onboardingBenefitPresence),
+        (l10n.onboardingBenefitStatsTitle, l10n.onboardingBenefitStats),
+      ],
+      .completeProfile => [
+        (l10n.profileWizardStepBasicsTitle, l10n.profileWizardStepBasics),
+        (l10n.profileWizardStepFeaturesTitle, l10n.profileWizardStepFeatures),
+        (l10n.profileWizardStepLocationTitle, l10n.profileWizardStepLocation),
+      ],
+    };
+    final closing = switch (widget.intent) {
+      .firstSignIn => l10n.onboardingCheckProfilePrompt,
+      .completeProfile => l10n.profileWizardDuration,
+    };
     final bodyStyle = Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: .w500);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -303,29 +322,20 @@ class _OnboardingWizardScreenState extends State<OnboardingWizardScreen> with De
         ),
         Gap.medium(),
         Text(description, key: const Key('onboarding_wizard_intro_message'), style: bodyStyle),
-        if (widget.intent == OnboardingIntent.firstSignIn) ...[
-          Gap.medium(),
-          for (final (index, (title, text)) in [
-            (l10n.onboardingBenefitChantingTitle, l10n.onboardingBenefitChanting),
-            (l10n.onboardingBenefitPresenceTitle, l10n.onboardingBenefitPresence),
-            (l10n.onboardingBenefitStatsTitle, l10n.onboardingBenefitStats),
-          ].indexed) ...[
-            AppCard(
-              title: title,
-              titleGap: false,
-              child: Padding(
-                padding: const EdgeInsets.only(top: DesignSpec.space4),
-                child: Text(
-                  text,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.charcoal),
-                ),
-              ),
-            ).reveal(index),
-            Gap.small(),
-          ],
+        Gap.medium(),
+        for (final (index, (title, text)) in cards.indexed) ...[
+          AppCard(
+            title: title,
+            titleGap: false,
+            child: Padding(
+              padding: const EdgeInsets.only(top: DesignSpec.space4),
+              child: Text(text, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.charcoal)),
+            ),
+          ).reveal(index),
           Gap.small(),
-          Text(l10n.onboardingCheckProfilePrompt, style: bodyStyle).reveal(3),
         ],
+        Gap.small(),
+        Text(closing, style: bodyStyle).reveal(cards.length),
       ],
     );
   }

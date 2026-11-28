@@ -206,14 +206,56 @@ abstract class ProfileLocalizations {
   /// No description provided for @profileWizardTitle.
   ///
   /// In en, this message translates to:
-  /// **'Just a moment!'**
+  /// **'Finish your profile'**
   String get profileWizardTitle;
 
   /// No description provided for @profileWizardDescription.
   ///
   /// In en, this message translates to:
-  /// **'It seems like your profile information have not been verified yet.\n\nCan you help us and check if everything we received about you is correct?\n\nIt takes less than a minute.'**
+  /// **'A few details are still missing. We\'ll ask for:'**
   String get profileWizardDescription;
+
+  /// No description provided for @profileWizardStepBasicsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and photo'**
+  String get profileWizardStepBasicsTitle;
+
+  /// No description provided for @profileWizardStepBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your name. A photo is optional.'**
+  String get profileWizardStepBasics;
+
+  /// No description provided for @profileWizardStepFeaturesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics and Presence'**
+  String get profileWizardStepFeaturesTitle;
+
+  /// No description provided for @profileWizardStepFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which features to turn on.'**
+  String get profileWizardStepFeatures;
+
+  /// No description provided for @profileWizardStepLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get profileWizardStepLocationTitle;
+
+  /// No description provided for @profileWizardStepLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you use Presence. Optional.'**
+  String get profileWizardStepLocation;
+
+  /// No description provided for @profileWizardDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes less than a minute.'**
+  String get profileWizardDuration;
 
   /// No description provided for @profileBasicsTitle.
   ///
