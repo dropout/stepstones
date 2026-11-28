@@ -41,7 +41,7 @@ class const ProfileImagePlaceholder({
       decoration: BoxDecoration(shape: BoxShape.circle, color: _getBackgroundColor()),
       child: SizedBox.expand(
         child: Padding(
-          padding: const EdgeInsets.all(DesignSpec.paddingXs),
+          padding: const EdgeInsets.all(DesignSpec.space4),
           child: FittedBox(
             fit: .scaleDown,
             child: Text(

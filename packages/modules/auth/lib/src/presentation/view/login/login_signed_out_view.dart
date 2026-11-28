@@ -136,7 +136,7 @@ class LoginSignedOutView extends StatelessWidget {
     final l10n = AuthLocalizations.of(context);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: DesignSpec.spacingMd),
+      padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space16),
       child: DecoratedBox(
         decoration: BoxDecoration(
           // color: AppColors.appWhite.withValues(alpha: 0.72),
@@ -145,8 +145,8 @@ class LoginSignedOutView extends StatelessWidget {
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            vertical: DesignSpec.padding2Xl,
-            horizontal: DesignSpec.paddingLg,
+            vertical: DesignSpec.space32,
+            horizontal: DesignSpec.space16,
           ),
           child: Column(
             mainAxisAlignment: .center,
@@ -178,7 +178,7 @@ class LoginSignedOutView extends StatelessWidget {
 
   Widget _buildActions(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(DesignSpec.spacingMd),
+      padding: const EdgeInsets.all(DesignSpec.space16),
       child: Column(
         children: [
           AppButton(
@@ -219,7 +219,7 @@ class LoginSignedOutView extends StatelessWidget {
 
   Widget _buildLegalText(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(left: DesignSpec.spacingMd, right: DesignSpec.spacingMd, bottom: DesignSpec.spacingMd),
+      padding: EdgeInsets.only(left: DesignSpec.space16, right: DesignSpec.space16, bottom: DesignSpec.space16),
       child: RichText(
         textAlign: TextAlign.center,
         text: TextSpan(
@@ -254,7 +254,7 @@ class const SignupBenefit({
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: DesignSpec.spacingXs),
+      padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space4),
       child: Row(
         mainAxisAlignment: .center,
         children: [

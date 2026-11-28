@@ -14,8 +14,8 @@ class InputButton extends StatelessWidget {
     required this.onTap,
     this.shape = const StadiumBorder(),
     this.padding = const EdgeInsets.symmetric(
-      horizontal: DesignSpec.spacingMd,
-      vertical: DesignSpec.spacingSm,
+      horizontal: DesignSpec.space16,
+      vertical: DesignSpec.space8,
     ),
     this.child,
     this.textStyle,

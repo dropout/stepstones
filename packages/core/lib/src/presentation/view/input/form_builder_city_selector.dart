@@ -155,7 +155,7 @@ class _CitySelectorInputState extends State<CitySelectorInput> {
           borderRadius: BorderRadius.circular(DesignSpec.borderRadiusMd),
         ),
         // height: 256,
-        padding: const EdgeInsets.all(DesignSpec.paddingMd),
+        padding: const EdgeInsets.all(DesignSpec.space12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -376,7 +376,7 @@ class _CitySelectorSheetState extends State<CitySelectorSheet> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: DesignSpec.paddingLg),
+      padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space16),
       child: Column(
         mainAxisSize: .min,
         crossAxisAlignment: .start,
@@ -433,17 +433,17 @@ class _CitySelectorSheetState extends State<CitySelectorSheet> {
           Gap.xs(),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(bottom: DesignSpec.paddingLg),
+              padding: const EdgeInsets.only(bottom: DesignSpec.space16),
               child: InsetSurface(
                 child: SingleChildScrollView(
                   child: Padding(
-                    padding: const EdgeInsets.all(DesignSpec.paddingSm),
+                    padding: const EdgeInsets.all(DesignSpec.space8),
                     child: Column(
                       mainAxisSize: .min,
                       children: searchResults.map((result) {
                         return Padding(
                           padding: const EdgeInsets.only(
-                            bottom: DesignSpec.paddingSm,
+                            bottom: DesignSpec.space8,
                           ),
                           child: CitySelectionCard(
                             onTap: (citySearchResult) =>
@@ -575,7 +575,7 @@ class const CitySelectionCard({
     return GestureDetector(
       onTap: () => onTap?.call(citySearchResult),
       child: AppCard(
-        padding: const EdgeInsets.all(DesignSpec.paddingMd),
+        padding: const EdgeInsets.all(DesignSpec.space12),
         child: Row(
           mainAxisSize: .max,
           children: [

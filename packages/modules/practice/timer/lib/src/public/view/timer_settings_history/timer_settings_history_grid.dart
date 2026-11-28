@@ -46,8 +46,8 @@ class const TimerSettingsHistoryGrid({
   Widget build(BuildContext context) {
     return SliverMasonryGrid.count(
       crossAxisCount: 2,
-      mainAxisSpacing: DesignSpec.spacingMd,
-      crossAxisSpacing: DesignSpec.spacingMd,
+      mainAxisSpacing: DesignSpec.space16,
+      crossAxisSpacing: DesignSpec.space16,
       childCount: timerSettingsHistoryRecordList.length,
       itemBuilder: (context, index) {
         final record = timerSettingsHistoryRecordList[index];

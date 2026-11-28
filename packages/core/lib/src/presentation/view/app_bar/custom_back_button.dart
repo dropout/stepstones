@@ -130,7 +130,7 @@ class _CustomBackButtonState extends State<CustomBackButton>
                         child: Icon(
                           Icons.arrow_back,
                           color: foregroundColor,
-                          size: DesignSpec.spacingLg,
+                          size: DesignSpec.space24,
                         )
                       ),
                     ]

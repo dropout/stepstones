@@ -48,7 +48,7 @@ class BarChartInfoTriggerBox extends StatelessWidget {
           color: Colors.grey.shade900,
         ),
         child: Padding(
-          padding: const EdgeInsets.all(DesignSpec.paddingMd),
+          padding: const EdgeInsets.all(DesignSpec.space12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,

@@ -43,7 +43,7 @@ class const ProfileAvatar({
             ),
           ),
         ),
-        const SizedBox(height: DesignSpec.spacingMd),
+        const SizedBox(height: DesignSpec.space16),
         if (profileName.isNotEmpty) buildName(context, profileName, textStyle),
       ],
     );

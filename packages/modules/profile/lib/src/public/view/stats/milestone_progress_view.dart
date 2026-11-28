@@ -27,7 +27,7 @@ class _MilestoneProgressViewState extends State<MilestoneProgressView> {
           key: const Key('milestone_progress_view_row'),
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.center,
-          spacing: DesignSpec.spacingXs,
+          spacing: DesignSpec.space4,
           children: buildMilestoneItems(context),
         ),
         Gap.medium(),

@@ -31,7 +31,7 @@ class _StatsBarChartState extends State<StatsBarChart> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(DesignSpec.paddingXl),
+      padding: const EdgeInsets.all(DesignSpec.space20),
       child: InfoHeaderBarChart(
         dataSource: widget.barData,
         displayRangeSetter: DisplayRangeSetters.durationDisplayRangeSetter,

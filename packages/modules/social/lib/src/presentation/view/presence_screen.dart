@@ -89,7 +89,7 @@ class _PresenceScreenState extends State<PresenceScreen>
                   sliver: SliverToBoxAdapter(
                     child: Padding(
                       padding: EdgeInsets.symmetric(
-                        horizontal: DesignSpec.spacingMd,
+                        horizontal: DesignSpec.space16,
                       ),
                       child: PresenceView(batchSize: widget.batchSize),
                     ),
@@ -107,7 +107,7 @@ class _PresenceScreenState extends State<PresenceScreen>
                   sliver: SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: DesignSpec.spacingMd,
+                        horizontal: DesignSpec.space16,
                       ),
                       child: PresenceView(batchSize: widget.batchSize),
                     ),
@@ -141,13 +141,13 @@ class _PresenceScreenState extends State<PresenceScreen>
   }) {
     return SliverToBoxAdapter(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: DesignSpec.paddingLg),
+        padding: EdgeInsets.symmetric(horizontal: DesignSpec.space16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(SocialLocalizations.of(context).presenceScreenSubTitle),
             Padding(
-              padding: EdgeInsets.symmetric(vertical: DesignSpec.paddingLg),
+              padding: EdgeInsets.symmetric(vertical: DesignSpec.space16),
               child: Slider(
                 divisions: 17,
                 min: 10,

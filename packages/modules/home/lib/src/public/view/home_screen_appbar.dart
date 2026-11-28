@@ -51,7 +51,7 @@ class const HomeScreenAppbar({
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(kToolbarHeight + math.max(DesignSpec.paddingXl, topInset));
+  Size get preferredSize => Size.fromHeight(kToolbarHeight + math.max(DesignSpec.space20, topInset));
 }
 
 class TrailingSlot extends StatelessWidget {
@@ -63,7 +63,7 @@ class TrailingSlot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: show ? CustomAppBar.widgetHeight + DesignSpec.spacingSm : 0,
+      width: show ? CustomAppBar.widgetHeight + DesignSpec.space8 : 0,
       height: CustomAppBar.widgetHeight,
       child: show ? child : const SizedBox.shrink(),
     );

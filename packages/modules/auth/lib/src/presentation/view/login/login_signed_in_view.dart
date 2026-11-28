@@ -62,7 +62,7 @@ class _LoginSignedInViewState extends State<LoginSignedInView> {
         children: [
           const Expanded(child: SizedBox.shrink()),
           Padding(
-            padding: const EdgeInsets.all(DesignSpec.spacingLg),
+            padding: const EdgeInsets.all(DesignSpec.space24),
             child: AnimatedSwitcher(
               duration: Durations.medium2,
               child: _showButton

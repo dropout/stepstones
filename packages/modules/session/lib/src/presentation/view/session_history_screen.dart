@@ -34,7 +34,7 @@ class const SessionHistoryScreen({required final String profileId, super.key})
                   sliver: SliverMaxwidthConstraints(
                     sliver: SliverPadding(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: DesignSpec.paddingLg,
+                        horizontal: DesignSpec.space16,
                       ),
                       sliver: SessionHistoryList(sessions: state.sessions),
                     ),

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 InputDecoration getTextInputDecoration(BuildContext context) {
 
-  final borderRadius = BorderRadius.circular(DesignSpec.paddingSm); 
+  final borderRadius = BorderRadius.circular(DesignSpec.space8); 
 
   final border = OutlineInputBorder(
     borderRadius: borderRadius,
@@ -31,8 +31,8 @@ InputDecoration getTextInputDecoration(BuildContext context) {
     fillColor: AppColors.backgroundPaperLight,
     filled: true,
     contentPadding: const EdgeInsets.symmetric(
-      horizontal: DesignSpec.paddingSm,
-      vertical: DesignSpec.paddingSm,
+      horizontal: DesignSpec.space8,
+      vertical: DesignSpec.space8,
     ),
   );
 }

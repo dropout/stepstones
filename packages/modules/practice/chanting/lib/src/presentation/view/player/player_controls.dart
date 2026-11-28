@@ -44,7 +44,9 @@ class const PlayerControls({
 
   @override
   Widget build(BuildContext context) {
-    final Duration safeDuration = duration < Duration.zero ? Duration.zero : duration;
+    final Duration safeDuration = duration < Duration.zero
+        ? Duration.zero
+        : duration;
     final Duration safePosition = position < Duration.zero
         ? Duration.zero
         : position > safeDuration
@@ -54,54 +56,84 @@ class const PlayerControls({
     final double maxMs = safeDuration.inMilliseconds.toDouble();
     final double currentMs = safePosition.inMilliseconds.toDouble();
 
-    final TextStyle? timeTextStyle = context.theme.textTheme.titleMedium?.copyWith(
-      fontFamily: DesignSpec.condensedFontFamilyName,
-      color: AppColors.appWhite,
-      fontWeight: FontWeight.bold,
-    );
+    final TextStyle? timeTextStyle = context.theme.textTheme.titleMedium
+        ?.copyWith(
+          fontFamily: DesignSpec.condensedFontFamilyName,
+          color: AppColors.appWhite,
+          fontWeight: FontWeight.bold,
+        );
 
-    final title = chantingState.mediaItem?.title ?? '';
-    final currentIndex = chantingState.currentIndex;
-    final playlistLength = chantingState.chantResources.length;
-    final titleStyle = context.theme.textTheme.titleMedium?.copyWith(
-      fontFamily: DesignSpec.condensedFontFamilyName,
-      color: AppColors.appWhite,
-      fontWeight: FontWeight.bold,
-    );
+    final mediaItem = chantingState.mediaItem;
+    final title = mediaItem?.title ?? '';
+    final playlistLength = chantingState.playlist.isNotEmpty
+        ? chantingState.playlist.length
+        : chantingState.chantResources.length;
+    final queueIndex = chantingState.currentIndex;
+    final queueMatchesMedia =
+        queueIndex >= 0 &&
+        queueIndex < chantingState.playlist.length &&
+        chantingState.playlist[queueIndex].chantId == mediaItem?.id;
+    final mediaIndex = mediaItem == null
+        ? -1
+        : chantingState.playlist.indexWhere(
+            (item) => item.chantId == mediaItem.id,
+          );
+    final currentIndex = queueMatchesMedia
+        ? queueIndex
+        : mediaIndex >= 0
+        ? mediaIndex
+        : queueIndex;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: DesignSpec.paddingLg),
-          child: Row(
-            // mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: .end,
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  title,
-                  textAlign: TextAlign.left,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: titleStyle,
+        AnimatedSize(
+          key: const ValueKey<String>('player-title-info-area'),
+          duration: Durations.medium2,
+          curve: Curves.easeInOut,
+          alignment: Alignment.bottomCenter,
+          child: AnimatedSwitcher(
+            key: const ValueKey<String>('player-title-info-switcher'),
+            duration: Durations.medium2,
+            switchInCurve: Curves.easeOut,
+            switchOutCurve: Curves.easeIn,
+            transitionBuilder: (child, animation) {
+              return FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position: Tween<Offset>(
+                    begin: const Offset(0, 0.15),
+                    end: Offset.zero,
+                  ).animate(animation),
+                  child: child,
                 ),
-              ),
-              if (playlistLength > 0) ...<Widget>[
-                Gap.small(),
-                Text('${currentIndex + 1} / $playlistLength', textAlign: TextAlign.center, style: titleStyle),
-              ],
-            ],
+              );
+            },
+            child: title.isEmpty
+                ? const SizedBox.shrink(
+                    key: ValueKey<String>('player-title-info-empty'),
+                  )
+                : _PlayerTitleInfo(
+                    key: ValueKey<(String?, String, int, int)>((
+                      mediaItem?.id,
+                      title,
+                      currentIndex,
+                      playlistLength,
+                    )),
+                    title: title,
+                    currentIndex: currentIndex,
+                    playlistLength: playlistLength,
+                  ),
           ),
         ),
 
         if (showProgressBar)
           Padding(
             padding: const EdgeInsets.only(
-              left: DesignSpec.paddingLg,
-              right: DesignSpec.paddingLg,
-              top: DesignSpec.paddingSm,
-              bottom: DesignSpec.paddingSm,
+              left: DesignSpec.space16,
+              right: DesignSpec.space16,
+              top: DesignSpec.space8,
+              bottom: DesignSpec.space8,
             ),
             child: LinearProgressIndicator(
               value: maxMs == 0 ? 0 : currentMs / maxMs,
@@ -111,12 +143,20 @@ class const PlayerControls({
           ),
         if (showTime)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: DesignSpec.paddingLg),
+            padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space16),
             child: Row(
               children: <Widget>[
-                Text(safePosition.formatMss(), textAlign: TextAlign.start, style: timeTextStyle),
+                Text(
+                  safePosition.formatMss(),
+                  textAlign: TextAlign.start,
+                  style: timeTextStyle,
+                ),
                 const Spacer(),
-                Text(safeDuration.formatMss(), textAlign: TextAlign.end, style: timeTextStyle),
+                Text(
+                  safeDuration.formatMss(),
+                  textAlign: TextAlign.end,
+                  style: timeTextStyle,
+                ),
               ],
             ),
           ),
@@ -184,6 +224,54 @@ class const PlayerControls({
   }
 }
 
+class _PlayerTitleInfo extends StatelessWidget {
+  const _PlayerTitleInfo({
+    required this.title,
+    required this.currentIndex,
+    required this.playlistLength,
+    super.key,
+  });
+
+  final String title;
+  final int currentIndex;
+  final int playlistLength;
+
+  @override
+  Widget build(BuildContext context) {
+    final titleStyle = context.theme.textTheme.titleMedium?.copyWith(
+      fontFamily: DesignSpec.condensedFontFamilyName,
+      color: AppColors.appWhite,
+      fontWeight: FontWeight.bold,
+    );
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space16),
+      child: Row(
+        crossAxisAlignment: .end,
+        children: <Widget>[
+          Expanded(
+            child: Text(
+              title,
+              textAlign: TextAlign.left,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: titleStyle,
+            ),
+          ),
+          if (playlistLength > 0) ...<Widget>[
+            Gap.small(),
+            Text(
+              '${currentIndex + 1} / $playlistLength',
+              textAlign: TextAlign.center,
+              style: titleStyle,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 /// Circular play/pause button that can show a loading spinner.
 class PlayPauseButton extends StatelessWidget {
   const PlayPauseButton({
@@ -207,7 +295,9 @@ class PlayPauseButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final VoidCallback? resolvedOnPressed = disableWhileLoading && isLoading ? null : onPressed;
+    final VoidCallback? resolvedOnPressed = disableWhileLoading && isLoading
+        ? null
+        : onPressed;
 
     return IconButton.filled(
       iconSize: size,
@@ -235,7 +325,9 @@ class PlayPauseButton extends StatelessWidget {
               )
             : Icon(
                 key: ValueKey<bool?>(playbackState.playing),
-                playbackState.playing == true ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                playbackState.playing == true
+                    ? Icons.pause_rounded
+                    : Icons.play_arrow_rounded,
                 color: iconColor,
               ),
       ),

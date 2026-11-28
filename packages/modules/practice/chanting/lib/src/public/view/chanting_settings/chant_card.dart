@@ -42,8 +42,8 @@ class const ChantCard({
               Expanded(
                 child: Padding(
                   padding: EdgeInsets.only(
-                    left: DesignSpec.paddingLg,
-                    right: trailing == null ? DesignSpec.paddingLg : 0,
+                    left: DesignSpec.space16,
+                    right: trailing == null ? DesignSpec.space16 : 0,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

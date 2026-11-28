@@ -90,7 +90,7 @@ class _CalculatedStatsViewState extends State<CalculatedStatsView>
           borderRadius: BorderRadius.circular(8),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(DesignSpec.paddingLg),
+          padding: const EdgeInsets.all(DesignSpec.space16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

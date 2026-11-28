@@ -122,7 +122,7 @@ class _VolumeIndicatorState extends State<VolumeIndicator>
 
   Widget buildIndicator(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(DesignSpec.paddingMd),
+      padding: const EdgeInsets.all(DesignSpec.space12),
       child: Row(
         mainAxisSize: .min,
         children: [

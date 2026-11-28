@@ -135,8 +135,8 @@ class ChantingSettingsView extends StatelessWidget {
                   ),
                   child: Padding(
                     padding: const EdgeInsets.only(
-                      left: DesignSpec.paddingLg,
-                      right: DesignSpec.paddingLg,
+                      left: DesignSpec.space16,
+                      right: DesignSpec.space16,
                     ),
                     child: ChantList(
                       chants: state.playlist,
@@ -152,7 +152,7 @@ class ChantingSettingsView extends StatelessWidget {
               ),
 
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: DesignSpec.paddingXl),
+                padding: const EdgeInsets.symmetric(vertical: DesignSpec.space20),
                 child: Center(
                   child: AddChantButton(onTap: () => _triggerAddChantSheet(context, availableChants)).reveal(state.playlist.length + 2)
                 ),
@@ -162,10 +162,10 @@ class ChantingSettingsView extends StatelessWidget {
               if (state.playlist.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(
-                    left: DesignSpec.paddingXl,
-                    right: DesignSpec.paddingXl,
-                    top: DesignSpec.paddingXl,
-                    bottom: DesignSpec.paddingXl,
+                    left: DesignSpec.space20,
+                    right: DesignSpec.space20,
+                    top: DesignSpec.space20,
+                    bottom: DesignSpec.space20,
                   ),
                   child: Row(
                     mainAxisAlignment: .center,

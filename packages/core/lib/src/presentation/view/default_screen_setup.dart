@@ -85,7 +85,7 @@ class _DefaultScreenSetupState extends State<DefaultScreenSetup>
   }
 
   void _calculateAppBarTitleOpacity() {
-    double min = CustomAppBar.widgetHeight - DesignSpec.spacingMd;
+    double min = CustomAppBar.widgetHeight - DesignSpec.space16;
     double max = min * 2;
     double delta = max - min;
     double offset = titleEffectScrollController.offset;
@@ -149,8 +149,8 @@ class _DefaultScreenSetupState extends State<DefaultScreenSetup>
     if (widget.enableScaffolding) {
       final double topInset = MediaQuery.of(context).viewPadding.top;
       final double appBarHeightWithTopPadding = widget.enableAppBar
-          ? math.max(DesignSpec.paddingXl, topInset) + 56.0
-          : topInset + DesignSpec.paddingXl;
+          ? math.max(DesignSpec.space20, topInset) + 56.0
+          : topInset + DesignSpec.space20;
       const double fadeLength = 10.0;
 
       // Seed based on title so that the background
@@ -284,7 +284,7 @@ mixin DefaultScreenSetupHelpersMixin {
       // Custom back button is sizing depends on leading padding
       // and leading width for now
       leading: Padding(
-        padding: EdgeInsets.only(left: DesignSpec.paddingLg),
+        padding: EdgeInsets.only(left: DesignSpec.space16),
         child: backButton ?? CustomBackButton(backgroundColor: titleColor),
       ),
       leadingWidth: 60.0,
@@ -305,7 +305,7 @@ mixin DefaultScreenSetupHelpersMixin {
       offset = Offset(0, 0);
       opacity = 1.0;
     } else {
-      offset = Offset(0, DesignSpec.spacingSm * (1.0 - titleOpacity));
+      offset = Offset(0, DesignSpec.space8 * (1.0 - titleOpacity));
       opacity = titleOpacity;
     }
 
@@ -350,8 +350,8 @@ mixin DefaultScreenSetupHelpersMixin {
       sliver: SliverToBoxAdapter(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            vertical: DesignSpec.spacingMd,
-            horizontal: DesignSpec.spacingMd,
+            vertical: DesignSpec.space16,
+            horizontal: DesignSpec.space16,
           ),
           child: buildTitleEffectTitle(context, title, color: color),
         ),

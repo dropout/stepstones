@@ -42,7 +42,7 @@ Widget buildCircularInputButton(BuildContext context) {
   return Center(
     child: InputButton(
       onTap: () {},
-      padding: const EdgeInsets.all(DesignSpec.paddingLg),
+      padding: const EdgeInsets.all(DesignSpec.space16),
       shape: CircleBorder(),      
       textStyle: context.theme.textTheme.displaySmall!.copyWith(
         color: AppColors.buttonForeground,

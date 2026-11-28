@@ -106,8 +106,8 @@ class YearsBarChartPage extends StatelessWidget {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.only(
-              left: DesignSpec.paddingLg,
-              right: DesignSpec.paddingXl + 32,
+              left: DesignSpec.space16,
+              right: DesignSpec.space20 + 32,
             ),
             child: calculatedStats,
           )
@@ -187,7 +187,7 @@ class YearsBarChartPage extends StatelessWidget {
             Duration(minutes: year.minutesCount).toFormattedLocalizedString(context)
           ),
           postfix: Padding(
-            padding: const EdgeInsets.only(top: DesignSpec.paddingXs),
+            padding: const EdgeInsets.only(top: DesignSpec.space4),
             child: Row(
               children: [
                 Row(

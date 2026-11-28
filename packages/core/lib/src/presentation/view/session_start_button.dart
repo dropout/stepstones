@@ -92,8 +92,8 @@ class _SessionStartButtonState extends State<SessionStartButton>
           // Text
           Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: DesignSpec.spacingXl,
-              vertical: DesignSpec.paddingLg,
+              horizontal: DesignSpec.space32,
+              vertical: DesignSpec.space16,
             ),
             child: Text(
               context.coreL10n.startTimerButtonText.toUpperCase(),

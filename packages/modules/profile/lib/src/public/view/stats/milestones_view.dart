@@ -40,8 +40,8 @@ class _MilestonesViewState extends State<MilestonesView> {
             alignment: Alignment.bottomRight,
             child: Padding(
               padding: const EdgeInsets.only(
-                bottom: DesignSpec.paddingLg,
-                right: DesignSpec.paddingLg,
+                bottom: DesignSpec.space16,
+                right: DesignSpec.space16,
               ),
               child: buildMilestoneBars(
                 context,

@@ -21,7 +21,7 @@ class _ProgressSummaryState extends State<ProgressSummary> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: DesignSpec.spacingLg),
+      padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space24),
       child: Row(
         mainAxisAlignment: .center,
         mainAxisSize: MainAxisSize.max,        
@@ -35,7 +35,7 @@ class _ProgressSummaryState extends State<ProgressSummary> {
             ),
             animationDelay: Durations.short1,
           ),
-          Gap.flexible(size: DesignSpec.spacing2xl),
+          Gap.flexible(size: DesignSpec.space48),
           ProgressSummaryItem(
             key: const Key('progress_summary_minutes'),
             oldValue: widget.oldProfile.statsReport.completedMinutesCount,
@@ -45,7 +45,7 @@ class _ProgressSummaryState extends State<ProgressSummary> {
             ),
             animationDelay: Durations.medium1,
           ),
-          Gap.flexible(size: DesignSpec.spacing2xl),
+          Gap.flexible(size: DesignSpec.space48),
           ProgressSummaryItem(
             key: const Key('progress_summary_days'),
             oldValue: widget.oldProfile.statsReport.completedDaysCount,

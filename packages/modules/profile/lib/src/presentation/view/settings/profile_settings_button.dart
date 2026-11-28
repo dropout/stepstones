@@ -19,8 +19,8 @@ class ProfileSettingsButton extends StatelessWidget {
       children: [
         RawMaterialButton(
           padding: const EdgeInsets.symmetric(
-            vertical: DesignSpec.paddingMd,
-            horizontal: DesignSpec.paddingXl,
+            vertical: DesignSpec.space12,
+            horizontal: DesignSpec.space20,
           ),
           onPressed: onTap,
           elevation: 0,
@@ -45,7 +45,7 @@ class ProfileSettingsButton extends StatelessWidget {
         ),
         Gap.small(),
         if (helperText != null) Padding(
-          padding: const EdgeInsets.symmetric(horizontal: DesignSpec.paddingXl),
+          padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space20),
           child: Text(
             helperText!,
             style: context.theme.textTheme.bodyMedium,

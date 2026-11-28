@@ -26,7 +26,7 @@ Widget buildPresenceArea(BuildContext context) {
     builder: (context) => ColoredBox(
       color: Colors.black,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(DesignSpec.paddingLg),
+        padding: const EdgeInsets.all(DesignSpec.space16),
         // Mirrors the call in SignedInCompletedView.
         child: PresenceArea.withCubit(
           profileId: 'preview-own-profile',

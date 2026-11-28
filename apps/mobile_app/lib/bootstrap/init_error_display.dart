@@ -43,7 +43,7 @@ class BlockingAppMessage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       color: AppColors.backgroundPaper,
-      padding: const EdgeInsets.all(DesignSpec.paddingLg),
+      padding: const EdgeInsets.all(DesignSpec.space16),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

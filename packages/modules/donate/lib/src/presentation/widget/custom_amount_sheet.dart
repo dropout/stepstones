@@ -90,7 +90,7 @@ class _CustomAmountSheetState extends State<CustomAmountSheet> {
           bottom: MediaQuery.of(context).viewInsets.bottom,
           child: Center(
             child: Padding(
-              padding: const EdgeInsets.only(bottom: DesignSpec.padding2Xl),
+              padding: const EdgeInsets.only(bottom: DesignSpec.space32),
               child: AppButton.large(
                 key: const Key('custom_amount_sheet_donate_button'),
                 onTap: hasSelectedAmount ? _onDonateButtonTap : null,

@@ -42,8 +42,8 @@ class _AmountSelectorState
     return Column(
       children: [
         Wrap(
-          spacing: DesignSpec.spacingMd,
-          runSpacing: DesignSpec.spacingMd,
+          spacing: DesignSpec.space16,
+          runSpacing: DesignSpec.space16,
           children: availableAmounts.map((amount) => AmountSelectorItem(
             text: '\$${amount.toStringAsFixed(0)}',
             isSelected: selectedAmount == amount,
@@ -105,8 +105,8 @@ class AmountSelectorItem extends StatelessWidget {
           minWidth: 96,
         ),
         padding: EdgeInsets.symmetric(
-          vertical: DesignSpec.paddingMd,
-          horizontal: DesignSpec.paddingLg,
+          vertical: DesignSpec.space12,
+          horizontal: DesignSpec.space16,
         ),
         decoration: BoxDecoration(
           color: bColor,

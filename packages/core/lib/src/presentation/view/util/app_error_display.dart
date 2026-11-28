@@ -53,9 +53,9 @@ class AppErrorDisplay extends StatelessWidget {
                     color: Theme.of(context).colorScheme.onError,
                     size: 96,
                   ),
-                  const SizedBox(height: DesignSpec.spacingMd),
+                  const SizedBox(height: DesignSpec.space16),
                   _buildHeadLine(context, headlineFinal),
-                  const SizedBox(height: DesignSpec.spacingSm),
+                  const SizedBox(height: DesignSpec.space8),
                   _buildText(context, textFinal),
                 ]
               ),
@@ -92,7 +92,7 @@ class AppErrorDisplay extends StatelessWidget {
     return Positioned(
       left: 0,
       right: 0,
-      bottom: DesignSpec.spacingXl,
+      bottom: DesignSpec.space32,
       child: Center(
         child: AppButton.large(
           bColor: Theme.of(context).colorScheme.onError,

@@ -63,8 +63,8 @@ class IntervalInput extends StatelessWidget {
       key: const Key('timer_interval_input_button'),
       onTap: () => _onInputTap(context),
       padding: const EdgeInsets.symmetric(
-        horizontal: DesignSpec.spacingMd,
-        vertical: DesignSpec.spacingSm,
+        horizontal: DesignSpec.space16,
+        vertical: DesignSpec.space8,
       ),
       shape: const StadiumBorder(side: BorderSide.none),
       child: Text(
@@ -144,10 +144,10 @@ class _IntervalInputViewState extends State<IntervalInputView> {
           width: double.infinity,
           child: Padding(
             padding: const EdgeInsets.only(
-              left: DesignSpec.paddingLg,
-              right: DesignSpec.paddingLg,
-              bottom: DesignSpec.padding2Xl,
-              top: DesignSpec.paddingMd,
+              left: DesignSpec.space16,
+              right: DesignSpec.space16,
+              bottom: DesignSpec.space32,
+              top: DesignSpec.space12,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -189,13 +189,13 @@ class CustomToggleButton extends StatelessWidget {
       builder: (context, constraints) {
         final gridItemWidth =
             (constraints.maxWidth / columnCount) -
-            DesignSpec.spacingMd / 2; // Calculate width for each item
+            DesignSpec.space16 / 2; // Calculate width for each item
         final gridItemHeight = 160.0; // Fixed height for each item
 
         return Column(
           children: [
             Row(
-              spacing: DesignSpec.spacingMd,
+              spacing: DesignSpec.space16,
               children: [
                 SizedBox(
                   width: gridItemWidth,
@@ -223,7 +223,7 @@ class CustomToggleButton extends StatelessWidget {
             ),
             Gap.medium(),
             Row(
-              spacing: DesignSpec.spacingMd,
+              spacing: DesignSpec.space16,
               children: [
                 SizedBox(
                   width: gridItemWidth,
@@ -298,8 +298,8 @@ class CustomToggleButtonItem extends StatelessWidget {
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    vertical: DesignSpec.paddingSm,
-                    horizontal: DesignSpec.paddingMd,
+                    vertical: DesignSpec.space8,
+                    horizontal: DesignSpec.space12,
                   ),
                   child: TweenAnimationBuilder(
                     tween: ColorTween(
@@ -343,8 +343,8 @@ class CustomToggleButtonItem extends StatelessWidget {
         ),
    
         Positioned(
-          top: DesignSpec.paddingMd,
-          right: DesignSpec.paddingMd,
+          top: DesignSpec.space12,
+          right: DesignSpec.space12,
           child: AnimatedOpacity(
             opacity: isSelected ? 1.0 : 0.0,
             duration: Durations.short4,
@@ -381,6 +381,6 @@ class IntervalBar extends StatelessWidget {
       ),
     );
 
-    return Row(spacing: DesignSpec.spacingSm, children: items);
+    return Row(spacing: DesignSpec.space8, children: items);
   }
 }

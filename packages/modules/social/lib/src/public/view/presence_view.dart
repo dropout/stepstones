@@ -59,7 +59,7 @@ class PresenceView extends StatelessWidget {
               return TableCell(
                 child: Padding(
                   // bottom padding for all rows except the last one
-                  padding: EdgeInsets.only(bottom: (rowIndex < slicedPresenceList.length - 1 ? DesignSpec.paddingLg : 0)),
+                  padding: EdgeInsets.only(bottom: (rowIndex < slicedPresenceList.length - 1 ? DesignSpec.space16 : 0)),
                   child: Center(
                     child: PresenceListItem(
                       borderColor: borderColor,

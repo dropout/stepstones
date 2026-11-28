@@ -63,7 +63,7 @@ Merriweather and Noto Serif are bundled in `packages/assets/fonts/` but unused. 
 
 ### Type Scale
 
-Material 3 defaults on Roboto Slab. The theme calls `TextTheme().apply(fontSizeFactor: 1.2, fontSizeDelta: 1.2)` on an empty `TextTheme`, which has no styles to scale, so the factor is currently a no-op. **Target:** decide whether to keep M3 sizes (and delete the call) or apply the scale for real.
+Material 3 default sizes on Roboto Slab (decided 2026-11-28). Use `Theme.of(context).textTheme` roles; override weight or color with `copyWith`, never the size.
 
 | Role | Family | Weight | Size | Line Height | Letter Spacing | Token |
 |---|---|---|---|---|---|---|
@@ -91,20 +91,21 @@ Button labels reuse `label-md` / `title-md` / `title-lg` at weight 900.
 
 ### Spacing scale
 
-Code today has two overlapping scales (`spacing*` and `padding*`), and `paddingXl` is 21. **Target:** one scale, used for both gaps and padding.
+One scale for both gaps and padding; the constant's name is its value (decided 2026-11-28). `Gap.xxs()` … `Gap.xxl()` map to 2 … 48.
 
-| Name | Value | Token | Today |
-|---|---|---|---|
-| 3xs | 2 | `--spacing-2` | `spacingXxs`, `paddingXxs` |
-| 2xs | 4 | `--spacing-4` | `spacingXs`, `paddingXs` |
-| xs | 8 | `--spacing-8` | `spacingSm`, `paddingSm` |
-| sm | 12 | `--spacing-12` | `paddingMd` |
-| md | 16 | `--spacing-16` | `spacingMd`, `paddingLg`, `screenPadding` |
-| lg | 24 | `--spacing-24` | `spacingLg`; replaces `paddingXl` 21 |
-| xl | 32 | `--spacing-32` | `spacingXl`, `padding2Xl` |
-| 2xl | 48 | `--spacing-48` | `spacing2xl`, `padding3Xl` |
-| 3xl | 64 | `--spacing-64` | `spacing3xl`, `padding4Xl` |
-| 4xl | 96 | `--spacing-96` | replaces `spacing4xl` 90 |
+| Dart | Value | Token | Typical use | Was |
+|---|---|---|---|---|
+| `DesignSpec.space2` | 2 | `--space-2` | Hairline gaps | `spacingXxs`, `paddingXxs` |
+| `DesignSpec.space4` | 4 | `--space-4` | Icon-to-label | `spacingXs`, `paddingXs` |
+| `DesignSpec.space8` | 8 | `--space-8` | Input padding, small button vertical | `spacingSm`, `paddingSm` |
+| `DesignSpec.space12` | 12 | `--space-12` | Medium button vertical, gem gaps | `paddingMd` |
+| `DesignSpec.space16` | 16 | `--space-16` | Screen gutter (`screenPadding`), card padding | `spacingMd`, `paddingLg` |
+| `DesignSpec.space20` | 20 | `--space-20` | Medium button horizontal | `paddingXl` (21) |
+| `DesignSpec.space24` | 24 | `--space-24` | Section gaps, gem row padding | `spacingLg` |
+| `DesignSpec.space32` | 32 | `--space-32` | Large button horizontal | `spacingXl`, `padding2Xl` |
+| `DesignSpec.space48` | 48 | `--space-48` | Major separation | `spacing2xl`, `padding3Xl` |
+| `DesignSpec.space64` | 64 | `--space-64` | Screen-level breathing room | `spacing3xl`, `padding4Xl` |
+| `DesignSpec.space96` | 96 | `--space-96` | Hero spacing | `spacing4xl` (90, unused) |
 
 ### Radius
 
@@ -141,7 +142,7 @@ Stadium shape, `--color-crimson` base with an animated `gradient_flow` shader be
 
 ### App Button (ink)
 **Role:** Primary and secondary actions.
-Stadium, fill Ink, label weight 900. Sizes: small `label-md`, 8×16 padding; medium `title-md`, 12×24; large `title-lg`, 16×32 (60 tall). Disabled: label darkened 20% toward Ink, no fill change. No elevation in any state. **Target:** default label color Vellum instead of pure white.
+Stadium, fill Ink, label weight 900. Sizes: small `label-md`, 8×16 padding; medium `title-md`, 12×20; large `title-lg`, 16×32 (60 tall). Disabled: label darkened 20% toward Ink, no fill change. No elevation in any state. **Target:** default label color Vellum instead of pure white.
 
 ### Card
 **Role:** Groups related content on the parchment.
@@ -184,7 +185,7 @@ Chalk text and icons over dark imagery; disabled controls at white 54%. The acti
 - Don't use pure white surfaces; the lightest paper is Vellum.
 - Don't add elevation shadows to buttons; they sit flat on the page.
 - Don't introduce a new red; Error and Seal Crimson already sit close, so errors always carry text.
-- Don't use off-scale spacing like 21 or 90.
+- Don't use raw numbers for spacing; use a `DesignSpec.space*` constant.
 - Don't animate faster than ~250ms for reveals; the app should feel unhurried.
 
 ## Surfaces

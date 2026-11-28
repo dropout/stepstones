@@ -43,8 +43,8 @@ class _ProfileSettingsClearCacheState extends State<ProfileSettingsClearCache> {
       children: [
         RawMaterialButton(
           padding: const EdgeInsets.symmetric(
-            vertical: DesignSpec.paddingMd,
-            horizontal: DesignSpec.paddingXl,
+            vertical: DesignSpec.space12,
+            horizontal: DesignSpec.space20,
           ),
           onPressed: _onButtonTap,
           elevation: 0,
@@ -76,7 +76,7 @@ class _ProfileSettingsClearCacheState extends State<ProfileSettingsClearCache> {
         ),
         Gap.small(),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: DesignSpec.paddingXl),
+          padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space20),
           child: Text(
             ProfileLocalizations.of(context).clearCacheDescription,
             style: context.theme.textTheme.bodyMedium,

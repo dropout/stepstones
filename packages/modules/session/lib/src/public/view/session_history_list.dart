@@ -97,7 +97,7 @@ class const SessionHistoryListItem({
     final et = DateFormat.Hm(locale.toString()).format(endTime);
 
     return AppCard(
-      padding: const EdgeInsets.all(DesignSpec.paddingMd),
+      padding: const EdgeInsets.all(DesignSpec.space12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [

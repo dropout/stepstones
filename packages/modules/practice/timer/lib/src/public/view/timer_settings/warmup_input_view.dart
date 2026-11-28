@@ -50,10 +50,10 @@ class _WarmupInputViewState extends State<WarmupInputView>
           width: double.infinity,
           child: Padding(
             padding: const EdgeInsets.only(
-              left: DesignSpec.paddingLg,
-              right: DesignSpec.paddingLg,
-              bottom: DesignSpec.padding2Xl,
-              top: DesignSpec.paddingMd,
+              left: DesignSpec.space16,
+              right: DesignSpec.space16,
+              bottom: DesignSpec.space32,
+              top: DesignSpec.space12,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -91,7 +91,7 @@ class _WarmupTimeOptions extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final itemWidth =
-            (constraints.maxWidth - DesignSpec.paddingLg * (columnCount - 1)) /
+            (constraints.maxWidth - DesignSpec.space16 * (columnCount - 1)) /
             columnCount;
         return Column(
           children: [
@@ -106,7 +106,7 @@ class _WarmupTimeOptions extends StatelessWidget {
             ),
             Gap.medium(),
             Row(
-              spacing: DesignSpec.paddingLg,
+              spacing: DesignSpec.space16,
               children: [
                 SizedBox(
                   width: itemWidth,
@@ -128,7 +128,7 @@ class _WarmupTimeOptions extends StatelessWidget {
             ),
             Gap.medium(),
             Row(
-              spacing: DesignSpec.paddingLg,
+              spacing: DesignSpec.space16,
               children: [
                 SizedBox(
                   width: itemWidth,
@@ -194,8 +194,8 @@ class _WarmupTimeOptionItem extends StatelessWidget {
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    vertical: DesignSpec.paddingMd,
-                    horizontal: DesignSpec.paddingLg,
+                    vertical: DesignSpec.space12,
+                    horizontal: DesignSpec.space16,
                   ),
                   child: SizedBox(
                     width: double.infinity,
@@ -226,8 +226,8 @@ class _WarmupTimeOptionItem extends StatelessWidget {
 
               // If this option is selected, show a checkmark in the top right corner
               Positioned(
-                top: DesignSpec.paddingMd,
-                right: DesignSpec.paddingMd,
+                top: DesignSpec.space12,
+                right: DesignSpec.space12,
                 child: AnimatedOpacity(
                   opacity: isSelected ? 1 : 0,
                   duration: const Duration(milliseconds: 300),

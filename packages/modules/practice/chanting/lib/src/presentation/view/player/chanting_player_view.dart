@@ -172,10 +172,10 @@ class _ChantingPlayerViewState extends State<ChantingPlayerView>
             top: false,
             child: Padding(
               padding: EdgeInsets.only(
-                top: DesignSpec.padding3Xl,
-                left: DesignSpec.paddingLg,
-                right: DesignSpec.paddingLg,
-                bottom: DesignSpec.paddingLg,
+                top: DesignSpec.space48,
+                left: DesignSpec.space16,
+                right: DesignSpec.space16,
+                bottom: DesignSpec.space24,
               ),
               child: buildPlayerControls(context),
             ),

@@ -18,9 +18,9 @@ class DetailedSummaryView extends StatelessWidget {
     return AppCard(
       title: ProfileLocalizations.of(context).statsSummary,
       padding: const EdgeInsets.only(
-        bottom: DesignSpec.paddingLg,
-        left: DesignSpec.paddingLg,
-        right: DesignSpec.paddingLg,
+        bottom: DesignSpec.space16,
+        left: DesignSpec.space16,
+        right: DesignSpec.space16,
       ),
       child: Column(
         children: [

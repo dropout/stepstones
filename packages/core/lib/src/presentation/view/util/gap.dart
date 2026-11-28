@@ -7,13 +7,13 @@ class Gap extends StatelessWidget {
 
   final double size;
 
-  factory Gap.xxs() => const Gap(size: DesignSpec.spacingXxs);
-  factory Gap.xs() => const Gap(size: DesignSpec.spacingXs);
-  factory Gap.small() => const Gap(size: DesignSpec.spacingSm);
-  factory Gap.medium() => const Gap(size: DesignSpec.spacingMd);
-  factory Gap.large() => const Gap(size: DesignSpec.spacingLg);
-  factory Gap.xl() => const Gap(size: DesignSpec.spacingXl);
-  factory Gap.xxl() => const Gap(size: DesignSpec.spacing2xl);
+  factory Gap.xxs() => const Gap(size: DesignSpec.space2);
+  factory Gap.xs() => const Gap(size: DesignSpec.space4);
+  factory Gap.small() => const Gap(size: DesignSpec.space8);
+  factory Gap.medium() => const Gap(size: DesignSpec.space16);
+  factory Gap.large() => const Gap(size: DesignSpec.space24);
+  factory Gap.xl() => const Gap(size: DesignSpec.space32);
+  factory Gap.xxl() => const Gap(size: DesignSpec.space48);
 
   // Grows to fill available space up to `size`, unlike the fixed variants above.
   static Widget flexible({required double size, int flex = 1}) => Flexible(

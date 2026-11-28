@@ -63,7 +63,7 @@ class TimerSettingsHistoryListItem extends StatelessWidget {
   Widget buildDurationColumn(BuildContext context, Duration duration) {
     return Padding(
       padding: const EdgeInsets.all(
-        DesignSpec.paddingXl
+        DesignSpec.space20
       ),
       child: Column(
         mainAxisSize: .min,
@@ -99,7 +99,7 @@ class TimerSettingsHistoryListItem extends StatelessWidget {
     final timerSettings = timerSettingsHistoryRecord.timerSettings;
     return Padding(
       padding: const EdgeInsets.symmetric(
-        vertical: DesignSpec.paddingMd
+        vertical: DesignSpec.space12
       ),
       child: Column(
         mainAxisSize: .min,
@@ -112,7 +112,7 @@ class TimerSettingsHistoryListItem extends StatelessWidget {
               timerSettings.warmup.inMinutes
             )
           ),
-          const SizedBox(height: DesignSpec.spacingSm),
+          const SizedBox(height: DesignSpec.space8),
           buildDetail(
             context,
             TimerLocalizations.of(context).inputStartingSoundLabel.toUpperCase(),
@@ -120,7 +120,7 @@ class TimerSettingsHistoryListItem extends StatelessWidget {
               TimerLocalizations.of(context),
             ),
           ),
-          const SizedBox(height: DesignSpec.spacingSm),
+          const SizedBox(height: DesignSpec.space8),
           buildDetail(
             context,
             TimerLocalizations.of(context).inputEndingSoundLabel.toUpperCase(),

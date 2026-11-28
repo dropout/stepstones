@@ -30,7 +30,7 @@ class const OnboardingWizardStepIndicator({
                 dotColor: Colors.black.withValues(alpha: 0.2),
                 dotHeight: 12,
                 dotWidth: 12,
-                spacing: DesignSpec.spacingMd,
+                spacing: DesignSpec.space16,
                 // spacing:  - 12,
               ),
             ),

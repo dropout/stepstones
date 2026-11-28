@@ -216,7 +216,7 @@ class _OnboardingWizardScreenState extends State<OnboardingWizardScreen> with De
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: DesignSpec.paddingLg),
+            padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -258,7 +258,7 @@ class _OnboardingWizardScreenState extends State<OnboardingWizardScreen> with De
         child: Align(
           alignment: const Alignment(0.0, 1.0),
           child: Padding(
-            padding: const EdgeInsets.only(bottom: DesignSpec.paddingLg),
+            padding: const EdgeInsets.only(bottom: DesignSpec.space16),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

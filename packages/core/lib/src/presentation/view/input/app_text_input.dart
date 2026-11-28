@@ -67,7 +67,7 @@ class const AppTextInput({
               return const SizedBox.shrink();
             }
             return Padding(
-              padding: EdgeInsets.symmetric(horizontal: DesignSpec.paddingMd),
+              padding: EdgeInsets.symmetric(horizontal: DesignSpec.space12),
               child: Text(
                 errorText,
                 style: Theme.of(context).textTheme.bodySmall!.copyWith(                  

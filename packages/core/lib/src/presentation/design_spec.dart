@@ -33,33 +33,24 @@ class DesignSpec {
   // Responsive spacing and sizing
   static const double maxContentWidth = 480.0;
 
-  // Spacing constants
-  static const double spacingXxs = 2.0;
-  static const double spacingXs = 4.0;
-  static const double spacingSm = 8.0;
-  static const double spacingMd = 16.0;
-  static const double spacingLg = 24.0;
-  static const double spacingXl = 32.0;
-  static const double spacing2xl = 48.0;
-  static const double spacing3xl = 64.0;
-  static const double spacing4xl = 90.0;
-  static const double bottomActionSpacing = buttonHeightLg + padding2Xl;
+  // Spacing scale (4px grid), used for both gaps and padding; the name is the value.
+  static const double space2 = 2.0;
+  static const double space4 = 4.0;
+  static const double space8 = 8.0;
+  static const double space12 = 12.0;
+  static const double space16 = 16.0;
+  static const double space20 = 20.0;
+  static const double space24 = 24.0;
+  static const double space32 = 32.0;
+  static const double space48 = 48.0;
+  static const double space64 = 64.0;
+  static const double space96 = 96.0;
+  static const double screenPadding = space16;
+  static const double bottomActionSpacing = buttonHeightLg + space32;
   static const Widget bottomActionSpacingWidget = SizedBox(height: bottomActionSpacing);
   static const Widget bottomActionSpacingSliver = SliverPadding(
     padding: EdgeInsets.only(bottom: bottomActionSpacing),
   );
-
-  // Padding constants
-  static const double paddingXxs = 2.0;
-  static const double paddingXs = 4.0;
-  static const double paddingSm = 8.0;
-  static const double paddingMd = 12.0;
-  static const double paddingLg = 16.0;
-  static const double paddingXl = 21.0;
-  static const double padding2Xl = 32.0;
-  static const double padding3Xl = 48.0;
-  static const double padding4Xl = 64.0;
-  static const double screenPadding = spacingMd;
 
   // Border radius
   static const double borderRadiusSm = 4.0;
@@ -117,12 +108,6 @@ class DesignSpec {
         foregroundColor: Colors.black,
         backgroundColor: AppColors.backgroundPaper,
         elevation: 0,
-      ),
-      textTheme: const TextTheme().apply(
-        fontSizeFactor: 1.2,
-        fontSizeDelta: 1.2,
-        bodyColor: Colors.black,
-        displayColor: Colors.black,
       ),
       colorScheme: colorScheme,
       elevatedButtonTheme: ElevatedButtonThemeData(

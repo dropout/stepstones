@@ -32,13 +32,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      minimum: EdgeInsets.only(top: DesignSpec.paddingXl),
+      minimum: EdgeInsets.only(top: DesignSpec.space20),
       bottom: false,
       child: SizedBox(
         height: height,
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: DesignSpec.paddingLg
+            horizontal: DesignSpec.space16
           ),
           child: NavigationToolbar(
             leading: Row(
@@ -82,5 +82,5 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   /// The preferred size of the AppBar, which is fixed at 56.0 height.
   @override
-  Size get preferredSize => const Size.fromHeight(height + DesignSpec.paddingXl);
+  Size get preferredSize => const Size.fromHeight(height + DesignSpec.space20);
 }

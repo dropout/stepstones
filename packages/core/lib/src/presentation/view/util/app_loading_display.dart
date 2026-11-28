@@ -19,14 +19,14 @@ class AppLoadingDisplay extends StatelessWidget {
     final bool hasText = (text != null);
     return SizedBox.expand(
       child: Padding(
-        padding: const EdgeInsets.all(DesignSpec.spacingMd),
+        padding: const EdgeInsets.all(DesignSpec.space16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             AppCircularProgressIndicator(color: color ?? Theme.of(context).primaryColor),
-            if (hasText) const SizedBox(height: DesignSpec.spacingLg),
+            if (hasText) const SizedBox(height: DesignSpec.space24),
             if (hasText)
               Text(
                 text!,

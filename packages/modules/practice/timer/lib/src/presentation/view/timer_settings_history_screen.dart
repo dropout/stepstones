@@ -65,8 +65,8 @@ class TimerSettingsHistoryScreen extends StatelessWidget
         slivers: [
           SliverPadding(
             padding: const EdgeInsets.only(
-              left: DesignSpec.paddingLg,
-              right: DesignSpec.paddingLg,
+              left: DesignSpec.space16,
+              right: DesignSpec.space16,
             ),
             sliver: SliverFillRemaining(
               hasScrollBody: false,
@@ -80,7 +80,7 @@ class TimerSettingsHistoryScreen extends StatelessWidget
                     color: Colors.black,
                     size: 96,
                   ),
-                  const SizedBox(height: DesignSpec.spacingMd),
+                  const SizedBox(height: DesignSpec.space16),
                   Text(TimerLocalizations.of(context).timerSettingsHistoryEmpty,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleMedium,
@@ -98,9 +98,9 @@ class TimerSettingsHistoryScreen extends StatelessWidget
         slivers: [
           SliverPadding(
             padding: const EdgeInsets.only(
-              left: DesignSpec.paddingLg,
-              right: DesignSpec.paddingLg,
-              bottom: DesignSpec.spacingLg,
+              left: DesignSpec.space16,
+              right: DesignSpec.space16,
+              bottom: DesignSpec.space24,
             ),
             sliver: SliverToBoxAdapter(
               child: Text(
@@ -114,12 +114,12 @@ class TimerSettingsHistoryScreen extends StatelessWidget
           SliverSafeArea(
             top: false,
             minimum: const EdgeInsets.only(
-              bottom: DesignSpec.padding4Xl,
+              bottom: DesignSpec.space64,
             ),
             sliver: SliverPadding(
               padding: const EdgeInsets.only(
-                left: DesignSpec.paddingLg,
-                right: DesignSpec.paddingLg,
+                left: DesignSpec.space16,
+                right: DesignSpec.space16,
               ),
               sliver: TimerSettingsHistoryGrid(
                 profileId: profileId,

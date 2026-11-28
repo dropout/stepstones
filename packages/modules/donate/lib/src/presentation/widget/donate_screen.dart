@@ -67,7 +67,7 @@ class _DonateScreenState extends State<DonateScreen> {
               Expanded(
                 child: Center(
                   child: Padding(
-                    padding: const EdgeInsets.all(DesignSpec.paddingLg),
+                    padding: const EdgeInsets.all(DesignSpec.space16),
                     child: Text(
                       'Payment processing is not implemented in this demo.\n Show payment sheet for \$${amount.toStringAsFixed(2)}',
                       style: Theme.of(context).textTheme.bodyLarge,
@@ -111,7 +111,7 @@ class _DonateScreenState extends State<DonateScreen> {
         bottom: false,
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: DesignSpec.paddingXl
+            horizontal: DesignSpec.space20
           ),
           child: Column(
             children: [

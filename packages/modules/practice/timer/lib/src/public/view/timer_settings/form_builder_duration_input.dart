@@ -49,10 +49,10 @@ class FormBuilderDurationInput extends FormBuilderField<Duration> {
 
         },
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: DesignSpec.paddingXl),
+          padding: const EdgeInsets.symmetric(vertical: DesignSpec.space20),
           child: Wrap(            
             crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: DesignSpec.paddingLg,
+            spacing: DesignSpec.space16,
             alignment: .spaceBetween,
             children: [
               Text(label, style: field.context.theme.textTheme.labelLarge),          

@@ -51,7 +51,7 @@ class TimerSettingsHistorySheet extends StatelessWidget {
           return _message(context, l10n.timerSettingsHistoryEmpty);
         }
         return Padding(
-          padding: const EdgeInsets.only(bottom: DesignSpec.paddingLg),
+          padding: const EdgeInsets.only(bottom: DesignSpec.space16),
           child: ShaderMask(
             blendMode: BlendMode.dstIn,
             shaderCallback: (bounds) {
@@ -73,7 +73,7 @@ class TimerSettingsHistorySheet extends StatelessWidget {
               slivers: [
                 SliverToBoxAdapter(
                   child: Padding(
-                    padding: const EdgeInsets.all(DesignSpec.paddingLg),
+                    padding: const EdgeInsets.all(DesignSpec.space16),
                     child: Text(
                       l10n.timerSettingsHistorySubtitle,
                       style: context.theme.textTheme.bodyLarge?.copyWith(
@@ -84,9 +84,9 @@ class TimerSettingsHistorySheet extends StatelessWidget {
                 ),
                 SliverPadding(
                   padding: const EdgeInsets.only(
-                    left: DesignSpec.paddingLg,
-                    right: DesignSpec.paddingLg,
-                    bottom: DesignSpec.paddingLg + _fadeExtent,
+                    left: DesignSpec.space16,
+                    right: DesignSpec.space16,
+                    bottom: DesignSpec.space16 + _fadeExtent,
                   ),
                   sliver: TimerSettingsHistoryGrid(
                     profileId: profileId,
@@ -107,7 +107,7 @@ class TimerSettingsHistorySheet extends StatelessWidget {
   }
 
   Widget _message(BuildContext context, String text) => Padding(
-    padding: const EdgeInsets.all(DesignSpec.paddingLg),
+    padding: const EdgeInsets.all(DesignSpec.space16),
     child: Center(
       child: Text(
         text,

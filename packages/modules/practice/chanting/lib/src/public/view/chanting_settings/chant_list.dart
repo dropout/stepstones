@@ -42,7 +42,7 @@ class const ChantList({
   Widget buildList(BuildContext context) {
     return ReorderableListView.builder(
       shrinkWrap: true,
-      padding: EdgeInsets.symmetric(vertical: DesignSpec.paddingLg),
+      padding: EdgeInsets.symmetric(vertical: DesignSpec.space16),
       buildDefaultDragHandles: false,
       itemCount: chants.length,
       onReorderItem: (oldIndex, newIndex) => onReorder(oldIndex, newIndex),
@@ -91,7 +91,7 @@ class const ChantList({
     final enableDragging = chants.length > 1;
     final isLast = index == chants.length - 1;
     final paddingBottom = index < chants.length - 1
-        ? DesignSpec.paddingSm
+        ? DesignSpec.space8
         : 0.0;
 
     return Slidable(
@@ -109,9 +109,9 @@ class const ChantList({
             backgroundColor: Colors.transparent,
             // foregroundColor: Colors.white,
             padding: EdgeInsets.only(
-              left: DesignSpec.paddingSm,
-              // right: DesignSpec.paddingSm,
-              bottom: isLast ? 0.0 : DesignSpec.paddingSm,
+              left: DesignSpec.space8,
+              // right: DesignSpec.space8,
+              bottom: isLast ? 0.0 : DesignSpec.space8,
             ),
             child: const DynamicSlideActionIcon(),
           ),

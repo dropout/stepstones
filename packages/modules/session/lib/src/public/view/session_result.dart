@@ -28,7 +28,7 @@ class const SessionResult({
             fontWeight: FontWeight.bold,
           ),
         ),
-        if (profile != null) SizedBox(height: DesignSpec.spacingMd),
+        if (profile != null) SizedBox(height: DesignSpec.space16),
         buildCompletedText(context, session.duration),
       ],
     );

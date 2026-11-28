@@ -53,7 +53,7 @@ Widget buildTimerSettingsHistoryGridItem(BuildContext context) {
 
   return Center(
     child: Padding(
-      padding: const EdgeInsets.all(DesignSpec.paddingLg),
+      padding: const EdgeInsets.all(DesignSpec.space16),
       child: SizedBox(
         width: 220,
         child: TimerSettingsHistoryGridItem(

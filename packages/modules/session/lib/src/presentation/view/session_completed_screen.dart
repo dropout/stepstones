@@ -136,7 +136,7 @@ class const CompletedScreenBottomArea({super.key}) extends StatelessWidget {
           SafeArea(
             top: false,
             child: Padding(
-              padding: const EdgeInsets.only(bottom: DesignSpec.spacingLg),
+              padding: const EdgeInsets.only(bottom: DesignSpec.space24),
               child: AppButton.large(
                 key: const Key('session_completed_screen_okay_button'),
                 onTap: () => _onOkayButtonPressed(context),

@@ -29,7 +29,7 @@ class _DonateViewState extends State<DonateView> {
         bottom: false,
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: DesignSpec.paddingXl
+            horizontal: DesignSpec.space20
           ),
           child: Column(
             children: [

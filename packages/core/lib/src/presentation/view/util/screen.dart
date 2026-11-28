@@ -21,7 +21,7 @@ mixin ScreenHelperMixin {
           actionButtonLayer ?? Align(
             alignment: Alignment.bottomCenter,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: DesignSpec.paddingXl),
+              padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space20),
               child: actionButtonLayer,
             ),
           ),

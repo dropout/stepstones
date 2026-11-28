@@ -9,7 +9,7 @@ class AppLoadingIndicator extends StatefulWidget {
   final Curve curve;
 
   const AppLoadingIndicator({
-    this.size = DesignSpec.spacingMd,
+    this.size = DesignSpec.space16,
     this.duration = const Duration(milliseconds: 512),
     this.curve = Curves.easeInOutSine,
     super.key

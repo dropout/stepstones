@@ -45,7 +45,7 @@ Widget buildPlayerControls(BuildContext context) {
     child: Align(
       alignment: Alignment.bottomCenter,
       child: SafeArea(
-        minimum: EdgeInsets.only(bottom: DesignSpec.padding2Xl),
+        minimum: EdgeInsets.only(bottom: DesignSpec.space32),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: DesignSpec.breakpointMd),
           child: ConstrainedBox(

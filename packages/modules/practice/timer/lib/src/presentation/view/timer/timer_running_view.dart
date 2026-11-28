@@ -51,7 +51,7 @@ class _TimerRunningViewState extends State<TimerRunningView>
 
   Widget buildLayout(BuildContext context) {
     return SafeArea(
-      // padding: const EdgeInsets.all(DesignSpec.spacingMd),
+      // padding: const EdgeInsets.all(DesignSpec.space16),
       top: false,
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
@@ -75,7 +75,7 @@ class _TimerRunningViewState extends State<TimerRunningView>
               Align(
                 alignment: .bottomCenter,
                 child: Padding(
-                  padding: const EdgeInsets.only(bottom: DesignSpec.spacingLg),
+                  padding: const EdgeInsets.only(bottom: DesignSpec.space24),
                   child: TimerRunningControls(
                     timerState: widget.timerState                    
                   ),

@@ -23,9 +23,9 @@ class DetailedProfileView extends StatelessWidget {
     return AppCard(
       title: ProfileLocalizations.of(context).profile,
       padding: const EdgeInsets.only(
-        bottom: DesignSpec.paddingLg,
-        left: DesignSpec.paddingLg,
-        right: DesignSpec.paddingLg,
+        bottom: DesignSpec.space16,
+        left: DesignSpec.space16,
+        right: DesignSpec.space16,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -38,7 +38,7 @@ class DetailedProfileView extends StatelessWidget {
                   color: Colors.black,
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.all(DesignSpec.paddingXs),
+                  padding: const EdgeInsets.all(DesignSpec.space4),
                   child: ProfileImage(
                     profileId: profileId,
                     profileName: profileName,

@@ -78,8 +78,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen>
                 SliverSafeArea(
                   top: false,
                   minimum: const EdgeInsets.only(
-                    left: DesignSpec.paddingLg,
-                    right: DesignSpec.paddingLg,
+                    left: DesignSpec.space16,
+                    right: DesignSpec.space16,
                   ),
                   sliver: SliverToBoxAdapter(
                     child: MaxwidthConstraints(
@@ -101,7 +101,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen>
                   alignment: const Alignment(0.0, 1.0),
                   child: Padding(
                     padding: const EdgeInsets.only(
-                      bottom: DesignSpec.paddingLg,
+                      bottom: DesignSpec.space16,
                     ),
                     child: buildOverlayActionButton(
                       context,
@@ -145,8 +145,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen>
     //             SliverSafeArea(
     //               top: false,
     //               minimum: const EdgeInsets.only(
-    //                 left: DesignSpec.paddingLg,
-    //                 right: DesignSpec.paddingLg,
+    //                 left: DesignSpec.space16,
+    //                 right: DesignSpec.space16,
     //               ),
     //               sliver: SliverToBoxAdapter(
     //                 child: ProfileSettingsForm(
@@ -166,7 +166,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen>
     //               alignment: const Alignment(0.0, 1.0),
     //               child: Padding(
     //                 padding: const EdgeInsets.only(
-    //                   bottom: DesignSpec.paddingLg,
+    //                   bottom: DesignSpec.space16,
     //                 ),
     //                 child: buildOverlayActionButton(
     //                   context,

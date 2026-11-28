@@ -96,7 +96,7 @@ class _IntDialInputState extends State<IntDialInput> {
 
   Widget buildDial(BuildContext context, Size size) {
     return Padding(
-      padding: const EdgeInsets.all(DesignSpec.paddingXl),
+      padding: const EdgeInsets.all(DesignSpec.space20),
       child: CustomPaint(
         painter: DialPainter(
           percentage: _currentDuration / widget.max,

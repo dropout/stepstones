@@ -18,7 +18,7 @@ class ProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: DesignSpec.paddingLg),
+      padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space16),
       // Remove full width constraints forced by parent scroll view
       child: LayoutBuilder(
         builder: (context, constraints) {

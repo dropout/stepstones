@@ -142,7 +142,7 @@ class SoundInputViewState extends State<SoundInputView>
     return LayoutBuilder(
       builder: (context, constraints) {
         final double cardWidth =
-            (cardHeight - 2 * DesignSpec.paddingSm) * cardAspectRatio;
+            (cardHeight - 2 * DesignSpec.space8) * cardAspectRatio;
         _ensurePageController(cardWidth / constraints.maxWidth);
 
         return Column(
@@ -175,7 +175,7 @@ class SoundInputViewState extends State<SoundInputView>
                     },
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                        vertical: DesignSpec.paddingSm,
+                        vertical: DesignSpec.space8,
                       ),
                       child: SoundInputCard(
                         sound: sound,

@@ -144,8 +144,8 @@ class ProfileMenuTile extends StatelessWidget {
           width: double.infinity,
           child: Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: DesignSpec.paddingXl,
-              vertical: DesignSpec.paddingLg,
+              horizontal: DesignSpec.space20,
+              vertical: DesignSpec.space16,
             ),
             child: title,
           ),

@@ -84,7 +84,7 @@ with SingleTickerProviderStateMixin {
         children: [
           buildDiffIndicator(context),
           Padding(
-            padding: const EdgeInsets.all(DesignSpec.paddingMd),
+            padding: const EdgeInsets.all(DesignSpec.space12),
             child: Column(
               mainAxisSize: .min,
               mainAxisAlignment: .center,
@@ -137,7 +137,7 @@ with SingleTickerProviderStateMixin {
           heightFactor: 1,
           alignment: Alignment.topRight,
           child: Transform.translate(
-              offset: const Offset(0, -DesignSpec.spacingXs),
+              offset: const Offset(0, -DesignSpec.space4),
               child: AnimatedBuilder(
                 animation: animationController.isForwardOrCompleted ?
                 showAnimation : hideAnimation,
@@ -153,8 +153,8 @@ with SingleTickerProviderStateMixin {
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: DesignSpec.paddingSm,
-                            vertical: DesignSpec.paddingXs
+                            horizontal: DesignSpec.space8,
+                            vertical: DesignSpec.space4
                         ),
                         child: Text(
                           '+${widget.newValue - widget.oldValue}',

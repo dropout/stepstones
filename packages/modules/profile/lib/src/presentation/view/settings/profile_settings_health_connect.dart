@@ -191,8 +191,8 @@ class _ProfileSettingsHealthConnectState
                   tileColor: AppColors.backgroundPaperLight,
                   inactiveThumbColor: AppColors.backgroundPaperDark,
                   contentPadding: const EdgeInsets.symmetric(
-                    horizontal: DesignSpec.paddingXl,
-                    vertical: DesignSpec.paddingLg,
+                    horizontal: DesignSpec.space20,
+                    vertical: DesignSpec.space16,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(50),
@@ -212,7 +212,7 @@ class _ProfileSettingsHealthConnectState
         ),
         Gap.small(),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: DesignSpec.paddingXl),
+          padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space20),
           child: Text(localizationDto.helperText, style: context.theme.textTheme.bodyMedium),
         ),
       ],

@@ -107,8 +107,8 @@ class DaysBarChartPage extends StatelessWidget {
        Expanded(
          child: Padding(
            padding: EdgeInsets.only(
-             left: DesignSpec.paddingLg,
-             right: DesignSpec.paddingXl + 32,
+             left: DesignSpec.space16,
+             right: DesignSpec.space20 + 32,
            ),
            child: calculatedStats,
          )
@@ -188,7 +188,7 @@ class DaysBarChartPage extends StatelessWidget {
             Duration(minutes: day.minutesCount).toFormattedLocalizedString(context)
           ),
           postfix: Padding(
-            padding: EdgeInsets.only(top: DesignSpec.paddingXs),
+            padding: EdgeInsets.only(top: DesignSpec.space4),
             child: Row(
               children: [
                 Row(

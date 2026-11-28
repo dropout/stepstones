@@ -43,15 +43,15 @@ class PlaylistSheet extends StatelessWidget {
                 padding: EdgeInsets.only(
                   // top: 120,
                   bottom: MediaQuery.of(context).viewPadding.bottom,
-                  left: DesignSpec.paddingLg,
-                  right: DesignSpec.paddingLg,
+                  left: DesignSpec.space16,
+                  right: DesignSpec.space16,
                 ),
                 itemCount: state.playlist.length,
                 itemBuilder: (context, index) {
                   final chantViewModel = state.playlist[index].toApi();
                   return Padding(
                     padding: const EdgeInsets.only(
-                      bottom: DesignSpec.paddingSm,
+                      bottom: DesignSpec.space8,
                     ),
                     child: ChantCard(
                       index: index,
@@ -74,7 +74,7 @@ class PlaylistSheet extends StatelessWidget {
           bottom: MediaQuery.of(context).viewInsets.bottom,
           child: Center(
             child: Padding(
-              padding: const EdgeInsets.only(bottom: DesignSpec.padding2Xl),
+              padding: const EdgeInsets.only(bottom: DesignSpec.space32),
               child: AppButton.large(
                 onTap: () {
                   context.pop();
@@ -96,7 +96,7 @@ class PlaylistSheet extends StatelessWidget {
   ) {
     if (index == chantingState.currentIndex) {
       return Padding(
-        padding: const EdgeInsets.all(DesignSpec.paddingSm),
+        padding: const EdgeInsets.all(DesignSpec.space8),
         child: switch (chantingState.playbackState.playing) {
           true => PlaylistItemBadge(
             text: ChantingLocalizations.of(context)
@@ -121,8 +121,8 @@ class PlaylistItemBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: DesignSpec.paddingSm,
-        vertical: DesignSpec.paddingXs,
+        horizontal: DesignSpec.space8,
+        vertical: DesignSpec.space4,
       ),
       decoration: BoxDecoration(
         color: Colors.black,

@@ -25,7 +25,7 @@ class TimerSettingsHistoryGridItem extends StatelessWidget {
         boxShadow: DesignSpec.defaultBoxShadow,
       ),
       child: Padding(
-        padding: const EdgeInsets.all(DesignSpec.paddingMd),
+        padding: const EdgeInsets.all(DesignSpec.space12),
         child: Column(
           mainAxisSize: .min,
           crossAxisAlignment: .start,        
@@ -37,7 +37,7 @@ class TimerSettingsHistoryGridItem extends StatelessWidget {
             buildDetailsColumn(context),
             Padding(
               padding: const EdgeInsets.only(
-                bottom: DesignSpec.paddingLg,
+                bottom: DesignSpec.space16,
               ),
               child: buildLastUsedTimeText(context),
             ),
@@ -50,9 +50,9 @@ class TimerSettingsHistoryGridItem extends StatelessWidget {
   Widget buildDurationColumn(BuildContext context, Duration duration) {
     return Padding(
       padding: const EdgeInsets.only(
-        // top: DesignSpec.paddingMd,
-        // left: DesignSpec.paddingMd,
-        // right: DesignSpec.paddingMd,
+        // top: DesignSpec.space12,
+        // left: DesignSpec.space12,
+        // right: DesignSpec.space12,
       ),
       child: Text.rich(        
         style: Theme.of(context).textTheme.headlineMedium?.copyWith(
@@ -115,7 +115,7 @@ class TimerSettingsHistoryGridItem extends StatelessWidget {
   Widget buildDetailsColumn(BuildContext context) {
     final timerSettings = timerSettingsHistoryRecord.timerSettings;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: DesignSpec.paddingMd),
+      padding: const EdgeInsets.symmetric(vertical: DesignSpec.space12),
       child: Column(
         mainAxisSize: .min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -126,7 +126,7 @@ class TimerSettingsHistoryGridItem extends StatelessWidget {
             TimerLocalizations.of(context)
                 .minutesPluralWithNumber(timerSettings.warmup.inMinutes),
           ),
-          const SizedBox(height: DesignSpec.spacingSm),
+          const SizedBox(height: DesignSpec.space8),
           buildDetail(
             context,
             TimerLocalizations.of(context).inputStartingSoundLabel
@@ -135,14 +135,14 @@ class TimerSettingsHistoryGridItem extends StatelessWidget {
               TimerLocalizations.of(context),
             ),
           ),
-          const SizedBox(height: DesignSpec.spacingSm),
+          const SizedBox(height: DesignSpec.space8),
           buildDetail(
             context,
             TimerLocalizations.of(context).inputIntervalCountLabel
                 .toUpperCase(),
             timerSettings.intervalCount.toString(),
           ),
-          const SizedBox(height: DesignSpec.spacingSm),
+          const SizedBox(height: DesignSpec.space8),
           buildDetail(
             context,
             TimerLocalizations.of(context).inputEndingSoundLabel.toUpperCase(),

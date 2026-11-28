@@ -19,7 +19,7 @@ class StatsDataAreaSliver extends StatelessWidget {
   Widget build(BuildContext context) {
     return SliverToBoxAdapter(
       child: Padding(
-        padding: const EdgeInsets.all(DesignSpec.spacingMd),
+        padding: const EdgeInsets.all(DesignSpec.space16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,

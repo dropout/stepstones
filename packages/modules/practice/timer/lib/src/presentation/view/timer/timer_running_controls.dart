@@ -117,7 +117,7 @@ class TimerRunningControlsState extends State<TimerRunningControls>
         mainAxisSize: MainAxisSize.min,
         children: [
           _buildPauseMenu(context, widget.timerState),
-          const SizedBox(height: DesignSpec.spacingXl),
+          const SizedBox(height: DesignSpec.space32),
           _buildMainButton(context, widget.timerState),
         ],
       ),
@@ -140,8 +140,8 @@ class TimerRunningControlsState extends State<TimerRunningControls>
         backgroundColor: bgColor,
         foregroundColor: textColor,
         padding: const EdgeInsets.symmetric(
-          horizontal: DesignSpec.spacingLg,
-          vertical: DesignSpec.spacingMd,
+          horizontal: DesignSpec.space24,
+          vertical: DesignSpec.space16,
         ),
       ),
       child: Text(
@@ -197,7 +197,7 @@ class TimerRunningControlsState extends State<TimerRunningControls>
       );
     }
 
-    return listItems.intersperse(const SizedBox(height: DesignSpec.spacingMd));
+    return listItems.intersperse(const SizedBox(height: DesignSpec.space16));
   }
 
   Widget _buildPauseMenu(BuildContext context, TimerStateEntity timerState) {
@@ -210,7 +210,7 @@ class TimerRunningControlsState extends State<TimerRunningControls>
   }
 
   Widget _buildMainButton(BuildContext context, TimerStateEntity timerState) {
-    final EdgeInsets padding = const EdgeInsets.all(DesignSpec.paddingLg);
+    final EdgeInsets padding = const EdgeInsets.all(DesignSpec.space16);
     final Key key = const Key('timer_running_controls_main_button');
 
     return IconButton.filled(

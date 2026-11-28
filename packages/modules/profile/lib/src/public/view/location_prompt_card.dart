@@ -75,14 +75,14 @@ class const LocationPromptCard({required final Profile profile, super.key})
           };
           if (content == null) return const SizedBox.shrink();
           return Padding(
-            padding: const EdgeInsets.only(bottom: DesignSpec.paddingLg),
+            padding: const EdgeInsets.only(bottom: DesignSpec.space16),
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: AppColors.backgroundPaper,
-                borderRadius: BorderRadius.circular(DesignSpec.paddingMd),
+                borderRadius: BorderRadius.circular(DesignSpec.space12),
               ),
               child: Padding(
-                padding: const EdgeInsets.all(DesignSpec.paddingLg),
+                padding: const EdgeInsets.all(DesignSpec.space16),
                 child: AnimatedSize(
                   duration: Durations.medium2,
                   curve: Curves.easeInOut,

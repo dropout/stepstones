@@ -37,7 +37,7 @@ class const SignedInCompletedView({
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: DesignSpec.paddingLg,
+                horizontal: DesignSpec.space16,
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,

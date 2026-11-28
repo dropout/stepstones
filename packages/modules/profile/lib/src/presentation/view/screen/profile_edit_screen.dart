@@ -99,7 +99,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen>
                   sliver: SliverToBoxAdapter(
                     child: MaxwidthConstraints(
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: DesignSpec.paddingLg),
+                        padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space16),
                         child: ProfileEditForm(
                           profile: state.profile,
                           formStateKey: formStateKey,
@@ -137,7 +137,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen>
                 alignment: Alignment.bottomCenter,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: DesignSpec.paddingXl,
+                    horizontal: DesignSpec.space20,
                   ),
                   child: actionButtonLayer,
                 ),
@@ -153,7 +153,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen>
       duration: isKeyboardOpen ? Duration.zero : Durations.short4,
       opacity: isKeyboardOpen ? 0.0 : 1.0,
       child: Padding(
-        padding: const EdgeInsets.only(bottom: DesignSpec.spacingLg),
+        padding: const EdgeInsets.only(bottom: DesignSpec.space24),
         child: switch (state) {
           .idle => AppButton.large(
             text: context.coreL10n.profileSaveButtonIdle.toUpperCase(),

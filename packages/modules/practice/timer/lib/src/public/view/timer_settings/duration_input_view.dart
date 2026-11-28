@@ -84,13 +84,13 @@ class _DurationInputViewState extends State<DurationInputView>
       actionLabel: TimerLocalizations.of(context).selectActionLabel,
       onSave: () => _onSelectButtonPress(context),
       child: Padding(
-        padding: const EdgeInsets.only(bottom: DesignSpec.paddingLg),
+        padding: const EdgeInsets.only(bottom: DesignSpec.space16),
         child: Column(
           children: [
             if (widget.showStartEndTimes)
               Padding(
                 padding: const EdgeInsets.symmetric(
-                  vertical: DesignSpec.paddingLg,
+                  vertical: DesignSpec.space16,
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,

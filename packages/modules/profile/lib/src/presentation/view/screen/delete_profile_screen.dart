@@ -84,11 +84,11 @@ class DeleteProfileScreenContent extends StatelessWidget {
       children: [
         SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(DesignSpec.spacingMd),
+            padding: const EdgeInsets.all(DesignSpec.space16),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const SizedBox(height: DesignSpec.spacingXl),
+                const SizedBox(height: DesignSpec.space32),
                 Text(
                   ProfileLocalizations.of(context).deleteProfileScreenTitle,
                   textAlign: TextAlign.center,
@@ -96,14 +96,14 @@ class DeleteProfileScreenContent extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: DesignSpec.spacingSm),
+                const SizedBox(height: DesignSpec.space8),
                 Text(
                   ProfileLocalizations.of(context).deleteProfileScreenText,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 if (accountMismatch) ...[
-                  const SizedBox(height: DesignSpec.spacingSm),
+                  const SizedBox(height: DesignSpec.space8),
                   Text(
                     ProfileLocalizations.of(context).deleteProfileScreenAccountMismatch,
                     key: const Key('delete_profile_account_mismatch'),
@@ -111,7 +111,7 @@ class DeleteProfileScreenContent extends StatelessWidget {
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
                   ),
                 ],
-                const SizedBox(height: DesignSpec.spacingXl),
+                const SizedBox(height: DesignSpec.space32),
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -122,7 +122,7 @@ class DeleteProfileScreenContent extends StatelessWidget {
                       onTap: () => _reauthenticate(context, .google, 'login_with_google_button_pressed'),
                     ),
                     if (Platform.isIOS)
-                      const SizedBox(height: DesignSpec.spacingSm),
+                      const SizedBox(height: DesignSpec.space8),
                     if (Platform.isIOS)
                       AppButton(
                         text: AuthLocalizations.of(context).loginSigninApple,
@@ -143,7 +143,7 @@ class DeleteProfileScreenContent extends StatelessWidget {
   Widget buildCompletedScreen(BuildContext context) {
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.all(DesignSpec.spacingMd),
+        padding: const EdgeInsets.all(DesignSpec.space16),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -162,7 +162,7 @@ class DeleteProfileScreenContent extends StatelessWidget {
             Positioned(
               left: 0,
               right: 0,
-              bottom: DesignSpec.spacingXl,
+              bottom: DesignSpec.space32,
               child: Center(
                 child: AppButton(
                   onTap: () {

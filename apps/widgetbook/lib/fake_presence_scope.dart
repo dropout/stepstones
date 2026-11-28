@@ -138,8 +138,8 @@ class _FakePresenceScopeState extends State<FakePresenceScope> {
           ),
         ),
         Positioned(
-          right: DesignSpec.paddingLg,
-          bottom: DesignSpec.paddingLg,
+          right: DesignSpec.space16,
+          bottom: DesignSpec.space16,
           child: FloatingActionButton.small(
             onPressed: () => setState(() => _replayCount++),
             tooltip: 'Replay',

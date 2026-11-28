@@ -36,7 +36,7 @@ class _AddChantSheetState extends State<AddChantSheet> {
         mainAxisSize: MainAxisSize.max,
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(vertical: DesignSpec.paddingLg),
+            padding: EdgeInsets.symmetric(vertical: DesignSpec.space16),
             child: Text(
               ChantingLocalizations.of(context).chantingAddChantSheetTitle,
               textAlign: TextAlign.center,
@@ -48,7 +48,7 @@ class _AddChantSheetState extends State<AddChantSheet> {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: DesignSpec.paddingLg,
+                horizontal: DesignSpec.space16,
               ),
               child: switch (widget.availableChants.isEmpty) {
                 true => buildEmptyState(context),
@@ -58,8 +58,8 @@ class _AddChantSheetState extends State<AddChantSheet> {
           ),
           Padding(
             padding: const EdgeInsets.only(
-              top: DesignSpec.padding2Xl,
-              bottom: DesignSpec.padding2Xl,
+              top: DesignSpec.space32,
+              bottom: DesignSpec.space32,
             ),
             child: AppButton.large(
               onTap: () => _onOkayPressed(context),
@@ -87,16 +87,16 @@ class _AddChantSheetState extends State<AddChantSheet> {
     return InsetSurface(
       padding: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: DesignSpec.paddingMd),
+        padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space12),
         child: GridView.builder(
-          padding: const EdgeInsets.symmetric(vertical: DesignSpec.paddingMd),
+          padding: const EdgeInsets.symmetric(vertical: DesignSpec.space12),
           itemCount: widget.availableChants.length,
           // Single column on phones, two or more on wider sheets.
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
             maxCrossAxisExtent: DesignSpec.breakpointXs,
             mainAxisExtent: 200,
-            mainAxisSpacing: DesignSpec.paddingSm,
-            crossAxisSpacing: DesignSpec.paddingSm,
+            mainAxisSpacing: DesignSpec.space8,
+            crossAxisSpacing: DesignSpec.space8,
           ),
           itemBuilder: (context, index) {
             final chant = widget.availableChants[index];
@@ -153,8 +153,8 @@ class _AddChantButtonState extends State<_AddChantButton> {
           style: TextButton.styleFrom(
             backgroundColor: _showCheckIcon ? Colors.green : AppColors.gold,
             padding: const EdgeInsets.symmetric(
-              horizontal: DesignSpec.paddingMd,
-              vertical: DesignSpec.paddingSm,
+              horizontal: DesignSpec.space12,
+              vertical: DesignSpec.space8,
             ),
             minimumSize: const Size(0, 24),
           ),
@@ -208,8 +208,8 @@ class ChantListItem extends StatelessWidget {
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(
-                vertical: DesignSpec.paddingSm,
-                horizontal: DesignSpec.paddingMd,
+                vertical: DesignSpec.space8,
+                horizontal: DesignSpec.space12,
               ),
               decoration: BoxDecoration(
                 color: Colors.black.withValues(alpha: 0.5),

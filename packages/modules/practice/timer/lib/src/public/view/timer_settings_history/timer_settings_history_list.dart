@@ -56,7 +56,7 @@ class TimerSettingsHistoryList extends StatelessWidget {
             ),
           )
           .toList()
-          .intersperse(const SizedBox(height: DesignSpec.spacingMd))
+          .intersperse(const SizedBox(height: DesignSpec.space16))
           .revealListAnimation(),
       ),
     );

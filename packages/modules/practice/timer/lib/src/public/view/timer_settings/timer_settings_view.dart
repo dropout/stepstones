@@ -75,7 +75,7 @@ class TimerSettingsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       minimum: const EdgeInsets.symmetric(
-        vertical: DesignSpec.paddingLg,
+        vertical: DesignSpec.space16,
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -168,7 +168,7 @@ class TimerSettingsView extends StatelessWidget {
   }  
 
   Widget buildInputGap(BuildContext context) =>
-      Gap.flexible(size: DesignSpec.spacingLg);
+      Gap.flexible(size: DesignSpec.space24);
 
   Widget buildLabel(BuildContext context, String label) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,

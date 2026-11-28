@@ -100,8 +100,8 @@ class _ToastState extends State<Toast>
         shape: StadiumBorder(),
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: DesignSpec.paddingLg,
-            vertical: DesignSpec.paddingMd,
+            horizontal: DesignSpec.space16,
+            vertical: DesignSpec.space12,
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -131,8 +131,8 @@ class ToastLayoutDelegate extends SingleChildLayoutDelegate {
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     return BoxConstraints(
-      maxWidth: constraints.maxWidth - DesignSpec.paddingLg * 2,
-      maxHeight: constraints.maxHeight - DesignSpec.paddingLg * 2,
+      maxWidth: constraints.maxWidth - DesignSpec.space16 * 2,
+      maxHeight: constraints.maxHeight - DesignSpec.space16 * 2,
     );
   }
 
@@ -140,7 +140,7 @@ class ToastLayoutDelegate extends SingleChildLayoutDelegate {
   Offset getPositionForChild(Size size, Size childSize) {
     return Offset(
       size.width / 2 - childSize.width / 2,
-      kToolbarHeight + DesignSpec.spacingSm,
+      kToolbarHeight + DesignSpec.space8,
     );
   }
 

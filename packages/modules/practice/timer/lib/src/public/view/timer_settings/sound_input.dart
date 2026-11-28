@@ -52,8 +52,8 @@ class SoundInput extends StatelessWidget {
     return InputButton(
       key: Key('sound_input_button'),
       padding: const EdgeInsets.symmetric(
-        horizontal: DesignSpec.spacingMd,
-        vertical: DesignSpec.spacingSm,
+        horizontal: DesignSpec.space16,
+        vertical: DesignSpec.space8,
       ),
       onTap: () => _onInputTap(context),
       child: Text(

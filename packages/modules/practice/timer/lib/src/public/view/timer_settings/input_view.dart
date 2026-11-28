@@ -31,7 +31,7 @@ class InputView extends StatelessWidget {
           ),
           child: SafeArea(
             minimum: const EdgeInsets.only(
-              bottom: DesignSpec.padding3Xl,
+              bottom: DesignSpec.space48,
             ),
             child: Column(              
               children: [

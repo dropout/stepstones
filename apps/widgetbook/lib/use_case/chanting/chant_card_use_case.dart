@@ -29,7 +29,7 @@ Widget buildChantCard(BuildContext context) {
 
 	return Center(
 		child: Padding(
-			padding: const EdgeInsets.all(DesignSpec.paddingLg),
+			padding: const EdgeInsets.all(DesignSpec.space16),
 			child: ConstrainedBox(
 				constraints: const BoxConstraints(maxWidth: 360),
 				child: ChantCard(

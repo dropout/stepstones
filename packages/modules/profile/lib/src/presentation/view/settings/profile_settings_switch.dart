@@ -29,7 +29,7 @@ class ProfileSettingsSwitch extends StatelessWidget {
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(
-              // horizontal: DesignSpec.paddingXl,
+              // horizontal: DesignSpec.space20,
             ),
             child: Wrap(
               children: [
@@ -43,8 +43,8 @@ class ProfileSettingsSwitch extends StatelessWidget {
                   ),
                   decoration: InputDecoration(
                     contentPadding: const EdgeInsets.symmetric(
-                      horizontal: DesignSpec.paddingXl,
-                      vertical: DesignSpec.paddingLg,
+                      horizontal: DesignSpec.space20,
+                      vertical: DesignSpec.space16,
                     ),
                     border: OutlineInputBorder(
                       borderSide: BorderSide.none,
@@ -68,7 +68,7 @@ class ProfileSettingsSwitch extends StatelessWidget {
         if (helperText != null)
           Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: DesignSpec.paddingXl,
+              horizontal: DesignSpec.space20,
             ),
             child: Text(helperText!, style: context.theme.textTheme.bodyMedium),
           ),

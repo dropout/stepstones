@@ -36,7 +36,7 @@ class PresenceListItem extends StatelessWidget {
         ),
         Gap.small(),
         SizedBox(
-          width: 56 + DesignSpec.spacingLg,
+          width: 56 + DesignSpec.space24,
           child: Center(
             child: Text(
               presence.profile.firstName,

@@ -24,14 +24,14 @@ class const SummaryView({
               ProfileLocalizations.of(context).sessionsPlural(sessionCount)
             )
           ),
-          const SizedBox(width: DesignSpec.spacingMd),
+          const SizedBox(width: DesignSpec.space16),
           Expanded(
             child: SummaryItem(
               minutesCount,
               ProfileLocalizations.of(context).minutesPlural(minutesCount),
             )
           ),
-          const SizedBox(width: DesignSpec.spacingMd),
+          const SizedBox(width: DesignSpec.space16),
           Expanded(
             child: SummaryItem(
               daysCount,
@@ -59,7 +59,7 @@ class SummaryItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(DesignSpec.paddingMd),
+      padding: EdgeInsets.all(DesignSpec.space12),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,

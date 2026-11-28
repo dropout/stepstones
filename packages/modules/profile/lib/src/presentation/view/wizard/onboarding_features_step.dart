@@ -70,7 +70,7 @@ class const _FeatureSection({
       children: [
         toggle,
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: DesignSpec.paddingXl),
+          padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

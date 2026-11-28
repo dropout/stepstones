@@ -53,14 +53,14 @@ class _ProfileStatsViewState extends State<ProfileStatsView>
 
   Widget buildTabBar(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: DesignSpec.paddingSm),
+      padding: const EdgeInsets.only(bottom: DesignSpec.space8),
       child: TabBar(
         key: const Key('profile_stats_tab_bar'),
         padding: const EdgeInsets.only(
-          top: DesignSpec.spacingSm,
-          left: DesignSpec.spacingMd,
-          right: DesignSpec.spacingMd,
-          bottom: DesignSpec.spacingXs,
+          top: DesignSpec.space8,
+          left: DesignSpec.space16,
+          right: DesignSpec.space16,
+          bottom: DesignSpec.space4,
         ),
         controller: primaryTC,
         indicator: const ShapeDecoration(
@@ -69,7 +69,7 @@ class _ProfileStatsViewState extends State<ProfileStatsView>
         ),
         labelColor: Colors.white,
         labelPadding: const EdgeInsets.symmetric(
-          horizontal: DesignSpec.spacingSm,
+          horizontal: DesignSpec.space8,
         ),
         indicatorSize: TabBarIndicatorSize.tab,
         indicatorAnimation: TabIndicatorAnimation.elastic,
@@ -111,7 +111,7 @@ class _ProfileStatsViewState extends State<ProfileStatsView>
 
   Widget buildTabBarItem(BuildContext context, String label, {Key? key}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: DesignSpec.paddingSm),
+      padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space8),
       child: Tab(key: key, height: 32, child: Text(label)),
     );
   }
@@ -119,7 +119,7 @@ class _ProfileStatsViewState extends State<ProfileStatsView>
   Widget buildTabBarView(BuildContext context, String profileId) {
     return AppBreakPointBuilder(
       wide: (context, constraints) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: DesignSpec.paddingLg),
+        padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space16),
         child: SizedBox(
           height: 540,
           child: DecoratedBox(

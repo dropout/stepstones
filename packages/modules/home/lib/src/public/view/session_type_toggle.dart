@@ -156,10 +156,10 @@ class _DisabledSessionTypeToggleState
       triggerMode: TooltipTriggerMode.manual,
       constraints: const BoxConstraints(maxWidth: 220),
       padding: const EdgeInsets.only(
-        left: DesignSpec.paddingMd,
-        right: DesignSpec.paddingMd,
-        top: DesignSpec.paddingLg,
-        bottom: DesignSpec.paddingSm,
+        left: DesignSpec.space12,
+        right: DesignSpec.space12,
+        top: DesignSpec.space16,
+        bottom: DesignSpec.space8,
       ),
       decoration: ShapeDecoration(
         color: AppColors.backgroundPaperLight,

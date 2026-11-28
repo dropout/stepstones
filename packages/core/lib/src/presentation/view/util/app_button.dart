@@ -110,8 +110,8 @@ class AppButton extends StatelessWidget {
             fontWeight: FontWeight.w900,
           ),
           const EdgeInsets.symmetric(
-            vertical: DesignSpec.paddingSm,
-            horizontal: DesignSpec.paddingLg,
+            vertical: DesignSpec.space8,
+            horizontal: DesignSpec.space16,
           ),
         );
       case AppButtonSize.medium:
@@ -121,8 +121,8 @@ class AppButton extends StatelessWidget {
             fontWeight: FontWeight.w900,
           ),
           const EdgeInsets.symmetric(
-            vertical: DesignSpec.paddingMd,
-            horizontal: DesignSpec.paddingXl,
+            vertical: DesignSpec.space12,
+            horizontal: DesignSpec.space20,
           ),
         );
       case AppButtonSize.large:
@@ -132,8 +132,8 @@ class AppButton extends StatelessWidget {
             fontWeight: FontWeight.w900,
           ),
           const EdgeInsets.symmetric(
-            vertical: DesignSpec.paddingLg,
-            horizontal: DesignSpec.padding2Xl,
+            vertical: DesignSpec.space16,
+            horizontal: DesignSpec.space32,
           ),
         );
     }

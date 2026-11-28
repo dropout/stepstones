@@ -16,14 +16,14 @@ class AppCard extends StatelessWidget {
     this.child,
     this.titleGap = true,
     this.titlePadding = const EdgeInsets.only(
-      top: DesignSpec.paddingLg,
-      left: DesignSpec.paddingLg,
-      right: DesignSpec.paddingLg,
+      top: DesignSpec.space16,
+      left: DesignSpec.space16,
+      right: DesignSpec.space16,
     ),
     this.padding = const EdgeInsets.only(
-      left: DesignSpec.paddingLg,
-      right: DesignSpec.paddingLg,
-      bottom: DesignSpec.paddingLg,
+      left: DesignSpec.space16,
+      right: DesignSpec.space16,
+      bottom: DesignSpec.space16,
     ),
     super.key,
   });

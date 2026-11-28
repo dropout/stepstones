@@ -20,7 +20,7 @@ mixin TitleEffectMixin<T extends StatefulWidget> on State<T> {
 
   void Function() createListener(ScrollController scrollController, void Function(VoidCallback) setState) {
     return () {
-      double min = CustomAppBar.widgetHeight - DesignSpec.spacingMd;
+      double min = CustomAppBar.widgetHeight - DesignSpec.space16;
       double max = min * 2;
       double delta = max - min;
       double offset = scrollController.offset;
@@ -57,7 +57,7 @@ mixin TitleEffectMixin<T extends StatefulWidget> on State<T> {
 
   Widget? buildTitleEffectAppBarTitle(BuildContext context, String titleText) {
     return Transform.translate(
-      offset: Offset(0, DesignSpec.spacingSm * (1.0 - titleEffectRatio)),
+      offset: Offset(0, DesignSpec.space8 * (1.0 - titleEffectRatio)),
       child: Opacity(
         opacity: titleEffectRatio,
         child: Text(
@@ -82,7 +82,7 @@ mixin TitleEffectMixin<T extends StatefulWidget> on State<T> {
   Widget buildTitleEffectSliverTitle(BuildContext context, String title) {
     return SliverToBoxAdapter(
       child: Padding(
-        padding: const EdgeInsets.all(DesignSpec.spacingMd),
+        padding: const EdgeInsets.all(DesignSpec.space16),
         child: buildTitleEffectTitle(context, title),
       )
     );

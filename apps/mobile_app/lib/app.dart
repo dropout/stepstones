@@ -99,7 +99,7 @@ class App extends StatelessWidget {
       home: Scaffold(
         backgroundColor: AppColors.backgroundPaper,
         body: Padding(
-          padding: EdgeInsets.all(DesignSpec.paddingLg),
+          padding: EdgeInsets.all(DesignSpec.space16),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
