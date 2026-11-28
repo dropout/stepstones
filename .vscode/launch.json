@@ -38,6 +38,17 @@
             ],
         },
         {
+            "name": "Prod (profile)",
+            "type": "dart",
+            "request": "launch",
+            "flutterMode": "profile",
+            "program": "apps/mobile_app/lib/main_prod.dart",
+            "args": [
+                "--flavor",
+                "prod"
+            ],
+        },        
+        {
             "name": "Widgetbook",
             "type": "dart",
             "request": "launch",
