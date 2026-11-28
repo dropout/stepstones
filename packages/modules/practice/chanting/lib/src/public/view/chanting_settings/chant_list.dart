@@ -42,7 +42,11 @@ class const ChantList({
   Widget buildList(BuildContext context) {
     return ReorderableListView.builder(
       shrinkWrap: true,
-      padding: EdgeInsets.symmetric(vertical: DesignSpec.space16),
+      // Every item carries an 8px bottom gap so removals never change neighbours' padding.
+      padding: const EdgeInsets.only(
+        top: DesignSpec.space16,
+        bottom: DesignSpec.space16 - DesignSpec.space8,
+      ),
       buildDefaultDragHandles: false,
       itemCount: chants.length,
       onReorderItem: (oldIndex, newIndex) => onReorder(oldIndex, newIndex),
@@ -89,10 +93,6 @@ class const ChantList({
     int index,
   ) {
     final enableDragging = chants.length > 1;
-    final isLast = index == chants.length - 1;
-    final paddingBottom = index < chants.length - 1
-        ? DesignSpec.space8
-        : 0.0;
 
     return Slidable(
       closeOnScroll: true,
@@ -102,23 +102,31 @@ class const ChantList({
         extentRatio: 0.25,
         children: [
           CustomSlidableAction(
-            onPressed: (_) {
-              onChantRemoved(chant, index);
+            // Auto-close would cancel the dismiss animation started in onPressed.
+            autoClose: false,
+            onPressed: (slidableContext) {
               context.services.hapticsService.success();
+              // Slide out and collapse first so the list doesn't jump; remove from state once done.
+              Slidable.of(slidableContext)?.dismiss(
+                ResizeRequest(
+                  const Duration(milliseconds: 250),
+                  () => onChantRemoved(chant, index),
+                ),
+              );
             },
             backgroundColor: Colors.transparent,
             // foregroundColor: Colors.white,
             padding: EdgeInsets.only(
               left: DesignSpec.space8,
               // right: DesignSpec.space8,
-              bottom: isLast ? 0.0 : DesignSpec.space8,
+              bottom: DesignSpec.space8,
             ),
             child: const DynamicSlideActionIcon(),
           ),
         ],
       ),
       child: Padding(
-        padding: EdgeInsets.only(bottom: paddingBottom),
+        padding: const EdgeInsets.only(bottom: DesignSpec.space8),
         child: ChantCard(
           key: ValueKey(chant.id),
           index: index,
