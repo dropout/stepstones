@@ -590,8 +590,11 @@ void main() {
           };
           expect(find.text(expected), findsOneWidget);
           final benefits = [
+            l10n.onboardingBenefitChantingTitle,
             l10n.onboardingBenefitChanting,
+            l10n.onboardingBenefitPresenceTitle,
             l10n.onboardingBenefitPresence,
+            l10n.onboardingBenefitStatsTitle,
             l10n.onboardingBenefitStats,
           ];
           for (final benefit in benefits) {

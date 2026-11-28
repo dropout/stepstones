@@ -305,23 +305,26 @@ class _OnboardingWizardScreenState extends State<OnboardingWizardScreen> with De
         Text(description, key: const Key('onboarding_wizard_intro_message'), style: bodyStyle),
         if (widget.intent == OnboardingIntent.firstSignIn) ...[
           Gap.medium(),
-          for (final benefit in [
-            l10n.onboardingBenefitChanting,
-            l10n.onboardingBenefitPresence,
-            l10n.onboardingBenefitStats,
-          ]) ...[
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ExcludeSemantics(child: Text('\u2022', style: bodyStyle)),
-                Gap.small(),
-                Expanded(child: Text(benefit, style: bodyStyle)),
-              ],
-            ),
+          for (final (index, (title, text)) in [
+            (l10n.onboardingBenefitChantingTitle, l10n.onboardingBenefitChanting),
+            (l10n.onboardingBenefitPresenceTitle, l10n.onboardingBenefitPresence),
+            (l10n.onboardingBenefitStatsTitle, l10n.onboardingBenefitStats),
+          ].indexed) ...[
+            AppCard(
+              title: title,
+              titleGap: false,
+              child: Padding(
+                padding: const EdgeInsets.only(top: DesignSpec.space4),
+                child: Text(
+                  text,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.charcoal),
+                ),
+              ),
+            ).reveal(index),
             Gap.small(),
           ],
           Gap.small(),
-          Text(l10n.onboardingCheckProfilePrompt, style: bodyStyle),
+          Text(l10n.onboardingCheckProfilePrompt, style: bodyStyle).reveal(3),
         ],
       ],
     );

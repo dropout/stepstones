@@ -152,37 +152,55 @@ abstract class ProfileLocalizations {
   /// No description provided for @onboardingWelcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Thanks for signing up!'**
+  /// **'Thanks for signing up'**
   String get onboardingWelcomeTitle;
 
   /// No description provided for @onboardingWelcomeDescription.
   ///
   /// In en, this message translates to:
-  /// **'With your account, now you can:'**
+  /// **'Your account comes with:'**
   String get onboardingWelcomeDescription;
 
   /// No description provided for @onboardingBenefitChanting.
   ///
   /// In en, this message translates to:
-  /// **'Explore the chanting library, and start chanting right away.'**
+  /// **'Start chanting right away.'**
   String get onboardingBenefitChanting;
 
   /// No description provided for @onboardingBenefitPresence.
   ///
   /// In en, this message translates to:
-  /// **'See who you practise with using optional Presence feature.'**
+  /// **'See who is practising with you. Optional.'**
   String get onboardingBenefitPresence;
 
   /// No description provided for @onboardingBenefitStats.
   ///
   /// In en, this message translates to:
-  /// **'Follow your practice with helpful statistics.'**
+  /// **'Follow your practice over time.'**
   String get onboardingBenefitStats;
+
+  /// No description provided for @onboardingBenefitChantingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chanting library'**
+  String get onboardingBenefitChantingTitle;
+
+  /// No description provided for @onboardingBenefitPresenceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Presence'**
+  String get onboardingBenefitPresenceTitle;
+
+  /// No description provided for @onboardingBenefitStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get onboardingBenefitStatsTitle;
 
   /// No description provided for @onboardingCheckProfilePrompt.
   ///
   /// In en, this message translates to:
-  /// **'First, please help us check that your profile details are correct.'**
+  /// **'First, check that your profile details are correct.'**
   String get onboardingCheckProfilePrompt;
 
   /// No description provided for @profileWizardTitle.

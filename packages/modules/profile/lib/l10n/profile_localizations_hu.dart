@@ -34,27 +34,33 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
   String get profileLocationLabel => 'Város';
 
   @override
-  String get onboardingWelcomeTitle => 'Köszönjük, hogy regisztráltál!';
+  String get onboardingWelcomeTitle => 'Köszönjük, hogy regisztráltál';
 
   @override
-  String get onboardingWelcomeDescription =>
-      'Fiókoddal most rendeklezésre áll: ';
+  String get onboardingWelcomeDescription => 'A fiókoddal ezek várnak:';
 
   @override
-  String get onboardingBenefitChanting =>
-      'Fedezd fel az énekek könyvtárát, és kezdj el énekelni.';
+  String get onboardingBenefitChanting => 'Kezdj el énekelni azonnal.';
 
   @override
   String get onboardingBenefitPresence =>
-      'Lásd, kikkel gyakorolsz együtt az opcionális Jelenlét funkcióval.';
+      'Lásd, kik gyakorolnak veled. Opcionális.';
 
   @override
-  String get onboardingBenefitStats =>
-      'Kövesd a gyakorlásodat hasznos statisztikákkal.';
+  String get onboardingBenefitStats => 'Kövesd a gyakorlásod alakulását.';
+
+  @override
+  String get onboardingBenefitChantingTitle => 'Énekkönyvtár';
+
+  @override
+  String get onboardingBenefitPresenceTitle => 'Jelenlét';
+
+  @override
+  String get onboardingBenefitStatsTitle => 'Statisztikák';
 
   @override
   String get onboardingCheckProfilePrompt =>
-      'Először kérlek, segíts nekünk ellenőrizni, hogy helyesek-e a profilod adatai.';
+      'Először ellenőrizd, hogy helyesek-e a profilod adatai.';
 
   @override
   String get profileWizardTitle => 'Véglegesítsd a profilodat!';
