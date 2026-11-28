@@ -16,6 +16,7 @@ import 'package:core/testing.dart';
 import 'package:profile/src/data/datasource/faker_profile_extension.dart';
 import 'package:profile/src/public/model/profile.dart';
 import 'package:profile/src/presentation/view/profile_edit_form.dart';
+import 'package:profile/src/public/view/profile_image_placeholder.dart';
 
 import '../../profile_test_helper.dart';
 
@@ -162,6 +163,51 @@ void main() {
             expect(formBuildState.value['firstName'], 'TestFirstName');
             expect(formBuildState.value['lastName'], 'TestLastName');
           });
+    });
+    testWidgets('updates the placeholder initial live while keeping its color', (WidgetTester tester) async {
+      final profileWithoutPhoto = profile.copyWith(photoBlurhash: null, firstName: 'Anna');
+
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [Provider<Services>(create: (context) => mockServices)],
+          child: MaterialApp(
+            localizationsDelegates: ProfileTestHelper.getProfileLocalizationDelegates(),
+            home: Material(
+              child: SingleChildScrollView(child: ProfileEditForm(profile: profileWithoutPhoto)),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      placeholderColor() {
+        final box = tester.widget<DecoratedBox>(
+          find.descendant(of: find.byType(ProfileImagePlaceholder), matching: find.byType(DecoratedBox)).first,
+        );
+        return (box.decoration as BoxDecoration).color;
+      }
+
+      final initialColor = placeholderColor();
+      expect(find.descendant(of: find.byType(ProfileImagePlaceholder), matching: find.text('A')), findsOneWidget);
+
+      final firstNameFieldFinder = find.descendant(
+        of: find.byKey(const Key('profile_edit_form_first_name_input')),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(firstNameFieldFinder, 'zoltan');
+      await tester.pumpAndSettle();
+
+      expect(find.descendant(of: find.byType(ProfileImagePlaceholder), matching: find.text('Z')), findsOneWidget);
+      expect(placeholderColor(), initialColor);
+
+      await tester.enterText(firstNameFieldFinder, '');
+      await tester.pumpAndSettle();
+
+      final lastNameInitial = profileWithoutPhoto.lastName.trim()[0].toUpperCase();
+      expect(
+        find.descendant(of: find.byType(ProfileImagePlaceholder), matching: find.text(lastNameInitial)),
+        findsOneWidget,
+      );
     });
   }); // end of group ProfileEditForm
 } // end of main

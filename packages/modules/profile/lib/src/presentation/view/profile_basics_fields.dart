@@ -8,30 +8,51 @@ import 'package:profile/src/presentation/view/form_builder_profile_image_picker.
 import 'package:profile/src/public/model/profile.dart';
 
 /// Photo and name inputs; must be placed inside a [FormBuilder].
-class ProfileBasicsFields extends StatelessWidget {
+class ProfileBasicsFields extends StatefulWidget {
   final Profile profile;
   final GlobalKey<FormBuilderState> formStateKey;
 
-  const ProfileBasicsFields({
-    required this.profile,
-    required this.formStateKey,
-    super.key,
-  });
+  const ProfileBasicsFields({required this.profile, required this.formStateKey, super.key});
 
-  void _showImageErrorSnackBar(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('error uploading image'),
-        duration: const Duration(seconds: 3),
-      ),
-    );
+  @override
+  State<ProfileBasicsFields> createState() => _ProfileBasicsFieldsState();
+}
+
+class _ProfileBasicsFieldsState extends State<ProfileBasicsFields> {
+  late String _firstName = widget.profile.firstName;
+  late String _lastName = widget.profile.lastName;
+
+  // Drives the placeholder initial without rebuilding the text inputs.
+  late final ValueNotifier<String> _displayName = ValueNotifier(_composeDisplayName());
+
+  Profile get profile => widget.profile;
+
+  String _composeDisplayName() => '$_firstName $_lastName';
+
+  @override
+  void dispose() {
+    _displayName.dispose();
+    super.dispose();
   }
 
-  void _onProfileImagePickerError(
-    BuildContext context,
-    ProfileImagePickerError errorType,
-    dynamic error,
-  ) {
+  void _onFirstNameChanged(String? value) {
+    _firstName = value ?? '';
+    _displayName.value = _composeDisplayName();
+    widget.formStateKey.currentState?.fields['firstName']?.validate();
+  }
+
+  void _onLastNameChanged(String? value) {
+    _lastName = value ?? '';
+    _displayName.value = _composeDisplayName();
+    widget.formStateKey.currentState?.fields['lastName']?.validate();
+  }
+
+  void _showImageErrorSnackBar(BuildContext context) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('error uploading image'), duration: const Duration(seconds: 3)));
+  }
+
+  void _onProfileImagePickerError(BuildContext context, ProfileImagePickerError errorType, dynamic error) {
     switch (errorType) {
       case ProfileImagePickerError.photoAccessDenied:
         showAppDialog(context, const PhotoAccessDeniedDialog());
@@ -50,19 +71,20 @@ class ProfileBasicsFields extends StatelessWidget {
       children: [
         Text(
           ProfileLocalizations.of(context).profileImageLabel,
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-            fontWeight: FontWeight.w500,
-            color: AppColors.charcoal,
-          ),
+          style: Theme.of(context).textTheme.bodyLarge
+              ?.copyWith(fontWeight: FontWeight.w500, color: AppColors.charcoal),
         ),
         Gap.xs(),
-        FormBuilderProfileImagePicker(
-          key: const Key('profile_edit_form_image_picker'),
-          name: 'imageData',
-          label: ProfileLocalizations.of(context).profileImageLabel,
-          profile: profile,
-          onError: (errorType, error) =>
-              _onProfileImagePickerError(context, errorType, error),
+        ValueListenableBuilder<String>(
+          valueListenable: _displayName,
+          builder: (context, displayName, _) => FormBuilderProfileImagePicker(
+            key: const Key('profile_edit_form_image_picker'),
+            name: 'imageData',
+            label: ProfileLocalizations.of(context).profileImageLabel,
+            profile: profile,
+            displayName: displayName,
+            onError: (errorType, error) => _onProfileImagePickerError(context, errorType, error),
+          ),
         ),
         Gap.medium(),
         ..._buildNameInputs(context),
@@ -81,11 +103,8 @@ class ProfileBasicsFields extends StatelessWidget {
           label: ProfileLocalizations.of(context).profileLastnameLabel,
           key: const Key('profile_edit_form_last_name_input'),
           initialValue: profile.lastName,
-          validator: FormBuilderValidators.compose([
-            FormBuilderValidators.required(),
-          ]),
-          onChanged: (_) =>
-              formStateKey.currentState?.fields['lastName']?.validate(),
+          validator: FormBuilderValidators.compose([FormBuilderValidators.required()]),
+          onChanged: _onLastNameChanged,
         ),
         Gap.medium(),
         AppTextInput(
@@ -94,11 +113,8 @@ class ProfileBasicsFields extends StatelessWidget {
           label: ProfileLocalizations.of(context).profileFirstnameLabel,
           key: const Key('profile_edit_form_first_name_input'),
           initialValue: profile.firstName,
-          validator: FormBuilderValidators.compose([
-            FormBuilderValidators.required(),
-          ]),
-          onChanged: (_) =>
-              formStateKey.currentState?.fields['firstName']?.validate(),
+          validator: FormBuilderValidators.compose([FormBuilderValidators.required()]),
+          onChanged: _onFirstNameChanged,
         ),
       ];
     } else {
@@ -108,11 +124,8 @@ class ProfileBasicsFields extends StatelessWidget {
           label: ProfileLocalizations.of(context).profileFirstnameLabel,
           key: const Key('profile_edit_form_first_name_input'),
           initialValue: profile.firstName,
-          validator: FormBuilderValidators.compose([
-            FormBuilderValidators.required(),
-          ]),
-          onChanged: (_) =>
-              formStateKey.currentState?.fields['firstName']?.validate(),
+          validator: FormBuilderValidators.compose([FormBuilderValidators.required()]),
+          onChanged: _onFirstNameChanged,
         ),
         Gap.medium(),
         AppTextInput(
@@ -120,11 +133,8 @@ class ProfileBasicsFields extends StatelessWidget {
           label: ProfileLocalizations.of(context).profileLastnameLabel,
           key: const Key('profile_edit_form_last_name_input'),
           initialValue: profile.lastName,
-          validator: FormBuilderValidators.compose([
-            FormBuilderValidators.required(),
-          ]),
-          onChanged: (_) =>
-              formStateKey.currentState?.fields['lastName']?.validate(),
+          validator: FormBuilderValidators.compose([FormBuilderValidators.required()]),
+          onChanged: _onLastNameChanged,
         ),
       ];
     }

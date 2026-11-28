@@ -28,12 +28,16 @@ class FormBuilderProfileImagePicker extends FormBuilderField<Uint8List> {
   /// The label for the image picker.
   final String label;
 
+  /// Overrides the name shown in the placeholder, e.g. while it is being edited.
+  final String? displayName;
+
   final void Function(ProfileImagePickerError, dynamic)? onError;
   final PickProfileImage pickImage;
 
   FormBuilderProfileImagePicker({
     required this.profile,
     required this.label,
+    this.displayName,
     this.onError,
     this.pickImage = _pickProfileImageFromGallery,
     // From Super
@@ -56,6 +60,7 @@ class FormBuilderProfileImagePicker extends FormBuilderField<Uint8List> {
            return ProfileImagePicker(
              profile: widget.profile,
              label: widget.label,
+             displayName: widget.displayName,
              imageData: field.value,
              onImageSelected: (value) {
                field.didChange(value);
@@ -70,14 +75,14 @@ class FormBuilderProfileImagePicker extends FormBuilderField<Uint8List> {
   FormBuilderImagePickerState createState() => FormBuilderImagePickerState();
 }
 
-class FormBuilderImagePickerState
-    extends FormBuilderFieldState<FormBuilderProfileImagePicker, Uint8List> {}
+class FormBuilderImagePickerState extends FormBuilderFieldState<FormBuilderProfileImagePicker, Uint8List> {}
 
 /// Provides a [ProfileImagePickerCubit] scoped to the picker, so the
 /// memory-heavy safe image detector only lives while the picker is shown.
 class ProfileImagePicker extends StatelessWidget {
   final String label;
   final Profile profile;
+  final String? displayName;
   final Uint8List? imageData;
 
   final void Function(Uint8List)? onImageSelected;
@@ -87,6 +92,7 @@ class ProfileImagePicker extends StatelessWidget {
   const ProfileImagePicker({
     required this.profile,
     required this.label,
+    this.displayName,
     this.imageData,
     this.onImageSelected,
     this.onError,
@@ -101,6 +107,7 @@ class ProfileImagePicker extends StatelessWidget {
       child: ProfileImagePickerContent(
         profile: profile,
         label: label,
+        displayName: displayName,
         imageData: imageData,
         onImageSelected: onImageSelected,
         onError: onError,
@@ -116,6 +123,7 @@ class ProfileImagePickerContent extends StatelessWidget {
 
   final String label;
   final Profile profile;
+  final String? displayName;
   final Uint8List? imageData;
 
   final void Function(Uint8List)? onImageSelected;
@@ -126,6 +134,7 @@ class ProfileImagePickerContent extends StatelessWidget {
     required this.profile,
     required this.label,
     required this.pickImage,
+    this.displayName,
     this.imageData,
     this.onImageSelected,
     this.onError,
@@ -194,10 +203,7 @@ class ProfileImagePickerContent extends StatelessWidget {
             // Picking can take a while on cold start on some devices.
             if (isPicking)
               SizedBox.expand(
-                child: CircularProgressIndicator(
-                  strokeWidth: 4.0,
-                  color: AppColors.backgroundPaperLight,
-                ),
+                child: CircularProgressIndicator(strokeWidth: 4.0, color: AppColors.backgroundPaperLight),
               ),
 
             Positioned(
@@ -213,9 +219,7 @@ class ProfileImagePickerContent extends StatelessWidget {
 
   Widget _buildCurrentImage() {
     if (imageData != null) {
-      return ProfileImagePickerCurrentImage(
-        imageProvider: MemoryImage(imageData!),
-      );
+      return ProfileImagePickerCurrentImage(imageProvider: MemoryImage(imageData!));
     }
 
     return SizedBox.expand(
@@ -227,7 +231,7 @@ class ProfileImagePickerContent extends StatelessWidget {
         ),
         child: ProfileImage(
           profileId: profile.id,
-          profileName: profile.displayName,
+          profileName: displayName ?? profile.displayName,
           profilePhotoBlurhash: profile.photoBlurhash,
           size: DesignSpec.circleLg,
         ),
@@ -238,14 +242,11 @@ class ProfileImagePickerContent extends StatelessWidget {
   /// Computes the position of the edit indicator based on the given angle in degrees.
   /// The indicator is positioned on the circumference of the profile image circle.
   Offset _computeEditBadgePosition(double angleDegrees) {
-    final double radius =
-        DesignSpec.circleLg / 2 - 6.0; // minus the border width
+    final double radius = DesignSpec.circleLg / 2 - 6.0; // minus the border width
     final double angleRadians = angleDegrees * math.pi / 180.0;
     final double center = DesignSpec.circleLg / 2;
-    final double left =
-        center + radius * math.cos(angleRadians) - _indicatorSize / 2;
-    final double top =
-        center + radius * math.sin(angleRadians) - _indicatorSize / 2;
+    final double left = center + radius * math.cos(angleRadians) - _indicatorSize / 2;
+    final double top = center + radius * math.sin(angleRadians) - _indicatorSize / 2;
     return Offset(left, top);
   }
 }

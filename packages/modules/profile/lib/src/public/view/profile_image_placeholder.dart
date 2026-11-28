@@ -7,12 +7,14 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// The placeholder displays the first letter of
 /// the profile's  name in uppercase.
+/// The background color is picked from [colorSeed] when given,
+/// otherwise from [name].
 class const ProfileImagePlaceholder({
   required final String name,
+  final String? colorSeed,
   final Color? backgroundColor,
   super.key,
 }) extends StatelessWidget {
-
   /// A list of predefined colors to be used as background colors
   /// for the placeholder.
   static const List<Color> _defaultColors = [
@@ -26,19 +28,17 @@ class const ProfileImagePlaceholder({
 
   Color _getBackgroundColor() {
     if (backgroundColor != null) return backgroundColor!;
-    final index = name.hashCode % _defaultColors.length;
+    final index = (colorSeed ?? name).hashCode % _defaultColors.length;
     return _defaultColors[index.abs()];
   }
 
   @override
   Widget build(BuildContext context) {
-    final initial = name.isNotEmpty ? name[0].toUpperCase() : '?';
+    final trimmedName = name.trim();
+    final initial = trimmedName.isNotEmpty ? trimmedName[0].toUpperCase() : '?';
 
     return DecoratedBox(
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: _getBackgroundColor(),
-      ),
+      decoration: BoxDecoration(shape: BoxShape.circle, color: _getBackgroundColor()),
       child: SizedBox.expand(
         child: Padding(
           padding: const EdgeInsets.all(DesignSpec.paddingXs),
