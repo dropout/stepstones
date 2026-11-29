@@ -51,9 +51,13 @@ class ChantingScreen extends StatelessWidget {
     await cubit.pauseForExitPrompt();
     if (!context.mounted) return;
 
+    // If no chants have been completed or the session time is too short, 
+    // show the end session dialog.
     final action = await showAppDialog<ChantingExitAction>(
       context,
-      cubit.state.hasCompletedChants ? const ChantingFinishOrDiscardDialog() : const ChantingEndSessionDialog(),
+      (cubit.state.hasCompletedChants && cubit.state.elapsedSessionTime > const Duration(minutes: 1))
+        ? const ChantingFinishOrDiscardDialog()
+        : const ChantingEndSessionDialog(),
     );
     if (!context.mounted) return;
 
