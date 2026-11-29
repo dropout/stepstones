@@ -14,7 +14,7 @@ class SocialLocalizationsEn extends SocialLocalizations {
 
   @override
   String get presenceScreenSubTitle =>
-      'Move the slider to adjust presence timeframe.';
+      'You can move the slider to change how far back to look.';
 
   @override
   String minutesPluralWithNumber(num count) {
@@ -35,5 +35,5 @@ class SocialLocalizationsEn extends SocialLocalizations {
   String get loadMore => 'Load more';
 
   @override
-  String get loading => 'Loading...';
+  String get loading => 'Loading…';
 }

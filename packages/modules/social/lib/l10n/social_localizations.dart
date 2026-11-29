@@ -107,7 +107,7 @@ abstract class SocialLocalizations {
   /// No description provided for @presenceScreenSubTitle.
   ///
   /// In en, this message translates to:
-  /// **'Move the slider to adjust presence timeframe.'**
+  /// **'You can move the slider to change how far back to look.'**
   String get presenceScreenSubTitle;
 
   /// No description provided for @minutesPluralWithNumber.
@@ -125,7 +125,7 @@ abstract class SocialLocalizations {
   /// No description provided for @loading.
   ///
   /// In en, this message translates to:
-  /// **'Loading...'**
+  /// **'Loading…'**
   String get loading;
 }
 
