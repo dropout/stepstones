@@ -38,7 +38,7 @@ If no build mode specified, use `debug`.
     - A new project first needs the Maps key secret: `firebase functions:secrets:set GOOGLE_MAPS_API_KEY --project <staging|prod>`
 - Grant or revoke the admin claim (run from `support/maintenance_scripts`): `node src/set_admin_claim.mjs --project=<firebase-project-id> (--email=<email>|--uid=<uid>) [--revoke] (--confirm|--dry-run)`
 - Integration Tests: `flutter test integration_test/<test_file>.dart --flavor <flavor> --dart-define=IS_TEST=true --dart-define=TEST_USER_EMAIL=<email> --dart-define=TEST_USER_PASSWORD=<password>`
-- Format: `dart format .`
+- Format: `melos run format` (passes `--page-width 120 --trailing-commas preserve`, which package configs do not inherit from the root)
 - Clean: `flutter clean`
 
 ## Store release (TestFlight and Google Play testing tracks)

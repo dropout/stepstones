@@ -37,3 +37,8 @@ include: package:lints/recommended.yaml
 
 # For additional information about configuring this file, see
 # https://dart.dev/guides/language/analysis-options
+
+# Mirrors the root formatter config; dart format only reads the nearest analysis_options.yaml.
+formatter:
+  page_width: 120
+  trailing_commas: preserve

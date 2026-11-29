@@ -57,7 +57,7 @@ melos:
       run: melos exec -c 1 -- "flutter pub get"
     format:
       description: Format Dart code in all packages
-      run: melos exec -c 5 -- "dart format --line-length 120 lib test"
+      run: melos exec -c 5 -- "dart format --page-width 120 --trailing-commas preserve lib test"
     analyze:
       description: Analyze Dart code in all packages
       run: melos exec -c 5 -- "flutter analyze"
