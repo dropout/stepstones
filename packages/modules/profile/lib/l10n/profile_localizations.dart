@@ -116,7 +116,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @editProfile.
   ///
   /// In en, this message translates to:
-  /// **'Edit Profile'**
+  /// **'Edit profile'**
   String get editProfile;
 
   /// No description provided for @donate.
@@ -134,13 +134,13 @@ abstract class ProfileLocalizations {
   /// No description provided for @profileFirstnameLabel.
   ///
   /// In en, this message translates to:
-  /// **'Firstname (required)'**
+  /// **'First name (required)'**
   String get profileFirstnameLabel;
 
   /// No description provided for @profileLastnameLabel.
   ///
   /// In en, this message translates to:
-  /// **'Lastname (required)'**
+  /// **'Last name (required)'**
   String get profileLastnameLabel;
 
   /// No description provided for @profileLocationLabel.
@@ -152,13 +152,13 @@ abstract class ProfileLocalizations {
   /// No description provided for @onboardingWelcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Thanks for signing up'**
+  /// **'Thanks for signing in'**
   String get onboardingWelcomeTitle;
 
   /// No description provided for @onboardingWelcomeDescription.
   ///
   /// In en, this message translates to:
-  /// **'Your account comes with:'**
+  /// **'Your profile comes with:'**
   String get onboardingWelcomeDescription;
 
   /// No description provided for @onboardingBenefitChanting.
@@ -170,7 +170,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @onboardingBenefitPresence.
   ///
   /// In en, this message translates to:
-  /// **'See who is practising with you. Optional.'**
+  /// **'See who is practicing with you. Optional.'**
   String get onboardingBenefitPresence;
 
   /// No description provided for @onboardingBenefitStats.
@@ -260,13 +260,13 @@ abstract class ProfileLocalizations {
   /// No description provided for @profileBasicsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Let\'s see your basic information first!'**
+  /// **'Your name and photo'**
   String get profileBasicsTitle;
 
   /// No description provided for @profileBasicsDescription.
   ///
   /// In en, this message translates to:
-  /// **'Please check if we got your name right. You can also choose a profile photo if you like.'**
+  /// **'Check that your name is correct. A photo is optional.'**
   String get profileBasicsDescription;
 
   /// No description provided for @profileSettings.
@@ -284,31 +284,31 @@ abstract class ProfileLocalizations {
   /// No description provided for @signOut.
   ///
   /// In en, this message translates to:
-  /// **'Signout'**
+  /// **'Sign out'**
   String get signOut;
 
   /// No description provided for @deleteProfileScreenTitle.
   ///
   /// In en, this message translates to:
-  /// **'Delete profile!'**
+  /// **'Delete profile'**
   String get deleteProfileScreenTitle;
 
   /// No description provided for @deleteProfileScreenText.
   ///
   /// In en, this message translates to:
-  /// **'To delete your profile, you need to sign in again for security reasons.'**
+  /// **'This permanently deletes your profile and all your data. It can\'t be undone. To continue, please sign in again.'**
   String get deleteProfileScreenText;
 
   /// No description provided for @deleteProfileScreenAccountMismatch.
   ///
   /// In en, this message translates to:
-  /// **'That is a different account. Sign in with the account you want to delete.'**
+  /// **'That\'s a different account. Sign in with the account you want to delete.'**
   String get deleteProfileScreenAccountMismatch;
 
   /// No description provided for @deleteProfileScreenSuccessTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your profile\nhas been deleted!'**
+  /// **'Your profile\nis deleted.'**
   String get deleteProfileScreenSuccessTitle;
 
   /// No description provided for @deleteProfileScreenOkayButtonText.
@@ -434,7 +434,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @statsNextMilestoneCompletedText.
   ///
   /// In en, this message translates to:
-  /// **'Congratulations on reaching a new milestone!'**
+  /// **'You\'ve reached a new milestone.'**
   String get statsNextMilestoneCompletedText;
 
   /// No description provided for @sessionsPlural.
@@ -470,19 +470,19 @@ abstract class ProfileLocalizations {
   /// No description provided for @showStatsOnFinishScreenDescription.
   ///
   /// In en, this message translates to:
-  /// **'If you disable this feature no statistics will be shown throughout the application.'**
+  /// **'When this is off, statistics are hidden everywhere.'**
   String get showStatsOnFinishScreenDescription;
 
   /// No description provided for @usePresenceFeatureTitle.
   ///
   /// In en, this message translates to:
-  /// **'Enable Presence feature'**
+  /// **'Use Presence'**
   String get usePresenceFeatureTitle;
 
   /// No description provided for @usePresenceFeatureDescription.
   ///
   /// In en, this message translates to:
-  /// **'When enabled, the user will be able to see other users who are currently practicing.'**
+  /// **'When this is on, you can see who else is practicing right now.'**
   String get usePresenceFeatureDescription;
 
   /// No description provided for @clearCache.
@@ -494,7 +494,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @clearCacheDescription.
   ///
   /// In en, this message translates to:
-  /// **'Clears all cached audio and lyrics files for chants. This will free up storage space, but you will need to re-download the files if you want to play them again.'**
+  /// **'Clears downloaded chant audio and lyrics to free up storage space. You\'ll need to download them again to play those chants.'**
   String get clearCacheDescription;
 
   /// No description provided for @healthConnect_initializingTitle_ios.
@@ -506,7 +506,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @healthConnect_initializingText_ios.
   ///
   /// In en, this message translates to:
-  /// **'Checking service availability...'**
+  /// **'Checking availability…'**
   String get healthConnect_initializingText_ios;
 
   /// No description provided for @healthConnect_initializingTitle_android.
@@ -518,7 +518,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @healthConnect_initializingText_android.
   ///
   /// In en, this message translates to:
-  /// **'Checking service availability...'**
+  /// **'Checking availability…'**
   String get healthConnect_initializingText_android;
 
   /// No description provided for @healthConnect_serviceNotAvailableTitle_ios.
@@ -530,7 +530,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @healthConnect_serviceNotAvailableText_ios.
   ///
   /// In en, this message translates to:
-  /// **'Apple Health Connect service is not available on this device. Please check if the service is installed and enabled.'**
+  /// **'Apple Health isn\'t available on this device. Check that the Health app is installed.'**
   String get healthConnect_serviceNotAvailableText_ios;
 
   /// No description provided for @healthConnect_serviceNotAvailableTitle_android.
@@ -542,7 +542,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @healthConnect_serviceNotAvailableText_android.
   ///
   /// In en, this message translates to:
-  /// **'Google Health Connect service is not available on this device. Please check if you have the latest updates installed.'**
+  /// **'Google Health Connect isn\'t available on this device. Check that your device has the latest updates installed.'**
   String get healthConnect_serviceNotAvailableText_android;
 
   /// No description provided for @healthConnect_readyTitle_ios.
@@ -554,19 +554,19 @@ abstract class ProfileLocalizations {
   /// No description provided for @healthConnect_readyText_ios.
   ///
   /// In en, this message translates to:
-  /// **'Sync the time you\'ve spent meditating in the application to Apple Health and keep your health data centralized.'**
+  /// **'Save your practice time to Apple Health, so your health data stays in one place.'**
   String get healthConnect_readyText_ios;
 
   /// No description provided for @healthConnect_readyTitle_android.
   ///
   /// In en, this message translates to:
-  /// **'Save completed sessions to\nGoogle Health'**
+  /// **'Save completed sessions to\nGoogle Health Connect'**
   String get healthConnect_readyTitle_android;
 
   /// No description provided for @healthConnect_readyText_android.
   ///
   /// In en, this message translates to:
-  /// **'Keep the time you\'ve spent meditating in the application in sync with Google Health Connect.'**
+  /// **'Keep your practice time in sync with Google Health Connect.'**
   String get healthConnect_readyText_android;
 
   /// No description provided for @healthConnect_unnecessaryTitle_ios.
@@ -578,7 +578,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @healthConnect_unnecessaryText_ios.
   ///
   /// In en, this message translates to:
-  /// **'Keep the time you\'ve spent meditating in sync with Apple Health. To manage permissions, go to Settings > Apps > Health > Data Access & Devices.'**
+  /// **'Keep your practice time in sync with Apple Health. To manage permissions, open \'Settings\', then \'Apps\', then \'Health\', then \'Data Access & Devices\'.'**
   String get healthConnect_unnecessaryText_ios;
 
   /// No description provided for @healthConnect_unnecessaryTitle_android.
@@ -590,7 +590,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @healthConnect_unnecessaryText_android.
   ///
   /// In en, this message translates to:
-  /// **'Keep the time you\'ve spent meditating in the application in sync with Google Health Connect. To manage permissions, go to Settings > Security & Privacy > Privacy > Health Connect.'**
+  /// **'Keep your practice time in sync with Google Health Connect. To manage permissions, open \'Settings\', then \'Security & Privacy\', then \'Privacy\', then \'Health Connect\'.'**
   String get healthConnect_unnecessaryText_android;
 
   /// No description provided for @profileWizardStepLabel.
@@ -632,7 +632,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @onboardingFeaturesDescription.
   ///
   /// In en, this message translates to:
-  /// **'Two optional features shape your practice in the app. You can change them anytime in Settings.'**
+  /// **'Two optional features shape your practice. You can change them anytime in \'Settings\'.'**
   String get onboardingFeaturesDescription;
 
   /// No description provided for @onboardingStatsExplanation.
@@ -644,19 +644,19 @@ abstract class ProfileLocalizations {
   /// No description provided for @onboardingPresenceExplanation.
   ///
   /// In en, this message translates to:
-  /// **'Presence shows who else is practising at the same time as you. Enjoy the support of others taking effort in the practice while also providing it.'**
+  /// **'Presence shows who else is practicing at the same time as you. You can feel the support of other practitioners, and offer yours too.'**
   String get onboardingPresenceExplanation;
 
   /// No description provided for @locationPitchTitle.
   ///
   /// In en, this message translates to:
-  /// **'See who is practising near you'**
+  /// **'See who is practicing near you'**
   String get locationPitchTitle;
 
   /// No description provided for @locationPitchBody.
   ///
   /// In en, this message translates to:
-  /// **'Add your city and the app will show nearby practitioners who you have practiced with.\n\nThe application only uses your input, never location services on your device.\n\nYou can change or remove it anytime.'**
+  /// **'Add your city to see practitioners near you who you have practiced with.\n\nWe only use the city you enter, never your device\'s location services.\n\nYou can change or remove it anytime.'**
   String get locationPitchBody;
 
   /// No description provided for @locationPromptAction.
@@ -668,13 +668,13 @@ abstract class ProfileLocalizations {
   /// No description provided for @locationSavedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Thank you!'**
+  /// **'Thank you'**
   String get locationSavedTitle;
 
   /// No description provided for @locationSavedBody.
   ///
   /// In en, this message translates to:
-  /// **'{city} is saved.\nFrom now on, practitioners closest to you will be shown first in the presence view.'**
+  /// **'{city} is saved.\nPractitioners closest to you now appear first in Presence.'**
   String locationSavedBody(String city);
 }
 
