@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
-  "underMaintenanceTitle": "The application is under maintenance",
+  "underMaintenanceTitle": "Stepstones is under maintenance",
   "underMaintenanceBody": "Please check back later.",
-  "initErrorTitle": "Unexpected Error",
-  "initErrorBody": "The app failed to initialize. Please try again later."
+  "initErrorTitle": "Something went wrong",
+  "initErrorBody": "Stepstones couldn't start. Please try again later."
 }

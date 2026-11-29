@@ -10,8 +10,8 @@ void main() {
     await tester.pumpWidget(const InitErrorDisplay());
     await tester.pumpAndSettle();
 
-    expect(find.text('Unexpected Error'), findsOneWidget);
-    expect(find.text('The app failed to initialize. Please try again later.'), findsOneWidget);
+    expect(find.text('Something went wrong'), findsOneWidget);
+    expect(find.text("Stepstones couldn't start. Please try again later."), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -34,7 +34,7 @@ void main() {
     await tester.pumpWidget(const InitErrorDisplay());
     await tester.pumpAndSettle();
 
-    expect(find.text('Unexpected Error'), findsOneWidget);
+    expect(find.text('Something went wrong'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

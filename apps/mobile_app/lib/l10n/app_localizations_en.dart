@@ -10,15 +10,15 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get underMaintenanceTitle => 'The application is under maintenance';
+  String get underMaintenanceTitle => 'Stepstones is under maintenance';
 
   @override
   String get underMaintenanceBody => 'Please check back later.';
 
   @override
-  String get initErrorTitle => 'Unexpected Error';
+  String get initErrorTitle => 'Something went wrong';
 
   @override
   String get initErrorBody =>
-      'The app failed to initialize. Please try again later.';
+      'Stepstones couldn\'t start. Please try again later.';
 }

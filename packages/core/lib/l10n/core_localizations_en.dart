@@ -16,11 +16,11 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get close => 'Close';
 
   @override
-  String get profileDeleteTitle => 'Delete Profile';
+  String get profileDeleteTitle => 'Delete profile';
 
   @override
   String get profileDeleteQuestion =>
-      'All your data will be permanently deleted and cannot be restored.\nAre you sure?';
+      'This permanently deletes all your data. It can\'t be undone.';
 
   @override
   String get profileDeleteCancel => 'Cancel';
@@ -36,35 +36,35 @@ class CoreLocalizationsEn extends CoreLocalizations {
       'The selected image may contain inappropriate content. Please choose a different image.';
 
   @override
-  String get imageNotSafeDialogButtonText => 'Okay';
+  String get imageNotSafeDialogButtonText => 'Close';
 
   @override
-  String get photoAccessDialogTitle => 'Cannot access photos';
+  String get photoAccessDialogTitle => 'Can\'t access photos';
 
   @override
   String get photoAccessDialogText =>
-      'The application doesn\'t have permission to access your photos. Please go into \'Settings\' and give access to the photos in order to change your profile photo.';
+      'Stepstones doesn\'t have access to your photos. To change your profile photo, open \'Settings\' and allow access to photos.';
 
   @override
-  String get photoAccessDialogButtonText => 'Okay';
+  String get photoAccessDialogButtonText => 'Close';
 
   @override
-  String get profileSignoutTitle => 'Signout';
+  String get profileSignoutTitle => 'Sign out';
 
   @override
-  String get profileSignoutQuestion => 'Are you sure you want to sign out?';
+  String get profileSignoutQuestion => 'You can sign in again at any time.';
 
   @override
-  String get profileSignoutCancel => 'No';
+  String get profileSignoutCancel => 'Cancel';
 
   @override
-  String get profileSignoutYes => 'Yes';
+  String get profileSignoutYes => 'Sign out';
 
   @override
-  String get signOutSuccessfulMessage => 'Successfully signed out!';
+  String get signOutSuccessfulMessage => 'You\'re signed out.';
 
   @override
-  String get locationInputPlaceholder => 'Search your city...';
+  String get locationInputPlaceholder => 'Search your city…';
 
   @override
   String get locationInputNoSelection => 'No city selected yet';
@@ -74,10 +74,10 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get locationInputErrorMessage =>
-      'An unexpected error occurred.\nPlease try again later.';
+      'Something went wrong.\nPlease try again.';
 
   @override
-  String get locationSearchInputPlaceholder => 'Start typing your city name...';
+  String get locationSearchInputPlaceholder => 'Start typing your city name…';
 
   @override
   String get locationInputLabel => 'City';
@@ -87,7 +87,7 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get locationInputRationaleBody =>
-      'Adding your city lets you discover others who were practicing with you, right in your area.\n\nYour location is never shared and it is only used to determine nearby practitioners.\n\nThe location services on your device are never used, the application only relies on your input.\nYou can change or remove your city at any time.';
+      'Adding your city lets you find practitioners in your area who were practicing with you.\n\nWe never share your city. It\'s only used to find practitioners nearby.\n\nYour device\'s location services are never used, only the city you enter.\nYou can change or remove your city at any time.';
 
   @override
   String get locationSearchSheetTitle => 'City search';
@@ -96,14 +96,14 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get locationSearchResultsTitle => 'Results';
 
   @override
-  String get locationInputClearSelectionButton => 'Clear Selection';
+  String get locationInputClearSelectionButton => 'Clear selection';
 
   @override
-  String get locationSearchInProgressMessage => 'Searching your city...';
+  String get locationSearchInProgressMessage => 'Searching for your city…';
 
   @override
   String get locationSelectionSavingMessage =>
-      'Just a moment...\nYour selection is being processed.';
+      'Just a moment…\nSaving your city.';
 
   @override
   String minutesPlural(num count) {
@@ -145,19 +145,19 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get profileSaveButtonIdle => 'Save';
 
   @override
-  String get profileSaveButtonSaving => 'Saving...';
+  String get profileSaveButtonSaving => 'Saving…';
 
   @override
-  String get profileSaveButtonSaved => 'Saved!';
+  String get profileSaveButtonSaved => 'Saved';
 
   @override
-  String get errorHeadline => 'Ooops!';
+  String get errorHeadline => 'Something went wrong';
 
   @override
-  String get errorText => 'An unexpected error has occurred.';
+  String get errorText => 'Please try again.';
 
   @override
-  String get errorButtonText => 'Okay';
+  String get errorButtonText => 'Close';
 
   @override
   String get noSound => 'No sound';
@@ -166,7 +166,7 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get inputSoundVibrate => 'Vibrate';
 
   @override
-  String get inputSoundSmallBell => 'Small Bell';
+  String get inputSoundSmallBell => 'Small bell';
 
   @override
   String get inputSoundTriangle => 'Triangle';

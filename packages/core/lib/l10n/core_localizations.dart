@@ -113,13 +113,13 @@ abstract class CoreLocalizations {
   /// No description provided for @profileDeleteTitle.
   ///
   /// In en, this message translates to:
-  /// **'Delete Profile'**
+  /// **'Delete profile'**
   String get profileDeleteTitle;
 
   /// No description provided for @profileDeleteQuestion.
   ///
   /// In en, this message translates to:
-  /// **'All your data will be permanently deleted and cannot be restored.\nAre you sure?'**
+  /// **'This permanently deletes all your data. It can\'t be undone.'**
   String get profileDeleteQuestion;
 
   /// No description provided for @profileDeleteCancel.
@@ -149,61 +149,61 @@ abstract class CoreLocalizations {
   /// No description provided for @imageNotSafeDialogButtonText.
   ///
   /// In en, this message translates to:
-  /// **'Okay'**
+  /// **'Close'**
   String get imageNotSafeDialogButtonText;
 
   /// No description provided for @photoAccessDialogTitle.
   ///
   /// In en, this message translates to:
-  /// **'Cannot access photos'**
+  /// **'Can\'t access photos'**
   String get photoAccessDialogTitle;
 
   /// No description provided for @photoAccessDialogText.
   ///
   /// In en, this message translates to:
-  /// **'The application doesn\'t have permission to access your photos. Please go into \'Settings\' and give access to the photos in order to change your profile photo.'**
+  /// **'Stepstones doesn\'t have access to your photos. To change your profile photo, open \'Settings\' and allow access to photos.'**
   String get photoAccessDialogText;
 
   /// No description provided for @photoAccessDialogButtonText.
   ///
   /// In en, this message translates to:
-  /// **'Okay'**
+  /// **'Close'**
   String get photoAccessDialogButtonText;
 
   /// No description provided for @profileSignoutTitle.
   ///
   /// In en, this message translates to:
-  /// **'Signout'**
+  /// **'Sign out'**
   String get profileSignoutTitle;
 
   /// No description provided for @profileSignoutQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to sign out?'**
+  /// **'You can sign in again at any time.'**
   String get profileSignoutQuestion;
 
   /// No description provided for @profileSignoutCancel.
   ///
   /// In en, this message translates to:
-  /// **'No'**
+  /// **'Cancel'**
   String get profileSignoutCancel;
 
   /// No description provided for @profileSignoutYes.
   ///
   /// In en, this message translates to:
-  /// **'Yes'**
+  /// **'Sign out'**
   String get profileSignoutYes;
 
   /// No description provided for @signOutSuccessfulMessage.
   ///
   /// In en, this message translates to:
-  /// **'Successfully signed out!'**
+  /// **'You\'re signed out.'**
   String get signOutSuccessfulMessage;
 
   /// No description provided for @locationInputPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Search your city...'**
+  /// **'Search your city…'**
   String get locationInputPlaceholder;
 
   /// No description provided for @locationInputNoSelection.
@@ -221,13 +221,13 @@ abstract class CoreLocalizations {
   /// No description provided for @locationInputErrorMessage.
   ///
   /// In en, this message translates to:
-  /// **'An unexpected error occurred.\nPlease try again later.'**
+  /// **'Something went wrong.\nPlease try again.'**
   String get locationInputErrorMessage;
 
   /// No description provided for @locationSearchInputPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Start typing your city name...'**
+  /// **'Start typing your city name…'**
   String get locationSearchInputPlaceholder;
 
   /// No description provided for @locationInputLabel.
@@ -245,7 +245,7 @@ abstract class CoreLocalizations {
   /// No description provided for @locationInputRationaleBody.
   ///
   /// In en, this message translates to:
-  /// **'Adding your city lets you discover others who were practicing with you, right in your area.\n\nYour location is never shared and it is only used to determine nearby practitioners.\n\nThe location services on your device are never used, the application only relies on your input.\nYou can change or remove your city at any time.'**
+  /// **'Adding your city lets you find practitioners in your area who were practicing with you.\n\nWe never share your city. It\'s only used to find practitioners nearby.\n\nYour device\'s location services are never used, only the city you enter.\nYou can change or remove your city at any time.'**
   String get locationInputRationaleBody;
 
   /// No description provided for @locationSearchSheetTitle.
@@ -263,19 +263,19 @@ abstract class CoreLocalizations {
   /// No description provided for @locationInputClearSelectionButton.
   ///
   /// In en, this message translates to:
-  /// **'Clear Selection'**
+  /// **'Clear selection'**
   String get locationInputClearSelectionButton;
 
   /// No description provided for @locationSearchInProgressMessage.
   ///
   /// In en, this message translates to:
-  /// **'Searching your city...'**
+  /// **'Searching for your city…'**
   String get locationSearchInProgressMessage;
 
   /// No description provided for @locationSelectionSavingMessage.
   ///
   /// In en, this message translates to:
-  /// **'Just a moment...\nYour selection is being processed.'**
+  /// **'Just a moment…\nSaving your city.'**
   String get locationSelectionSavingMessage;
 
   /// No description provided for @minutesPlural.
@@ -335,31 +335,31 @@ abstract class CoreLocalizations {
   /// No description provided for @profileSaveButtonSaving.
   ///
   /// In en, this message translates to:
-  /// **'Saving...'**
+  /// **'Saving…'**
   String get profileSaveButtonSaving;
 
   /// No description provided for @profileSaveButtonSaved.
   ///
   /// In en, this message translates to:
-  /// **'Saved!'**
+  /// **'Saved'**
   String get profileSaveButtonSaved;
 
   /// No description provided for @errorHeadline.
   ///
   /// In en, this message translates to:
-  /// **'Ooops!'**
+  /// **'Something went wrong'**
   String get errorHeadline;
 
   /// No description provided for @errorText.
   ///
   /// In en, this message translates to:
-  /// **'An unexpected error has occurred.'**
+  /// **'Please try again.'**
   String get errorText;
 
   /// No description provided for @errorButtonText.
   ///
   /// In en, this message translates to:
-  /// **'Okay'**
+  /// **'Close'**
   String get errorButtonText;
 
   /// No description provided for @noSound.
@@ -377,7 +377,7 @@ abstract class CoreLocalizations {
   /// No description provided for @inputSoundSmallBell.
   ///
   /// In en, this message translates to:
-  /// **'Small Bell'**
+  /// **'Small bell'**
   String get inputSoundSmallBell;
 
   /// No description provided for @inputSoundTriangle.

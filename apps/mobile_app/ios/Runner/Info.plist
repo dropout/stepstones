@@ -40,13 +40,13 @@
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
 		<key>NSCameraUsageDescription</key>
-		<string>Access to the camera is used for taking a selfie for your profile.</string>
+		<string>You can take a photo for your profile.</string>
 		<key>NSHealthShareUsageDescription</key>
-		<string>The application might read mindful minutes data from Apple Health to keep your progress in sync.</string>
+		<string>Stepstones reads your mindful minutes from Apple Health to keep your practice in sync.</string>
 		<key>NSHealthUpdateUsageDescription</key>
-		<string>The application writes mindful minutes data to Apple Health to give you better insights.</string>
+		<string>Stepstones saves your sessions to Apple Health as mindful minutes.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>Access to the photo library is used for selecting a profile picture.</string>
+		<string>You can choose a photo from your library for your profile.</string>
 		<key>UIApplicationSceneManifest</key>
 		<dict>
 			<key>UIApplicationSupportsMultipleScenes</key>
