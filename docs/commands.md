@@ -16,6 +16,7 @@ If no build mode specified, use `debug`.
 
 ## Running
 - Install dependencies: `flutter pub get`
+- Prepare a new git worktree (Firebase configs + pub get): `bash support/maintenance_scripts/setup_worktree.sh`
 - Generated code is committed; regenerate only after changing annotated sources or `.arb` files.
 - Generate localizations: `flutter gen-l10n`
 - Generate code: `dart run build_runner build --delete-conflicting-outputs`

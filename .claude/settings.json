@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(flutter analyze:*)",
+      "Bash(flutter test:*)",
+      "Bash(flutter gen-l10n:*)",
+      "Bash(flutter pub get:*)",
+      "Bash(flutter pub deps:*)",
+      "Bash(flutter doctor:*)",
+      "Bash(flutter --version)",
+      "Bash(dart analyze:*)",
+      "Bash(dart format:*)",
+      "Bash(dart test:*)",
+      "Bash(dart run build_runner build:*)",
+      "Bash(melos bootstrap:*)",
+      "Bash(melos list:*)",
+      "Bash(melos run analyze:*)",
+      "Bash(melos run test:*)",
+      "Bash(melos run format:*)",
+      "Bash(melos run codegen:*)",
+      "Bash(bash support/maintenance_scripts/check_module_boundaries.sh:*)",
+      "Bash(bash support/maintenance_scripts/setup_worktree.sh:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git ls-files:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/ai/hooks/format_dart.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

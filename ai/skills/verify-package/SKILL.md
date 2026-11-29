@@ -11,12 +11,14 @@ Scope verification to the packages you changed. Run from the package directory u
 
 | Step | When | Command |
 |---|---|---|
-| Codegen | freezed/json/routes/DI-annotated files changed | `dart run build_runner build --delete-conflicting-outputs` |
+| Codegen | freezed/json/routes/DI-annotated files changed | `dart run build_runner build --delete-conflicting-outputs` (narrow with `--build-filter="lib/src/<area>/**"`) |
 | Localization | `.arb` changed | `flutter gen-l10n` |
-| Format | always | `dart format --line-length 120 lib test` |
-| Analyze | always | `flutter analyze` |
-| Tests | always | `flutter test` (single file: `flutter test test/path/x_test.dart`) |
-| Dependents | public API / barrel / core changed | `flutter analyze` in each dependent package (grep pubspecs for the name) and in `apps/mobile_app` |
+| Format | only without the Claude format hook (`ai/hooks/format_dart.sh`) | `dart format --page-width 120 --trailing-commas preserve lib test` |
+| Analyze | always | `flutter analyze --no-pub` |
+| Tests | always | `flutter test --no-pub -r failures-only` (single file: append `test/path/x_test.dart`; pure Dart packages: `dart test -r failures-only`) |
+| Dependents | public API / barrel / core changed | `flutter analyze --no-pub` in each dependent package (grep pubspecs for the name) and in `apps/mobile_app` |
+
+`--no-pub` skips dependency resolution; drop it only after a `pubspec.yaml` change. `-r failures-only` prints just failing tests.
 
 Generated files are committed: skip codegen when no annotated source or `.arb` changed, and commit regenerated files with their sources.
 

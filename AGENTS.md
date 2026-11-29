@@ -19,6 +19,8 @@ Run these first when working in a fresh environment:
 
 Generated code (`*.g.dart`, `*.freezed.dart`, l10n) is committed, so a fresh checkout or worktree needs no codegen.
 
+In a new git worktree, run `bash support/maintenance_scripts/setup_worktree.sh` to copy the Firebase configs from the main checkout and resolve packages (Claude Code worktrees also get the configs via `.worktreeinclude`).
+
 ## Code generation
 - Regenerate only in the package whose annotated sources or `.arb` files changed: `dart run build_runner build --delete-conflicting-outputs` / `flutter gen-l10n`.
 - Commit generated files together with their sources.
@@ -92,6 +94,7 @@ For running and building commands look at the commands documentation: [`docs/com
 ### Current layout
 - `ai/skills/`: reusable workflow skills (`*/SKILL.md`) and skill references.
 - `ai/prompts/`: reusable task prompts (`*.prompt.md`). Multi-package features start with `ai/prompts/feature-workflow.prompt.md`.
+- `ai/hooks/`: agent hook scripts (`format_dart.sh` formats each edited Dart file; wired in `.claude/settings.json`).
 - `ai/agents/`: role definitions (`architect`, `module-implementer`, `test-writer`, `reviewer`). Roles are function-based, not layer-based; layer knowledge lives in skills.
 
 ### Multi-agent guardrails

@@ -1,0 +1,3 @@
+# Gitignored files Claude Code copies into new worktrees (signing keys deliberately excluded).
+apps/mobile_app/ios/config/*/GoogleService-Info.plist
+apps/mobile_app/android/app/src/*/google-services.json
