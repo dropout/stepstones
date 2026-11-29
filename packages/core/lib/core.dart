@@ -161,6 +161,8 @@ export 'src/util/math.dart';
 export 'src/util/painting.dart';
 export 'src/util/remap_range.dart';
 export 'src/util/remote_config_keys.dart';
+export 'src/util/result.dart';
+export 'src/util/result_stream.dart';
 export 'src/util/services.dart';
 export 'src/util/string.dart';
 export 'src/util/text.dart';
