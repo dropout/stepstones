@@ -10,7 +10,7 @@ class CoreLocalizationsEn extends CoreLocalizations {
   CoreLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get okay => 'Okay';
+  String get save => 'Save';
 
   @override
   String get close => 'Close';

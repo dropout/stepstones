@@ -10,7 +10,7 @@ class CoreLocalizationsHu extends CoreLocalizations {
   CoreLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
-  String get okay => 'Rendben';
+  String get save => 'Mentés';
 
   @override
   String get close => 'Bezárás';

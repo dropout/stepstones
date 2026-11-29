@@ -5,5 +5,5 @@
   "navPresence": "Presence",
   "navStats": "Global stats",
   "signOut": "Sign out",
-  "initErrorTitle": "The admin app could not start"
+  "initErrorTitle": "The admin app couldn't start"
 }

@@ -131,7 +131,7 @@ abstract class AppLocalizations {
   /// No description provided for @initErrorTitle.
   ///
   /// In en, this message translates to:
-  /// **'The admin app could not start'**
+  /// **'The admin app couldn\'t start'**
   String get initErrorTitle;
 }
 

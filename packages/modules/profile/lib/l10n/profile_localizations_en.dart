@@ -111,7 +111,7 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
 
   @override
   String get deleteProfileScreenText =>
-      'This permanently deletes your profile and all your data. It can\'t be undone. To continue, please sign in again.';
+      'For your security, please sign in again to delete your profile.';
 
   @override
   String get deleteProfileScreenAccountMismatch =>
@@ -121,10 +121,10 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
   String get deleteProfileScreenSuccessTitle => 'Your profile\nis deleted.';
 
   @override
-  String get deleteProfileScreenOkayButtonText => 'Okay';
+  String get deleteProfileScreenOkayButtonText => 'Close';
 
   @override
-  String get milestones => 'Milestones';
+  String get milestones => 'Stepstones';
 
   @override
   String get consecutiveDays => 'Consecutive days';
@@ -172,19 +172,19 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
   String get statsCount => 'Count';
 
   @override
-  String get statsNextMilestone => 'Next milestone';
+  String get statsNextMilestone => 'Next stepstone';
 
   @override
   String statsNextMilestoneIn(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Next milestone in $count more days.',
-      many: 'Next milestone in $count more days.',
-      few: 'Next milestone in $count more days.',
-      two: 'Next milestone in $count more days.',
-      one: 'Next milestone in $count more day.',
-      zero: 'Next milestone in $count more days.',
+      other: 'Next stepstone in $count more days.',
+      many: 'Next stepstone in $count more days.',
+      few: 'Next stepstone in $count more days.',
+      two: 'Next stepstone in $count more days.',
+      one: 'Next stepstone in $count more day.',
+      zero: 'Next stepstone in $count more days.',
     );
     return '$_temp0';
   }
@@ -206,7 +206,7 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
 
   @override
   String get statsNextMilestoneCompletedText =>
-      'You\'ve reached a new milestone.';
+      'You\'ve reached a new stepstone.';
 
   @override
   String sessionsPlural(num count) {

@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "okay": "Okay",
+  "save": "Save",
   "close": "Close",
   "profileDeleteTitle": "Delete profile",
   "profileDeleteQuestion": "This permanently deletes all your data. It can't be undone.",

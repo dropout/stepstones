@@ -100,7 +100,10 @@ class TimerSettingsHistorySheet extends StatelessWidget {
           ),
         );
       case TimerSettingsHistoryError():
-        return _message(context, context.coreL10n.errorHeadline);
+        return _message(
+          context,
+          '${context.coreL10n.errorHeadline}\n${context.coreL10n.errorText}',
+        );
       default:
         return Center(child: CircularProgressIndicator());
     }

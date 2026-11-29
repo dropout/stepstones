@@ -25,5 +25,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signOut => 'Sign out';
 
   @override
-  String get initErrorTitle => 'The admin app could not start';
+  String get initErrorTitle => 'The admin app couldn\'t start';
 }

@@ -140,7 +140,7 @@ class const CompletedScreenBottomArea({super.key}) extends StatelessWidget {
               child: AppButton.large(
                 key: const Key('session_completed_screen_okay_button'),
                 onTap: () => _onOkayButtonPressed(context),
-                text: context.coreL10n.okay.toUpperCase(),
+                text: context.coreL10n.close.toUpperCase(),
                 bColor: Colors.white,
                 fColor: Colors.black,
               ),

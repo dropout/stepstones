@@ -98,11 +98,11 @@ abstract class CoreLocalizations {
     Locale('hu'),
   ];
 
-  /// No description provided for @okay.
+  /// No description provided for @save.
   ///
   /// In en, this message translates to:
-  /// **'Okay'**
-  String get okay;
+  /// **'Save'**
+  String get save;
 
   /// No description provided for @close.
   ///

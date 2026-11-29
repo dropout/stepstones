@@ -296,7 +296,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @deleteProfileScreenText.
   ///
   /// In en, this message translates to:
-  /// **'This permanently deletes your profile and all your data. It can\'t be undone. To continue, please sign in again.'**
+  /// **'For your security, please sign in again to delete your profile.'**
   String get deleteProfileScreenText;
 
   /// No description provided for @deleteProfileScreenAccountMismatch.
@@ -314,13 +314,13 @@ abstract class ProfileLocalizations {
   /// No description provided for @deleteProfileScreenOkayButtonText.
   ///
   /// In en, this message translates to:
-  /// **'Okay'**
+  /// **'Close'**
   String get deleteProfileScreenOkayButtonText;
 
   /// No description provided for @milestones.
   ///
   /// In en, this message translates to:
-  /// **'Milestones'**
+  /// **'Stepstones'**
   String get milestones;
 
   /// No description provided for @consecutiveDays.
@@ -416,13 +416,13 @@ abstract class ProfileLocalizations {
   /// No description provided for @statsNextMilestone.
   ///
   /// In en, this message translates to:
-  /// **'Next milestone'**
+  /// **'Next stepstone'**
   String get statsNextMilestone;
 
   /// No description provided for @statsNextMilestoneIn.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{Next milestone in {count} more days.} =1{Next milestone in {count} more day.} =2{Next milestone in {count} more days.} few{Next milestone in {count} more days.} many{Next milestone in {count} more days.} other{Next milestone in {count} more days.}}'**
+  /// **'{count, plural, =0{Next stepstone in {count} more days.} =1{Next stepstone in {count} more day.} =2{Next stepstone in {count} more days.} few{Next stepstone in {count} more days.} many{Next stepstone in {count} more days.} other{Next stepstone in {count} more days.}}'**
   String statsNextMilestoneIn(num count);
 
   /// No description provided for @statsNextMilestoneInShort.
@@ -434,7 +434,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @statsNextMilestoneCompletedText.
   ///
   /// In en, this message translates to:
-  /// **'You\'ve reached a new milestone.'**
+  /// **'You\'ve reached a new stepstone.'**
   String get statsNextMilestoneCompletedText;
 
   /// No description provided for @sessionsPlural.

@@ -70,7 +70,7 @@ class InputView extends StatelessWidget {
   Widget buildActionButtons(BuildContext context) {
     return AppButton.large(
       key: const Key('input_view_save_button'),
-      text: (actionLabel ?? context.coreL10n.okay).toUpperCase(),
+      text: (actionLabel ?? context.coreL10n.save).toUpperCase(),
       onTap: () => onSave?.call(),
     );
   }
