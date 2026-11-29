@@ -6,8 +6,11 @@ import 'package:auth/src/domain/usecase/sign_in_with_auth_provider_use_case.dart
 import 'package:auth/src/domain/usecase/sign_in_with_email_and_password_use_case.dart';
 import 'package:auth/src/domain/usecase/sign_out_use_case.dart';
 import 'package:auth/src/public/api/auth_public_api.dart';
+import 'package:auth/src/public/types/auth_public_failure.dart';
+import 'package:core/core.dart';
 
-/// Default [AuthPublicApi]; every error leaves the module as an [AuthPublicFailure].
+/// Default [AuthPublicApi]; errors leave the module only
+/// as [AuthPublicFailure] or [AuthPublicSignInFailure].
 class DefaultAuthPublicApi implements AuthPublicApi {
   final AuthRepository authRepository;
 
@@ -33,22 +36,23 @@ class DefaultAuthPublicApi implements AuthPublicApi {
         })
         .transform(
           StreamTransformer.fromHandlers(
-            handleError: (error, stackTrace, sink) => sink.addError(error.toPublicFailure(), stackTrace),
+            handleError: (error, stackTrace, sink) =>
+              sink.addError(error.toPublicFailure(), stackTrace),
           ),
         );
   }
 
   @override
-  Future<AuthSigninResult> signInWithApple() => _guard(() async {
+  Future<AuthSignin> signInWithApple() => _guard(() async {
     final result = await signInWithAuthProviderUseCase.execute(.apple);
     return (userId: result.user.uid, isFirstSignin: result.isFirstSignin);
   });
 
   @override
-  Future<AuthSigninResult> signInWithGoogle() => _guard(() async {
+  Future<Result<AuthSignin, AuthPublicSignInFailure>> signInWithGoogle() => Result.guard(() async {
     final result = await signInWithAuthProviderUseCase.execute(.google);
     return (userId: result.user.uid, isFirstSignin: result.isFirstSignin);
-  });
+  }, mapError: (error) => error.toSignInFailure());
 
   @override
   Future<void> reauthenticateWithApple() => _guard(() => authRepository.reauthenticateWithAuthProvider(.apple));

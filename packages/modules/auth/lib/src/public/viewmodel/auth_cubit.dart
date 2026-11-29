@@ -53,28 +53,33 @@ class AuthCubit extends Cubit<AuthState> with LoggerMixin implements AuthStateCu
   @override
   Future<void> signinWithGoogle({
     void Function(String userId, bool isFirstSignin)? onComplete,
-    void Function(Object? error, StackTrace stackTrace)? onError,
   }) async {
+    logger.t('Signing in with Google');
+    emit(const AuthState.signingIn());
+    Result<AuthSignin, AuthPublicSignInFailure> result;
     try {
-      logger.t('Signing in with Google');
-      emit(const AuthState.signingIn());
-      final (:userId, :isFirstSignin) = await authApi.signInWithGoogle();
-      emit(AuthState.signedIn(userId: userId));
-      onComplete?.call(userId, isFirstSignin);
-      _logAnalyticsSuccessfulSignin();
-      logger.t('Successfully signed in with Google');
-      _handleSuccessfulSigninRedirect(userId, isFirstSignin);
-    } on AuthPublicSignInCancelled {
-      logger.t('Sign in cancelled');
-      emit(const AuthState.signedOut());
-    } catch (e, stack) {
-      crashlyticsService.recordError(
-        exception: e,
-        stackTrace: stack,
-        reason: 'Unable to sign in with Google',
-      );
-      emit(const AuthState.error());
-      onError?.call(e, stack);
+      result = await authApi.signInWithGoogle();
+    } catch (error, stackTrace) {
+      // Bugs bypass Result, but sign-in must never leave the user stuck on the loading animation.
+      result = Err(AuthPublicUnknownFailure(error.toString(), cause: error), stackTrace);
+    }
+    switch (result) {
+      case Ok(value: (:final userId, :final isFirstSignin)):
+        emit(AuthState.signedIn(userId: userId));
+        onComplete?.call(userId, isFirstSignin);
+        _logAnalyticsSuccessfulSignin();
+        logger.t('Successfully signed in with Google');
+        _handleSuccessfulSigninRedirect(userId, isFirstSignin);
+      case Err(error: AuthPublicSignInCancelled()):
+        logger.t('Sign in cancelled');
+        emit(const AuthState.signedOut());
+      case Err(error: final AuthPublicUnknownFailure failure, :final stackTrace):
+        crashlyticsService.recordError(
+          exception: failure.cause ?? failure,
+          stackTrace: stackTrace,
+          reason: 'Unable to sign in with Google',
+        );
+        emit(const AuthState.error());
     }
   }
 
