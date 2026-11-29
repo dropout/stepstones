@@ -49,11 +49,8 @@ class LoginSignedOutView extends StatelessWidget {
       fit: StackFit.expand,
       clipBehavior: Clip.none,
       children: [
-        // Old paper layer
-        ParchmentBackground(),
-
-        // Particle effects with '?' layer
-        // LoginBackgroundEffect(),
+        // // Old paper layer
+        // ParchmentBackground(),
 
         // Column for content
         SafeArea(
@@ -136,42 +133,32 @@ class LoginSignedOutView extends StatelessWidget {
     final l10n = AuthLocalizations.of(context);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space16),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          // color: AppColors.appWhite.withValues(alpha: 0.72),
-          // border: Border.all(color: Colors.black, width: 1.5),
-          // borderRadius: BorderRadius.circular(DesignSpec.borderRadiusSm),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            vertical: DesignSpec.space32,
-            horizontal: DesignSpec.space16,
+      padding: const EdgeInsets.symmetric(
+        vertical: DesignSpec.space32,
+        horizontal: DesignSpec.space32,
+      ),
+      child: Column(
+        mainAxisAlignment: .center,
+        crossAxisAlignment: .center,
+        children: [
+          Text(
+            l10n.loginSignupBenefitsTitle,
+            textAlign: .center,
+            key: const Key('login_signup_benefits_title'),
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
           ),
-          child: Column(
-            mainAxisAlignment: .center,
-            crossAxisAlignment: .center,
+          Gap.small(),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                l10n.loginSignupBenefitsTitle,
-                textAlign: .center,
-                key: const Key('login_signup_benefits_title'),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
-              ),
-              Gap.small(),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SignupBenefit(text: l10n.loginSignupBenefitChanting),
-                  Gap.xs(),
-                  SignupBenefit(text: l10n.loginSignupBenefitStats),
-                  Gap.xs(),
-                  SignupBenefit(text: l10n.loginSignupBenefitPresence),
-                ],
-              ),
+              SignupBenefit(text: l10n.loginSignupBenefitChanting),
+              Gap.xs(),
+              SignupBenefit(text: l10n.loginSignupBenefitStats),
+              Gap.xs(),
+              SignupBenefit(text: l10n.loginSignupBenefitPresence),
             ],
           ),
-        ),
+        ],
       ),
     ).reveal(2);
   }
