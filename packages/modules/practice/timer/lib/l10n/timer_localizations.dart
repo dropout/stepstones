@@ -107,7 +107,7 @@ abstract class TimerLocalizations {
   /// No description provided for @inputWarmupLabel.
   ///
   /// In en, this message translates to:
-  /// **'Warmup'**
+  /// **'Warm-up'**
   String get inputWarmupLabel;
 
   /// No description provided for @inputStartingSoundLabel.
@@ -131,25 +131,25 @@ abstract class TimerLocalizations {
   /// No description provided for @intervalNoIntervalsText.
   ///
   /// In en, this message translates to:
-  /// **'No interval sounds will be played.'**
+  /// **'No sounds during the session.'**
   String get intervalNoIntervalsText;
 
   /// No description provided for @intervalOneIntervalText.
   ///
   /// In en, this message translates to:
-  /// **'At the half of the session.'**
+  /// **'At the halfway point.'**
   String get intervalOneIntervalText;
 
   /// No description provided for @intervalTwoIntervalsText.
   ///
   /// In en, this message translates to:
-  /// **'At the third and two-thirds of the session.'**
+  /// **'At one third and two thirds.'**
   String get intervalTwoIntervalsText;
 
   /// No description provided for @intervalThreeIntervalsText.
   ///
   /// In en, this message translates to:
-  /// **'At the quarter, half and three-quarters.'**
+  /// **'At one quarter, one half and three quarters.'**
   String get intervalThreeIntervalsText;
 
   /// No description provided for @inputEndingSoundLabel.
@@ -191,7 +191,7 @@ abstract class TimerLocalizations {
   /// No description provided for @inputSoundSmallBell.
   ///
   /// In en, this message translates to:
-  /// **'Small Bell'**
+  /// **'Small bell'**
   String get inputSoundSmallBell;
 
   /// No description provided for @inputSoundTriangle.
@@ -221,7 +221,7 @@ abstract class TimerLocalizations {
   /// No description provided for @timerSettingsHistorySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Tap on a card to activate timer setting.'**
+  /// **'You can tap a card to use its settings.'**
   String get timerSettingsHistorySubtitle;
 
   /// No description provided for @timerSettingsHistoryApplied.
@@ -233,7 +233,7 @@ abstract class TimerLocalizations {
   /// No description provided for @timerSettingsHistoryEmpty.
   ///
   /// In en, this message translates to:
-  /// **'There are no timer settings\n saved in history yet.'**
+  /// **'No saved timer settings yet.'**
   String get timerSettingsHistoryEmpty;
 
   /// No description provided for @noInterval.
@@ -245,7 +245,7 @@ abstract class TimerLocalizations {
   /// No description provided for @noWarmup.
   ///
   /// In en, this message translates to:
-  /// **'No warmup'**
+  /// **'No warm-up'**
   String get noWarmup;
 
   /// No description provided for @secondsAbbr.

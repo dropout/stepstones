@@ -32,10 +32,10 @@ class ChantingLocalizationsEn extends ChantingLocalizations {
 
   @override
   String get chantingSignInRequired =>
-      'Please sign in to access the chanting feature.';
+      'Chanting is available after you sign in.';
 
   @override
-  String get chantingAddChantSheetTitle => 'Add Chant';
+  String get chantingAddChantSheetTitle => 'Add chant';
 
   @override
   String get chantingAddChantSheetEmptyState => 'No chants available.';
@@ -56,21 +56,21 @@ class ChantingLocalizationsEn extends ChantingLocalizations {
   String get chantingPlaylistBadgePaused => 'Paused';
 
   @override
-  String get chantingPlaylistEmptyTitle => 'The playlist is empty.';
+  String get chantingPlaylistEmptyTitle => 'Your playlist is empty.';
 
   @override
   String get chantingPlaylistEmptyDescription =>
-      'Tap the + button to add chants to the playlist.';
+      'You can add chants with the + button.';
 
   @override
-  String get chantingPlayerLoading => 'Preparing your session...';
+  String get chantingPlayerLoading => 'Preparing your session…';
 
   @override
   String get chantingExitFinishOrDiscardTitle => 'End session?';
 
   @override
   String get chantingExitFinishOrDiscardMessage =>
-      'You can finish now and log the chants you\'ve completed, or discard this session.';
+      'You can finish now and save the chants you\'ve completed, or discard this session.';
 
   @override
   String get chantingExitFinish => 'Finish';
@@ -83,10 +83,10 @@ class ChantingLocalizationsEn extends ChantingLocalizations {
 
   @override
   String get chantingExitEndSessionMessage =>
-      'No chants have been completed yet, the session won\'t be recorded.';
+      'You haven\'t completed a chant yet, so this session won\'t be saved.';
 
   @override
-  String get chantingExitEndSession => 'End Session';
+  String get chantingExitEndSession => 'End session';
 
   @override
   String get chantingExitCancel => 'Cancel';

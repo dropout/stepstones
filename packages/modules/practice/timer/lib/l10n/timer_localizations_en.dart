@@ -13,7 +13,7 @@ class TimerLocalizationsEn extends TimerLocalizations {
   String get timerTitle => 'Sitting';
 
   @override
-  String get inputWarmupLabel => 'Warmup';
+  String get inputWarmupLabel => 'Warm-up';
 
   @override
   String get inputStartingSoundLabel => 'Starting sound';
@@ -25,18 +25,17 @@ class TimerLocalizationsEn extends TimerLocalizations {
   String get inputIntervalCountLabel => 'Intervals';
 
   @override
-  String get intervalNoIntervalsText => 'No interval sounds will be played.';
+  String get intervalNoIntervalsText => 'No sounds during the session.';
 
   @override
-  String get intervalOneIntervalText => 'At the half of the session.';
+  String get intervalOneIntervalText => 'At the halfway point.';
 
   @override
-  String get intervalTwoIntervalsText =>
-      'At the third and two-thirds of the session.';
+  String get intervalTwoIntervalsText => 'At one third and two thirds.';
 
   @override
   String get intervalThreeIntervalsText =>
-      'At the quarter, half and three-quarters.';
+      'At one quarter, one half and three quarters.';
 
   @override
   String get inputEndingSoundLabel => 'Ending sound';
@@ -57,7 +56,7 @@ class TimerLocalizationsEn extends TimerLocalizations {
   String get inputSoundVibrate => 'Vibrate';
 
   @override
-  String get inputSoundSmallBell => 'Small Bell';
+  String get inputSoundSmallBell => 'Small bell';
 
   @override
   String get inputSoundTriangle => 'Triangle';
@@ -73,20 +72,19 @@ class TimerLocalizationsEn extends TimerLocalizations {
 
   @override
   String get timerSettingsHistorySubtitle =>
-      'Tap on a card to activate timer setting.';
+      'You can tap a card to use its settings.';
 
   @override
   String get timerSettingsHistoryApplied => 'Timer settings applied.';
 
   @override
-  String get timerSettingsHistoryEmpty =>
-      'There are no timer settings\n saved in history yet.';
+  String get timerSettingsHistoryEmpty => 'No saved timer settings yet.';
 
   @override
   String get noInterval => 'No interval';
 
   @override
-  String get noWarmup => 'No warmup';
+  String get noWarmup => 'No warm-up';
 
   @override
   String get secondsAbbr => 's';

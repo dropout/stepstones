@@ -17,6 +17,6 @@ void main() {
     );
 
     expect(find.byKey(const Key('sessions_history_empty')), findsOneWidget);
-    expect(find.text('No sessions have been recorded yet.'), findsOneWidget);
+    expect(find.text('No sessions yet. Your completed sessions will appear here.'), findsOneWidget);
   });
 }

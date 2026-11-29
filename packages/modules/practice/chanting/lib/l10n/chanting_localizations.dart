@@ -122,13 +122,13 @@ abstract class ChantingLocalizations {
   /// No description provided for @chantingSignInRequired.
   ///
   /// In en, this message translates to:
-  /// **'Please sign in to access the chanting feature.'**
+  /// **'Chanting is available after you sign in.'**
   String get chantingSignInRequired;
 
   /// No description provided for @chantingAddChantSheetTitle.
   ///
   /// In en, this message translates to:
-  /// **'Add Chant'**
+  /// **'Add chant'**
   String get chantingAddChantSheetTitle;
 
   /// No description provided for @chantingAddChantSheetEmptyState.
@@ -170,19 +170,19 @@ abstract class ChantingLocalizations {
   /// No description provided for @chantingPlaylistEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'The playlist is empty.'**
+  /// **'Your playlist is empty.'**
   String get chantingPlaylistEmptyTitle;
 
   /// No description provided for @chantingPlaylistEmptyDescription.
   ///
   /// In en, this message translates to:
-  /// **'Tap the + button to add chants to the playlist.'**
+  /// **'You can add chants with the + button.'**
   String get chantingPlaylistEmptyDescription;
 
   /// No description provided for @chantingPlayerLoading.
   ///
   /// In en, this message translates to:
-  /// **'Preparing your session...'**
+  /// **'Preparing your session…'**
   String get chantingPlayerLoading;
 
   /// No description provided for @chantingExitFinishOrDiscardTitle.
@@ -194,7 +194,7 @@ abstract class ChantingLocalizations {
   /// No description provided for @chantingExitFinishOrDiscardMessage.
   ///
   /// In en, this message translates to:
-  /// **'You can finish now and log the chants you\'ve completed, or discard this session.'**
+  /// **'You can finish now and save the chants you\'ve completed, or discard this session.'**
   String get chantingExitFinishOrDiscardMessage;
 
   /// No description provided for @chantingExitFinish.
@@ -218,13 +218,13 @@ abstract class ChantingLocalizations {
   /// No description provided for @chantingExitEndSessionMessage.
   ///
   /// In en, this message translates to:
-  /// **'No chants have been completed yet, the session won\'t be recorded.'**
+  /// **'You haven\'t completed a chant yet, so this session won\'t be saved.'**
   String get chantingExitEndSessionMessage;
 
   /// No description provided for @chantingExitEndSession.
   ///
   /// In en, this message translates to:
-  /// **'End Session'**
+  /// **'End session'**
   String get chantingExitEndSession;
 
   /// No description provided for @chantingExitCancel.

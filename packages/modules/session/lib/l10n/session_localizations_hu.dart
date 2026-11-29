@@ -37,7 +37,7 @@ class SessionLocalizationsHu extends SessionLocalizations {
   String get sessionsHistory => 'Ülések';
 
   @override
-  String get sessionsHistoryEmpty => 'Még nincs rögzített ülés.';
+  String get sessionsHistoryEmpty => 'Még nincs rögzített ülésed.';
 
   @override
   String minutesPluralWithNumber(num count) {

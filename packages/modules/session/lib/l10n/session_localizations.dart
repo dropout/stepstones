@@ -134,7 +134,7 @@ abstract class SessionLocalizations {
   /// No description provided for @sessionsHistoryEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No sessions have been recorded yet.'**
+  /// **'No sessions yet. Your completed sessions will appear here.'**
   String get sessionsHistoryEmpty;
 
   /// No description provided for @minutesPluralWithNumber.

@@ -37,7 +37,8 @@ class SessionLocalizationsEn extends SessionLocalizations {
   String get sessionsHistory => 'Sessions';
 
   @override
-  String get sessionsHistoryEmpty => 'No sessions have been recorded yet.';
+  String get sessionsHistoryEmpty =>
+      'No sessions yet. Your completed sessions will appear here.';
 
   @override
   String minutesPluralWithNumber(num count) {
