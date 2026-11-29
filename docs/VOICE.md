@@ -12,7 +12,7 @@ A patient teacher during practice, a clear and tidy office everywhere else. Neve
 2. **Plain and short.** Everyday words, one idea per sentence. A fragment is fine when it sets the rhythm ("Optional.").
 3. **Invite, don't command.** Prefer "You can…" for practice and choices. Use direct instructions only for real step-by-step tasks.
 4. **Reassure.** Say when something is easy, optional, quick or reversible.
-5. **About you and the practice.** Address the reader as "you". Never "the user". Avoid "the application"/"the app" unless a technical context needs it (permissions, device settings).
+5. **About you and the practice.** Address the reader as "you". Never "the user". Avoid "the application"/"the app"; where the app itself must be named (permissions, maintenance, startup errors), say "Stepstones".
 6. **"We" sparingly.** Only where a person is behind it: help, contact, privacy promises ("We never share your city").
 7. **Honest about data.** Say plainly what is kept, what isn't, and how to change it.
 8. **No comparisons.** Never mention or compare with other apps.
@@ -30,8 +30,10 @@ A patient teacher during practice, a clear and tidy office everywhere else. Neve
 ## Moments that need care
 
 - **Milestones and celebrations.** Warmer is welcome, still without exclamation marks or hype. State the achievement, optionally add one kind sentence. "You've reached a new milestone."
-- **Errors.** Say what happened in plain words and what to do next. No "Oops", no blame, no technical detail. "Something went wrong. Please try again."
-- **Destructive actions.** Be clear and direct about consequences; still no exclamation marks. "This permanently deletes all your data. It can't be undone."
+- **Errors.** Say what happened in plain words and what to do next. No "Oops", no blame, no technical detail. Headline "Something went wrong", body "Please try again." Never show the headline without a next step.
+- **Destructive actions.** Be clear and direct about consequences, once; still no exclamation marks. "This permanently deletes all your data. It can't be undone." Follow-up screens in the same flow don't repeat the warning.
+- **Confirmation dialogs.** Reassure rather than question. "You can sign in again at any time." Buttons name the action ("Cancel" / "Sign out"), never "Yes" / "No".
+- **Acknowledgement buttons.** "Close", never "Okay".
 - **Confirmations.** Short statement of the new state. "You're signed out."
 - **Empty states.** Say what's missing and how to start. "No sessions yet. Your completed sessions will appear here."
 - **Donations.** Covered by its own review step. Never use urgency, guilt, scarcity or discount framing.
@@ -40,7 +42,8 @@ A patient teacher during practice, a clear and tidy office everywhere else. Neve
 
 - **Spelling:** American English (practice, practicing, recognize).
 - **Case:** sentence case for titles, buttons and labels ("Edit profile", "Add chant"). Feature names keep a capital: Presence, Statistics.
-- **Punctuation:** no exclamation marks. Full stops on full sentences, none on labels or buttons. Use "…" (single character) for progress states.
+- **Punctuation:** no exclamation marks. Full stops on body sentences, none on headlines, titles, labels or buttons. Use "…" (single character) for progress states and input placeholders.
+- **Required fields:** mark them with "(required)" in words, never "*".
 - **Screen and setting names** in single quotes: 'Settings'.
 - **Contractions** are fine and preferred ("you're", "can't").
 - **Numbers:** digits ("3 sessions", "5 minutes").
@@ -49,7 +52,11 @@ A patient teacher during practice, a clear and tidy office everywhere else. Neve
 
 | Use | Don't use |
 |---|---|
-| Sign in / Sign out | Login, Log in, Signout |
+| Sign in / Sign out (also for a first sign-in: "Thanks for signing in") | Login, Log in, Signout, Sign up |
+| Close | Okay, OK |
+| Warm-up | Warmup |
+| Use Presence (feature toggle) | Enable Presence feature |
+| Stepstones (when the app must be named) | The application, the app |
 | Practice, practicing | Practising, workout, training |
 | Session | Sit (as a noun), activity |
 | Practitioners | Users, others (when meaning people practicing) |
@@ -62,11 +69,16 @@ A patient teacher during practice, a clear and tidy office everywhere else. Neve
 
 | Now | Following the voice |
 |---|---|
-| Ooops! / An unexpected error has occurred. | Something went wrong. Please try again. |
+| Ooops! / An unexpected error has occurred. | Something went wrong / Please try again. |
+| Are you sure you want to sign out? (No / Yes) | You can sign in again at any time. (Cancel / Sign out) |
 | Successfully signed out! | You're signed out. |
 | When enabled, the user will be able to see other users who are currently practicing. | When this is on, you can see who else is practicing right now. |
 | Delete profile! | Delete profile |
 | Congratulations on reaching a new milestone! | You've reached a new milestone. |
+
+## Open
+
+- **Milestones → stepstones.** Planned rename of "milestones" to "stepstones" across the app, done in one pass after the module reviews, not per module.
 
 ## Hungarian
 
