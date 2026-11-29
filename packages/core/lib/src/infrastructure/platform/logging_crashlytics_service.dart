@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'package:core/src/service/crashlytics_service.dart';
 import 'package:core/src/util/logger_mixin.dart';
 
@@ -9,8 +11,18 @@ class LoggingCrashlyticsService with LoggerMixin implements CrashlyticsService {
     required dynamic exception,
     StackTrace? stackTrace,
     String? reason,
+    bool fatal = false,
   }) {
-    logger.e(reason, error: exception, stackTrace: stackTrace);
+    if (fatal) {
+      logger.f(reason, error: exception, stackTrace: stackTrace);
+    } else {
+      logger.e(reason, error: exception, stackTrace: stackTrace);
+    }
+  }
+
+  @override
+  void recordFlutterError(FlutterErrorDetails details, {bool fatal = false}) {
+    FlutterError.presentError(details);
   }
 
   @override

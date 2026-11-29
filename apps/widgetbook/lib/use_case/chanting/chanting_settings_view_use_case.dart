@@ -80,7 +80,11 @@ class _NoopCrashlyticsService implements CrashlyticsService {
     required dynamic exception,
     StackTrace? stackTrace,
     String? reason,
+    bool fatal = false,
   }) {}
+
+  @override
+  void recordFlutterError(FlutterErrorDetails details, {bool fatal = false}) {}
 
   @override
   void setUserId(String userId) {}

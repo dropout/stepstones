@@ -1,4 +1,5 @@
 import 'package:firebase_provider/firebase_provider.dart';
+import 'package:flutter/foundation.dart';
 
 import 'package:core/src/service/crashlytics_service.dart';
 
@@ -14,13 +15,20 @@ class FirebaseCrashlyticsService implements CrashlyticsService {
   void recordError({
     required dynamic exception,
     StackTrace? stackTrace,
-    String? reason
+    String? reason,
+    bool fatal = false,
   }) {
     _crashlytics.recordError(
       exception,
       stackTrace,
-      reason: reason
+      reason: reason,
+      fatal: fatal,
     );
+  }
+
+  @override
+  void recordFlutterError(FlutterErrorDetails details, {bool fatal = false}) {
+    _crashlytics.recordFlutterError(details, fatal: fatal);
   }
 
   @override

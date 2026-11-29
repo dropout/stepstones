@@ -41,6 +41,7 @@ export 'src/infrastructure/firebase/firebase_crashlytics_service.dart';
 export 'src/infrastructure/firebase/firebase_functions_service.dart';
 export 'src/infrastructure/firebase/firebase_id_generator_service.dart';
 export 'src/infrastructure/firebase/firebase_remote_settings_service.dart';
+export 'src/infrastructure/global_error_handlers.dart';
 export 'src/infrastructure/platform/default_haptics_service.dart';
 export 'src/infrastructure/platform/default_mindful_minutes_service.dart';
 export 'src/infrastructure/platform/default_overlay_service.dart';

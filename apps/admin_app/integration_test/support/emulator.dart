@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' show PlatformDispatcher;
+
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -130,10 +132,12 @@ final unauthorizedView = find.byKey(const Key('admin_access_unauthorized'));
 
 /// Starts the dev flavor and leaves it on the sign-in form, clearing any session persisted by an earlier run.
 Future<void> launchAdminAppSignedOut(WidgetTester tester) async {
-  // The app routes Flutter errors to Crashlytics; the test binding needs its own handler back.
+  // The app routes errors to Crashlytics; the test binding needs its own handlers back.
   final testErrorHandler = FlutterError.onError;
+  final testPlatformErrorHandler = PlatformDispatcher.instance.onError;
   await runAdminApp(AdminFlavor.dev);
   FlutterError.onError = testErrorHandler;
+  PlatformDispatcher.instance.onError = testPlatformErrorHandler;
 
   await pumpUntil(
     tester,

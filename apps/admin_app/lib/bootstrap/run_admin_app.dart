@@ -1,3 +1,4 @@
+import 'package:core/core.dart';
 import 'package:firebase_provider/firebase_provider.dart';
 import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,6 +22,7 @@ Future<void> runAdminApp(AdminFlavor flavor) async {
 
     final router = buildAdminRouter();
     await GetIt.I.registerAdminDependencies(firebaseProvider: firebaseProvider, router: router);
+    installGlobalErrorHandlers(GetIt.I<CrashlyticsService>());
     runApp(AdminApp(router: router));
   } catch (error, stackTrace) {
     debugPrint('Unable to initialize the admin app: $error\n$stackTrace');

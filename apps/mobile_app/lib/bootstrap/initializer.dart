@@ -86,6 +86,9 @@ class Initializer with LoggerMixin {
     GetIt.I.registerSingleton<AppAudioHandler>(audioHandler);
     await GetIt.I.registerDependencies();
 
+    logger.t('Installing global error handlers');
+    installGlobalErrorHandlers(GetIt.I<CrashlyticsService>());
+
     logger.t('Configuring BuildContext services shortcuts');
     final services = ServicesBuilder().build();
 

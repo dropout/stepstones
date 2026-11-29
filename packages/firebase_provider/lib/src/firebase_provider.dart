@@ -43,7 +43,6 @@ class FirebaseProvider {
       await FirebaseCrashlytics.instance
         .setCrashlyticsCollectionEnabled(false);
     }
-    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
     return firebaseApp;
   }
 
