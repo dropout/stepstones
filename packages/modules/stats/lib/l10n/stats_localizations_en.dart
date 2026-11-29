@@ -40,10 +40,10 @@ class StatsLocalizationsEn extends StatsLocalizations {
   String get averageAbbr => 'Avg.';
 
   @override
-  String get statsLoadingData => 'Loading data...';
+  String get statsLoadingData => 'Loading…';
 
   @override
-  String get pleaseWait => 'Please wait';
+  String get pleaseWait => 'Just a moment';
 
   @override
   String get statsTotalSessions => 'Total sessions';
@@ -52,7 +52,7 @@ class StatsLocalizationsEn extends StatsLocalizations {
   String get statsTotalTimeSpent => 'Total time';
 
   @override
-  String weekNumber(Object weekNumber, Object year) {
-    return '${year}W $weekNumber';
+  String weekNumber(int year, int weekNumber) {
+    return 'W$weekNumber $year';
   }
 }

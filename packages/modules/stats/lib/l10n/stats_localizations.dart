@@ -161,13 +161,13 @@ abstract class StatsLocalizations {
   /// No description provided for @statsLoadingData.
   ///
   /// In en, this message translates to:
-  /// **'Loading data...'**
+  /// **'Loading…'**
   String get statsLoadingData;
 
   /// No description provided for @pleaseWait.
   ///
   /// In en, this message translates to:
-  /// **'Please wait'**
+  /// **'Just a moment'**
   String get pleaseWait;
 
   /// No description provided for @statsTotalSessions.
@@ -185,8 +185,8 @@ abstract class StatsLocalizations {
   /// No description provided for @weekNumber.
   ///
   /// In en, this message translates to:
-  /// **'{year}W {weekNumber}'**
-  String weekNumber(Object weekNumber, Object year);
+  /// **'W{weekNumber} {year}'**
+  String weekNumber(int year, int weekNumber);
 }
 
 class _StatsLocalizationsDelegate

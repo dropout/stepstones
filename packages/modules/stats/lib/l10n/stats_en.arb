@@ -10,9 +10,10 @@
   "averagePerMonth": "Average per month",
   "averagePerYear": "Average per year",
   "averageAbbr": "Avg.",
-  "statsLoadingData": "Loading data...",
-  "pleaseWait": "Please wait",
+  "statsLoadingData": "Loading…",
+  "pleaseWait": "Just a moment",
   "statsTotalSessions": "Total sessions",
   "statsTotalTimeSpent": "Total time",
-  "weekNumber": "{year}W {weekNumber}"
+  "weekNumber": "W{weekNumber} {year}",
+  "@weekNumber": {"placeholders": {"year": {"type": "int"}, "weekNumber": {"type": "int"}}}
 }

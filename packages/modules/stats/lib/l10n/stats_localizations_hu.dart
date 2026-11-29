@@ -52,7 +52,7 @@ class StatsLocalizationsHu extends StatsLocalizations {
   String get statsTotalTimeSpent => 'Összes idő';
 
   @override
-  String weekNumber(Object weekNumber, Object year) {
+  String weekNumber(int year, int weekNumber) {
     return '$year ${weekNumber}H';
   }
 }
