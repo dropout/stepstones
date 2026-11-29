@@ -6,9 +6,11 @@ import 'package:core/core.dart';
 import 'package:auth/src/public/types/auth_public_failure.dart';
 import 'package:auth/src/public/api/auth_public_api.dart';
 
+enum _SignInProvider { google, apple }
 
-class AuthCubit extends Cubit<AuthState> with LoggerMixin implements AuthStateCubit {
-
+class AuthCubit extends Cubit<AuthState>
+    with LoggerMixin
+    implements AuthStateCubit {
   final ProfileNavigator profileNavigator;
   final AuthPublicApi authApi;
   final AnalyticsService analyticsService;
@@ -53,61 +55,52 @@ class AuthCubit extends Cubit<AuthState> with LoggerMixin implements AuthStateCu
   @override
   Future<void> signinWithGoogle({
     void Function(String userId, bool isFirstSignin)? onComplete,
+  }) => _signInWithProvider(.google, onComplete: onComplete);
+
+  @override
+  Future<void> signinWithApple({
+    void Function(String userId, bool isFirstSignin)? onComplete,
+  }) => _signInWithProvider(.apple, onComplete: onComplete);
+
+  Future<void> _signInWithProvider(
+    _SignInProvider provider, {
+    void Function(String userId, bool isFirstSignin)? onComplete,
   }) async {
-    logger.t('Signing in with Google');
+    logger.t('Signing in with ${provider.name}');
     emit(const AuthState.signingIn());
     Result<AuthSignin, AuthPublicSignInFailure> result;
     try {
-      result = await authApi.signInWithGoogle();
+      result = await switch (provider) {
+        .google => authApi.signInWithGoogle(),
+        .apple => authApi.signInWithApple(),
+      };
     } catch (error, stackTrace) {
       // Bugs bypass Result, but sign-in must never leave the user stuck on the loading animation.
-      result = Err(AuthPublicUnknownFailure(error.toString(), cause: error), stackTrace);
+      result = Err(
+        AuthPublicUnknownFailure(error.toString(), cause: error),
+        stackTrace,
+      );
     }
     switch (result) {
       case Ok(value: (:final userId, :final isFirstSignin)):
         emit(AuthState.signedIn(userId: userId));
         onComplete?.call(userId, isFirstSignin);
         _logAnalyticsSuccessfulSignin();
-        logger.t('Successfully signed in with Google');
+        logger.t('Successfully signed in with ${provider.name}');
         _handleSuccessfulSigninRedirect(userId, isFirstSignin);
       case Err(error: AuthPublicSignInCancelled()):
         logger.t('Sign in cancelled');
         emit(const AuthState.signedOut());
-      case Err(error: final AuthPublicUnknownFailure failure, :final stackTrace):
+      case Err(
+        error: final AuthPublicUnknownFailure failure,
+        :final stackTrace,
+      ):
         crashlyticsService.recordError(
           exception: failure.cause ?? failure,
           stackTrace: stackTrace,
-          reason: 'Unable to sign in with Google',
+          reason: 'Unable to sign in with ${provider.name}',
         );
         emit(const AuthState.error());
-    }
-  }
-
-  @override
-  Future<void> signinWithApple({
-    void Function(String userId, bool isFirstSignin)? onComplete,
-    void Function(Object? error, StackTrace stackTrace)? onError,
-  }) async {
-    try {
-      logger.t('Signing in with Apple');
-      emit(const AuthState.signingIn());
-      final (:userId, :isFirstSignin) = await authApi.signInWithApple();
-      emit(AuthState.signedIn(userId: userId));
-      onComplete?.call(userId, isFirstSignin);
-      _logAnalyticsSuccessfulSignin();
-      _handleSuccessfulSigninRedirect(userId, isFirstSignin);
-      logger.t('Successfully signed in with Apple');
-    } on AuthPublicSignInCancelled {
-      logger.t('Sign in cancelled');
-      emit(const AuthState.signedOut());
-    } catch (e, stack) {
-      crashlyticsService.recordError(
-        exception: e,
-        stackTrace: stack,
-        reason: 'Unable to sign in with Apple',
-      );
-      emit(const AuthState.error());
-      onError?.call(e, stack);
     }
   }
 
@@ -223,7 +216,6 @@ class AuthCubit extends Cubit<AuthState> with LoggerMixin implements AuthStateCu
       );
     } else {
       profileNavigator.navigateToProfile(userId, type: .replace);
-
     }
   }
 
