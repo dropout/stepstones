@@ -107,7 +107,7 @@ abstract class SocialLocalizations {
   /// No description provided for @presenceScreenSubTitle.
   ///
   /// In en, this message translates to:
-  /// **'Move the slider to adjust presence timerframe.'**
+  /// **'Move the slider to adjust presence timeframe.'**
   String get presenceScreenSubTitle;
 
   /// No description provided for @minutesPluralWithNumber.

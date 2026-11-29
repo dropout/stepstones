@@ -173,7 +173,7 @@ abstract class AuthLocalizations {
   /// No description provided for @loginSignupBenefitStats.
   ///
   /// In en, this message translates to:
-  /// **'- Follow your practice progress'**
+  /// **'- Following your practice progress'**
   String get loginSignupBenefitStats;
 
   /// No description provided for @loginSignupBenefitPresence.

@@ -266,7 +266,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @profileBasicsDescription.
   ///
   /// In en, this message translates to:
-  /// **'Please check if got your name right. You can also choose a profile photo if you like.'**
+  /// **'Please check if we got your name right. You can also choose a profile photo if you like.'**
   String get profileBasicsDescription;
 
   /// No description provided for @profileSettings.
@@ -428,13 +428,13 @@ abstract class ProfileLocalizations {
   /// No description provided for @statsNextMilestoneInShort.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{In {count} more days} =1{In {count} more day.} =2{In {count} more days} few{In {count} more days} many{In {count} more days} other{In {count} more days}}'**
+  /// **'{count, plural, =0{In {count} more days} =1{In {count} more day} =2{In {count} more days} few{In {count} more days} many{In {count} more days} other{In {count} more days}}'**
   String statsNextMilestoneInShort(num count);
 
   /// No description provided for @statsNextMilestoneCompletedText.
   ///
   /// In en, this message translates to:
-  /// **'Congratulations for reaching a new milestone!'**
+  /// **'Congratulations on reaching a new milestone!'**
   String get statsNextMilestoneCompletedText;
 
   /// No description provided for @sessionsPlural.
@@ -470,7 +470,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @showStatsOnFinishScreenDescription.
   ///
   /// In en, this message translates to:
-  /// **'If you disable this feature no statitistics will be shown throughout the application.'**
+  /// **'If you disable this feature no statistics will be shown throughout the application.'**
   String get showStatsOnFinishScreenDescription;
 
   /// No description provided for @usePresenceFeatureTitle.
@@ -482,7 +482,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @usePresenceFeatureDescription.
   ///
   /// In en, this message translates to:
-  /// **'When enabled, user will be able to see other users who are currently practicing.'**
+  /// **'When enabled, the user will be able to see other users who are currently practicing.'**
   String get usePresenceFeatureDescription;
 
   /// No description provided for @clearCache.

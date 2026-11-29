@@ -47,7 +47,7 @@ class AuthLocalizationsEn extends AuthLocalizations {
   String get loginSignupBenefitChanting => '- Accessing the chanting library';
 
   @override
-  String get loginSignupBenefitStats => '- Follow your practice progress';
+  String get loginSignupBenefitStats => '- Following your practice progress';
 
   @override
   String get loginSignupBenefitPresence =>

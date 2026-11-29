@@ -161,7 +161,7 @@ abstract class CoreLocalizations {
   /// No description provided for @photoAccessDialogText.
   ///
   /// In en, this message translates to:
-  /// **'The application doesn\'t have a permission to access you photos. Please go into \'Settings\' and give access to the photos in order to change you profile photo.'**
+  /// **'The application doesn\'t have permission to access your photos. Please go into \'Settings\' and give access to the photos in order to change your profile photo.'**
   String get photoAccessDialogText;
 
   /// No description provided for @photoAccessDialogButtonText.
@@ -221,7 +221,7 @@ abstract class CoreLocalizations {
   /// No description provided for @locationInputErrorMessage.
   ///
   /// In en, this message translates to:
-  /// **'An unexpected error occured.\nPlease try again later.'**
+  /// **'An unexpected error occurred.\nPlease try again later.'**
   String get locationInputErrorMessage;
 
   /// No description provided for @locationSearchInputPlaceholder.
@@ -245,7 +245,7 @@ abstract class CoreLocalizations {
   /// No description provided for @locationInputRationaleBody.
   ///
   /// In en, this message translates to:
-  /// **'Adding your city lets you discover others who were practicing with you, right in your area.\n\nYour location is never shared and it is only used to determine nearby practitioners.\n\nThe location services on your device is never used, the application only relies on your input.\nYou can change or remove your city at any time.'**
+  /// **'Adding your city lets you discover others who were practicing with you, right in your area.\n\nYour location is never shared and it is only used to determine nearby practitioners.\n\nThe location services on your device are never used, the application only relies on your input.\nYou can change or remove your city at any time.'**
   String get locationInputRationaleBody;
 
   /// No description provided for @locationSearchSheetTitle.
@@ -353,7 +353,7 @@ abstract class CoreLocalizations {
   /// No description provided for @errorText.
   ///
   /// In en, this message translates to:
-  /// **'An unexpected error has occured.'**
+  /// **'An unexpected error has occurred.'**
   String get errorText;
 
   /// No description provided for @errorButtonText.

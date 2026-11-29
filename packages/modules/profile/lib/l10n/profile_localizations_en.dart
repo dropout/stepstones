@@ -95,7 +95,7 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
 
   @override
   String get profileBasicsDescription =>
-      'Please check if got your name right. You can also choose a profile photo if you like.';
+      'Please check if we got your name right. You can also choose a profile photo if you like.';
 
   @override
   String get profileSettings => 'Settings';
@@ -199,7 +199,7 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
       many: 'In $count more days',
       few: 'In $count more days',
       two: 'In $count more days',
-      one: 'In $count more day.',
+      one: 'In $count more day',
       zero: 'In $count more days',
     );
     return '$_temp0';
@@ -207,7 +207,7 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
 
   @override
   String get statsNextMilestoneCompletedText =>
-      'Congratulations for reaching a new milestone!';
+      'Congratulations on reaching a new milestone!';
 
   @override
   String sessionsPlural(num count) {
@@ -262,14 +262,14 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
 
   @override
   String get showStatsOnFinishScreenDescription =>
-      'If you disable this feature no statitistics will be shown throughout the application.';
+      'If you disable this feature no statistics will be shown throughout the application.';
 
   @override
   String get usePresenceFeatureTitle => 'Enable Presence feature';
 
   @override
   String get usePresenceFeatureDescription =>
-      'When enabled, user will be able to see other users who are currently practicing.';
+      'When enabled, the user will be able to see other users who are currently practicing.';
 
   @override
   String get clearCache => 'Clear cache';
