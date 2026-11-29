@@ -91,7 +91,7 @@ void main() {
         final toggle = find.byType(SessionTypeToggle);
         await tester.tap(toggle);
         await tester.pump(const Duration(milliseconds: 300));
-        expect(find.text('Sign in to access the chanting feature.'), findsOneWidget);
+        expect(find.text('Chanting is available after you sign in.'), findsOneWidget);
 
         final bubble = find.byWidgetPredicate(
           (widget) => widget is DecoratedBox && widget.decoration is ShapeDecoration,

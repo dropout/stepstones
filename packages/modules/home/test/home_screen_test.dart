@@ -118,7 +118,7 @@ void main() {
       expect(find.byType(TimerSettingsHistoryButton), findsNothing);
       expect(find.byType(SessionTypeToggle), findsOneWidget);
 
-      const message = 'Sign in to access the chanting feature.';
+      const message = 'Chanting is available after you sign in.';
       await tester.tap(find.byType(SessionTypeToggle));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text(message), findsOneWidget);

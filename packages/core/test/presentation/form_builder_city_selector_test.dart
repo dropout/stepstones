@@ -88,7 +88,7 @@ void main() {
 
     await search(tester, 'Bud');
     await tester.pump();
-    expect(find.text('An unexpected error occured.\nPlease try again later.'), findsOneWidget);
+    expect(find.text('Something went wrong.\nPlease try again.'), findsOneWidget);
 
     await search(tester, 'Paris');
     await tester.pump();
@@ -109,7 +109,7 @@ void main() {
     oldSearch.completeError(Exception('stale failure'));
     await tester.pump();
     expect(find.descendant(of: find.byType(CitySelectionCard), matching: find.text('Paris')), findsOneWidget);
-    expect(find.text('An unexpected error occured.\nPlease try again later.'), findsNothing);
+    expect(find.text('Something went wrong.\nPlease try again.'), findsNothing);
   });
 
   testWidgets('clearing the query cancels pending and ignores in-flight searches', (tester) async {
@@ -151,7 +151,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byType(CitySelectionCard));
     await tester.pump();
-    expect(find.text('An unexpected error occured.\nPlease try again later.'), findsOneWidget);
+    expect(find.text('Something went wrong.\nPlease try again.'), findsOneWidget);
     verifyNever(
       () => crashlytics.recordError(
         exception: any(named: 'exception'),
