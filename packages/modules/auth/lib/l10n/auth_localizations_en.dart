@@ -19,16 +19,16 @@ class AuthLocalizationsEn extends AuthLocalizations {
   String get loginHeadline3 => 'you?';
 
   @override
-  String get loginSigninGoogle => 'Login with Google';
+  String get loginSigninGoogle => 'Sign in with Google';
 
   @override
-  String get loginSigninApple => 'Login with Apple';
+  String get loginSigninApple => 'Sign in with Apple';
 
   @override
-  String get loginSigninEmailPassword => 'Login with Email';
+  String get loginSigninEmailPassword => 'Sign in with email';
 
   @override
-  String get loginSigninEmailPasswordScreenTitle => 'Login with Email';
+  String get loginSigninEmailPasswordScreenTitle => 'Sign in with email';
 
   @override
   String get loginSigninEmailInputLabel => 'Email';
@@ -37,27 +37,26 @@ class AuthLocalizationsEn extends AuthLocalizations {
   String get loginSigninPasswordInputLabel => 'Password';
 
   @override
-  String get loginSigninEmailPasswordButtonText => 'Login';
+  String get loginSigninEmailPasswordButtonText => 'Sign in';
 
   @override
-  String get loginSignupBenefitsTitle =>
-      'Let us know and enjoy the benefits of:';
+  String get loginSignupBenefitsTitle => 'Sign in and you can:';
 
   @override
-  String get loginSignupBenefitChanting => '- Accessing the chanting library';
+  String get loginSignupBenefitChanting => '- Use the chanting library';
 
   @override
-  String get loginSignupBenefitStats => '- Following your practice progress';
+  String get loginSignupBenefitStats => '- Follow your practice over time';
 
   @override
   String get loginSignupBenefitPresence =>
-      '- Finding support in practicing together';
+      '- Find support in practicing together';
 
   @override
-  String get loginLegalPart1 => 'By logging in you accept the\n';
+  String get loginLegalPart1 => 'By signing in, you accept the\n';
 
   @override
-  String get loginLegalPart2 => 'Terms of Use';
+  String get loginLegalPart2 => 'Terms of use';
 
   @override
   String get loginLegalPart3 => ' and the ';

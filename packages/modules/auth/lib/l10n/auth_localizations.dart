@@ -119,25 +119,25 @@ abstract class AuthLocalizations {
   /// No description provided for @loginSigninGoogle.
   ///
   /// In en, this message translates to:
-  /// **'Login with Google'**
+  /// **'Sign in with Google'**
   String get loginSigninGoogle;
 
   /// No description provided for @loginSigninApple.
   ///
   /// In en, this message translates to:
-  /// **'Login with Apple'**
+  /// **'Sign in with Apple'**
   String get loginSigninApple;
 
   /// No description provided for @loginSigninEmailPassword.
   ///
   /// In en, this message translates to:
-  /// **'Login with Email'**
+  /// **'Sign in with email'**
   String get loginSigninEmailPassword;
 
   /// No description provided for @loginSigninEmailPasswordScreenTitle.
   ///
   /// In en, this message translates to:
-  /// **'Login with Email'**
+  /// **'Sign in with email'**
   String get loginSigninEmailPasswordScreenTitle;
 
   /// No description provided for @loginSigninEmailInputLabel.
@@ -155,43 +155,43 @@ abstract class AuthLocalizations {
   /// No description provided for @loginSigninEmailPasswordButtonText.
   ///
   /// In en, this message translates to:
-  /// **'Login'**
+  /// **'Sign in'**
   String get loginSigninEmailPasswordButtonText;
 
   /// No description provided for @loginSignupBenefitsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Let us know and enjoy the benefits of:'**
+  /// **'Sign in and you can:'**
   String get loginSignupBenefitsTitle;
 
   /// No description provided for @loginSignupBenefitChanting.
   ///
   /// In en, this message translates to:
-  /// **'- Accessing the chanting library'**
+  /// **'- Use the chanting library'**
   String get loginSignupBenefitChanting;
 
   /// No description provided for @loginSignupBenefitStats.
   ///
   /// In en, this message translates to:
-  /// **'- Following your practice progress'**
+  /// **'- Follow your practice over time'**
   String get loginSignupBenefitStats;
 
   /// No description provided for @loginSignupBenefitPresence.
   ///
   /// In en, this message translates to:
-  /// **'- Finding support in practicing together'**
+  /// **'- Find support in practicing together'**
   String get loginSignupBenefitPresence;
 
   /// No description provided for @loginLegalPart1.
   ///
   /// In en, this message translates to:
-  /// **'By logging in you accept the\n'**
+  /// **'By signing in, you accept the\n'**
   String get loginLegalPart1;
 
   /// No description provided for @loginLegalPart2.
   ///
   /// In en, this message translates to:
-  /// **'Terms of Use'**
+  /// **'Terms of use'**
   String get loginLegalPart2;
 
   /// No description provided for @loginLegalPart3.
