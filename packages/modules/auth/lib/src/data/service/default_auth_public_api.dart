@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:auth/src/data/mapper/auth_public_failure_mapper.dart';
+import 'package:auth/src/domain/enum/signin_auth_provider_type.dart';
 import 'package:auth/src/domain/repository/auth_repository.dart';
 import 'package:auth/src/domain/usecase/sign_in_with_auth_provider_use_case.dart';
 import 'package:auth/src/domain/usecase/sign_in_with_email_and_password_use_case.dart';
@@ -43,16 +44,10 @@ class DefaultAuthPublicApi implements AuthPublicApi {
   }
 
   @override
-  Future<AuthSignin> signInWithApple() => _guard(() async {
-    final result = await signInWithAuthProviderUseCase.execute(.apple);
-    return (userId: result.user.uid, isFirstSignin: result.isFirstSignin);
-  });
+  Future<Result<AuthSignin, AuthPublicSignInFailure>> signInWithApple() => _signInWith(.apple);
 
   @override
-  Future<Result<AuthSignin, AuthPublicSignInFailure>> signInWithGoogle() => Result.guard(() async {
-    final result = await signInWithAuthProviderUseCase.execute(.google);
-    return (userId: result.user.uid, isFirstSignin: result.isFirstSignin);
-  }, mapError: (error) => error.toSignInFailure());
+  Future<Result<AuthSignin, AuthPublicSignInFailure>> signInWithGoogle() => _signInWith(.google);
 
   @override
   Future<void> reauthenticateWithApple() => _guard(() => authRepository.reauthenticateWithAuthProvider(.apple));
@@ -80,6 +75,12 @@ class DefaultAuthPublicApi implements AuthPublicApi {
 
   @override
   Future<void> deleteUser() => _guard(authRepository.deleteUser);
+
+  Future<Result<AuthSignin, AuthPublicSignInFailure>> _signInWith(SigninAuthProviderType provider) =>
+      Result.guard(() async {
+        final result = await signInWithAuthProviderUseCase.execute(provider);
+        return (userId: result.user.uid, isFirstSignin: result.isFirstSignin);
+      }, mapError: (error) => error.toSignInFailure());
 
   /// Keeps the original stack trace so crash reports point at the real failure site.
   Future<T> _guard<T>(Future<T> Function() action) async {

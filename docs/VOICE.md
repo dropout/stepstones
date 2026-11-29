@@ -1,0 +1,75 @@
+# Stepstones — Voice and Tone
+
+Companion to [DESIGN.md](DESIGN.md). The look is a quiet manuscript; the words should read the same way.
+
+## The voice in one line
+
+A patient teacher during practice, a clear and tidy office everywhere else. Never urgent.
+
+## Principles
+
+1. **Quiet.** No exclamation marks, no hype words, no urgency. Nothing is "amazing", nothing "ends soon".
+2. **Plain and short.** Everyday words, one idea per sentence. A fragment is fine when it sets the rhythm ("Optional.").
+3. **Invite, don't command.** Prefer "You can…" for practice and choices. Use direct instructions only for real step-by-step tasks.
+4. **Reassure.** Say when something is easy, optional, quick or reversible.
+5. **About you and the practice.** Address the reader as "you". Never "the user". Avoid "the application"/"the app" unless a technical context needs it (permissions, device settings).
+6. **"We" sparingly.** Only where a person is behind it: help, contact, privacy promises ("We never share your city").
+7. **Honest about data.** Say plainly what is kept, what isn't, and how to change it.
+8. **No comparisons.** Never mention or compare with other apps.
+9. **Accessible vocabulary.** Plain meditation words (sitting, practice, session, chanting). No Pali or Sanskrit terms unless they are a chant's name.
+
+## Two registers
+
+| | Practice register | Practical register |
+|---|---|---|
+| Where | Timer, chanting, session finish, milestones, onboarding | Settings, permissions, errors, account, legal |
+| Feel | Gentle, rhythmic, warm | Precise, calm, step by step |
+| Sentences | Short, may use fragments | Short, ordered with "then" |
+| Example | "Your practice is saved." | "Open 'Settings', then 'Health', then 'Data Access & Devices'." |
+
+## Moments that need care
+
+- **Milestones and celebrations.** Warmer is welcome, still without exclamation marks or hype. State the achievement, optionally add one kind sentence. "You've reached a new milestone."
+- **Errors.** Say what happened in plain words and what to do next. No "Oops", no blame, no technical detail. "Something went wrong. Please try again."
+- **Destructive actions.** Be clear and direct about consequences; still no exclamation marks. "This permanently deletes all your data. It can't be undone."
+- **Confirmations.** Short statement of the new state. "You're signed out."
+- **Empty states.** Say what's missing and how to start. "No sessions yet. Your completed sessions will appear here."
+- **Donations.** Covered by its own review step. Never use urgency, guilt, scarcity or discount framing.
+
+## Mechanics
+
+- **Spelling:** American English (practice, practicing, recognize).
+- **Case:** sentence case for titles, buttons and labels ("Edit profile", "Add chant"). Feature names keep a capital: Presence, Statistics.
+- **Punctuation:** no exclamation marks. Full stops on full sentences, none on labels or buttons. Use "…" (single character) for progress states.
+- **Screen and setting names** in single quotes: 'Settings'.
+- **Contractions** are fine and preferred ("you're", "can't").
+- **Numbers:** digits ("3 sessions", "5 minutes").
+
+## Word list
+
+| Use | Don't use |
+|---|---|
+| Sign in / Sign out | Login, Log in, Signout |
+| Practice, practicing | Practising, workout, training |
+| Session | Sit (as a noun), activity |
+| Practitioners | Users, others (when meaning people practicing) |
+| First name / Last name | Firstname / Lastname |
+| Profile | Account (unless it is the auth account itself) |
+| Delete | Remove (for permanent data loss) |
+| Optional | Not required |
+
+## Before and after
+
+| Now | Following the voice |
+|---|---|
+| Ooops! / An unexpected error has occurred. | Something went wrong. Please try again. |
+| Successfully signed out! | You're signed out. |
+| When enabled, the user will be able to see other users who are currently practicing. | When this is on, you can see who else is practicing right now. |
+| Delete profile! | Delete profile |
+| Congratulations on reaching a new milestone! | You've reached a new milestone. |
+
+## Hungarian
+
+- Informal address (tegezés) throughout, as the current copy already does.
+- The same principles apply; Hungarian copy is reviewed against the approved English, not translated word for word.
+- *Open:* a Hungarian word list (e.g. "ülés" vs "gyakorlás" for session, "Bejelentkezés" with "e-mail" spelling).

@@ -12,7 +12,7 @@ abstract interface class AuthPublicApi {
 
   Stream<AuthSession> get authSessionStream;
 
-  Future<AuthSignin> signInWithApple();
+  Future<Result<AuthSignin, AuthPublicSignInFailure>> signInWithApple();
   Future<Result<AuthSignin, AuthPublicSignInFailure>> signInWithGoogle();
 
   /// Confirms the signed-in user's identity before a sensitive operation, 

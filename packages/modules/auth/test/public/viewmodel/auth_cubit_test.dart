@@ -29,86 +29,90 @@ void main() {
 
   tearDown(() => cubit.close());
 
-  group('cancelled sign-in', () {
-    final cases = <String, Future<void> Function()>{
-      'Google': () => cubit.signinWithGoogle(),
-      'Apple': () => cubit.signinWithApple(),
-    };
+  final providers = <String, ({
+    Future<Result<AuthSignin, AuthPublicSignInFailure>> Function() Function(_MockAuthPublicApi) apiCall,
+    Future<void> Function(AuthCubit) signIn,
+  })>{
+    'Google': (
+      apiCall: (api) => api.signInWithGoogle,
+      signIn: (cubit) => cubit.signinWithGoogle(),
+    ),
+    'Apple': (
+      apiCall: (api) => api.signInWithApple,
+      signIn: (cubit) => cubit.signinWithApple(),
+    ),
+  };
 
-    for (final MapEntry(key: provider, value: signIn) in cases.entries) {
-      test(
-        '$provider returns to signed out without reporting an error',
-        () async {
-          when(() => authApi.signInWithGoogle()).thenAnswer(
-            (_) async => const Err(AuthPublicSignInCancelled('cancelled')),
-          );
-          when(() => authApi.signInWithApple())
-              .thenThrow(const AuthPublicSignInCancelled('cancelled'));
+  for (final MapEntry(key: provider, value: (:apiCall, :signIn))
+      in providers.entries) {
+    group('$provider sign-in', () {
+      test('returns to signed out without reporting an error when cancelled',
+          () async {
+        when(() => apiCall(authApi)()).thenAnswer(
+          (_) async => const Err(AuthPublicSignInCancelled('cancelled')),
+        );
 
-          await signIn();
+        await signIn(cubit);
 
-          expect(cubit.state, const AuthState.signedOut());
-          verifyNever(
-            () => crashlytics.recordError(
-              exception: any(named: 'exception'),
-              stackTrace: any(named: 'stackTrace'),
-              reason: any(named: 'reason'),
-            ),
-          );
-        },
-      );
-    }
-  });
+        expect(cubit.state, const AuthState.signedOut());
+        verifyNever(
+          () => crashlytics.recordError(
+            exception: any(named: 'exception'),
+            stackTrace: any(named: 'stackTrace'),
+            reason: any(named: 'reason'),
+          ),
+        );
+      });
 
-  test('other sign-in failures report the cause with its stack trace and emit an error state', () async {
-    final cause = Exception('network');
-    final trace = StackTrace.current;
-    when(() => authApi.signInWithGoogle()).thenAnswer(
-      (_) async =>
-        Err(AuthPublicUnknownFailure('network', cause: cause), trace));
+      test('reports other failures with their stack trace and emits an error state',
+          () async {
+        final cause = Exception('network');
+        final trace = StackTrace.current;
+        when(() => apiCall(authApi)()).thenAnswer(
+          (_) async =>
+            Err(AuthPublicUnknownFailure('network', cause: cause), trace));
 
-    await cubit.signinWithGoogle();
+        await signIn(cubit);
 
-    expect(cubit.state, const AuthState.error());
-    verify(
-      () => crashlytics.recordError(
-        exception: cause,
-        stackTrace: trace,
-        reason: any(named: 'reason'),
-      ),
-    ).called(1);
-  });
+        expect(cubit.state, const AuthState.error());
+        verify(
+          () => crashlytics.recordError(
+            exception: cause,
+            stackTrace: trace,
+            reason: any(named: 'reason'),
+          ),
+        ).called(1);
+      });
 
-  test('a bug thrown during Google sign-in is reported and emits an error state', () async {
-    final bug = StateError('bug');
-    when(() => authApi.signInWithGoogle()).thenThrow(bug);
+      test('reports a thrown bug and emits an error state', () async {
+        final bug = StateError('bug');
+        when(() => apiCall(authApi)()).thenThrow(bug);
 
-    await cubit.signinWithGoogle();
+        await signIn(cubit);
 
-    expect(cubit.state, const AuthState.error());
-    verify(
-      () => crashlytics.recordError(
-        exception: bug,
-        stackTrace: any(named: 'stackTrace'),
-        reason: any(named: 'reason'),
-      ),
-    ).called(1);
-  });
+        expect(cubit.state, const AuthState.error());
+        verify(
+          () => crashlytics.recordError(
+            exception: bug,
+            stackTrace: any(named: 'stackTrace'),
+            reason: any(named: 'reason'),
+          ),
+        ).called(1);
+      });
 
-  test(
-    'a successful Google sign-in emits signed in and opens the profile',
-    () async {
-      when(() => authApi.signInWithGoogle()).thenAnswer(
-        (_) async => const Ok((userId: 'uid', isFirstSignin: false)),
-      );
-      when(() => profileNavigator.navigateToProfile('uid', type: .replace))
-        .thenAnswer((_) async {});
+      test('emits signed in and opens the profile on success', () async {
+        when(() => apiCall(authApi)()).thenAnswer(
+          (_) async => const Ok((userId: 'uid', isFirstSignin: false)),
+        );
+        when(() => profileNavigator.navigateToProfile('uid', type: .replace))
+          .thenAnswer((_) async {});
 
-      await cubit.signinWithGoogle();
+        await signIn(cubit);
 
-      expect(cubit.state, const AuthState.signedIn(userId: 'uid'));
-      verify(() => profileNavigator.navigateToProfile('uid', type: .replace))
-        .called(1);
-    },
-  );
+        expect(cubit.state, const AuthState.signedIn(userId: 'uid'));
+        verify(() => profileNavigator.navigateToProfile('uid', type: .replace))
+          .called(1);
+      });
+    });
+  }
 }

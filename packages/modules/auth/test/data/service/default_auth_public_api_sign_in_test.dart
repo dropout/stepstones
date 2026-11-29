@@ -36,47 +36,51 @@ void main() {
     );
   });
 
-  group('signInWithGoogle', () {
-    test('returns the signed-in user as Ok', () async {
-      when(() => signinUseCase.execute(SigninAuthProviderType.google)).thenAnswer(
-        (_) async => (user: const UserEntity(uid: 'uid', metaData: UserMetaDataEntity()), isFirstSignin: true),
-      );
+  final providers = <SigninAuthProviderType, Future<Result<AuthSignin, AuthPublicSignInFailure>> Function()>{
+    SigninAuthProviderType.google: () => api.signInWithGoogle(),
+    SigninAuthProviderType.apple: () => api.signInWithApple(),
+  };
 
-      expect(
-        await api.signInWithGoogle(),
-        const Ok<AuthSignin, AuthPublicSignInFailure>((userId: 'uid', isFirstSignin: true)),
-      );
+  for (final MapEntry(key: provider, value: signIn) in providers.entries) {
+    group('sign in with ${provider.name}', () {
+      test('returns the signed-in user as Ok', () async {
+        when(() => signinUseCase.execute(provider)).thenAnswer(
+          (_) async => (user: const UserEntity(uid: 'uid', metaData: UserMetaDataEntity()), isFirstSignin: true),
+        );
+
+        expect(await signIn(), const Ok<AuthSignin, AuthPublicSignInFailure>((userId: 'uid', isFirstSignin: true)));
+      });
+
+      test('returns a cancelled prompt as Err', () async {
+        when(() => signinUseCase.execute(any())).thenThrow(const SignInCancelled('cancelled'));
+
+        final result = await signIn();
+
+        expect(
+          result,
+          isA<Err<AuthSignin, AuthPublicSignInFailure>>().having(
+            (e) => e.error,
+            'error',
+            isA<AuthPublicSignInCancelled>(),
+          ),
+        );
+      });
+
+      test('returns other exceptions as an unknown Err with the cause and stack trace', () async {
+        final cause = SignInFailure();
+        when(() => signinUseCase.execute(any())).thenThrow(cause);
+
+        final result = await signIn() as Err<AuthSignin, AuthPublicSignInFailure>;
+
+        expect(result.error, isA<AuthPublicUnknownFailure>().having((f) => f.cause, 'cause', same(cause)));
+        expect(result.stackTrace, isNotNull);
+      });
+
+      test('rethrows Errors because they are bugs', () {
+        when(() => signinUseCase.execute(any())).thenThrow(StateError('bug'));
+
+        expect(signIn, throwsStateError);
+      });
     });
-
-    test('returns a cancelled prompt as Err', () async {
-      when(() => signinUseCase.execute(any())).thenThrow(const SignInCancelled('cancelled'));
-
-      final result = await api.signInWithGoogle();
-
-      expect(
-        result,
-        isA<Err<AuthSignin, AuthPublicSignInFailure>>().having(
-          (e) => e.error,
-          'error',
-          isA<AuthPublicSignInCancelled>(),
-        ),
-      );
-    });
-
-    test('returns other exceptions as an unknown Err with the cause and stack trace', () async {
-      const cause = SignInWithGoogleFailure('no user');
-      when(() => signinUseCase.execute(any())).thenThrow(cause);
-
-      final result = await api.signInWithGoogle() as Err<AuthSignin, AuthPublicSignInFailure>;
-
-      expect(result.error, isA<AuthPublicUnknownFailure>().having((f) => f.cause, 'cause', same(cause)));
-      expect(result.stackTrace, isNotNull);
-    });
-
-    test('rethrows Errors because they are bugs', () {
-      when(() => signinUseCase.execute(any())).thenThrow(StateError('bug'));
-
-      expect(api.signInWithGoogle, throwsStateError);
-    });
-  });
+  }
 }
