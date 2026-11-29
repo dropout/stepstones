@@ -119,4 +119,4 @@ When two or more use cases need the same business rule, extract it instead of du
 - [ ] Use cases expose one `execute`, contain orchestration only, and are not used for trivial CRUD.
 - [ ] Rules duplicated across use cases moved to a service or manager.
 - [ ] Nothing in `src/domain` leaks through the module barrel or public API.
-- [ ] `melos run codegen` and `melos run analyze` pass; tests added for new rules.
+- [ ] Package build_runner and `flutter analyze` pass; tests added for new rules.

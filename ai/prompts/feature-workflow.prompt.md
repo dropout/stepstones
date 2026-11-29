@@ -36,7 +36,7 @@ Do not start implementation until the user approves the plan. Skip approval only
 ## Phase 4 - Integrate (architect)
 - Apply app wiring (`ai/skills/module-scaffold` section 5) if required.
 - Run `ai/skills/verify-package` for every changed package, then analyze dependents and `apps/mobile_app`.
-- Run `melos run codegen` / `melos run codegen:l10n` first if generated files are stale.
+- Generated files are committed; run `melos run codegen:check` once to confirm none are stale.
 
 ## Phase 5 - Review (reviewer)
 - Run `ai/agents/reviewer.md` on the full diff with the briefs.

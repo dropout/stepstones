@@ -14,10 +14,16 @@ Use this file as the default cross-agent guide. Keep instructions concise and li
 Run these first when working in a fresh environment:
 1. Check if Flutter is available and healthy: `flutter doctor`
 2. Install workspace dependencies and link packages: `melos bootstrap`
-3. Generate code across the monorepo: `melos run codegen`
-4. Generate localizations across packages: `melos run codegen:l10n`
-5. Static checks: `melos run analyze`
-6. Run tests: `melos run test`
+3. Static checks: `melos run analyze`
+4. Run tests: `melos run test`
+
+Generated code (`*.g.dart`, `*.freezed.dart`, l10n) is committed, so a fresh checkout or worktree needs no codegen.
+
+## Code generation
+- Regenerate only in the package whose annotated sources or `.arb` files changed: `dart run build_runner build --delete-conflicting-outputs` / `flutter gen-l10n`.
+- Commit generated files together with their sources.
+- On merge conflicts in generated files, take either side and regenerate; never resolve them by hand.
+- Workspace-wide (`melos run codegen`, `melos run codegen:l10n`) only after generator version bumps or core changes; `melos run codegen:check` before a PR fails on stale generated files.
 
 ## Run and Build
 For running and building commands look at the commands documentation: [`docs/commands.md`](docs/commands.md)
@@ -91,7 +97,7 @@ For running and building commands look at the commands documentation: [`docs/com
 ### Multi-agent guardrails
 - One writer per package at a time; parallelism is across packages only.
 - An agent writes only inside its assigned package. Cross-package changes go through the architect as contract changes.
-- Never edit generated files (`*.g.dart`, `*.freezed.dart`, generated l10n); regenerate.
+- Never edit generated files (`*.g.dart`, `*.freezed.dart`, generated l10n); regenerate in the owning package and commit the output.
 - Every change passes `ai/skills/verify-package` and the `reviewer` role before it is considered done.
 - Keep AI assets provider-neutral in `ai/`; provider wrappers (Claude, Copilot) only point to them.
 

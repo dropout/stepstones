@@ -268,8 +268,6 @@ Set up the workspace:
 ```bash
 flutter doctor
 melos bootstrap
-melos run codegen
-melos run codegen:l10n
 melos run analyze
 melos run test
 ```

@@ -158,7 +158,7 @@ After changing ARB files or localization configuration, run:
 flutter gen-l10n
 ```
 
-Both commands update generated Dart files; do not edit those files manually. Review the generated changes along with their sources. If workspace-wide generation is needed, run `melos run codegen` or `melos run codegen:l10n` from the repository root.
+Both commands update generated Dart files; do not edit those files manually. Generated files are committed: review and commit them with their sources, and regenerate instead of resolving merge conflicts in them. If workspace-wide generation is needed, run `melos run codegen` or `melos run codegen:l10n` from the repository root; `melos run codegen:check` fails if any committed generated file is stale.
 
 ## Localization
 

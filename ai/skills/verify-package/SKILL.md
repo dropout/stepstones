@@ -18,7 +18,9 @@ Scope verification to the packages you changed. Run from the package directory u
 | Tests | always | `flutter test` (single file: `flutter test test/path/x_test.dart`) |
 | Dependents | public API / barrel / core changed | `flutter analyze` in each dependent package (grep pubspecs for the name) and in `apps/mobile_app` |
 
-Workspace-wide (slow; use for core changes or before a PR): `melos run codegen`, `melos run analyze`, `melos run test`.
+Generated files are committed: skip codegen when no annotated source or `.arb` changed, and commit regenerated files with their sources.
+
+Workspace-wide (slow; use for core changes or before a PR): `melos run codegen:check`, `melos run analyze`, `melos run test`.
 
 If tests fail only in a package you didn't touch, re-run once on a clean tree to separate pre-existing failures from yours; report them without fixing.
 
@@ -55,7 +57,7 @@ Return concisely: packages checked, commands run with pass/fail, boundary-check 
 
 ## 5. Checklist
 
-- [ ] Codegen current (no stale `.freezed.dart`/`.g.dart`).
+- [ ] Codegen current and committed (no stale `.freezed.dart`/`.g.dart`/l10n).
 - [ ] Format, analyze, tests pass in each changed package.
 - [ ] Dependents analyzed when public surface changed.
 - [ ] Boundary greps clean.

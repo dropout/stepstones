@@ -58,4 +58,4 @@ Short, one sentence, explain why. Do not restate what the code does.
 - [ ] New classes live in the right folder and use the naming rule.
 - [ ] No SDK/persistence type escapes the data layer.
 - [ ] Registered in the module DI file by interface type.
-- [ ] `melos run codegen` and `melos run analyze` pass.
+- [ ] Package build_runner and `flutter analyze` pass.

@@ -36,9 +36,6 @@ build/
 .pub-cache/
 .pub/
 /build/
-# Don't commit generated files
-*.freezed.dart
-*.g.dart
 
 # Symbolication related
 app.*.symbols

@@ -151,7 +151,7 @@ class ProfileWizardRoute extends GoRouteData
 - One route class per screen, parameters as typed fields (use `$extra` only for non-serializable objects).
 - Use `AuthRedirectHook` for authenticated screens.
 - Routes are consumed by navigators in the data layer (`<M>Navigator` implementing a port) and by the app shell's router. Register new routes in the app shell route list only through the module's public export.
-- Run `melos run codegen` after route/state changes.
+- Run `dart run build_runner build --delete-conflicting-outputs` in the package after route/state changes.
 
 ## 6. DI registration
 

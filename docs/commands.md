@@ -16,10 +16,11 @@ If no build mode specified, use `debug`.
 
 ## Running
 - Install dependencies: `flutter pub get`
+- Generated code is committed; regenerate only after changing annotated sources or `.arb` files.
 - Generate localizations: `flutter gen-l10n`
-- Generate code: `dart run build_runner build`
-    - If build_runner reports conflicts, resolve with `dart run build_runner build --delete-conflicting-outputs`.
-- Watch for code changes and generate code: `pub run build_runner watch`
+- Generate code: `dart run build_runner build --delete-conflicting-outputs`
+- Watch for code changes and generate code: `dart run build_runner watch --delete-conflicting-outputs`
+- Workspace-wide (root): `melos run codegen`, `melos run codegen:l10n`; verify nothing is stale with `melos run codegen:check`.
 - Static checks: `flutter analyze`
 - Module boundary checks: `bash support/maintenance_scripts/check_module_boundaries.sh`
 - Run: `flutter run --flavor <flavor> -t lib/main_<flavor>.dart --<build_mode>`

@@ -37,7 +37,7 @@ description: 'Review user-facing copy (ARB strings, native permission strings) i
    Add **Open questions** (rule gaps, judgement calls) and **Out of scope findings** (hardcoded strings in widgets, issues in other packages, layout risks like a much longer string in a tight button).
 5. **Stop and wait** for the user to approve, edit or reject rows. Do not apply anything before approval.
 6. **Apply** only the approved rows to the ARB files. Keep `\n` line breaks only where the layout depends on them (check the widget).
-7. **Regenerate and verify**: `melos run codegen:l10n`, then `melos run analyze`. Run the assigned packages' tests if any test asserts on copy (`grep -rn` the old strings in `test/`).
+7. **Regenerate and verify**: `flutter gen-l10n` in each package whose `.arb` changed, then `flutter analyze` there. Run the assigned packages' tests if any test asserts on copy (`grep -rn` the old strings in `test/`).
 8. **Commit** with `ai/skills/git-commit`, type `style` or `fix`, scope = module (e.g. `style(timer): align copy with voice guide`).
 9. **Report** the final table of applied changes, open questions and out-of-scope findings.
 
@@ -46,4 +46,4 @@ description: 'Review user-facing copy (ARB strings, native permission strings) i
 - Every changed string follows `VOICE.md` mechanics: sentence case, no exclamation marks, American spelling, word-list terms.
 - No key, placeholder or plural structure was changed unintentionally.
 - Hungarian files and generated files are untouched by hand.
-- `codegen:l10n` and `analyze` pass.
+- `gen-l10n` and `analyze` pass in the changed packages.

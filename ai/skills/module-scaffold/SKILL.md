@@ -88,16 +88,18 @@ Do not skip a step silently: a missing delegate or DI call fails only at runtime
 ## 6. Bootstrap and verify
 
 ```
-melos bootstrap          # resolves workspace, runs codegen
-melos run codegen:l10n
-cd packages/modules/<m> && flutter analyze && flutter test
+melos bootstrap          # resolves workspace (no codegen)
+cd packages/modules/<m>
+dart run build_runner build --delete-conflicting-outputs
+flutter gen-l10n
+flutter analyze && flutter test
 ```
 Then follow `verify-package`, plus run the app-level analyze since steps 3-5 touch `apps/mobile_app`.
 
 ## 7. Pitfalls
 
 - Firebase flavor config files are needed to run the app, not to analyze/test packages.
-- `.freezed.dart` / `.g.dart` are generated; if analysis reports missing parts, run `melos run codegen` rather than editing.
+- `.freezed.dart` / `.g.dart` are generated; if analysis reports missing parts, run build_runner in that package rather than editing, and commit the output.
 - Generated l10n Dart files exist in the repo (`lib/l10n/*_localizations*.dart`); regenerate after changing `.arb` files.
 - Keep `.arb` keys identical in `en` and `hu`.
 - The `stepstones_lints` `domain_layer_isolation` analyzer rule mirrors the script's domain checks for editor feedback but is not enabled in any `analysis_options.yaml` yet. Rely on `check_module_boundaries.sh` (`verify-package`).
@@ -109,5 +111,5 @@ Then follow `verify-package`, plus run the app-level analyze since steps 3-5 tou
 - [ ] Package created from the `profile` template; names replaced.
 - [ ] Barrel exports only the public surface.
 - [ ] Workspace, app pubspec, `app_di`, router, l10n delegate (and Widgetbook) wired.
-- [ ] `melos bootstrap` + codegen succeed; package analyze and tests pass.
+- [ ] `melos bootstrap` + package codegen succeed, generated files committed; package analyze and tests pass.
 - [ ] AGENTS.md layout updated.

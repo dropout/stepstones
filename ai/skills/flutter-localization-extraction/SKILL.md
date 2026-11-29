@@ -20,7 +20,7 @@ Do not use for non-user-facing strings: debug logs, analytics event names, asset
 - Core has a shortcut extension: `context.coreL10n.someKey` (see [app_context.dart](../../../packages/core/lib/src/presentation/view/util/app_context.dart)). Other modules have no shortcut — use the full `.of(context)` form.
 - ARB keys are `camelCase`, prefixed by feature/screen (e.g. `timerTitle`, `loginHeadline1`, `profileDeleteTitle`). Generic short strings have no prefix (`okay`, `close`).
 - Plurals use ICU plural syntax already present in ARB files (see `minutesPlural`, `minutesPluralWithNumber`) — follow this pattern for any new countable string instead of manual `count == 1 ? ... : ...` branching.
-- Regenerate localization code with `melos run codegen:l10n` (runs `flutter gen-l10n` in every package) after editing any ARB file.
+- Regenerate localization code with `flutter gen-l10n` in the package after editing its ARB files (`melos run codegen:l10n` only when many packages changed).
 
 ## Procedure
 
@@ -36,7 +36,7 @@ Do not use for non-user-facing strings: debug logs, analytics event names, asset
 7. **Edit the widget**: replace each literal string with the localization call.
    - In `packages/core/**`, prefer `context.coreL10n.key`.
    - In any other module, use `{ModuleName}Localizations.of(context).key` and add the import `package:{module_package}/l10n/{module}_localizations.dart` if missing.
-8. **Regenerate**: run `melos run codegen:l10n`.
+8. **Regenerate**: run `flutter gen-l10n` in the package.
 9. **Verify**: run `melos run analyze` (or analyze just the touched package) to confirm the generated getters resolve and there are no unused imports.
 
 ## Completion Checks
@@ -46,5 +46,5 @@ Do not use for non-user-facing strings: debug logs, analytics event names, asset
 - No duplicate key was created for a string that already existed in the same module's ARB or in `core`.
 - New key names follow the file's existing `camelCase` + feature-prefix convention.
 - Plural/placeholder strings use ICU syntax consistent with existing entries, not manual branching or string interpolation of full sentences.
-- `melos run codegen:l10n` was run after ARB edits, and the generated `{module}_localizations*.dart` files reflect the new keys.
+- `flutter gen-l10n` was run after ARB edits, and the generated `{module}_localizations*.dart` files reflect the new keys.
 - `melos run analyze` passes for the touched package(s).

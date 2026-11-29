@@ -47,8 +47,6 @@ melos:
   bootstrap:  
     runPubGetInParallel: false
     usePubspecOverrides: true
-    hooks:
-      post: melos codegen
 
   scripts:
     clean:
@@ -71,15 +69,34 @@ melos:
       failFast: false
 
     # Code generation
+    # Generated code is committed; run these only after changing annotated sources or .arb files.
     codegen:
-      description: Run code generation via build_runner on all packages
-      run: melos exec -c 1 -- "dart run build_runner build --delete-conflicting-outputs"
+      description: Run build_runner in every package that uses it
+      run: dart run build_runner build --delete-conflicting-outputs
+      exec:
+        concurrency: 4
+      packageFilters:
+        dependsOn: build_runner
     codegen:l10n:
-      description: Run code generation for localization
-      run: melos exec -c 1 -- "flutter gen-l10n"
+      description: Run flutter gen-l10n in every package with an l10n.yaml
+      run: flutter gen-l10n
+      exec:
+        concurrency: 6
+      packageFilters:
+        fileExists: l10n.yaml
     codegen:watch:
       description: Watch for changes and run code generation
-      run: melos exec -c 1 -- "dart run build_runner watch --delete-conflicting-outputs"
+      run: dart run build_runner watch --delete-conflicting-outputs
+      exec:
+        concurrency: 20
+      packageFilters:
+        dependsOn: build_runner
+    codegen:check:
+      description: Regenerate everything and fail if committed generated files are stale
+      run: |
+        melos run codegen --no-select && melos run codegen:l10n --no-select &&
+        git diff --exit-code --stat -- '*.g.dart' '*.freezed.dart' '*localizations*.dart' &&
+        test -z "$(git ls-files --others --exclude-standard -- '*.g.dart' '*.freezed.dart' '*localizations*.dart')"
 
     # Staging builds
     build:staging:
