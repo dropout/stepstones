@@ -14,6 +14,23 @@ class DonateLocalizationsEn extends DonateLocalizations {
 
   @override
   String donatePromptTitle(String appName) {
-    return 'Do you like using $appName?';
+    return 'Support $appName';
   }
+
+  @override
+  String donateBody1(String appName) {
+    return '$appName is free, with no ads. Donations help pay for running costs and further development.';
+  }
+
+  @override
+  String get donateBody2 => 'Giving is optional. Every feature stays the same, whether or not you donate.';
+
+  @override
+  String get donateCustomAmount => 'Other amount';
+
+  @override
+  String get donateCustomAmountTitle => 'Enter an amount';
+
+  @override
+  String get donatePaymentUnavailable => 'Donations aren\'t available yet. Thanks for thinking of it.';
 }

@@ -62,8 +62,7 @@ import 'donate_localizations_hu.dart';
 /// be consistent with the languages listed in the DonateLocalizations.supportedLocales
 /// property.
 abstract class DonateLocalizations {
-  DonateLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  DonateLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class DonateLocalizations {
     return Localizations.of<DonateLocalizations>(context, DonateLocalizations)!;
   }
 
-  static const LocalizationsDelegate<DonateLocalizations> delegate =
-      _DonateLocalizationsDelegate();
+  static const LocalizationsDelegate<DonateLocalizations> delegate = _DonateLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +82,15 @@ abstract class DonateLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('hu'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hu')];
 
   /// No description provided for @donate.
   ///
@@ -107,24 +101,50 @@ abstract class DonateLocalizations {
   /// No description provided for @donatePromptTitle.
   ///
   /// In en, this message translates to:
-  /// **'Do you like using {appName}?'**
+  /// **'Support {appName}'**
   String donatePromptTitle(String appName);
+
+  /// No description provided for @donateBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} is free, with no ads. Donations help pay for running costs and further development.'**
+  String donateBody1(String appName);
+
+  /// No description provided for @donateBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'Giving is optional. Every feature stays the same, whether or not you donate.'**
+  String get donateBody2;
+
+  /// No description provided for @donateCustomAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Other amount'**
+  String get donateCustomAmount;
+
+  /// No description provided for @donateCustomAmountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount'**
+  String get donateCustomAmountTitle;
+
+  /// No description provided for @donatePaymentUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Donations aren\'t available yet. Thanks for thinking of it.'**
+  String get donatePaymentUnavailable;
 }
 
-class _DonateLocalizationsDelegate
-    extends LocalizationsDelegate<DonateLocalizations> {
+class _DonateLocalizationsDelegate extends LocalizationsDelegate<DonateLocalizations> {
   const _DonateLocalizationsDelegate();
 
   @override
   Future<DonateLocalizations> load(Locale locale) {
-    return SynchronousFuture<DonateLocalizations>(
-      lookupDonateLocalizations(locale),
-    );
+    return SynchronousFuture<DonateLocalizations>(lookupDonateLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_DonateLocalizationsDelegate old) => false;

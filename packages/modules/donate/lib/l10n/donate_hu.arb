@@ -1,5 +1,10 @@
 {
   "@@locale": "hu",
   "donate": "Adományozás",
-  "donatePromptTitle": "Tetszik a {appName}?"
+  "donatePromptTitle": "{appName} támogatása",
+  "donateBody1": "A {appName} ingyenes és reklámmentes. Az adományok a működési költségeket és a további fejlesztést segítik.",
+  "donateBody2": "Az adományozás nem kötelező. Minden funkció ugyanúgy elérhető marad, akár adományozol, akár nem.",
+  "donateCustomAmount": "Más összeg",
+  "donateCustomAmountTitle": "Add meg az összeget",
+  "donatePaymentUnavailable": "Az adományozás még nem érhető el. Köszi, hogy gondoltál rá."
 }

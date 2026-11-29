@@ -1,12 +1,24 @@
 {
   "@@locale": "en",
   "donate": "Donate",
-  "donatePromptTitle": "Do you like using {appName}?",
+  "donatePromptTitle": "Support {appName}",
   "@donatePromptTitle": {
     "placeholders": {
       "appName": {
         "type": "String"
       }
     }
-  }
+  },
+  "donateBody1": "{appName} is free, with no ads. Donations help pay for running costs and further development.",
+  "@donateBody1": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "donateBody2": "Giving is optional. Every feature stays the same, whether or not you donate.",
+  "donateCustomAmount": "Other amount",
+  "donateCustomAmountTitle": "Enter an amount",
+  "donatePaymentUnavailable": "Donations aren't available yet. Thanks for thinking of it."
 }

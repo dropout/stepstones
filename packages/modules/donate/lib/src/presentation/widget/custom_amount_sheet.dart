@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 class CustomAmountSheet extends StatefulWidget {
-
   final Function(double)? onAmountSelected;
 
   const CustomAmountSheet({
@@ -17,7 +16,6 @@ class CustomAmountSheet extends StatefulWidget {
 }
 
 class _CustomAmountSheetState extends State<CustomAmountSheet> {
-  
   double selectedAmount = 0.0;
   TextEditingController textController = TextEditingController();
 
@@ -38,7 +36,7 @@ class _CustomAmountSheetState extends State<CustomAmountSheet> {
   void _onDonateButtonTap() {
     widget.onAmountSelected?.call(selectedAmount);
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -48,10 +46,11 @@ class _CustomAmountSheetState extends State<CustomAmountSheet> {
         Column(
           children: [
             Gap.large(),
-            Text('Donate Custom Amount',
+            Text(
+              DonateLocalizations.of(context).donateCustomAmountTitle,
               style: context.theme.textTheme.titleLarge!.copyWith(
                 fontWeight: FontWeight.bold,
-              )
+              ),
             ),
             Gap.medium(),
             IntrinsicWidth(
@@ -82,7 +81,7 @@ class _CustomAmountSheetState extends State<CustomAmountSheet> {
                 ),
               ),
             ),
-          ]
+          ],
         ),
         Positioned(
           left: 0,
@@ -98,11 +97,10 @@ class _CustomAmountSheetState extends State<CustomAmountSheet> {
                 bColor: AppColors.crimsonRed,
                 fColor: Colors.white,
               ),
-            )
-          )
-        ),        
+            ),
+          ),
+        ),
       ],
     );
   }
-
 }

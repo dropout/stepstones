@@ -6,18 +6,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 class DonateScreen extends StatefulWidget {
-
   const DonateScreen({super.key});
 
   @override
   State<DonateScreen> createState() => _DonateScreenState();
-
 }
 
 class _DonateScreenState extends State<DonateScreen> {
-
-  late final AmountSelectorController amountSelectorController
-   = AmountSelectorController();
+  late final AmountSelectorController amountSelectorController = AmountSelectorController();
   double selectedAmount = 0.0;
   bool get hasSelectedAmount => (selectedAmount > 0.0);
 
@@ -42,7 +38,7 @@ class _DonateScreenState extends State<DonateScreen> {
         height: MediaQuery.of(context).size.height * 0.75,
         child: CustomAmountSheet(
           onAmountSelected: (customAmount) => _onCustomAmountSelected(context, customAmount),
-        )
+        ),
       ),
     );
   }
@@ -69,7 +65,7 @@ class _DonateScreenState extends State<DonateScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(DesignSpec.space16),
                     child: Text(
-                      'Payment processing is not implemented in this demo.\n Show payment sheet for \$${amount.toStringAsFixed(2)}',
+                      DonateLocalizations.of(context).donatePaymentUnavailable,
                       style: Theme.of(context).textTheme.bodyLarge,
                       textAlign: TextAlign.center,
                     ),
@@ -82,7 +78,7 @@ class _DonateScreenState extends State<DonateScreen> {
               ),
             ],
           ),
-        )
+        ),
       ),
     );
   }
@@ -110,28 +106,28 @@ class _DonateScreenState extends State<DonateScreen> {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: DesignSpec.space20
-          ),
+          padding: EdgeInsets.symmetric(horizontal: DesignSpec.space20),
           child: Column(
             children: [
               Gap.xl(),
-              Text(DonateLocalizations.of(context).donatePromptTitle(AppInfo.name),
-                style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                  fontWeight: FontWeight.bold
-                ),
+              Text(
+                DonateLocalizations.of(context).donatePromptTitle(AppInfo.name),
+                style: Theme.of(context).textTheme.headlineLarge!.copyWith(fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
               ),
               Gap.small(),
-              Text('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sed lorem vel turpis sollicitudin tempus non id ante.',
+              Text(
+                DonateLocalizations.of(context).donateBody1(AppInfo.name),
                 style: Theme.of(context).textTheme.bodyLarge,
                 textAlign: TextAlign.center,
               ),
               Gap.small(),
-              Text('Fusce sed porta est, at bibendum dolor.',
+              Text(
+                DonateLocalizations.of(context).donateBody2,
                 style: Theme.of(context).textTheme.bodyLarge,
                 textAlign: TextAlign.center,
-              ),Gap.small(),
+              ),
+              Gap.small(),
               Gap.large(),
               AmountSelector(
                 controller: amountSelectorController,
@@ -139,12 +135,12 @@ class _DonateScreenState extends State<DonateScreen> {
               ),
               Gap.large(),
               AppButton(
-                text: 'Custom amount'.toUpperCase(),
+                text: DonateLocalizations.of(context).donateCustomAmount.toUpperCase(),
                 onTap: () => _triggerCustomAmountSheet(context),
-              )
+              ),
             ],
           ),
-        )
+        ),
       ),
     );
   }
@@ -168,9 +164,9 @@ class _DonateScreenState extends State<DonateScreen> {
                   colors: [
                     AppColors.backgroundPaper.withValues(alpha: 0.0),
                     AppColors.backgroundPaper,
-                  ]
-                )
-              )
+                  ],
+                ),
+              ),
             ),
           ),
           SafeArea(
@@ -187,5 +183,4 @@ class _DonateScreenState extends State<DonateScreen> {
       ),
     );
   }
-
 }

@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:core/core.dart';
 import 'package:donate/src/presentation/widget/amount_selector.dart';
 
-
 class DonateView extends StatefulWidget {
   const DonateView({super.key});
 
@@ -13,7 +12,6 @@ class DonateView extends StatefulWidget {
 }
 
 class _DonateViewState extends State<DonateView> {
-
   double? selectedAmount;
 
   bool get hasSelectedAmount => selectedAmount != null;
@@ -28,35 +26,34 @@ class _DonateViewState extends State<DonateView> {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: DesignSpec.space20
-          ),
+          padding: EdgeInsets.symmetric(horizontal: DesignSpec.space20),
           child: Column(
             children: [
               Gap.xl(),
-              Text(DonateLocalizations.of(context).donatePromptTitle(AppInfo.name),
-                style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                  fontWeight: FontWeight.bold
-                ),
+              Text(
+                DonateLocalizations.of(context).donatePromptTitle(AppInfo.name),
+                style: Theme.of(context).textTheme.headlineLarge!.copyWith(fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
               ),
               Gap.small(),
-              Text('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sed lorem vel turpis sollicitudin tempus non id ante.',
+              Text(
+                DonateLocalizations.of(context).donateBody1(AppInfo.name),
                 style: Theme.of(context).textTheme.bodyLarge,
                 textAlign: TextAlign.center,
               ),
               Gap.small(),
-              Text('Fusce sed porta est, at bibendum dolor.',
+              Text(
+                DonateLocalizations.of(context).donateBody2,
                 style: Theme.of(context).textTheme.bodyLarge,
                 textAlign: TextAlign.center,
-              ),Gap.small(),
+              ),
+              Gap.small(),
               Gap.large(),
               AmountSelector(),
             ],
           ),
-        )
+        ),
       ),
     );
   }
-
 }
