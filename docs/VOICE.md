@@ -22,14 +22,14 @@ A patient teacher during practice, a clear and tidy office everywhere else. Neve
 
 | | Practice register | Practical register |
 |---|---|---|
-| Where | Timer, chanting, session finish, milestones, onboarding | Settings, permissions, errors, account, legal |
+| Where | Timer, chanting, session finish, stepstones, onboarding | Settings, permissions, errors, account, legal |
 | Feel | Gentle, rhythmic, warm | Precise, calm, step by step |
 | Sentences | Short, may use fragments | Short, ordered with "then" |
 | Example | "Your practice is saved." | "Open 'Settings', then 'Health', then 'Data Access & Devices'." |
 
 ## Moments that need care
 
-- **Milestones and celebrations.** Warmer is welcome, still without exclamation marks or hype. State the achievement, optionally add one kind sentence. "You've reached a new milestone."
+- **Stepstones and celebrations.** Warmer is welcome, still without exclamation marks or hype. State the achievement, optionally add one kind sentence. "You've reached a new stepstone."
 - **Errors.** Say what happened in plain words and what to do next. No "Oops", no blame, no technical detail. Headline "Something went wrong", body "Please try again." Never show the headline without a next step.
 - **Destructive actions.** Be clear and direct about consequences, once; still no exclamation marks. "This permanently deletes all your data. It can't be undone." Follow-up screens in the same flow don't repeat the warning.
 - **Confirmation dialogs.** Reassure rather than question. "You can sign in again at any time." Buttons name the action ("Cancel" / "Sign out"), never "Yes" / "No".
@@ -53,7 +53,8 @@ A patient teacher during practice, a clear and tidy office everywhere else. Neve
 | Use | Don't use |
 |---|---|
 | Sign in / Sign out (also for a first sign-in: "Thanks for signing in") | Login, Log in, Signout, Sign up |
-| Close | Okay, OK |
+| Stepstone(s) (the practice achievement; lowercase in sentences) | Milestone(s) |
+| Close (acknowledge), Save (confirm a choice) | Okay, OK |
 | Warm-up | Warmup |
 | Use Presence (feature toggle) | Enable Presence feature |
 | Stepstones (when the app must be named) | The application, the app |
@@ -74,11 +75,7 @@ A patient teacher during practice, a clear and tidy office everywhere else. Neve
 | Successfully signed out! | You're signed out. |
 | When enabled, the user will be able to see other users who are currently practicing. | When this is on, you can see who else is practicing right now. |
 | Delete profile! | Delete profile |
-| Congratulations on reaching a new milestone! | You've reached a new milestone. |
-
-## Open
-
-- **Milestones → stepstones.** Planned rename of "milestones" to "stepstones" across the app, done in one pass after the module reviews, not per module.
+| Congratulations on reaching a new milestone! | You've reached a new stepstone. |
 
 ## Hungarian
 
