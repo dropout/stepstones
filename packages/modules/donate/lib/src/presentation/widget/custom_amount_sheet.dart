@@ -27,7 +27,7 @@ class _CustomAmountSheetState extends State<CustomAmountSheet> {
   }
 
   void handleTextFieldChange(BuildContext context, String value) {
-    double amount = value.isNotEmpty ? double.parse(value) : 0.0;
+    final amount = double.tryParse(value) ?? 0.0;
     setState(() {
       selectedAmount = amount;
     });
@@ -62,10 +62,7 @@ class _CustomAmountSheetState extends State<CustomAmountSheet> {
                   expands: true,
                   maxLines: null,
                   textAlign: TextAlign.center,
-                  keyboardType: TextInputType.numberWithOptions(
-                    decimal: true,
-                    signed: false,
-                  ),
+                  keyboardType: TextInputType.number,
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly,
                   ],
