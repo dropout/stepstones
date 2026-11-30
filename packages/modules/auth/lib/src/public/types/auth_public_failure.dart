@@ -1,101 +1,91 @@
 /// Base of the failures [AuthPublicApi] returns, modelled by how callers react to them.
-sealed class AuthPublicFailure {
-  final String message;
-
-  /// The internal error this failure was mapped from, kept for diagnostics.
-  final Object? cause;
-
-  const AuthPublicFailure(this.message, {this.cause});
-
+///
+/// [cause] is the internal error this failure was mapped from, kept for diagnostics.
+sealed class const AuthPublicFailure(final String message, {final Object? cause}) {
   @override
   String toString() => '$runtimeType: $message';
 }
 
+// Sign-in with a provider
+
 /// Failures a sign-in can return;
 /// switch over it to handle every case.
-sealed class AuthPublicSignInFailure {
-  String get message;
-  Object? get cause;
-}
+sealed class AuthPublicSignInFailure implements AuthPublicFailure;
+
+// Reauthentication
+
+/// Failures a reauthentication can return;
+/// switch over it to handle every case.
+sealed class AuthPublicReauthenticationFailure implements AuthPublicFailure;
+
+/// The user reauthenticated with a different account than the signed-in one.
+final class const AuthPublicReauthenticationUserMismatch(super.message, {super.cause})
+    extends AuthPublicFailure
+    implements AuthPublicReauthenticationFailure;
+
+// Email and password sign-in
 
 /// Failures an email and password sign-in can return;
 /// switch over it to handle every case.
-sealed class AuthPublicEmailSignInFailure {
-  String get message;
-  Object? get cause;
-}
+sealed class AuthPublicEmailSignInFailure implements AuthPublicFailure;
 
-/// Failures an email and password sign-up can return; switch over it to handle every case.
-sealed class AuthPublicSignUpFailure {
-  String get message;
-  Object? get cause;
-}
+/// The email or password does not match an account.
+final class const AuthPublicInvalidCredentials(super.message, {super.cause})
+    extends AuthPublicFailure
+    implements AuthPublicEmailSignInFailure;
+
+// Email and password sign-up
+
+/// Failures an email and password sign-up can return;
+/// switch over it to handle every case.
+sealed class AuthPublicSignUpFailure implements AuthPublicFailure;
+
+/// An account already exists for the email.
+final class const AuthPublicEmailAlreadyInUse(super.message, {super.cause})
+    extends AuthPublicFailure
+    implements AuthPublicSignUpFailure;
+
+/// The password does not meet the strength requirements.
+final class const AuthPublicWeakPassword(super.message, {super.cause})
+    extends AuthPublicFailure
+    implements AuthPublicSignUpFailure;
+
+/// The email address is malformed.
+final class const AuthPublicInvalidEmail(super.message, {super.cause})
+    extends AuthPublicFailure
+    implements AuthPublicSignUpFailure;
+
+// Sign-out
 
 /// Failures a sign-out can return; only unknown failures are expected today.
-sealed class AuthPublicSignOutFailure {
-  String get message;
-  Object? get cause;
-}
+sealed class AuthPublicSignOutFailure implements AuthPublicFailure;
 
-/// Failures a reauthentication can return; 
-/// switch over it to handle every case.
-sealed class AuthPublicReauthenticationFailure {
-  String get message;
-  Object? get cause;
-}
+// User deletion
 
 /// Failures a user deletion can return;
 /// switch over it to handle every case.
-sealed class AuthPublicDeleteUserFailure {
-  String get message;
-  Object? get cause;
-}
+sealed class AuthPublicDeleteUserFailure implements AuthPublicFailure;
 
 /// The operation needs a recent sign-in;
 /// reauthenticate and try again.
-final class AuthPublicRequiresRecentLogin extends AuthPublicFailure implements AuthPublicDeleteUserFailure {
-  const AuthPublicRequiresRecentLogin(super.message, {super.cause});
-}
+final class const AuthPublicRequiresRecentLogin(super.message, {super.cause})
+    extends AuthPublicFailure
+    implements AuthPublicDeleteUserFailure;
 
-/// The user reauthenticated with a different account than the signed-in one.
-final class AuthPublicReauthenticationUserMismatch extends AuthPublicFailure
-    implements AuthPublicReauthenticationFailure {
-  const AuthPublicReauthenticationUserMismatch(super.message, {super.cause});
-}
-
-/// The email or password does not match an account.
-final class AuthPublicInvalidCredentials extends AuthPublicFailure implements AuthPublicEmailSignInFailure {
-  const AuthPublicInvalidCredentials(super.message, {super.cause});
-}
-
-/// An account already exists for the email.
-final class AuthPublicEmailAlreadyInUse extends AuthPublicFailure implements AuthPublicSignUpFailure {
-  const AuthPublicEmailAlreadyInUse(super.message, {super.cause});
-}
-
-/// The password does not meet the strength requirements.
-final class AuthPublicWeakPassword extends AuthPublicFailure implements AuthPublicSignUpFailure {
-  const AuthPublicWeakPassword(super.message, {super.cause});
-}
-
-/// The email address is malformed.
-final class AuthPublicInvalidEmail extends AuthPublicFailure implements AuthPublicSignUpFailure {
-  const AuthPublicInvalidEmail(super.message, {super.cause});
-}
+// Shared by several operations
 
 /// The user dismissed the sign-in or reauthentication prompt.
-final class AuthPublicSignInCancelled extends AuthPublicFailure
-    implements AuthPublicSignInFailure, AuthPublicReauthenticationFailure {
-  const AuthPublicSignInCancelled(super.message, {super.cause});
-}
+final class const AuthPublicSignInCancelled(super.message, {super.cause})
+    extends AuthPublicFailure
+    implements AuthPublicSignInFailure, AuthPublicReauthenticationFailure;
 
 /// Any other failure; inspect [cause] for details.
-final class AuthPublicUnknownFailure extends AuthPublicFailure
-    implements AuthPublicSignInFailure,
-    AuthPublicEmailSignInFailure,
-    AuthPublicSignUpFailure,
-    AuthPublicSignOutFailure,
-    AuthPublicReauthenticationFailure,
-    AuthPublicDeleteUserFailure {
-  const AuthPublicUnknownFailure(super.message, {super.cause});
-}
+final class const AuthPublicUnknownFailure(super.message, {super.cause})
+    extends AuthPublicFailure
+    implements
+        AuthPublicSignInFailure,
+        AuthPublicEmailSignInFailure,
+        AuthPublicSignUpFailure,
+        AuthPublicSignOutFailure,
+        AuthPublicReauthenticationFailure,
+        AuthPublicDeleteUserFailure;
