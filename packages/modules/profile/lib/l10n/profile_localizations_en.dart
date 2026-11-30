@@ -43,8 +43,7 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
   String get onboardingBenefitChanting => 'Start chanting right away.';
 
   @override
-  String get onboardingBenefitPresence =>
-      'See who is practicing with you. Optional.';
+  String get onboardingBenefitPresence => 'See who is practicing with you. Optional.';
 
   @override
   String get onboardingBenefitStats => 'Follow your practice over time.';
@@ -59,15 +58,13 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
   String get onboardingBenefitStatsTitle => 'Statistics';
 
   @override
-  String get onboardingCheckProfilePrompt =>
-      'First, check that your profile details are correct.';
+  String get onboardingCheckProfilePrompt => 'First, check that your profile details are correct.';
 
   @override
   String get profileWizardTitle => 'Finish your profile';
 
   @override
-  String get profileWizardDescription =>
-      'A few details are still missing. We\'ll ask for:';
+  String get profileWizardDescription => 'A few details are still missing. We\'ll ask for:';
 
   @override
   String get profileWizardStepBasicsTitle => 'Name and photo';
@@ -94,8 +91,7 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
   String get profileBasicsTitle => 'Your name and photo';
 
   @override
-  String get profileBasicsDescription =>
-      'Check that your name is correct. A photo is optional.';
+  String get profileBasicsDescription => 'Check that your name is correct. A photo is optional.';
 
   @override
   String get profileSettings => 'Settings';
@@ -110,8 +106,7 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
   String get deleteProfileScreenTitle => 'Delete profile';
 
   @override
-  String get deleteProfileScreenText =>
-      'For your security, please sign in again to delete your profile.';
+  String get deleteProfileScreenText => 'For your security, please sign in again to delete your profile.';
 
   @override
   String get deleteProfileScreenAccountMismatch =>
@@ -205,8 +200,7 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
   }
 
   @override
-  String get statsNextMilestoneCompletedText =>
-      'You\'ve reached a new stepstone.';
+  String get statsNextMilestoneCompletedText => 'You\'ve reached a new stepstone.';
 
   @override
   String sessionsPlural(num count) {
@@ -260,15 +254,14 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
   String get showStatsOnFinishScreenTitle => 'Show statistics';
 
   @override
-  String get showStatsOnFinishScreenDescription =>
-      'When this is off, statistics are hidden everywhere.';
+  String get showStatsOnFinishScreenDescription => 'When this is off, statistics are hidden everywhere.';
 
   @override
   String get usePresenceFeatureTitle => 'Use Presence';
 
   @override
   String get usePresenceFeatureDescription =>
-      'When this is on, you can see who else is practicing right now.';
+      'When this is on, you can see who else is practicing right now, and they can see you. When it\'s off, you don\'t see others and they don\'t see you.';
 
   @override
   String get clearCache => 'Clear cache';
@@ -278,62 +271,53 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
       'Clears downloaded chant audio and lyrics to free up storage space. You\'ll need to download them again to play those chants.';
 
   @override
-  String get healthConnect_initializingTitle_ios =>
-      'Save completed sessions to\nApple Health';
+  String get healthConnect_initializingTitle_ios => 'Save completed sessions to\nApple Health';
 
   @override
   String get healthConnect_initializingText_ios => 'Checking availability…';
 
   @override
-  String get healthConnect_initializingTitle_android =>
-      'Save completed sessions to\nGoogle Health Connect';
+  String get healthConnect_initializingTitle_android => 'Save completed sessions to\nGoogle Health Connect';
 
   @override
   String get healthConnect_initializingText_android => 'Checking availability…';
 
   @override
-  String get healthConnect_serviceNotAvailableTitle_ios =>
-      'Save completed sessions to\nApple Health';
+  String get healthConnect_serviceNotAvailableTitle_ios => 'Save completed sessions to\nApple Health';
 
   @override
   String get healthConnect_serviceNotAvailableText_ios =>
       'Apple Health isn\'t available on this device. Check that the Health app is installed.';
 
   @override
-  String get healthConnect_serviceNotAvailableTitle_android =>
-      'Save completed sessions to\nGoogle Health Connect';
+  String get healthConnect_serviceNotAvailableTitle_android => 'Save completed sessions to\nGoogle Health Connect';
 
   @override
   String get healthConnect_serviceNotAvailableText_android =>
       'Google Health Connect isn\'t available on this device. Check that your device has the latest updates installed.';
 
   @override
-  String get healthConnect_readyTitle_ios =>
-      'Save completed sessions to\nApple Health';
+  String get healthConnect_readyTitle_ios => 'Save completed sessions to\nApple Health';
 
   @override
   String get healthConnect_readyText_ios =>
       'Save your practice time to Apple Health, so your health data stays in one place.';
 
   @override
-  String get healthConnect_readyTitle_android =>
-      'Save completed sessions to\nGoogle Health Connect';
+  String get healthConnect_readyTitle_android => 'Save completed sessions to\nGoogle Health Connect';
 
   @override
-  String get healthConnect_readyText_android =>
-      'Keep your practice time in sync with Google Health Connect.';
+  String get healthConnect_readyText_android => 'Keep your practice time in sync with Google Health Connect.';
 
   @override
-  String get healthConnect_unnecessaryTitle_ios =>
-      'Save completed sessions to\nApple Health';
+  String get healthConnect_unnecessaryTitle_ios => 'Save completed sessions to\nApple Health';
 
   @override
   String get healthConnect_unnecessaryText_ios =>
       'Keep your practice time in sync with Apple Health. To manage permissions, open \'Settings\', then \'Apps\', then \'Health\', then \'Data Access & Devices\'.';
 
   @override
-  String get healthConnect_unnecessaryTitle_android =>
-      'Save completed sessions to\nGoogle Health Connect';
+  String get healthConnect_unnecessaryTitle_android => 'Save completed sessions to\nGoogle Health Connect';
 
   @override
   String get healthConnect_unnecessaryText_android =>
@@ -369,7 +353,7 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
 
   @override
   String get onboardingPresenceExplanation =>
-      'Presence shows who else is practicing at the same time as you. You can feel the support of other practitioners, and offer yours too.';
+      'Presence shows who else is practicing at the same time as you, and shows you to them. Enjoy the support of other practitioners, and offer yours too. When it\'s off, you don\'t see others and they don\'t see you.';
 
   @override
   String get locationPitchTitle => 'See who is practicing near you';

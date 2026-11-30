@@ -62,20 +62,15 @@ import 'profile_localizations_hu.dart';
 /// be consistent with the languages listed in the ProfileLocalizations.supportedLocales
 /// property.
 abstract class ProfileLocalizations {
-  ProfileLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  ProfileLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static ProfileLocalizations of(BuildContext context) {
-    return Localizations.of<ProfileLocalizations>(
-      context,
-      ProfileLocalizations,
-    )!;
+    return Localizations.of<ProfileLocalizations>(context, ProfileLocalizations)!;
   }
 
-  static const LocalizationsDelegate<ProfileLocalizations> delegate =
-      _ProfileLocalizationsDelegate();
+  static const LocalizationsDelegate<ProfileLocalizations> delegate = _ProfileLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -87,19 +82,15 @@ abstract class ProfileLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('hu'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hu')];
 
   /// No description provided for @profile.
   ///
@@ -482,7 +473,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @usePresenceFeatureDescription.
   ///
   /// In en, this message translates to:
-  /// **'When this is on, you can see who else is practicing right now.'**
+  /// **'When this is on, you can see who else is practicing right now, and they can see you. When it\'s off, you don\'t see others and they don\'t see you.'**
   String get usePresenceFeatureDescription;
 
   /// No description provided for @clearCache.
@@ -644,7 +635,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @onboardingPresenceExplanation.
   ///
   /// In en, this message translates to:
-  /// **'Presence shows who else is practicing at the same time as you. You can feel the support of other practitioners, and offer yours too.'**
+  /// **'Presence shows who else is practicing at the same time as you, and shows you to them. Enjoy the support of other practitioners, and offer yours too. When it\'s off, you don\'t see others and they don\'t see you.'**
   String get onboardingPresenceExplanation;
 
   /// No description provided for @locationPitchTitle.
@@ -678,20 +669,16 @@ abstract class ProfileLocalizations {
   String locationSavedBody(String city);
 }
 
-class _ProfileLocalizationsDelegate
-    extends LocalizationsDelegate<ProfileLocalizations> {
+class _ProfileLocalizationsDelegate extends LocalizationsDelegate<ProfileLocalizations> {
   const _ProfileLocalizationsDelegate();
 
   @override
   Future<ProfileLocalizations> load(Locale locale) {
-    return SynchronousFuture<ProfileLocalizations>(
-      lookupProfileLocalizations(locale),
-    );
+    return SynchronousFuture<ProfileLocalizations>(lookupProfileLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_ProfileLocalizationsDelegate old) => false;

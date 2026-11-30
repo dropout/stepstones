@@ -13,7 +13,7 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
   String get profile => 'Profil';
 
   @override
-  String get sessionsHistory => 'Ülések';
+  String get sessionsHistory => 'Gyakorlások';
 
   @override
   String get editProfile => 'Profil szerkesztése';
@@ -22,7 +22,7 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
   String get donate => 'Adományozás';
 
   @override
-  String get profileImageLabel => 'Profil kép';
+  String get profileImageLabel => 'Profilkép';
 
   @override
   String get profileFirstnameLabel => 'Keresztnév (kötelező)';
@@ -34,20 +34,19 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
   String get profileLocationLabel => 'Város';
 
   @override
-  String get onboardingWelcomeTitle => 'Köszönjük, hogy regisztráltál';
+  String get onboardingWelcomeTitle => 'Köszönjük, hogy bejelentkeztél';
 
   @override
-  String get onboardingWelcomeDescription => 'A fiókoddal ezek várnak:';
+  String get onboardingWelcomeDescription => 'A profiloddal ezeket kapod:';
 
   @override
-  String get onboardingBenefitChanting => 'Kezdj el énekelni azonnal.';
+  String get onboardingBenefitChanting => 'Azonnal elkezdhetsz énekelni.';
 
   @override
-  String get onboardingBenefitPresence =>
-      'Lásd, kik gyakorolnak veled. Opcionális.';
+  String get onboardingBenefitPresence => 'Láthatod, kik gyakorolnak veled. Nem kötelező.';
 
   @override
-  String get onboardingBenefitStats => 'Kövesd a gyakorlásod alakulását.';
+  String get onboardingBenefitStats => 'Követheted a gyakorlásod alakulását.';
 
   @override
   String get onboardingBenefitChantingTitle => 'Énekkönyvtár';
@@ -56,49 +55,43 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
   String get onboardingBenefitPresenceTitle => 'Jelenlét';
 
   @override
-  String get onboardingBenefitStatsTitle => 'Statisztikák';
+  String get onboardingBenefitStatsTitle => 'Statisztika';
 
   @override
-  String get onboardingCheckProfilePrompt =>
-      'Először ellenőrizd, hogy helyesek-e a profilod adatai.';
+  String get onboardingCheckProfilePrompt => 'Először ellenőrizd, hogy helyesek-e a profilod adatai.';
 
   @override
-  String get profileWizardTitle => 'Fejezd be a profilodat';
+  String get profileWizardTitle => 'Egészítsd ki a profilodat';
 
   @override
-  String get profileWizardDescription =>
-      'Még néhány adat hiányzik. Ezeket kérjük:';
+  String get profileWizardDescription => 'Még néhány adat hiányzik. Ezeket kérjük:';
 
   @override
   String get profileWizardStepBasicsTitle => 'Név és fotó';
 
   @override
-  String get profileWizardStepBasics =>
-      'Ellenőrizd a neved. A fotó opcionális.';
+  String get profileWizardStepBasics => 'Ellenőrizd a neved. A fotó nem kötelező.';
 
   @override
-  String get profileWizardStepFeaturesTitle => 'Statisztikák és Jelenlét';
+  String get profileWizardStepFeaturesTitle => 'Statisztika és Jelenlét';
 
   @override
-  String get profileWizardStepFeatures =>
-      'Válaszd ki, mely funkciókat kapcsolod be.';
+  String get profileWizardStepFeatures => 'Válaszd ki, mely funkciókat kapcsolod be.';
 
   @override
   String get profileWizardStepLocationTitle => 'Város';
 
   @override
-  String get profileWizardStepLocation =>
-      'Csak ha használod a Jelenlétet. Opcionális.';
+  String get profileWizardStepLocation => 'Csak ha használod a Jelenlétet. Nem kötelező.';
 
   @override
-  String get profileWizardDuration => 'Kevesebb mint egy perc.';
+  String get profileWizardDuration => 'Kevesebb, mint egy perc.';
 
   @override
-  String get profileBasicsTitle => 'Tegyük teljessé a profilodat!';
+  String get profileBasicsTitle => 'A neved és a fotód';
 
   @override
-  String get profileBasicsDescription =>
-      'Add meg a nevedet, és válassz profilképet, hogy mások is könnyen felismerjenek.';
+  String get profileBasicsDescription => 'Ellenőrizd, hogy helyes-e a neved. A fotó nem kötelező.';
 
   @override
   String get profileSettings => 'Beállítások';
@@ -110,42 +103,41 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
   String get signOut => 'Kijelentkezés';
 
   @override
-  String get deleteProfileScreenTitle => 'Profil törlése!';
+  String get deleteProfileScreenTitle => 'Profil törlése';
 
   @override
-  String get deleteProfileScreenText =>
-      'A profilod törléséhez biztonsági okokból újra be kell jelentkezned.';
+  String get deleteProfileScreenText => 'A profilod törléséhez biztonsági okokból újra be kell jelentkezned.';
 
   @override
   String get deleteProfileScreenAccountMismatch =>
       'Ez egy másik fiók. Azzal a fiókkal jelentkezz be, amelyiket törölni szeretnéd.';
 
   @override
-  String get deleteProfileScreenSuccessTitle => 'A profilod\ntörölve lett!';
+  String get deleteProfileScreenSuccessTitle => 'A profilod\ntörlődött.';
 
   @override
-  String get deleteProfileScreenOkayButtonText => 'Rendben';
+  String get deleteProfileScreenOkayButtonText => 'Bezárás';
 
   @override
-  String get milestones => 'Mérföldkövek';
+  String get milestones => 'Lépőkövek';
 
   @override
-  String get consecutiveDays => 'Egymás utáni napok';
+  String get consecutiveDays => 'Egymást követő napok';
 
   @override
   String get statsSignedUp => 'Csatlakozás';
 
   @override
-  String get statsFirstSession => 'Első ülés';
+  String get statsFirstSession => 'Első gyakorlás';
 
   @override
-  String get statsLastSession => 'Legutóbbi ülés';
+  String get statsLastSession => 'Legutóbbi gyakorlás';
 
   @override
   String get statsCurrentStreak => 'Aktuális sorozat';
 
   @override
-  String get statsStartedAt => 'Aktuálist sorozat kezdete';
+  String get statsStartedAt => 'Kezdete';
 
   @override
   String get statsNotyetStarted => 'Még nem kezdted el';
@@ -166,7 +158,7 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
   String get statsTotalTimeSpent => 'Összes idő';
 
   @override
-  String get statsTotalSessions => 'Összes alkalom';
+  String get statsTotalSessions => 'Összes gyakorlás';
 
   @override
   String get statsTotalDays => 'Összes nap';
@@ -175,19 +167,19 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
   String get statsCount => 'Darab';
 
   @override
-  String get statsNextMilestone => 'Következő mérföldkő';
+  String get statsNextMilestone => 'Következő lépőkő';
 
   @override
   String statsNextMilestoneIn(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Még $count a következő mérföldkőig.',
-      many: 'Még $count a következő mérföldkőig.',
-      few: 'Még $count a következő mérföldkőig.',
-      two: 'Még $count a következő mérföldkőig.',
-      one: 'Még $count a következő mérföldkőig.',
-      zero: 'Még $count a következő mérföldkőig.',
+      other: 'Még $count nap a következő lépőkőig.',
+      many: 'Még $count nap a következő lépőkőig.',
+      few: 'Még $count nap a következő lépőkőig.',
+      two: 'Még $count nap a következő lépőkőig.',
+      one: 'Még $count nap a következő lépőkőig.',
+      zero: 'Még $count nap a következő lépőkőig.',
     );
     return '$_temp0';
   }
@@ -208,20 +200,19 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
   }
 
   @override
-  String get statsNextMilestoneCompletedText =>
-      'Gratulálunk az új mérföldkőhöz!';
+  String get statsNextMilestoneCompletedText => 'Elértél egy új lépőkövet.';
 
   @override
   String sessionsPlural(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'ülés',
-      many: 'ülés',
-      few: 'ülés',
-      two: 'ülés',
-      one: 'ülés',
-      zero: 'ülés',
+      other: 'gyakorlás',
+      many: 'gyakorlás',
+      few: 'gyakorlás',
+      two: 'gyakorlás',
+      one: 'gyakorlás',
+      zero: 'gyakorlás',
     );
     return '$_temp0';
   }
@@ -263,90 +254,80 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
   String get showStatsOnFinishScreenTitle => 'Statisztika megjelenítése';
 
   @override
-  String get showStatsOnFinishScreenDescription =>
-      'Ha ezt a funkciót letiltod, a statisztikák nem lesznek megjelenítve az alkalmazásban.';
+  String get showStatsOnFinishScreenDescription => 'Ha ki van kapcsolva, a statisztika sehol sem jelenik meg.';
 
   @override
-  String get usePresenceFeatureTitle => 'Jelenlét funkció engedélyezése';
+  String get usePresenceFeatureTitle => 'Jelenlét használata';
 
   @override
   String get usePresenceFeatureDescription =>
-      'Ha engedélyezve van, láthatod kikkel gyakorolsz együtt. Ilyenkor mások számára is látható leszel, hogy te is gyakorolsz.';
+      'Ha be van kapcsolva, láthatod, ki gyakorol még éppen most, és ők is látnak téged. Ha ki van kapcsolva, te sem látsz másokat, és ők sem látnak téged.';
 
   @override
   String get clearCache => 'Gyorsítótár törlése';
 
   @override
   String get clearCacheDescription =>
-      'Törli az összes gyorsítótárban tárolt hang- és dalszövegfájlt a mantrákhoz. Ez felszabadítja a tárhelyet, de újra le kell töltened a fájlokat, ha újra szeretnéd lejátszani őket.';
+      'Törli a letöltött énekek hangját és szövegét, hogy tárhelyet szabadítson fel. Ezeket az énekeket lejátszás előtt újra le kell töltened.';
 
   @override
-  String get healthConnect_initializingTitle_ios =>
-      'Befejezett ülések mentése az\nApple Health-be';
+  String get healthConnect_initializingTitle_ios => 'Befejezett gyakorlások mentése az\nApple Health-be';
 
   @override
-  String get healthConnect_initializingText_ios =>
-      'Szolgáltatás elérhetőségének ellenőrzése...';
+  String get healthConnect_initializingText_ios => 'Elérhetőség ellenőrzése…';
 
   @override
-  String get healthConnect_initializingTitle_android =>
-      'Befejezett ülések mentése a\nGoogle Health-be';
+  String get healthConnect_initializingTitle_android => 'Befejezett gyakorlások mentése a\nGoogle Health Connect-be';
 
   @override
-  String get healthConnect_initializingText_android =>
-      'Szolgáltatás elérhetőségének ellenőrzése...';
+  String get healthConnect_initializingText_android => 'Elérhetőség ellenőrzése…';
 
   @override
-  String get healthConnect_serviceNotAvailableTitle_ios =>
-      'Befejezett ülések mentése az\nApple Health-be';
+  String get healthConnect_serviceNotAvailableTitle_ios => 'Befejezett gyakorlások mentése az\nApple Health-be';
 
   @override
   String get healthConnect_serviceNotAvailableText_ios =>
-      'Az Apple Health szolgáltatás nem elérhető ezen az eszközön. Kérlek ellenőrizd, hogy a szolgáltatás telepítve és engedélyezve van-e.';
+      'Az Apple Health nem érhető el ezen a készüléken. Ellenőrizd, hogy telepítve van-e az Egészség app.';
 
   @override
   String get healthConnect_serviceNotAvailableTitle_android =>
-      'Befejezett ülések mentése a\nGoogle Health-be';
+      'Befejezett gyakorlások mentése a\nGoogle Health Connect-be';
 
   @override
   String get healthConnect_serviceNotAvailableText_android =>
-      'A Google Health Connect szolgáltatás nem elérhető ezen az eszközön. Kérlek ellenőrizd, hogy a szolgáltatás telepítve és engedélyezve van-e.';
+      'A Google Health Connect nem érhető el ezen a készüléken. Ellenőrizd, hogy telepítve vannak-e a legfrissebb frissítések.';
 
   @override
-  String get healthConnect_readyTitle_ios =>
-      'Befejezett ülések mentése az\nApple Health-be';
+  String get healthConnect_readyTitle_ios => 'Befejezett gyakorlások mentése az\nApple Health-be';
 
   @override
   String get healthConnect_readyText_ios =>
-      'Engedélyezd az Apple Health szolgáltatást, hogy a meditációra fordított időt elmenthessük és ezáltal egy helyen tarthatod az egészségügyi adataidat.';
+      'Elmentheted a gyakorlással töltött idődet az Apple Health-be, így egy helyen lesznek az egészségügyi adataid.';
 
   @override
-  String get healthConnect_readyTitle_android =>
-      'Befejezett ülések mentése a\nGoogle Health-be';
+  String get healthConnect_readyTitle_android => 'Befejezett gyakorlások mentése a\nGoogle Health Connect-be';
 
   @override
   String get healthConnect_readyText_android =>
-      'Engedélyezd a Google Health Connect szolgáltatást, hogy a meditációra fordított időt elmenthessük és ezáltal egy helyen tarthatod az egészségügyi adataidat.';
+      'A gyakorlással töltött időd szinkronban maradhat a Google Health Connecttel.';
 
   @override
-  String get healthConnect_unnecessaryTitle_ios =>
-      'Befejezett ülések mentése az\nApple Health-be';
+  String get healthConnect_unnecessaryTitle_ios => 'Befejezett gyakorlások mentése az\nApple Health-be';
 
   @override
   String get healthConnect_unnecessaryText_ios =>
-      'Az Apple Health szolgáltatás már engedélyezve van, így a meditációra fordított időt már elmenthetjük az Apple Health-be.';
+      'A gyakorlással töltött időd szinkronban marad az Apple Health-tel. Az engedélyek kezeléséhez nyisd meg a \'Beállítások\', majd az \'Appok\', majd az \'Egészség\', majd az \'Adathozzáférés és eszközök\' menüt.';
 
   @override
-  String get healthConnect_unnecessaryTitle_android =>
-      'Befejezett ülések mentése a\nGoogle Health-be';
+  String get healthConnect_unnecessaryTitle_android => 'Befejezett gyakorlások mentése a\nGoogle Health Connect-be';
 
   @override
   String get healthConnect_unnecessaryText_android =>
-      'A Google Health Connect szolgáltatás már engedélyezve van, így a meditációra fordított időt már elmenthetjük a Google Health Connect-be.';
+      'A gyakorlással töltött időd szinkronban marad a Google Health Connecttel. Az engedélyek kezeléséhez nyisd meg a \'Beállítások\', majd a \'Biztonság és adatvédelem\', majd az \'Adatvédelem\', majd a \'Health Connect\' menüt.';
 
   @override
   String profileWizardStepLabel(int current, int total) {
-    return '$current. lépés / $total';
+    return '$current/$total';
   }
 
   @override
@@ -366,31 +347,31 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
 
   @override
   String get onboardingFeaturesDescription =>
-      'Két opcionális funkció alakítja a gyakorlásodat az alkalmazásban. Bármikor módosíthatod őket a Beállításokban.';
+      'Két nem kötelező funkció alakítja a gyakorlásodat. Bármikor módosíthatod őket a \'Beállítások\' menüben.';
 
   @override
   String get onboardingStatsExplanation =>
-      'A statisztikák mutatják a gyakorlással töltött időt, az egymást követő napokat és a lépőköveket. Kövesd a fejlődésedet és tartsd egyenletesen a gyakorlásod mértékét.';
+      'A statisztikák mutatják a gyakorlással töltött időt, az egymást követő napokat és a lépőköveket. Kövesd a fejlődésedet, és tartsd egyenletesen a gyakorlásodat.';
 
   @override
   String get onboardingPresenceExplanation =>
-      'A Jelenlét megmutatja, kik gyakorolnak veled egy időben. Élvezd mások gyakorlásba fektetett erőfeszítésének támogató erejét, amihez egyben a te jelenléted is hozzájárul.';
+      'A Jelenlét megmutatja, ki gyakorol még veled egy időben, és téged is megmutat nekik. Élvezd a többi gyakorló támogatását, és te is támogathatod őket. Ha ki van kapcsolva, te sem látsz másokat, és ők sem látnak téged.';
 
   @override
   String get locationPitchTitle => 'Nézd meg, ki gyakorol a közeledben';
 
   @override
   String get locationPitchBody =>
-      'Add meg a városodat, és minden ülés után előre kerülnek a hozzád legközelebb gyakorlók. Csak a városodat használjuk, a pontos helyzetedet soha.';
+      'Add meg a városodat, és láthatod a közeledben élő gyakorlókat, akikkel együtt gyakoroltál.\n\nCsak a megadott várost használjuk, a készüléked helymeghatározását soha.\n\nBármikor módosíthatod vagy törölheted.';
 
   @override
   String get locationPromptAction => 'Város megadása';
 
   @override
-  String get locationSavedTitle => 'Köszönjük!';
+  String get locationSavedTitle => 'Köszönjük';
 
   @override
   String locationSavedBody(String city) {
-    return 'Elmentve: $city.\nMostantól a hozzád legközelebb gyakorlók jelennek meg elsőként a jelenlét nézetben.';
+    return '$city elmentve.\nMostantól a hozzád legközelebb gyakorlók jelennek meg elsőként a Jelenlétben.';
   }
 }
