@@ -6,7 +6,6 @@ import 'package:chanting/src/public/view/chanting_settings/chant_card.dart';
 import 'package:chanting/l10n/chanting_localizations.dart';
 import 'package:chanting/src/public/model/chant_playlist_item.dart';
 
-
 class const ChantList({
   required final List<ChantPlaylistItem> chants,
   required final void Function(int oldIndex, int newIndex) onReorder,
@@ -15,7 +14,6 @@ class const ChantList({
   final double fadeExtent = 24.0,
   super.key,
 }) extends StatelessWidget {
-
   @override
   Widget build(BuildContext context) {
     if (chants.isEmpty) return buildEmpty(context);
@@ -71,8 +69,7 @@ class const ChantList({
         Text(
           ChantingLocalizations.of(context).chantingPlaylistEmptyTitle,
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleLarge!
-              .copyWith(fontWeight: FontWeight.w800),
+          style: Theme.of(context).textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w800),
         ).reveal(2),
         Gap.small(),
         Text(
@@ -80,8 +77,7 @@ class const ChantList({
             context,
           ).chantingPlaylistEmptyDescription,
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyLarge!
-              .copyWith(fontWeight: FontWeight.w800),
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.w800),
         ).reveal(3),
       ],
     );
@@ -137,9 +133,7 @@ class const ChantList({
             child: ReorderableDragStartListener(
               enabled: enableDragging,
               index: index,
-              child: enableDragging
-                  ? const Icon(Icons.drag_handle)
-                  : const SizedBox.shrink(),
+              child: enableDragging ? const Icon(Icons.drag_handle) : const SizedBox.shrink(),
             ),
           ),
         ),
@@ -157,6 +151,7 @@ class DynamicSlideActionIcon extends StatefulWidget {
 
 class _DynamicSlideActionIconState extends State<DynamicSlideActionIcon> {
   static const _visibleThreshold = 0.25;
+  static const _dismissFadeEnd = 0.6;
 
   Animation<double>? _slideAnimation;
   bool _actionWasVisible = false;
@@ -198,9 +193,13 @@ class _DynamicSlideActionIconState extends State<DynamicSlideActionIcon> {
     return AnimatedBuilder(
       animation: animation,
       builder: (context, child) {
-        final value = animation.value
-            .remapAndClamp(0.0, _visibleThreshold, 0.0, 1.0)
-            .toDouble();
+        final ratio = animation.value;
+        // Past the open extent only happens while dismissing, so play the reveal in reverse.
+        final value =
+            (ratio <= _visibleThreshold
+                    ? ratio.remapAndClamp(0.0, _visibleThreshold, 0.0, 1.0)
+                    : ratio.remapAndClamp(_visibleThreshold, _dismissFadeEnd, 1.0, 0.0))
+                .toDouble();
 
         return Opacity(
           opacity: value,
