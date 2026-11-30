@@ -19,11 +19,10 @@ class CoreLocalizationsHu extends CoreLocalizations {
   String get profileDeleteTitle => 'Profil törlése';
 
   @override
-  String get profileDeleteQuestion =>
-      'Minden adatod véglegesen törlődni fog és nem lesz visszaállítható. Biztos vagy benne?';
+  String get profileDeleteQuestion => 'Ezzel véglegesen törlöd az összes adatodat. Ez nem vonható vissza.';
 
   @override
-  String get profileDeleteCancel => 'Mégsem';
+  String get profileDeleteCancel => 'Mégse';
 
   @override
   String get profileDeleteYes => 'Törlés';
@@ -32,53 +31,50 @@ class CoreLocalizationsHu extends CoreLocalizations {
   String get imageNotSafeDialogTitle => 'Nem megfelelő kép';
 
   @override
-  String get imageNotSafeDialogText =>
-      'A kiválasztott kép nem megfelelő a profilképként való használatra. Kérlek válassz egy másik képet.';
+  String get imageNotSafeDialogText => 'Előfordulhat, hogy a kép nem megfelelő tartalmú. Kérlek, válassz másik képet.';
 
   @override
-  String get imageNotSafeDialogButtonText => 'Rendben';
+  String get imageNotSafeDialogButtonText => 'Bezárás';
 
   @override
-  String get photoAccessDialogTitle => 'Fotók nem érhetőek el';
+  String get photoAccessDialogTitle => 'Nem érhetők el a fotók';
 
   @override
   String get photoAccessDialogText =>
-      'Az alkalmazásnak nincs engedélye hozzáférni a fotókhoz. Kérlek a telefon \'Beállítások\' menüjében engedélyezd a hozzáférést a fotókhoz, hogy meg tudjuk változtatni a profilképed.';
+      'Nincs hozzáférés a fotóidhoz. A profilképed módosításához nyisd meg a \'Beállítások\' menüt, és engedélyezd a hozzáférést a fotókhoz.';
 
   @override
-  String get photoAccessDialogButtonText => 'Rendben';
+  String get photoAccessDialogButtonText => 'Bezárás';
 
   @override
   String get profileSignoutTitle => 'Kijelentkezés';
 
   @override
-  String get profileSignoutQuestion => 'Biztos, hogy ki akarsz jelentkezni?';
+  String get profileSignoutQuestion => 'Bármikor újra bejelentkezhetsz.';
 
   @override
-  String get profileSignoutCancel => 'Mégsem';
+  String get profileSignoutCancel => 'Mégse';
 
   @override
-  String get profileSignoutYes => 'Igen';
+  String get profileSignoutYes => 'Kijelentkezés';
 
   @override
-  String get signOutSuccessfulMessage => 'Sikeresen kijelentkeztél!';
+  String get signOutSuccessfulMessage => 'Kijelentkeztél.';
 
   @override
-  String get locationInputPlaceholder => 'Keresd meg a városodat...';
+  String get locationInputPlaceholder => 'Keresd meg a városodat…';
 
   @override
-  String get locationInputNoSelection => 'Nincs kiválasztva város';
+  String get locationInputNoSelection => 'Még nincs kiválasztott város';
 
   @override
   String get locationInputCurrentSelection => 'Jelenlegi választás:';
 
   @override
-  String get locationInputErrorMessage =>
-      'Váratlan hiba történt.\nKérlek próbáld újra később.';
+  String get locationInputErrorMessage => 'Valami hiba történt.\nKérlek, próbáld újra.';
 
   @override
-  String get locationSearchInputPlaceholder =>
-      'Kezdd el beírni a városod nevét...';
+  String get locationSearchInputPlaceholder => 'Kezdd el beírni a városod nevét…';
 
   @override
   String get locationInputLabel => 'Város';
@@ -88,7 +84,7 @@ class CoreLocalizationsHu extends CoreLocalizations {
 
   @override
   String get locationInputRationaleBody =>
-      'A városod megadásával felfedezheted a közeledben gyakorlókat.\n\nA helyadataidat sosem osztjuk meg, kizárólag a közeli gyakorlók meghatározására használjuk.\n\nA készüléked helymeghatározó szolgáltatását sosem használjuk, az alkalmazás kizárólag a te beviteledre támaszkodik.\nA várost bármikor megváltoztathatod vagy eltávolíthatod.';
+      'A városod megadásával megtalálhatod a közeledben élő gyakorlókat, akik veled együtt gyakoroltak.\n\nA városodat sosem osztjuk meg. Csak a közeli gyakorlók megtalálására használjuk.\n\nA készüléked helymeghatározását sosem használjuk, csak a megadott várost.\nA városodat bármikor módosíthatod vagy törölheted.';
 
   @override
   String get locationSearchSheetTitle => 'Város keresése';
@@ -100,11 +96,10 @@ class CoreLocalizationsHu extends CoreLocalizations {
   String get locationInputClearSelectionButton => 'Kiválasztás törlése';
 
   @override
-  String get locationSearchInProgressMessage => 'Városod keresése...';
+  String get locationSearchInProgressMessage => 'A városod keresése…';
 
   @override
-  String get locationSelectionSavingMessage =>
-      'Egy pillanat...\nA választásod feldolgozás alatt van.';
+  String get locationSelectionSavingMessage => 'Egy pillanat…\nMentjük a városodat.';
 
   @override
   String minutesPlural(num count) {
@@ -146,19 +141,19 @@ class CoreLocalizationsHu extends CoreLocalizations {
   String get profileSaveButtonIdle => 'Mentés';
 
   @override
-  String get profileSaveButtonSaving => 'Mentés...';
+  String get profileSaveButtonSaving => 'Mentés…';
 
   @override
-  String get profileSaveButtonSaved => 'Elmentve!';
+  String get profileSaveButtonSaved => 'Elmentve';
 
   @override
-  String get errorHeadline => 'Hoppá!';
+  String get errorHeadline => 'Valami hiba történt';
 
   @override
-  String get errorText => 'Váratlan probléma támadt.';
+  String get errorText => 'Kérlek, próbáld újra.';
 
   @override
-  String get errorButtonText => 'Rendben';
+  String get errorButtonText => 'Bezárás';
 
   @override
   String get noSound => 'Nincs hang';

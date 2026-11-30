@@ -19,8 +19,7 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get profileDeleteTitle => 'Delete profile';
 
   @override
-  String get profileDeleteQuestion =>
-      'This permanently deletes all your data. It can\'t be undone.';
+  String get profileDeleteQuestion => 'This permanently deletes all your data. It can\'t be undone.';
 
   @override
   String get profileDeleteCancel => 'Cancel';
@@ -73,8 +72,7 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get locationInputCurrentSelection => 'Current selection:';
 
   @override
-  String get locationInputErrorMessage =>
-      'Something went wrong.\nPlease try again.';
+  String get locationInputErrorMessage => 'Something went wrong.\nPlease try again.';
 
   @override
   String get locationSearchInputPlaceholder => 'Start typing your city name…';
@@ -102,8 +100,7 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get locationSearchInProgressMessage => 'Searching for your city…';
 
   @override
-  String get locationSelectionSavingMessage =>
-      'Just a moment…\nSaving your city.';
+  String get locationSelectionSavingMessage => 'Just a moment…\nSaving your city.';
 
   @override
   String minutesPlural(num count) {

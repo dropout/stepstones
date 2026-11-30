@@ -62,8 +62,7 @@ import 'core_localizations_hu.dart';
 /// be consistent with the languages listed in the CoreLocalizations.supportedLocales
 /// property.
 abstract class CoreLocalizations {
-  CoreLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  CoreLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class CoreLocalizations {
     return Localizations.of<CoreLocalizations>(context, CoreLocalizations)!;
   }
 
-  static const LocalizationsDelegate<CoreLocalizations> delegate =
-      _CoreLocalizationsDelegate();
+  static const LocalizationsDelegate<CoreLocalizations> delegate = _CoreLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +82,15 @@ abstract class CoreLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('hu'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hu')];
 
   /// No description provided for @save.
   ///
@@ -393,20 +387,16 @@ abstract class CoreLocalizations {
   String get inputSoundChukpi;
 }
 
-class _CoreLocalizationsDelegate
-    extends LocalizationsDelegate<CoreLocalizations> {
+class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {
   const _CoreLocalizationsDelegate();
 
   @override
   Future<CoreLocalizations> load(Locale locale) {
-    return SynchronousFuture<CoreLocalizations>(
-      lookupCoreLocalizations(locale),
-    );
+    return SynchronousFuture<CoreLocalizations>(lookupCoreLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_CoreLocalizationsDelegate old) => false;
