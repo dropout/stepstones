@@ -85,6 +85,7 @@ Rules:
 - Dependencies: `final`, named, constructor-injected. Types are interfaces (use cases, repositories, ports, `*PublicApi`, core services). Never call `GetIt` inside a cubit.
 - Skip a use case when it would be a one-line pass-through (CRUD, single service call); the cubit may call the repository/service directly. Anything orchestrating more than one dependency or containing rules belongs in a use case.
 - Every async action: `try/catch (e, stack)` -> `crashlyticsService.recordError(exception:, stackTrace:, reason:)` -> emit the error state. `reason` is a short human sentence.
+- For a call returning `Result`, switch over it: expected failures emit their state without being reported; unknown failures are recorded with their `cause` and the `Err`'s stack trace. Keep the catch-all for bugs (see `docs/module_development_guidelines.md#error-handling`).
 - Don't swallow errors silently and don't emit raw exception text to the UI. Localized copy lives in the screen.
 - Check `isClosed` before emitting after an `await` on something that can outlive the cubit (streams, timers, long downloads).
 - Streams: store `StreamSubscription`s in fields and cancel them in `close()` (`await sub.cancel(); return super.close();`).

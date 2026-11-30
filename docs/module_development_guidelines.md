@@ -142,7 +142,58 @@ Modules can depend on other modules through their public barrels, including deli
 
 - Use Cubit for straightforward state flows and Bloc when event-driven coordination is useful.
 - Keep states focused and immutable, with explicit loading and failure states where needed.
-- Handle errors where they can be reported or presented; use the project's logging and Crashlytics services where appropriate.
+- Handle errors where they can be reported or presented; follow [error handling](#error-handling).
+
+## Error handling
+
+Separate *expected failures*, outcomes a caller must handle (a cancelled prompt, wrong credentials, a recent login being required), from *bugs and unexpected errors*. Expected failures are values; everything else is thrown.
+
+### Results at module boundaries
+
+- A public API method with expected failures returns `Result<T, F>` from `core`. `F` is a sealed failure type for that operation, so callers switch over it exhaustively.
+- Define one sealed failure type per operation, such as `AuthPublicSignInFailure` or `AuthPublicDeleteUserFailure`. A case shared by several operations is a single `final class` that implements each of their failure types. Include an unknown case that keeps the original `cause`.
+- Build the result with `Result.guard`, mapping internal exceptions to the operation's failure in a data-layer mapper. `Result.guard` catches only `Exception`s; `Error`s are bugs and are rethrown. An `Err` keeps the original stack trace for crash reports.
+- Members without expected failures keep plain types: a getter that cannot fail in practice, or a stream such as `authSessionStream`. Do not wrap them in `Result` only for consistency. Their errors pass through unchanged.
+- Return failures; never throw them. Public failure types do not implement `Exception`.
+- Inside a module, data providers and repositories that talk to SDKs keep throwing internal exceptions. Map SDK errors with business meaning, such as a Firebase error code, to an internal exception in the data provider; rethrow the rest.
+
+See `packages/modules/auth/lib/src/public/` and `src/data/mapper/auth_public_failure_mapper.dart` for a complete example.
+
+### Ports
+
+A port that wraps another module's `Result` API returns a `Result` of its own when its callers handle the failures. Define the failures once in the consuming module's domain, for example in `domain/failure/`, named from that module's point of view and not after a single use case. The port adapter maps the other module's failures with `mapError`; it never converts an `Err` back into an exception. Use cases that only pass a failure on return it unchanged.
+
+Ports without expected failures, such as reading the signed-in user's id, stay plain futures. See `packages/modules/profile/lib/src/domain/failure/auth_failure.dart`.
+
+### Cubits
+
+- Switch over the `Result`: emit the matching state for expected failures and record unknown failures with `crashlyticsService.recordError`, passing the failure's `cause` and the `Err`'s stack trace. Do not report expected failures as errors.
+- Keep a catch-all around the call even when it returns `Result`. Bugs bypass `Result`, and the user must never be left on a loading state. Critical flows such as sign-in convert a caught error into the unknown failure so one `switch` handles every outcome.
+- Calls that throw, such as a module's own repositories, keep `try`/`catch` → `recordError` → error state.
+- Errors that nothing catches reach the global handlers installed with `installGlobalErrorHandlers` from `core` and are reported as fatal.
+
+```dart
+Result<AuthSignin, AuthPublicSignInFailure> result;
+try {
+  result = await authApi.signInWithGoogle();
+} catch (error, stackTrace) {
+  // Bugs bypass Result, but sign-in must never leave the user on the loading animation.
+  result = Err(AuthPublicUnknownFailure(error.toString(), cause: error), stackTrace);
+}
+switch (result) {
+  case Ok(value: (:final userId, :final isFirstSignin)):
+    emit(AuthState.signedIn(userId: userId));
+  case Err(error: AuthPublicSignInCancelled()):
+    emit(const AuthState.signedOut());
+  case Err(error: final AuthPublicUnknownFailure failure, :final stackTrace):
+    crashlyticsService.recordError(exception: failure.cause ?? failure, stackTrace: stackTrace, reason: 'Unable to sign in');
+    emit(const AuthState.error());
+}
+```
+
+### Tests
+
+Cover each failure case at the layer that maps it. Data provider tests cover SDK error mapping; public API tests cover the `Ok` result, each `Err`, the unknown failure keeping its cause and stack trace, and `Error`s being rethrown; cubit tests cover the state for each failure, whether it is reported, and a thrown bug leaving the loading state.
 
 ## Code generation
 

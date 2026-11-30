@@ -24,7 +24,7 @@ Review the diff range given in the brief against the brief's acceptance criteria
 1. **Correctness**: logic errors, missing branches, race conditions, unawaited futures, emits after close, stream leaks, null handling.
 2. **Boundaries**: domain imports only core/own domain (+ other modules' public API inside ports); no cross-module `src/` imports; entities not leaking via public API or public cubits; barrel exports only the public surface; module hierarchy respected, no cycles.
 3. **Layering**: no business logic in widgets or data classes; shared logic in a domain service; use cases only where they add value; cubits get interfaces by constructor, no `GetIt` outside DI and `Screen` widgets.
-4. **Error handling**: try/catch -> `crashlyticsService.recordError` -> error state; no swallowed errors; no raw exception text in UI.
+4. **Error handling**: per `docs/module_development_guidelines.md#error-handling`: expected failures as `Result` at module boundaries, never thrown or converted back to exceptions; cubits switch exhaustively, report only unknown failures, and keep a catch-all for bugs; no swallowed errors; no raw exception text in UI.
 5. **Contracts**: signatures match the brief; DI registrations (factory vs singleton, order) correct; routes registered and typed; l10n keys in `en` and `hu`.
 6. **Tests**: new behavior covered, failure paths covered, no skipped/flaky tests; tests assert behavior, not implementation details.
 7. **Hygiene**: generated files not hand-edited, no dead/commented-out code, comments follow the one-sentence rule, no unnecessary dependencies.

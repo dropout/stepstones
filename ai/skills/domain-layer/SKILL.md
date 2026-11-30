@@ -76,7 +76,7 @@ One class = one business workflow with meaningful orchestration.
 - Orchestrate; do not compute. Calling a repository, a port, and a service in sequence belongs in the use case; the rules themselves belong in an entity or service.
 - Do **not** create a use case for trivial pass-through CRUD. A cubit may call a repository directly (see `docs/module_development_guidelines.md`). Do not add more one-line forwarders like `SignoutUseCase` unless they provide a stable seam.
 - Non-blocking side effects (audit, analytics) may be `unawaited`, with the dependency optional (`StatsAuditService?`).
-- Let domain/repository exceptions propagate unless the use case can add business meaning; the cubit decides how to present them.
+- Let domain/repository exceptions propagate unless the use case can add business meaning; the cubit decides how to present them. Ports wrapping another module's `Result` API return `Result` with failures defined once in `domain/failure/`; pass them on unchanged (see `docs/module_development_guidelines.md#error-handling`).
 
 ## Shared business logic: services and managers
 

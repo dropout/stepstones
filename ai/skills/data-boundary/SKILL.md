@@ -24,7 +24,7 @@ this module's domain --> <X>Port (domain/service, interface)
 - Public models live in `src/public/model/` (freezed, no domain types). They are the **only** model types other modules see.
 - Each method: run the use case (or repository call for trivial reads), then map entity -> public model with `.toApi()`; incoming public models map to entities with `.toDomain()`.
 - No business rules in the public API; it is translation and an orchestration entry only.
-- Exceptions: let domain/repository exceptions pass, or map to a public failure type defined in `public/types/` (see `auth_public_failure.dart`, `auth_public_failure_mapper.dart`).
+- Errors: a method with expected failures returns `Result` with a sealed per-operation failure type in `public/types/`, built with `Result.guard` and a data-layer mapper (see `auth_public_failure.dart`, `auth_public_failure_mapper.dart`). Members without expected failures stay plain. See `docs/module_development_guidelines.md#error-handling`.
 - Streams: `.map((e) => e.toApi())`.
 - Keep the surface small; add methods only for confirmed cross-module needs, and check the module hierarchy (a lower module must not need a higher one).
 

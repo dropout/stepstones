@@ -177,7 +177,7 @@ sequenceDiagram
     Cubit->>Profile: Returning user: profile
 ```
 
-Email/password sign-in is also implemented and is currently used by integration tests. Errors are recorded through Crashlytics and surfaced as an auth error state; a cancelled provider sign-in returns to signed-out state.
+Email/password sign-in is also implemented and is currently used by integration tests. The auth public API returns expected failures as `Result` values: a cancelled provider sign-in returns to signed-out state, and invalid credentials show the auth error state without being reported. Unknown failures are recorded through Crashlytics and also show the error state; see [error handling](./module_development_guidelines.md#error-handling).
 
 #### Timer completion and session logging
 
