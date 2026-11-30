@@ -14,7 +14,7 @@ A patient teacher during practice, a clear and tidy office everywhere else. Neve
 4. **Reassure.** Say when something is easy, optional, quick or reversible.
 5. **About you and the practice.** Address the reader as "you". Never "the user". Avoid "the application"/"the app"; where the app itself must be named (permissions, maintenance, startup errors), say "Stepstones".
 6. **"We" sparingly.** Only where a person is behind it: help, contact, privacy promises ("We never share your city").
-7. **Honest about data.** Say plainly what is kept, what isn't, and how to change it.
+7. **Honest about data.** Say plainly what is kept, what isn't, and how to change it. A sharing toggle states both directions and what "off" means ("When it's off, you don't see others and they don't see you.").
 8. **No comparisons.** Never mention or compare with other apps.
 9. **Accessible vocabulary.** Plain meditation words (sitting, practice, session, chanting). No Pali or Sanskrit terms unless they are a chant's name.
 
@@ -81,4 +81,23 @@ A patient teacher during practice, a clear and tidy office everywhere else. Neve
 
 - Informal address (tegezés) throughout, as the current copy already does.
 - The same principles apply; Hungarian copy is reviewed against the approved English, not translated word for word.
-- *Open:* a Hungarian word list (e.g. "ülés" vs "gyakorlás" for session, "Bejelentkezés" with "e-mail" spelling).
+- Don't name Stepstones. Leave the name out, or phrase it impersonally or with "mi": "Karbantartás miatt zárva vagyunk", "Sikertelen indítás."
+- Keep button labels short and drop the object: "Befejezés", "Megszakítás", not "Ülés befejezése". "Start" stays as is.
+- Punctuation: comma after "Kérlek," and before "hogy", "mint", "és" between clauses ("Kevesebb, mint egy perc.").
+
+| Use | Don't use |
+|---|---|
+| Gyakorlás (session as the umbrella term: history, stats, Health) | Alkalom, gyakorlat |
+| Ülés (a timer session), Éneklés (a chanting session) | Gyakorlás where the specific kind is meant |
+| Lépőkő / lépőkövek (lowercase in sentences) | Mérföldkő |
+| Bejelentkezés; "Köszönjük, hogy bejelentkeztél" | Regisztráció |
+| E-mail, e-maillel | Email, Email-lel |
+| Bezárás (acknowledge), Mentés (confirm) | Rendben |
+| Mégse | Mégsem |
+| Valami hiba történt / Kérlek, próbáld újra. | Hoppá!, Váratlan hiba! |
+| Nem kötelező | Opcionális |
+| Statisztika | Statisztikák |
+| Jelenlét (capitalized as the feature name) | Jelenlét funkció |
+| Ének, éneklés | Mantra |
+| Profil | Fiók |
+| Felhasználási feltételek | ÁSZF |
