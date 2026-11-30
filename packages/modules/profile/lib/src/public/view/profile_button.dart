@@ -41,6 +41,7 @@ class const ProfileButton({final double size = 96.0, final ImageProvider? profil
             color: Colors.black,
           ),
           child: SizedBox.square(
+            dimension: size,
             child: Center(
               child: Icon(
                 key: const Key('profile_button_signed_out_icon'),
