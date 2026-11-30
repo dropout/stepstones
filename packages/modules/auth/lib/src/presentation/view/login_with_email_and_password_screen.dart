@@ -81,7 +81,7 @@ class _LoginWithEmailAndPasswordScreenState
                   buildOverlayActionButton(context),
                   Gap.medium(),
                   AppButton(
-                    text: 'Sign Up',
+                    text: AuthLocalizations.of(context).loginCreateAccountButtonText,
                     onTap: () => _onSignupTap(context),
                   )
                 ],

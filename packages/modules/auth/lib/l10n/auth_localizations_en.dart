@@ -65,4 +65,7 @@ class AuthLocalizationsEn extends AuthLocalizations {
 
   @override
   String get loginGoToProfile => 'Go to your profile';
+
+  @override
+  String get loginCreateAccountButtonText => 'Create account';
 }

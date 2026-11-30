@@ -18,5 +18,6 @@
   "loginLegalPart2": "Felhasználási feltételeket",
   "loginLegalPart3": " és az ",
   "loginLegalPart4": "Adatvédelmi nyilatkozatot",
-  "loginGoToProfile": "Ugrás a profilodra"
+  "loginGoToProfile": "Ugrás a profilodra",
+  "loginCreateAccountButtonText": "Fiók létrehozása"
 }

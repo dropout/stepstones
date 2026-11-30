@@ -205,6 +205,12 @@ abstract class AuthLocalizations {
   /// In en, this message translates to:
   /// **'Go to your profile'**
   String get loginGoToProfile;
+
+  /// No description provided for @loginCreateAccountButtonText.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get loginCreateAccountButtonText;
 }
 
 class _AuthLocalizationsDelegate extends LocalizationsDelegate<AuthLocalizations> {

@@ -65,4 +65,7 @@ class AuthLocalizationsHu extends AuthLocalizations {
 
   @override
   String get loginGoToProfile => 'Ugrás a profilodra';
+
+  @override
+  String get loginCreateAccountButtonText => 'Fiók létrehozása';
 }

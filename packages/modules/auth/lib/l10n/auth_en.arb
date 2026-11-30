@@ -18,5 +18,6 @@
   "loginLegalPart2": "Terms of use",
   "loginLegalPart3": " and the ",
   "loginLegalPart4": "Privacy statement",
-  "loginGoToProfile": "Go to your profile"
+  "loginGoToProfile": "Go to your profile",
+  "loginCreateAccountButtonText": "Create account"
 }
