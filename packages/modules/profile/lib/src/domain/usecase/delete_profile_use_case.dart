@@ -1,54 +1,29 @@
 import 'package:core/core.dart';
+import 'package:profile/src/domain/failure/auth_failure.dart';
 import 'package:profile/src/domain/service/profile_auth_port.dart';
 
-enum DeleteProfileResult {
-  completed,
+class DeleteProfileUseCase({
+  required final ProfileAuthPort authPort,
+}) with LoggerMixin {
 
-  /// Firebase needs a recent sign-in before deleting the account.
-  authRequired,
-  reauthenticationCancelled,
-
-  /// The user confirmed with a different account, so nothing was deleted.
-  accountMismatch,
-  notSignedIn,
-}
-
-class DeleteProfileUseCase with LoggerMixin {
-  final ProfileAuthPort authPort;
-
-  DeleteProfileUseCase({required this.authPort});
-
-  /// Deletes the signed-in user's account; the `auth-onuserdeleted` function removes their data, confirming their identity first when [reauthenticateWith] is set.
-  Future<DeleteProfileResult> execute({ReauthProvider? reauthenticateWith}) async {
-    try {
-      logger.t('Attempting to delete user account');
-      final userId = await authPort.getAuthenticatedUserId();
-
-      // First check if the user is authenticated before proceeding with deletion
-      if (userId == null) {
-        logger.t('User is not authenticated. Cannot delete profile.');
-        return DeleteProfileResult.notSignedIn;
-      } else {
-        if (reauthenticateWith != null) {
-          try {
-            await authPort.reauthenticate(reauthenticateWith);
-          } on ReauthenticationCancelled {
-            return DeleteProfileResult.reauthenticationCancelled;
-          } on ReauthenticationAccountMismatch {
-            logger.t('Reauthenticated with a different account. Not deleting.');
-            return DeleteProfileResult.accountMismatch;
-          }
-        }
-
-        // Throws RecentLoginRequired if the user needs to re-authenticate
-        await authPort.deleteUser();
-        logger.t('User account deleted successfully');
-
-        return DeleteProfileResult.completed;
-      }
-    } on RecentLoginRequired {
-      logger.t('User deletion requires re-authentication');
-      return DeleteProfileResult.authRequired;
+  /// Deletes the signed-in user's account; 
+  /// the `auth-onuserdeleted` cloud function removes their data,
+  /// confirming their identity first when [reauthenticateWith] is set.
+  Future<Result<void, AuthFailure>> execute({ReauthProvider? reauthenticateWith}) async {
+    logger.t('Attempting to delete user account');
+    if (await authPort.getAuthenticatedUserId() == null) {
+      logger.t('User is not authenticated. Cannot delete profile.');
+      return const Err(NotSignedIn());
     }
+
+    if (reauthenticateWith != null) {
+      final reauthentication = await authPort.reauthenticate(reauthenticateWith);
+      if (reauthentication case Err()) return reauthentication;
+    }
+
+    final deletion = await authPort.deleteUser();
+    logger.t('User account deletion finished: $deletion');
+    return deletion;
   }
+  
 }

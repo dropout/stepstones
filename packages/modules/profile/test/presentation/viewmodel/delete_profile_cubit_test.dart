@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:core/core.dart';
+import 'package:profile/src/domain/failure/auth_failure.dart';
 import 'package:profile/src/domain/service/profile_auth_port.dart';
-import 'package:profile/src/domain/usecase/delete_profile_use_case.dart';
 import 'package:profile/src/presentation/viewmodel/delete_profile_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -42,7 +42,7 @@ void main() {
       build: buildCubit,
       setUp: () {
         when(() => deleteProfileUseCase.execute()).thenAnswer((_) async =>
-          DeleteProfileResult.completed);
+          const Ok(null));
       },
       act: (cubit) => cubit.deleteProfile(),
       expect: () => [
@@ -65,8 +65,8 @@ void main() {
       'emits loading then authRequired when use case requires re-auth',
       build: buildCubit,
       setUp: () {
-        when(() => deleteProfileUseCase.execute()).thenAnswer((_) async => 
-          DeleteProfileResult.authRequired);
+        when(() => deleteProfileUseCase.execute()).thenAnswer((_) async =>
+          const Err(RecentLoginRequired()));
       },
       act: (cubit) => cubit.deleteProfile(),
       expect: () => [
@@ -82,6 +82,29 @@ void main() {
             reason: any(named: 'reason'),
           ),
         );
+      },
+    );
+
+    blocTest<DeleteProfileCubit, DeleteProfileState>(
+      'emits error and records the cause with its stack trace on an unknown failure',
+      build: buildCubit,
+      setUp: () {
+        when(() => deleteProfileUseCase.execute()).thenAnswer((_) async =>
+          Err(UnknownAuthFailure(_cause), _trace));
+      },
+      act: (cubit) => cubit.deleteProfile(),
+      expect: () => [
+        const DeleteProfileState.loading(),
+        const DeleteProfileState.error(),
+      ],
+      verify: (_) {
+        verify(
+          () => crashlyticsService.recordError(
+            exception: _cause,
+            stackTrace: _trace,
+            reason: 'Unable to delete user profile!',
+          ),
+        ).called(1);
       },
     );
 
@@ -110,14 +133,14 @@ void main() {
   });
 
   group('DeleteProfileCubit.reauthenticateAndDelete', () {
-    void stubResult(DeleteProfileResult result) => when(
+    void stubResult(Result<void, AuthFailure> result) => when(
       () => deleteProfileUseCase.execute(reauthenticateWith: any(named: 'reauthenticateWith')),
     ).thenAnswer((_) async => result);
 
     blocTest<DeleteProfileCubit, DeleteProfileState>(
       'passes the provider to the use case and emits completed',
       build: buildCubit,
-      setUp: () => stubResult(DeleteProfileResult.completed),
+      setUp: () => stubResult(const Ok(null)),
       act: (cubit) => cubit.reauthenticateAndDelete(ReauthProvider.google),
       expect: () => [const DeleteProfileState.loading(), const DeleteProfileState.completed()],
       verify: (_) => verify(() => deleteProfileUseCase.execute(reauthenticateWith: ReauthProvider.google)).called(1),
@@ -126,7 +149,7 @@ void main() {
     blocTest<DeleteProfileCubit, DeleteProfileState>(
       'returns to the reauth prompt with a mismatch flag when another account was used',
       build: buildCubit,
-      setUp: () => stubResult(DeleteProfileResult.accountMismatch),
+      setUp: () => stubResult(const Err(AccountMismatch())),
       act: (cubit) => cubit.reauthenticateAndDelete(ReauthProvider.google),
       expect: () => [const DeleteProfileState.loading(), const DeleteProfileState.authRequired(accountMismatch: true)],
     );
@@ -134,7 +157,7 @@ void main() {
     blocTest<DeleteProfileCubit, DeleteProfileState>(
       'returns to the reauth prompt when the user cancels',
       build: buildCubit,
-      setUp: () => stubResult(DeleteProfileResult.reauthenticationCancelled),
+      setUp: () => stubResult(const Err(ReauthenticationCancelled())),
       act: (cubit) => cubit.reauthenticateAndDelete(ReauthProvider.apple),
       expect: () => [const DeleteProfileState.loading(), const DeleteProfileState.authRequired()],
     );
@@ -142,7 +165,7 @@ void main() {
     blocTest<DeleteProfileCubit, DeleteProfileState>(
       'emits error when nobody is signed in',
       build: buildCubit,
-      setUp: () => stubResult(DeleteProfileResult.notSignedIn),
+      setUp: () => stubResult(const Err(NotSignedIn())),
       act: (cubit) => cubit.reauthenticateAndDelete(ReauthProvider.google),
       expect: () => [const DeleteProfileState.loading(), const DeleteProfileState.error()],
     );
@@ -165,7 +188,7 @@ void main() {
     );
 
     test('does not emit after being closed while deletion runs', () async {
-      final result = Completer<DeleteProfileResult>();
+      final result = Completer<Result<void, AuthFailure>>();
       when(
         () => deleteProfileUseCase.execute(reauthenticateWith: any(named: 'reauthenticateWith')),
       ).thenAnswer((_) => result.future);
@@ -173,7 +196,7 @@ void main() {
 
       final deletion = cubit.reauthenticateAndDelete(ReauthProvider.google);
       await cubit.close();
-      result.complete(DeleteProfileResult.completed);
+      result.complete(const Ok(null));
 
       await expectLater(deletion, completes);
       verifyNever(
@@ -186,3 +209,6 @@ void main() {
     });
   });
 }
+
+final _cause = Exception('network');
+final _trace = StackTrace.current;

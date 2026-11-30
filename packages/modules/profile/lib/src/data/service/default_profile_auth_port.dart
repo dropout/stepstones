@@ -1,5 +1,6 @@
 import 'package:auth/auth.dart';
 import 'package:core/core.dart';
+import 'package:profile/src/domain/failure/auth_failure.dart';
 import 'package:profile/src/domain/service/profile_auth_port.dart';
 
 class DefaultProfileAuthPort implements ProfileAuthPort {
@@ -14,34 +15,26 @@ class DefaultProfileAuthPort implements ProfileAuthPort {
   }
 
   @override
-  Future<void> reauthenticate(ReauthProvider provider) async {
+  Future<Result<void, ReauthenticationFailure>> reauthenticate(ReauthProvider provider) async {
     final result = switch (provider) {
       ReauthProvider.google => await authApi.reauthenticateWithGoogle(),
       ReauthProvider.apple => await authApi.reauthenticateWithApple(),
     };
-    switch (result) {
-      case Ok():
-        return;
-      case Err(error: AuthPublicSignInCancelled()):
-        throw const ReauthenticationCancelled();
-      case Err(error: AuthPublicReauthenticationUserMismatch()):
-        throw const ReauthenticationAccountMismatch();
-      case Err(error: final AuthPublicUnknownFailure failure, :final stackTrace):
-        // DeleteProfileUseCase rethrows unexpected failures, so keep them throwing with their origin.
-        Error.throwWithStackTrace(failure, stackTrace ?? StackTrace.current);
-    }
+    return result.mapError<ReauthenticationFailure>(
+      (failure) => switch (failure) {
+        AuthPublicSignInCancelled() => const ReauthenticationCancelled(),
+        AuthPublicReauthenticationUserMismatch() => const AccountMismatch(),
+        AuthPublicUnknownFailure(:final cause) => UnknownAuthFailure(cause ?? failure),
+      },
+    );
   }
 
   @override
-  Future<void> deleteUser() async {
-    switch (await authApi.deleteUser()) {
-      case Ok():
-        return;
-      case Err(error: AuthPublicRequiresRecentLogin()):
-        throw const RecentLoginRequired();
-      case Err(error: final AuthPublicUnknownFailure failure, :final stackTrace):
-        // DeleteProfileUseCase rethrows unexpected failures, so keep them throwing with their origin.
-        Error.throwWithStackTrace(failure, stackTrace ?? StackTrace.current);
-    }
-  }
+  Future<Result<void, AccountDeletionFailure>> deleteUser() async =>
+      (await authApi.deleteUser()).mapError<AccountDeletionFailure>(
+        (failure) => switch (failure) {
+          AuthPublicRequiresRecentLogin() => const RecentLoginRequired(),
+          AuthPublicUnknownFailure(:final cause) => UnknownAuthFailure(cause ?? failure),
+        },
+      );
 }
