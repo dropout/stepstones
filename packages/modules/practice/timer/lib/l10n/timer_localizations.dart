@@ -271,6 +271,12 @@ abstract class TimerLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{{count} interval} =1{{count} interval} =2{{count} intervals} few{{count} intervals} many{{count} intervals} other{{count} intervals}}'**
   String intervalPluralWithNumber(num count);
+
+  /// No description provided for @timerMediaAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed sessions'**
+  String get timerMediaAlbum;
 }
 
 class _TimerLocalizationsDelegate extends LocalizationsDelegate<TimerLocalizations> {

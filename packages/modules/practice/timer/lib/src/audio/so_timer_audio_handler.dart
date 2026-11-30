@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:assets/assets.dart';
 import 'package:audio_service/audio_service.dart';
@@ -7,6 +8,7 @@ import 'package:core/core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:timer/l10n/timer_localizations.dart';
 import 'package:timer/src/public/model/timer_settings.dart';
 
 enum SoTimerHandlerCustomAction { start, playSound }
@@ -124,6 +126,13 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
     );
   }
 
+  // No BuildContext here, so the media session follows the system locale.
+  TimerLocalizations _systemLocalizations() {
+    final locale = PlatformDispatcher.instance.locale;
+    final isSupported = TimerLocalizations.supportedLocales.any((l) => l.languageCode == locale.languageCode);
+    return lookupTimerLocalizations(isSupported ? locale : const Locale('en'));
+  }
+
   Future<void> _start(TimerSettings timerSettings) async {
     await stop();
 
@@ -140,12 +149,13 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
     }
 
     final artworkUri = await _getArtworkUri();
+    final l10n = _systemLocalizations();
     mediaItem.add(
       MediaItem(
         id: DateTime.now().millisecondsSinceEpoch.toString(),
-        title: 'Sitting',
+        title: l10n.timerTitle,
         artist: AppInfo.name,
-        album: 'Timed Sessions',
+        album: l10n.timerMediaAlbum,
         duration: timerSettings.totalTime,
         artUri: artworkUri,
       ),

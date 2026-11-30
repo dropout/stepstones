@@ -146,4 +146,7 @@ class TimerLocalizationsEn extends TimerLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get timerMediaAlbum => 'Timed sessions';
 }
