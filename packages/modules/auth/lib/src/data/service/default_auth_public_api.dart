@@ -10,7 +10,7 @@ import 'package:auth/src/public/api/auth_public_api.dart';
 import 'package:auth/src/public/types/auth_public_failure.dart';
 import 'package:core/core.dart';
 
-/// Default [AuthPublicApi]; errors leave the module only as [AuthPublicFailure],
+/// Default [AuthPublicApi]; expected failures leave the module only as
 /// [AuthPublicSignInFailure], [AuthPublicEmailSignInFailure], [AuthPublicSignUpFailure], 
 /// [AuthPublicSignOutFailure],
 /// [AuthPublicReauthenticationFailure] or [AuthPublicDeleteUserFailure].
@@ -36,13 +36,7 @@ class DefaultAuthPublicApi implements AuthPublicApi {
             return (isAuthenticated: false, userId: null);
           }
           return (isAuthenticated: true, userId: user.uid);
-        })
-        .transform(
-          StreamTransformer.fromHandlers(
-            handleError: (error, stackTrace, sink) =>
-              sink.addError(error.toPublicFailure(), stackTrace),
-          ),
-        );
+        });
   }
 
   @override

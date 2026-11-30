@@ -6,10 +6,11 @@ typedef AuthSession = ({bool isAuthenticated, String? userId});
 
 /// Authentication entry point for other modules.
 ///
-/// Methods returning [Result] report expected failures
-/// as [Err]; the rest throw [AuthPublicFailure] subtypes.
+/// Every fallible method returns its expected failures as [Err];
+/// anything thrown is a bug.
 abstract interface class AuthPublicApi {
 
+  /// Emits the current session and every change; it has no expected failures.
   Stream<AuthSession> get authSessionStream;
 
   Future<Result<AuthSignin, AuthPublicSignInFailure>> signInWithApple();

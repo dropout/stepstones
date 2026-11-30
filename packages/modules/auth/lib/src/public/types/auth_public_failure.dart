@@ -1,5 +1,5 @@
-/// Failures thrown by [AuthPublicApi], modelled by how callers react to them.
-sealed class AuthPublicFailure implements Exception {
+/// Base of the failures [AuthPublicApi] returns, modelled by how callers react to them.
+sealed class AuthPublicFailure {
   final String message;
 
   /// The internal error this failure was mapped from, kept for diagnostics.

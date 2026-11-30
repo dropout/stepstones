@@ -79,10 +79,11 @@ void main() {
     expect(api.reauthenticateWithGoogle, throwsStateError);
   });
 
-  test('maps auth session stream errors to public failures', () {
-    when(() => repository.authStateChange).thenAnswer((_) => Stream.error(const SignInCancelled('cancelled')));
+  test('passes auth session stream errors through unchanged', () {
+    const error = SignInCancelled('cancelled');
+    when(() => repository.authStateChange).thenAnswer((_) => Stream.error(error));
 
-    expect(api.authSessionStream, emitsError(isA<AuthPublicSignInCancelled>()));
+    expect(api.authSessionStream, emitsError(same(error)));
   });
 }
 
