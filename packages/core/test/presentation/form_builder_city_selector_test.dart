@@ -23,6 +23,7 @@ void main() {
     functions = MockFunctionsService();
     services = MockServices();
     when(() => services.functionsService).thenReturn(functions);
+    when(() => services.hapticsService).thenReturn(MockHapticsService());
   });
 
   Future<void> showSelector(WidgetTester tester) async {
