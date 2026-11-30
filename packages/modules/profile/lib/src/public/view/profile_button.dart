@@ -4,13 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:core/core.dart';
 import 'package:profile/profile.dart';
 
-
-class const ProfileButton({
-  final double size = 96.0,
-  final ImageProvider? profileImageProvider,
-  super.key
-}) extends StatelessWidget {
-
+class const ProfileButton({final double size = 96.0, final ImageProvider? profileImageProvider, super.key})
+    extends StatelessWidget {
   void _signedOutTap(BuildContext context) {
     context.services.authNavigator.navigateToLogin(type: .go);
     context.hapticsTap();
@@ -48,6 +43,7 @@ class const ProfileButton({
           child: SizedBox.square(
             child: Center(
               child: Icon(
+                key: const Key('profile_button_signed_out_icon'),
                 Icons.person_rounded,
                 size: 32.0,
                 color: AppColors.backgroundPaperLight,
