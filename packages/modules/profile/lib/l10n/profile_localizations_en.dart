@@ -372,4 +372,12 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
   String locationSavedBody(String city) {
     return '$city is saved.\nPractitioners closest to you now appear first in Presence.';
   }
+
+  @override
+  String statsSinceDate(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String get profileImageUploadError => 'Your photo couldn\'t be uploaded. Please try again.';
 }

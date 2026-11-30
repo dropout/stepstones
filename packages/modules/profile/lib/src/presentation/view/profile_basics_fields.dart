@@ -49,7 +49,7 @@ class _ProfileBasicsFieldsState extends State<ProfileBasicsFields> {
 
   void _showImageErrorSnackBar(BuildContext context) {
     ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('error uploading image'), duration: const Duration(seconds: 3)));
+        .showSnackBar(SnackBar(content: Text(ProfileLocalizations.of(context).profileImageUploadError), duration: const Duration(seconds: 3)));
   }
 
   void _onProfileImagePickerError(BuildContext context, ProfileImagePickerError errorType, dynamic error) {

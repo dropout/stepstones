@@ -95,5 +95,7 @@
   "locationPitchBody": "Add meg a városodat, és láthatod a közeledben élő gyakorlókat, akikkel együtt gyakoroltál.\n\nCsak a megadott várost használjuk, a készüléked helymeghatározását soha.\n\nBármikor módosíthatod vagy törölheted.",
   "locationPromptAction": "Város megadása",
   "locationSavedTitle": "Köszönjük",
-  "locationSavedBody": "{city} elmentve.\nMostantól a hozzád legközelebb gyakorlók jelennek meg elsőként a Jelenlétben."
+  "locationSavedBody": "{city} elmentve.\nMostantól a hozzád legközelebb gyakorlók jelennek meg elsőként a Jelenlétben.",
+  "statsSinceDate": "{date} óta",
+  "profileImageUploadError": "Nem sikerült feltölteni a fotódat. Kérlek, próbáld újra."
 }

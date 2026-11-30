@@ -101,5 +101,8 @@
     "placeholders": {
       "city": {"type": "String"}
     }
-  }
+  },
+  "statsSinceDate": "Since {date}",
+  "@statsSinceDate": {"placeholders": {"date": {"type": "String"}}},
+  "profileImageUploadError": "Your photo couldn't be uploaded. Please try again."
 }

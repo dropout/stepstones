@@ -64,7 +64,7 @@ class _ConsecutiveDaysViewState extends State<ConsecutiveDaysView> {
     if (consecutiveDays.current > 0 && consecutiveDays.startedAt != null) {
       Locale locale = Localizations.localeOf(context);
       String formattedDate = DateFormat.yMMMMd(locale.toString()).format(consecutiveDays.startedAt!);
-      return Text('Since $formattedDate',
+      return Text(ProfileLocalizations.of(context).statsSinceDate(formattedDate),
         style: Theme.of(context).textTheme.bodySmall
       );
     } else {

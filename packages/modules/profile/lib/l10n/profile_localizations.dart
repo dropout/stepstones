@@ -667,6 +667,18 @@ abstract class ProfileLocalizations {
   /// In en, this message translates to:
   /// **'{city} is saved.\nPractitioners closest to you now appear first in Presence.'**
   String locationSavedBody(String city);
+
+  /// No description provided for @statsSinceDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String statsSinceDate(String date);
+
+  /// No description provided for @profileImageUploadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo couldn\'t be uploaded. Please try again.'**
+  String get profileImageUploadError;
 }
 
 class _ProfileLocalizationsDelegate extends LocalizationsDelegate<ProfileLocalizations> {

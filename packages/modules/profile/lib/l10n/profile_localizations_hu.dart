@@ -374,4 +374,12 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
   String locationSavedBody(String city) {
     return '$city elmentve.\nMostantól a hozzád legközelebb gyakorlók jelennek meg elsőként a Jelenlétben.';
   }
+
+  @override
+  String statsSinceDate(String date) {
+    return '$date óta';
+  }
+
+  @override
+  String get profileImageUploadError => 'Nem sikerült feltölteni a fotódat. Kérlek, próbáld újra.';
 }
