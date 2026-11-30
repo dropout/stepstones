@@ -13,8 +13,7 @@ class SocialLocalizationsEn extends SocialLocalizations {
   String get presence => 'Presence';
 
   @override
-  String get presenceScreenSubTitle =>
-      'You can move the slider to change how far back to look.';
+  String get presenceScreenSubTitle => 'You can move the slider to change how far back to look.';
 
   @override
   String minutesPluralWithNumber(num count) {

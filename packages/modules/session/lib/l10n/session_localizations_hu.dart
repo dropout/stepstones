@@ -10,10 +10,10 @@ class SessionLocalizationsHu extends SessionLocalizations {
   SessionLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
-  String get session => 'Ülés';
+  String get session => 'Gyakorlás';
 
   @override
-  String get sessions => 'Ülések';
+  String get sessions => 'Gyakorlások';
 
   @override
   String get sessionResultCompleted => 'Teljesítettél';
@@ -34,10 +34,10 @@ class SessionLocalizationsHu extends SessionLocalizations {
   }
 
   @override
-  String get sessionsHistory => 'Ülések';
+  String get sessionsHistory => 'Gyakorlások';
 
   @override
-  String get sessionsHistoryEmpty => 'Még nincs rögzített ülésed.';
+  String get sessionsHistoryEmpty => 'Még nincs gyakorlásod. A befejezett gyakorlásaid itt jelennek meg.';
 
   @override
   String minutesPluralWithNumber(num count) {

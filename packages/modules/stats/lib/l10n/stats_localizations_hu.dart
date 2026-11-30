@@ -40,13 +40,13 @@ class StatsLocalizationsHu extends StatsLocalizations {
   String get averageAbbr => 'Átl.';
 
   @override
-  String get statsLoadingData => 'Adatok betöltése...';
+  String get statsLoadingData => 'Betöltés…';
 
   @override
-  String get pleaseWait => 'Kérlek várj';
+  String get pleaseWait => 'Egy pillanat';
 
   @override
-  String get statsTotalSessions => 'Összes alkalom';
+  String get statsTotalSessions => 'Összes gyakorlás';
 
   @override
   String get statsTotalTimeSpent => 'Összes idő';

@@ -13,8 +13,7 @@ class SocialLocalizationsHu extends SocialLocalizations {
   String get presence => 'Jelenlét';
 
   @override
-  String get presenceScreenSubTitle =>
-      'Mozgasd a csuszkát a jelenlét időkeretének beállításához.';
+  String get presenceScreenSubTitle => 'A csúszka mozgatásával beállíthatod, milyen régre nézz vissza.';
 
   @override
   String minutesPluralWithNumber(num count) {
@@ -35,5 +34,5 @@ class SocialLocalizationsHu extends SocialLocalizations {
   String get loadMore => 'Több betöltése';
 
   @override
-  String get loading => 'Betöltés...';
+  String get loading => 'Betöltés…';
 }

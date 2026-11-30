@@ -1,10 +1,10 @@
 {
   "@@locale": "hu",
-  "session": "Ülés",
-  "sessions": "Ülések",
+  "session": "Gyakorlás",
+  "sessions": "Gyakorlások",
   "sessionResultCompleted": "Teljesítettél",
   "sessionResultMinutes": "{count, plural, =0{percet} =1{percet} =2{percet} few{percet} many{percet} other{percet}}",
-  "sessionsHistory": "Ülések",
-  "sessionsHistoryEmpty": "Még nincs rögzített ülésed.",
+  "sessionsHistory": "Gyakorlások",
+  "sessionsHistoryEmpty": "Még nincs gyakorlásod. A befejezett gyakorlásaid itt jelennek meg.",
   "minutesPluralWithNumber": "{count, plural, =0{{count} perc} =1{{count} perc} =2{{count} perc} few{{count} perc} many{{count} perc} other{{count} perc}}"
 }

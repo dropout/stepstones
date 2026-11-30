@@ -62,20 +62,15 @@ import 'session_localizations_hu.dart';
 /// be consistent with the languages listed in the SessionLocalizations.supportedLocales
 /// property.
 abstract class SessionLocalizations {
-  SessionLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  SessionLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static SessionLocalizations of(BuildContext context) {
-    return Localizations.of<SessionLocalizations>(
-      context,
-      SessionLocalizations,
-    )!;
+    return Localizations.of<SessionLocalizations>(context, SessionLocalizations)!;
   }
 
-  static const LocalizationsDelegate<SessionLocalizations> delegate =
-      _SessionLocalizationsDelegate();
+  static const LocalizationsDelegate<SessionLocalizations> delegate = _SessionLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -87,19 +82,15 @@ abstract class SessionLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('hu'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hu')];
 
   /// No description provided for @session.
   ///
@@ -144,20 +135,16 @@ abstract class SessionLocalizations {
   String minutesPluralWithNumber(num count);
 }
 
-class _SessionLocalizationsDelegate
-    extends LocalizationsDelegate<SessionLocalizations> {
+class _SessionLocalizationsDelegate extends LocalizationsDelegate<SessionLocalizations> {
   const _SessionLocalizationsDelegate();
 
   @override
   Future<SessionLocalizations> load(Locale locale) {
-    return SynchronousFuture<SessionLocalizations>(
-      lookupSessionLocalizations(locale),
-    );
+    return SynchronousFuture<SessionLocalizations>(lookupSessionLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_SessionLocalizationsDelegate old) => false;

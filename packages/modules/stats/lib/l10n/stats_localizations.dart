@@ -62,8 +62,7 @@ import 'stats_localizations_hu.dart';
 /// be consistent with the languages listed in the StatsLocalizations.supportedLocales
 /// property.
 abstract class StatsLocalizations {
-  StatsLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  StatsLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class StatsLocalizations {
     return Localizations.of<StatsLocalizations>(context, StatsLocalizations)!;
   }
 
-  static const LocalizationsDelegate<StatsLocalizations> delegate =
-      _StatsLocalizationsDelegate();
+  static const LocalizationsDelegate<StatsLocalizations> delegate = _StatsLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +82,15 @@ abstract class StatsLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('hu'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hu')];
 
   /// No description provided for @days.
   ///
@@ -189,20 +183,16 @@ abstract class StatsLocalizations {
   String weekNumber(int year, int weekNumber);
 }
 
-class _StatsLocalizationsDelegate
-    extends LocalizationsDelegate<StatsLocalizations> {
+class _StatsLocalizationsDelegate extends LocalizationsDelegate<StatsLocalizations> {
   const _StatsLocalizationsDelegate();
 
   @override
   Future<StatsLocalizations> load(Locale locale) {
-    return SynchronousFuture<StatsLocalizations>(
-      lookupStatsLocalizations(locale),
-    );
+    return SynchronousFuture<StatsLocalizations>(lookupStatsLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_StatsLocalizationsDelegate old) => false;

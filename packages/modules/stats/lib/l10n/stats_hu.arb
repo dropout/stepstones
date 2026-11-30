@@ -10,9 +10,9 @@
   "averagePerMonth": "Átlagosan havonta",
   "averagePerYear": "Átlagosan évente",
   "averageAbbr": "Átl.",
-  "statsLoadingData": "Adatok betöltése...",
-  "pleaseWait": "Kérlek várj",
-  "statsTotalSessions": "Összes alkalom",
+  "statsLoadingData": "Betöltés…",
+  "pleaseWait": "Egy pillanat",
+  "statsTotalSessions": "Összes gyakorlás",
   "statsTotalTimeSpent": "Összes idő",
   "weekNumber": "{year} {weekNumber}H"
 }
