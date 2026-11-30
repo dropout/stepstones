@@ -19,9 +19,7 @@ class const LoginView({
           context.read<AuthStateCubit>().dismissSigninError(),
       ),
       AuthStateSigningIn() => AppLoadingDisplay(),
-      AuthStateSignedIn(userId: final userId) => LoginSignedInView(
-        profileId: userId,
-      ),
+      AuthStateSignedIn() => const LoginSignedInView(),
       _ => LoginSignedOutView(),
     };
 

@@ -14,11 +14,9 @@ import 'package:auth/l10n/auth_localizations.dart';
 /// The button is only shown after a certain amount of time has passed,
 /// to prevent brief flashes of the button when the redirect is successful.
 class LoginSignedInView extends StatefulWidget {
-  final String profileId;
   final Duration buttonDelay;
 
   const LoginSignedInView({
-    required this.profileId,
     this.buttonDelay = const Duration(seconds: 2),
     super.key,
   });
@@ -43,8 +41,8 @@ class _LoginSignedInViewState extends State<LoginSignedInView> {
     super.dispose();
   }
 
-  void _onButtonTap(BuildContext context, String uid) {
-    context.services.profileNavigator.navigateToProfile(uid, type: .replace);
+  void _onButtonTap(BuildContext context) {
+    context.services.homeNavigator.navigateToHome(type: .go, gradientTransition: true);
   }
 
   void _showBottomButton() {
@@ -70,7 +68,7 @@ class _LoginSignedInViewState extends State<LoginSignedInView> {
                       text: AuthLocalizations.of(context).loginGoToProfile.toUpperCase(),
                       bColor: Colors.black,
                       fColor: Colors.white,
-                      onTap: () => _onButtonTap(context, widget.profileId),
+                      onTap: () => _onButtonTap(context),
                     )
                   : const SizedBox.shrink(),
             ),

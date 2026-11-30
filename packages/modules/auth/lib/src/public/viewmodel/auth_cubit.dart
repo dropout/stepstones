@@ -12,6 +12,7 @@ class AuthCubit extends Cubit<AuthState>
     with LoggerMixin
     implements AuthStateCubit {
   final ProfileNavigator profileNavigator;
+  final HomeNavigator homeNavigator;
   final AuthPublicApi authApi;
   final AnalyticsService analyticsService;
   final CrashlyticsService crashlyticsService;
@@ -20,6 +21,7 @@ class AuthCubit extends Cubit<AuthState>
 
   AuthCubit({
     required this.profileNavigator,
+    required this.homeNavigator,
     required this.authApi,
     required this.analyticsService,
     required this.crashlyticsService,
@@ -235,7 +237,7 @@ class AuthCubit extends Cubit<AuthState>
         type: .replace,
       );
     } else {
-      profileNavigator.navigateToProfile(userId, type: .replace);
+      homeNavigator.navigateToHome(type: .go, gradientTransition: true);
     }
   }
 

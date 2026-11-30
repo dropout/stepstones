@@ -73,6 +73,7 @@ extension AuthModuleDependencyInjection on GetIt {
       (initialAuthState, _) => AuthCubit(
         initialAuthState: initialAuthState,
         profileNavigator: get<ProfileNavigator>(),
+        homeNavigator: get<HomeNavigator>(),
         authApi: get<AuthPublicApi>(),
         analyticsService: get<AnalyticsService>(),
         crashlyticsService: get<CrashlyticsService>(),

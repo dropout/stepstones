@@ -22,9 +22,16 @@ class OnboardingRoute extends AuthGuardedRouteData with $OnboardingRoute {
     required this.profileId,
     this.intent = OnboardingIntent.firstSignIn,
   });
+  // Fades in so the first-sign-in handoff from login doesn't slide.
   @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      OnboardingWizardScreen(profileId: profileId, intent: intent);
+  Page<void> buildPage(BuildContext context, GoRouterState state) => CustomTransitionPage(
+    key: state.pageKey,
+    transitionDuration: Durations.long2,
+    reverseTransitionDuration: Durations.long2,
+    child: OnboardingWizardScreen(profileId: profileId, intent: intent),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) =>
+        FadeTransition(opacity: animation, child: child),
+  );
 }
 
 @TypedGoRoute<ProfileRoute>(path: '/profile/:profileId', name: 'PROFILE')

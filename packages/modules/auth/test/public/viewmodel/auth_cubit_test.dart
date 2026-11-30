@@ -7,9 +7,12 @@ class _MockAuthPublicApi extends Mock implements AuthPublicApi;
 
 class _MockProfileNavigator extends Mock implements ProfileNavigator;
 
+class _MockHomeNavigator extends Mock implements HomeNavigator;
+
 void main() {
   late _MockAuthPublicApi authApi;  
   late _MockProfileNavigator profileNavigator;
+  late _MockHomeNavigator homeNavigator;
   late MockCrashlyticsService crashlytics;
   late AuthCubit cubit;
 
@@ -17,10 +20,12 @@ void main() {
     authApi = _MockAuthPublicApi();
     crashlytics = MockCrashlyticsService();
     profileNavigator = _MockProfileNavigator();
+    homeNavigator = _MockHomeNavigator();
     when(() => authApi.authSessionStream)
         .thenAnswer((_) => const Stream.empty());
     cubit = AuthCubit(
       profileNavigator: profileNavigator,
+      homeNavigator: homeNavigator,
       authApi: authApi,
       analyticsService: MockAnalyticsService(),
       crashlyticsService: crashlytics,
@@ -100,17 +105,30 @@ void main() {
         ).called(1);
       });
 
-      test('emits signed in and opens the profile on success', () async {
+      test('emits signed in and opens home with the gradient wipe on success', () async {
         when(() => apiCall(authApi)()).thenAnswer(
           (_) async => const Ok((userId: 'uid', isFirstSignin: false)),
         );
-        when(() => profileNavigator.navigateToProfile('uid', type: .replace))
+        when(() => homeNavigator.navigateToHome(type: .go, gradientTransition: true))
           .thenAnswer((_) async {});
 
         await signIn(cubit);
 
         expect(cubit.state, const AuthState.signedIn(userId: 'uid'));
-        verify(() => profileNavigator.navigateToProfile('uid', type: .replace))
+        verify(() => homeNavigator.navigateToHome(type: .go, gradientTransition: true))
+          .called(1);
+      });
+
+      test('opens onboarding on first sign-in', () async {
+        when(() => apiCall(authApi)()).thenAnswer(
+          (_) async => const Ok((userId: 'uid', isFirstSignin: true)),
+        );
+        when(() => profileNavigator.navigateToOnboarding('uid', intent: .firstSignIn, type: .replace))
+          .thenAnswer((_) async {});
+
+        await signIn(cubit);
+
+        verify(() => profileNavigator.navigateToOnboarding('uid', intent: .firstSignIn, type: .replace))
           .called(1);
       });
     });
