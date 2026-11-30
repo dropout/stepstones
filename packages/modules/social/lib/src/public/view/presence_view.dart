@@ -32,7 +32,7 @@ class PresenceView extends StatelessWidget {
           // PresenceLoadingState() => Text(SocialLocalizations.of(context).loading),
           PresenceLoadedState() => buildLoaded(context, state.presenceList),
           PresenceLoadingMoreState() => buildLoaded(context, state.presenceList),
-          PresenceErrorState() => const Text('error'),
+          PresenceErrorState() => Text('${context.coreL10n.errorHeadline}\n${context.coreL10n.errorText}'),
           _ => SizedBox.shrink(),
         };
       },
