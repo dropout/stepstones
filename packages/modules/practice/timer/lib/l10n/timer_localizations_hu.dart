@@ -25,21 +25,19 @@ class TimerLocalizationsHu extends TimerLocalizations {
   String get inputIntervalCountLabel => 'Időközök';
 
   @override
-  String get intervalNoIntervalsText => 'Nincs időközi jelzés.';
+  String get intervalNoIntervalsText => 'Nincs hang az ülés közben.';
 
   @override
-  String get intervalOneIntervalText => 'Az ülés felénél egy időközi jelzés.';
+  String get intervalOneIntervalText => 'Az ülés felénél.';
 
   @override
-  String get intervalTwoIntervalsText =>
-      'A harmadánál és a kétharmadánál két időközi jelzés.';
+  String get intervalTwoIntervalsText => 'Az ülés harmadánál és kétharmadánál.';
 
   @override
-  String get intervalThreeIntervalsText =>
-      'A negyedénél, felénél és háromnegyedénél.';
+  String get intervalThreeIntervalsText => 'Az ülés negyedénél, felénél és háromnegyedénél.';
 
   @override
-  String get inputEndingSoundLabel => 'Végehang';
+  String get inputEndingSoundLabel => 'Záróhang';
 
   @override
   String get selectActionLabel => 'Kiválasztás';
@@ -57,10 +55,10 @@ class TimerLocalizationsHu extends TimerLocalizations {
   String get inputSoundVibrate => 'Rezgés';
 
   @override
-  String get inputSoundSmallBell => 'Csengettyű';
+  String get inputSoundSmallBell => 'Kis harang';
 
   @override
-  String get inputSoundTriangle => 'Harang';
+  String get inputSoundTriangle => 'Háromszög';
 
   @override
   String get timerFinishSessionButtonText => 'Befejezés';
@@ -72,21 +70,19 @@ class TimerLocalizationsHu extends TimerLocalizations {
   String get timerSettingsHistory => 'Legutóbbi beállítások';
 
   @override
-  String get timerSettingsHistorySubtitle =>
-      'Koppints a kártyára az időzítő beállítás aktiválásához.';
+  String get timerSettingsHistorySubtitle => 'Egy kártyára koppintva használhatod a beállításait.';
 
   @override
-  String get timerSettingsHistoryApplied => 'Időzítő beállítások alkalmazva.';
+  String get timerSettingsHistoryApplied => 'Beállítások alkalmazva.';
 
   @override
-  String get timerSettingsHistoryEmpty =>
-      'Még nincsenek legutóbbi időzítő beaállítások elmentve.';
+  String get timerSettingsHistoryEmpty => 'Még nincsenek mentett időzítő-beállítások.';
 
   @override
   String get noInterval => 'Nincs időköz';
 
   @override
-  String get noWarmup => 'Nincs felkészülési idő';
+  String get noWarmup => 'Nincs felkészülés';
 
   @override
   String get secondsAbbr => 'mp';

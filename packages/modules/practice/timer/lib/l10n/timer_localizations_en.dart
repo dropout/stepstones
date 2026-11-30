@@ -34,8 +34,7 @@ class TimerLocalizationsEn extends TimerLocalizations {
   String get intervalTwoIntervalsText => 'At one third and two thirds.';
 
   @override
-  String get intervalThreeIntervalsText =>
-      'At one quarter, one half and three quarters.';
+  String get intervalThreeIntervalsText => 'At one quarter, one half and three quarters.';
 
   @override
   String get inputEndingSoundLabel => 'Ending sound';
@@ -71,8 +70,7 @@ class TimerLocalizationsEn extends TimerLocalizations {
   String get timerSettingsHistory => 'Settings history';
 
   @override
-  String get timerSettingsHistorySubtitle =>
-      'You can tap a card to use its settings.';
+  String get timerSettingsHistorySubtitle => 'You can tap a card to use its settings.';
 
   @override
   String get timerSettingsHistoryApplied => 'Timer settings applied.';

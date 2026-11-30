@@ -62,8 +62,7 @@ import 'timer_localizations_hu.dart';
 /// be consistent with the languages listed in the TimerLocalizations.supportedLocales
 /// property.
 abstract class TimerLocalizations {
-  TimerLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  TimerLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class TimerLocalizations {
     return Localizations.of<TimerLocalizations>(context, TimerLocalizations)!;
   }
 
-  static const LocalizationsDelegate<TimerLocalizations> delegate =
-      _TimerLocalizationsDelegate();
+  static const LocalizationsDelegate<TimerLocalizations> delegate = _TimerLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +82,15 @@ abstract class TimerLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('hu'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hu')];
 
   /// No description provided for @timerTitle.
   ///
@@ -279,20 +273,16 @@ abstract class TimerLocalizations {
   String intervalPluralWithNumber(num count);
 }
 
-class _TimerLocalizationsDelegate
-    extends LocalizationsDelegate<TimerLocalizations> {
+class _TimerLocalizationsDelegate extends LocalizationsDelegate<TimerLocalizations> {
   const _TimerLocalizationsDelegate();
 
   @override
   Future<TimerLocalizations> load(Locale locale) {
-    return SynchronousFuture<TimerLocalizations>(
-      lookupTimerLocalizations(locale),
-    );
+    return SynchronousFuture<TimerLocalizations>(lookupTimerLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_TimerLocalizationsDelegate old) => false;
