@@ -94,12 +94,24 @@ class AdminAccessCubit extends Cubit<AdminAccessState> with LoggerMixin {
   /// Ends the session; runs after the admin area is disposed so its listeners never see a signed-out user.
   Future<void> completeSignOut() async {
     if (state is! AdminAccessSigningOutState) return;
+    Result<void, AuthPublicSignOutFailure> result;
     try {
-      // The access stream emits the signed-out state.
-      await authApi.signOut();
-    } catch (e, stack) {
-      crashlyticsService.recordError(exception: e, stackTrace: stack, reason: 'Unable to sign out of admin');
-      if (!isClosed) await recheck();
+      result = await authApi.signOut();
+    } catch (error, stackTrace) {
+      // Bugs bypass Result, but the admin must never be left on the signing-out state.
+      result = Err(AuthPublicUnknownFailure(error.toString(), cause: error), stackTrace);
+    }
+    switch (result) {
+      case Ok():
+        // The access stream emits the signed-out state.
+        return;
+      case Err(error: final AuthPublicUnknownFailure failure, :final stackTrace):
+        crashlyticsService.recordError(
+          exception: failure.cause ?? failure,
+          stackTrace: stackTrace,
+          reason: 'Unable to sign out of admin',
+        );
+        if (!isClosed) await recheck();
     }
   }
 

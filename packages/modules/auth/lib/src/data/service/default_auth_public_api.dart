@@ -11,7 +11,8 @@ import 'package:auth/src/public/types/auth_public_failure.dart';
 import 'package:core/core.dart';
 
 /// Default [AuthPublicApi]; errors leave the module only as [AuthPublicFailure],
-/// [AuthPublicSignInFailure], [AuthPublicEmailSignInFailure], [AuthPublicSignUpFailure],
+/// [AuthPublicSignInFailure], [AuthPublicEmailSignInFailure], [AuthPublicSignUpFailure], 
+/// [AuthPublicSignOutFailure],
 /// [AuthPublicReauthenticationFailure] or [AuthPublicDeleteUserFailure].
 class DefaultAuthPublicApi implements AuthPublicApi {
   final AuthRepository authRepository;
@@ -78,7 +79,8 @@ class DefaultAuthPublicApi implements AuthPublicApi {
   );
 
   @override
-  Future<void> signOut() => _guard(authRepository.signOut);
+  Future<Result<void, AuthPublicSignOutFailure>> signOut() =>
+      Result.guard(authRepository.signOut, mapError: (error) => error.toSignOutFailure());
 
   @override
   Future<Result<void, AuthPublicDeleteUserFailure>> deleteUser() =>
@@ -96,13 +98,4 @@ class DefaultAuthPublicApi implements AuthPublicApi {
         () => authRepository.reauthenticateWithAuthProvider(provider),
         mapError: (error) => error.toReauthenticationFailure(),
       );
-
-  /// Keeps the original stack trace so crash reports point at the real failure site.
-  Future<T> _guard<T>(Future<T> Function() action) async {
-    try {
-      return await action();
-    } catch (error, stackTrace) {
-      Error.throwWithStackTrace(error.toPublicFailure(), stackTrace);
-    }
-  }
 }

@@ -34,7 +34,7 @@ abstract interface class AuthPublicApi {
     required String password,
   });
 
-  Future<void> signOut();
+  Future<Result<void, AuthPublicSignOutFailure>> signOut();
   /// Returns [AuthPublicRequiresRecentLogin] when the user must reauthenticate first.
   Future<Result<void, AuthPublicDeleteUserFailure>> deleteUser();
 

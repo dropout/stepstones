@@ -31,6 +31,8 @@ extension AuthPublicFailureMapper on Object {
     _ => AuthPublicUnknownFailure(toString(), cause: this),
   };
 
+  AuthPublicSignOutFailure toSignOutFailure() => AuthPublicUnknownFailure(toString(), cause: this);
+
   AuthPublicDeleteUserFailure toDeleteUserFailure() => switch (this) {
     RequiresRecentLogin(:final msg) => AuthPublicRequiresRecentLogin(msg, cause: this),
     _ => AuthPublicUnknownFailure(toString(), cause: this),

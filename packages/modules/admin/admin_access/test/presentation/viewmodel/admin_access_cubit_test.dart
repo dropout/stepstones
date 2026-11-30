@@ -168,7 +168,10 @@ void main() {
 
   blocTest<AdminAccessCubit, AdminAccessState>(
     'completeSignOut ends the session and follows the access stream',
-    setUp: () => when(() => authApi.signOut()).thenAnswer((_) async => accessController.add(signedOut)),
+    setUp: () => when(() => authApi.signOut()).thenAnswer((_) async {
+      accessController.add(signedOut);
+      return const Ok(null);
+    }),
     build: buildCubit,
     seed: () => const AdminAccessState.signingOut(),
     act: (cubit) async {
@@ -191,7 +194,23 @@ void main() {
   blocTest<AdminAccessCubit, AdminAccessState>(
     'a failed sign-out is recorded and restores the current access',
     setUp: () {
-      when(() => authApi.signOut()).thenThrow(StateError('offline'));
+      when(() => authApi.signOut()).thenAnswer((_) async => Err(AuthPublicUnknownFailure('offline')));
+      when(() => repository.refreshAccess()).thenAnswer((_) async => authorized);
+    },
+    build: buildCubit,
+    seed: () => const AdminAccessState.signingOut(),
+    act: (cubit) => cubit.completeSignOut(),
+    expect: () => const [
+      AdminAccessState.checking(),
+      AdminAccessState.authorized(userId: 'a1', email: 'admin@example.com'),
+    ],
+    verify: (_) => verifyErrorRecorded(),
+  );
+
+  blocTest<AdminAccessCubit, AdminAccessState>(
+    'a bug thrown while signing out is recorded and restores the current access',
+    setUp: () {
+      when(() => authApi.signOut()).thenThrow(StateError('bug'));
       when(() => repository.refreshAccess()).thenAnswer((_) async => authorized);
     },
     build: buildCubit,

@@ -31,6 +31,12 @@ sealed class AuthPublicSignUpFailure {
   Object? get cause;
 }
 
+/// Failures a sign-out can return; only unknown failures are expected today.
+sealed class AuthPublicSignOutFailure {
+  String get message;
+  Object? get cause;
+}
+
 /// Failures a reauthentication can return; 
 /// switch over it to handle every case.
 sealed class AuthPublicReauthenticationFailure {
@@ -88,6 +94,7 @@ final class AuthPublicUnknownFailure extends AuthPublicFailure
     implements AuthPublicSignInFailure,
     AuthPublicEmailSignInFailure,
     AuthPublicSignUpFailure,
+    AuthPublicSignOutFailure,
     AuthPublicReauthenticationFailure,
     AuthPublicDeleteUserFailure {
   const AuthPublicUnknownFailure(super.message, {super.cause});

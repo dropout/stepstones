@@ -174,4 +174,28 @@ void main() {
       expect(signUp, throwsStateError);
     });
   });
+
+  group('sign out', () {
+    test('returns Ok when the session ends', () async {
+      when(() => authRepository.signOut()).thenAnswer((_) async {});
+
+      expect(await api.signOut(), const Ok<void, AuthPublicSignOutFailure>(null));
+    });
+
+    test('returns exceptions as an unknown Err with the cause and stack trace', () async {
+      final cause = Exception('network error');
+      when(() => authRepository.signOut()).thenThrow(cause);
+
+      final result = await api.signOut() as Err<void, AuthPublicSignOutFailure>;
+
+      expect(result.error, isA<AuthPublicUnknownFailure>().having((f) => f.cause, 'cause', same(cause)));
+      expect(result.stackTrace, isNotNull);
+    });
+
+    test('rethrows Errors because they are bugs', () {
+      when(() => authRepository.signOut()).thenThrow(StateError('bug'));
+
+      expect(api.signOut, throwsStateError);
+    });
+  });
 }

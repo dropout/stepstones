@@ -179,20 +179,27 @@ class AuthCubit extends Cubit<AuthState>
 
   @override
   Future<void> signOut({Function()? onSignedOut}) async {
+    logger.t('Signing out...');
+    Result<void, AuthPublicSignOutFailure> result;
     try {
-      logger.t('Signing out...');
-      await authApi.signOut();
-      _userIdStreamSub.cancel();
-      onSignedOut?.call();
-      emit(const AuthState.signedOut());
-      logger.t('Successfully signed out');
-      _logAnalyticsSuccessfulSignout();
+      result = await authApi.signOut();
     } catch (error, stackTrace) {
-      crashlyticsService.recordError(
-        exception: error,
-        stackTrace: stackTrace,
-        reason: 'Unable to sign out!',
-      );
+      // Bugs bypass Result, but they must still be reported.
+      result = Err(AuthPublicUnknownFailure(error.toString(), cause: error), stackTrace);
+    }
+    switch (result) {
+      case Ok():
+        _userIdStreamSub.cancel();
+        onSignedOut?.call();
+        emit(const AuthState.signedOut());
+        logger.t('Successfully signed out');
+        _logAnalyticsSuccessfulSignout();
+      case Err(error: final AuthPublicUnknownFailure failure, :final stackTrace):
+        crashlyticsService.recordError(
+          exception: failure.cause ?? failure,
+          stackTrace: stackTrace,
+          reason: 'Unable to sign out!',
+        );
     }
   }
 

@@ -247,4 +247,47 @@ void main() {
       ).called(1);
     });
   });
+
+  group('sign-out', () {
+    test('emits signed out and notifies the caller on success', () async {
+      when(() => authApi.signOut()).thenAnswer((_) async => const Ok(null));
+      var notified = false;
+
+      await cubit.signOut(onSignedOut: () => notified = true);
+
+      expect(cubit.state, const AuthState.signedOut());
+      expect(notified, isTrue);
+    });
+
+    test('reports a failure with its stack trace and keeps the current state', () async {
+      final cause = Exception('network');
+      final trace = StackTrace.current;
+      when(
+        () => authApi.signOut(),
+      ).thenAnswer((_) async => Err(AuthPublicUnknownFailure('network', cause: cause), trace));
+      final before = cubit.state;
+
+      await cubit.signOut();
+
+      expect(cubit.state, before);
+      verify(
+        () => crashlytics.recordError(exception: cause, stackTrace: trace, reason: any(named: 'reason')),
+      ).called(1);
+    });
+
+    test('reports a thrown bug', () async {
+      final bug = StateError('bug');
+      when(() => authApi.signOut()).thenThrow(bug);
+
+      await cubit.signOut();
+
+      verify(
+        () => crashlytics.recordError(
+          exception: bug,
+          stackTrace: any(named: 'stackTrace'),
+          reason: any(named: 'reason'),
+        ),
+      ).called(1);
+    });
+  });
 }
