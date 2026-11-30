@@ -25,6 +25,12 @@ sealed class AuthPublicEmailSignInFailure {
   Object? get cause;
 }
 
+/// Failures an email and password sign-up can return; switch over it to handle every case.
+sealed class AuthPublicSignUpFailure {
+  String get message;
+  Object? get cause;
+}
+
 /// Failures a reauthentication can return; 
 /// switch over it to handle every case.
 sealed class AuthPublicReauthenticationFailure {
@@ -56,6 +62,21 @@ final class AuthPublicInvalidCredentials extends AuthPublicFailure implements Au
   const AuthPublicInvalidCredentials(super.message, {super.cause});
 }
 
+/// An account already exists for the email.
+final class AuthPublicEmailAlreadyInUse extends AuthPublicFailure implements AuthPublicSignUpFailure {
+  const AuthPublicEmailAlreadyInUse(super.message, {super.cause});
+}
+
+/// The password does not meet the strength requirements.
+final class AuthPublicWeakPassword extends AuthPublicFailure implements AuthPublicSignUpFailure {
+  const AuthPublicWeakPassword(super.message, {super.cause});
+}
+
+/// The email address is malformed.
+final class AuthPublicInvalidEmail extends AuthPublicFailure implements AuthPublicSignUpFailure {
+  const AuthPublicInvalidEmail(super.message, {super.cause});
+}
+
 /// The user dismissed the sign-in or reauthentication prompt.
 final class AuthPublicSignInCancelled extends AuthPublicFailure
     implements AuthPublicSignInFailure, AuthPublicReauthenticationFailure {
@@ -66,6 +87,7 @@ final class AuthPublicSignInCancelled extends AuthPublicFailure
 final class AuthPublicUnknownFailure extends AuthPublicFailure
     implements AuthPublicSignInFailure,
     AuthPublicEmailSignInFailure,
+    AuthPublicSignUpFailure,
     AuthPublicReauthenticationFailure,
     AuthPublicDeleteUserFailure {
   const AuthPublicUnknownFailure(super.message, {super.cause});

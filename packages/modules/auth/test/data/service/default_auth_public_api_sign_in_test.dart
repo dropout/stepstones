@@ -23,6 +23,7 @@ class _MockSignoutUseCase extends Mock implements SignoutUseCase {}
 void main() {
   late _MockSigninUseCase signinUseCase;
   late _MockEmailSigninUseCase emailSigninUseCase;
+  late _MockAuthRepository authRepository;
   late DefaultAuthPublicApi api;
 
   setUpAll(() => registerFallbackValue(SigninAuthProviderType.google));
@@ -30,8 +31,9 @@ void main() {
   setUp(() {
     signinUseCase = _MockSigninUseCase();
     emailSigninUseCase = _MockEmailSigninUseCase();
+    authRepository = _MockAuthRepository();
     api = DefaultAuthPublicApi(
-      authRepository: _MockAuthRepository(),
+      authRepository: authRepository,
       signInWithAuthProviderUseCase: signinUseCase,
       signInWithEmailAndPasswordUseCase: emailSigninUseCase,
       signOutUseCase: _MockSignoutUseCase(),
@@ -123,6 +125,53 @@ void main() {
       stubThrow(StateError('bug'));
 
       expect(signIn, throwsStateError);
+    });
+  });
+
+  group('sign up with email and password', () {
+    Future<Result<String, AuthPublicSignUpFailure>> signUp() =>
+        api.signUpWithEmailAndPassword(email: 'user@example.com', password: 'secret');
+
+    void stubThrow(Object error) => when(
+      () => authRepository.signupWithEmailAndPassword(email: any(named: 'email'), password: any(named: 'password')),
+    ).thenThrow(error);
+
+    test('returns the new user id as Ok', () async {
+      when(() => authRepository.signupWithEmailAndPassword(email: 'user@example.com', password: 'secret'))
+          .thenAnswer((_) async => const UserEntity(uid: 'uid', metaData: UserMetaDataEntity()));
+
+      expect(await signUp(), const Ok<String, AuthPublicSignUpFailure>('uid'));
+    });
+
+    final expected = <Exception, TypeMatcher<AuthPublicSignUpFailure>>{
+      const EmailAlreadyInUse('taken'): isA<AuthPublicEmailAlreadyInUse>(),
+      const WeakPassword('weak'): isA<AuthPublicWeakPassword>(),
+      const InvalidEmail('invalid'): isA<AuthPublicInvalidEmail>(),
+    };
+    for (final MapEntry(key: exception, value: matcher) in expected.entries) {
+      test('returns ${exception.runtimeType} as Err', () async {
+        stubThrow(exception);
+
+        final result = await signUp() as Err<String, AuthPublicSignUpFailure>;
+
+        expect(result.error, matcher);
+      });
+    }
+
+    test('returns other exceptions as an unknown Err with the cause and stack trace', () async {
+      final cause = Exception('network error');
+      stubThrow(cause);
+
+      final result = await signUp() as Err<String, AuthPublicSignUpFailure>;
+
+      expect(result.error, isA<AuthPublicUnknownFailure>().having((f) => f.cause, 'cause', same(cause)));
+      expect(result.stackTrace, isNotNull);
+    });
+
+    test('rethrows Errors because they are bugs', () {
+      stubThrow(StateError('bug'));
+
+      expect(signUp, throwsStateError);
     });
   });
 }

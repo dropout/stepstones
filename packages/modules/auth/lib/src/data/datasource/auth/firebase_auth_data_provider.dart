@@ -54,8 +54,18 @@ class FirebaseAuthDataProvider implements AuthDataProvider {
     required String email,
     required String password,
   }) async {
-    UserCredential credential = await _auth
-        .createUserWithEmailAndPassword(email: email, password: password);
+    final UserCredential credential;
+    try {
+      credential = await _auth.createUserWithEmailAndPassword(email: email, password: password);
+    } on FirebaseAuthException catch (e) {
+      final message = 'Sign up with Email and Password failed: ${e.code}';
+      throw switch (e.code) {
+        'email-already-in-use' => EmailAlreadyInUse(message),
+        'weak-password' => WeakPassword(message),
+        'invalid-email' => InvalidEmail(message),
+        _ => e,
+      };
+    }
 
     final User user = credential.user!;
     return user.toAuthUser();

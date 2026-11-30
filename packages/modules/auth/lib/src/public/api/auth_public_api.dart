@@ -23,7 +23,8 @@ abstract interface class AuthPublicApi {
   Future<Result<void, AuthPublicReauthenticationFailure>> reauthenticateWithApple();
   Future<Result<void, AuthPublicReauthenticationFailure>> reauthenticateWithGoogle();
 
-  Future<String> signUpWithEmailAndPassword({
+  /// Returns the new user's id, or why the account could not be created.
+  Future<Result<String, AuthPublicSignUpFailure>> signUpWithEmailAndPassword({
     required String email,
     required String password,
   });

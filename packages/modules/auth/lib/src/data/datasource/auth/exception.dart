@@ -57,6 +57,30 @@ class InvalidCredentials implements Exception {
   String toString() => 'InvalidCredentials: $msg';
 }
 
+/// An account already exists for the email.
+class EmailAlreadyInUse implements Exception {
+  final String msg;
+  const EmailAlreadyInUse(this.msg);
+  @override
+  String toString() => 'EmailAlreadyInUse: $msg';
+}
+
+/// The password does not meet the strength requirements.
+class WeakPassword implements Exception {
+  final String msg;
+  const WeakPassword(this.msg);
+  @override
+  String toString() => 'WeakPassword: $msg';
+}
+
+/// The email address is malformed.
+class InvalidEmail implements Exception {
+  final String msg;
+  const InvalidEmail(this.msg);
+  @override
+  String toString() => 'InvalidEmail: $msg';
+}
+
 // Specific exception to handle case when user cancels
 // the signin process
 class SignInCancelled implements Exception {

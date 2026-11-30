@@ -151,22 +151,29 @@ class AuthCubit extends Cubit<AuthState>
     required String email,
     required String password,
   }) async {
+    logger.t('Signing up with Email and Password...');
+    emit(const AuthState.signingIn());
+    Result<String, AuthPublicSignUpFailure> result;
     try {
-      logger.t('Signing up with Email and Password...');
-      emit(const AuthState.signingIn());
-      final userId = await authApi.signUpWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-      emit(AuthState.signedIn(userId: userId));
-      logger.t('Successfully signed up with Email and Password');
-    } catch (e, stack) {
-      crashlyticsService.recordError(
-        exception: e,
-        stackTrace: stack,
-        reason: 'Unable to sign up with Email and Password',
-      );
-      emit(const AuthState.error());
+      result = await authApi.signUpWithEmailAndPassword(email: email, password: password);
+    } catch (error, stackTrace) {
+      // Bugs bypass Result, but sign-up must never leave the user stuck on the loading animation.
+      result = Err(AuthPublicUnknownFailure(error.toString(), cause: error), stackTrace);
+    }
+    switch (result) {
+      case Ok(value: final userId):
+        emit(AuthState.signedIn(userId: userId));
+        logger.t('Successfully signed up with Email and Password');
+      case Err(error: AuthPublicEmailAlreadyInUse() || AuthPublicWeakPassword() || AuthPublicInvalidEmail()):
+        logger.t('Sign up rejected: ${result.error.message}');
+        emit(const AuthState.error());
+      case Err(error: final AuthPublicUnknownFailure failure, :final stackTrace):
+        crashlyticsService.recordError(
+          exception: failure.cause ?? failure,
+          stackTrace: stackTrace,
+          reason: 'Unable to sign up with Email and Password',
+        );
+        emit(const AuthState.error());
     }
   }
 
