@@ -14,12 +14,12 @@ class DonateLocalizationsHu extends DonateLocalizations {
 
   @override
   String donatePromptTitle(String appName) {
-    return '$appName támogatása';
+    return 'Támogatás';
   }
 
   @override
   String donateBody1(String appName) {
-    return 'A $appName ingyenes és reklámmentes. Az adományok a működési költségeket és a további fejlesztést segítik.';
+    return 'A használat ingyenes és reklámmentes. Az adományok a működési költségeket és a további fejlesztést segítik.';
   }
 
   @override
@@ -33,5 +33,5 @@ class DonateLocalizationsHu extends DonateLocalizations {
   String get donateCustomAmountTitle => 'Add meg az összeget';
 
   @override
-  String get donatePaymentUnavailable => 'Az adományozás még nem érhető el. Köszi, hogy gondoltál rá.';
+  String get donatePaymentUnavailable => 'Az adományozás még nem érhető el. Köszönjük, hogy gondoltál rá.';
 }
