@@ -31,8 +31,7 @@ class ChantingLocalizationsEn extends ChantingLocalizations {
   String get chantingTitle => 'Chanting';
 
   @override
-  String get chantingSignInRequired =>
-      'Chanting is available after you sign in.';
+  String get chantingSignInRequired => 'Chanting is available after you sign in.';
 
   @override
   String get chantingAddChantSheetTitle => 'Add chant';
@@ -59,8 +58,7 @@ class ChantingLocalizationsEn extends ChantingLocalizations {
   String get chantingPlaylistEmptyTitle => 'Your playlist is empty.';
 
   @override
-  String get chantingPlaylistEmptyDescription =>
-      'You can add chants with the + button.';
+  String get chantingPlaylistEmptyDescription => 'You can add chants with the + button.';
 
   @override
   String get chantingPlayerLoading => 'Preparing your session…';
@@ -82,8 +80,7 @@ class ChantingLocalizationsEn extends ChantingLocalizations {
   String get chantingExitEndSessionTitle => 'End session?';
 
   @override
-  String get chantingExitEndSessionMessage =>
-      'You haven\'t completed a chant yet, so this session won\'t be saved.';
+  String get chantingExitEndSessionMessage => 'You haven\'t completed a chant yet, so this session won\'t be saved.';
 
   @override
   String get chantingExitEndSession => 'End session';

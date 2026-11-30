@@ -62,20 +62,15 @@ import 'chanting_localizations_hu.dart';
 /// be consistent with the languages listed in the ChantingLocalizations.supportedLocales
 /// property.
 abstract class ChantingLocalizations {
-  ChantingLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  ChantingLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static ChantingLocalizations of(BuildContext context) {
-    return Localizations.of<ChantingLocalizations>(
-      context,
-      ChantingLocalizations,
-    )!;
+    return Localizations.of<ChantingLocalizations>(context, ChantingLocalizations)!;
   }
 
-  static const LocalizationsDelegate<ChantingLocalizations> delegate =
-      _ChantingLocalizationsDelegate();
+  static const LocalizationsDelegate<ChantingLocalizations> delegate = _ChantingLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -87,19 +82,15 @@ abstract class ChantingLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('hu'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hu')];
 
   /// No description provided for @minutesPluralWithNumber.
   ///
@@ -234,20 +225,16 @@ abstract class ChantingLocalizations {
   String get chantingExitCancel;
 }
 
-class _ChantingLocalizationsDelegate
-    extends LocalizationsDelegate<ChantingLocalizations> {
+class _ChantingLocalizationsDelegate extends LocalizationsDelegate<ChantingLocalizations> {
   const _ChantingLocalizationsDelegate();
 
   @override
   Future<ChantingLocalizations> load(Locale locale) {
-    return SynchronousFuture<ChantingLocalizations>(
-      lookupChantingLocalizations(locale),
-    );
+    return SynchronousFuture<ChantingLocalizations>(lookupChantingLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_ChantingLocalizationsDelegate old) => false;

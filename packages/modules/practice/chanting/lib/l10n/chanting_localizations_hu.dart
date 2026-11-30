@@ -31,11 +31,10 @@ class ChantingLocalizationsHu extends ChantingLocalizations {
   String get chantingTitle => 'Éneklés';
 
   @override
-  String get chantingSignInRequired =>
-      'Jelentkezz be az éneklés funkció használatához.';
+  String get chantingSignInRequired => 'Az éneklés bejelentkezés után érhető el.';
 
   @override
-  String get chantingAddChantSheetTitle => 'Hozzáadás';
+  String get chantingAddChantSheetTitle => 'Ének hozzáadása';
 
   @override
   String get chantingAddChantSheetEmptyState => 'Nincs elérhető ének.';
@@ -59,18 +58,17 @@ class ChantingLocalizationsHu extends ChantingLocalizations {
   String get chantingPlaylistEmptyTitle => 'A lejátszási lista üres.';
 
   @override
-  String get chantingPlaylistEmptyDescription =>
-      'Koppints a + gombra, és adj énekeket a lejátszási listához.';
+  String get chantingPlaylistEmptyDescription => 'A + gombbal adhatsz hozzá énekeket.';
 
   @override
-  String get chantingPlayerLoading => 'Gyakorlás előkészítése...';
+  String get chantingPlayerLoading => 'Az éneklés előkészítése…';
 
   @override
-  String get chantingExitFinishOrDiscardTitle => 'Befejezed a gyakorlást?';
+  String get chantingExitFinishOrDiscardTitle => 'Befejezed az éneklést?';
 
   @override
   String get chantingExitFinishOrDiscardMessage =>
-      'Befejezheted most, és rögzítjük az eddig elkészült énekeket, vagy elvetheted ezt a gyakorlást.';
+      'Most befejezheted, és elmentjük a befejezett énekeket, vagy elvetheted ezt az éneklést.';
 
   @override
   String get chantingExitFinish => 'Befejezés';
@@ -79,14 +77,13 @@ class ChantingLocalizationsHu extends ChantingLocalizations {
   String get chantingExitDiscard => 'Elvetés';
 
   @override
-  String get chantingExitEndSessionTitle => 'Befejezed a gyakorlást?';
+  String get chantingExitEndSessionTitle => 'Befejezed az éneklést?';
 
   @override
-  String get chantingExitEndSessionMessage =>
-      'Még egy éneket sem sem fejeztél be, ezért a gyakorlat nem kerül rögzítésre.';
+  String get chantingExitEndSessionMessage => 'Még egy éneket sem fejeztél be, ezért ez az éneklés nem lesz elmentve.';
 
   @override
-  String get chantingExitEndSession => 'Igen, befejezem';
+  String get chantingExitEndSession => 'Befejezés';
 
   @override
   String get chantingExitCancel => 'Mégse';
