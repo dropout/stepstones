@@ -22,8 +22,8 @@ void main() {
     await tester.pumpWidget(const InitErrorDisplay());
     await tester.pumpAndSettle();
 
-    expect(find.text('Váratlan hiba!'), findsOneWidget);
-    expect(find.text('Nem sikerült elindítani az alkalmazást. Kérlek próbáld újra később.'), findsOneWidget);
+    expect(find.text('Valami hiba történt'), findsOneWidget);
+    expect(find.text('Sikertelen indítás. Kérlek, próbáld újra később.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

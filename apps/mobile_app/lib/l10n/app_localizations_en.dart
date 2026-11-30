@@ -19,6 +19,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get initErrorTitle => 'Something went wrong';
 
   @override
-  String get initErrorBody =>
-      'Stepstones couldn\'t start. Please try again later.';
+  String get initErrorBody => 'Stepstones couldn\'t start. Please try again later.';
 }

@@ -1,7 +1,7 @@
 {
   "@@locale": "hu",
-  "underMaintenanceTitle": "Karbantartás",
-  "underMaintenanceBody": "Az alkalmazás karbantartás alatt áll. Kérlek nézz vissza később.",
-  "initErrorTitle": "Váratlan hiba!",
-  "initErrorBody": "Nem sikerült elindítani az alkalmazást. Kérlek próbáld újra később."
+  "underMaintenanceTitle": "Karbantartás miatt zárva vagyunk",
+  "underMaintenanceBody": "Kérlek, nézz vissza később.",
+  "initErrorTitle": "Valami hiba történt",
+  "initErrorBody": "Sikertelen indítás. Kérlek, próbáld újra később."
 }

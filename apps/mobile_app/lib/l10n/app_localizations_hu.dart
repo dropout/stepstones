@@ -10,16 +10,14 @@ class AppLocalizationsHu extends AppLocalizations {
   AppLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
-  String get underMaintenanceTitle => 'Karbantartás';
+  String get underMaintenanceTitle => 'Karbantartás miatt zárva vagyunk';
 
   @override
-  String get underMaintenanceBody =>
-      'Az alkalmazás karbantartás alatt áll. Kérlek nézz vissza később.';
+  String get underMaintenanceBody => 'Kérlek, nézz vissza később.';
 
   @override
-  String get initErrorTitle => 'Váratlan hiba!';
+  String get initErrorTitle => 'Valami hiba történt';
 
   @override
-  String get initErrorBody =>
-      'Nem sikerült elindítani az alkalmazást. Kérlek próbáld újra később.';
+  String get initErrorBody => 'Sikertelen indítás. Kérlek, próbáld újra később.';
 }
