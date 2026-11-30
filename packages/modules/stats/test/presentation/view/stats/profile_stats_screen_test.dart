@@ -107,6 +107,8 @@ void main() {
       expect(find.byType(AppErrorDisplay), findsNothing);
       expect(tester.widget<ProfileStatsView>(find.byType(ProfileStatsView)).profile, profile);
       expect(find.text('Test Profile'), findsOneWidget);
+      // Reveal animations start via uncancellable delayed futures; let them elapse.
+      await tester.pump(const Duration(seconds: 1));
 
       states.add(const ProfileState.error());
       await tester.pump();
