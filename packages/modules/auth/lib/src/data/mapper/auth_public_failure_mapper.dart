@@ -14,4 +14,10 @@ extension AuthPublicFailureMapper on Object {
     SignInCancelled(:final msg) => AuthPublicSignInCancelled(msg, cause: this),
     _ => AuthPublicUnknownFailure(toString(), cause: this),
   };
+
+  AuthPublicReauthenticationFailure toReauthenticationFailure() => switch (this) {
+    SignInCancelled(:final msg) => AuthPublicSignInCancelled(msg, cause: this),
+    ReauthenticationUserMismatch(:final msg) => AuthPublicReauthenticationUserMismatch(msg, cause: this),
+    _ => AuthPublicUnknownFailure(toString(), cause: this),
+  };
 }

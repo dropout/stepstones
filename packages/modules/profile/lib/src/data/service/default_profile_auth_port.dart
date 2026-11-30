@@ -1,4 +1,5 @@
 import 'package:auth/auth.dart';
+import 'package:core/core.dart';
 import 'package:profile/src/domain/service/profile_auth_port.dart';
 
 class DefaultProfileAuthPort implements ProfileAuthPort {
@@ -14,17 +15,20 @@ class DefaultProfileAuthPort implements ProfileAuthPort {
 
   @override
   Future<void> reauthenticate(ReauthProvider provider) async {
-    try {
-      switch (provider) {
-        case ReauthProvider.google:
-          await authApi.reauthenticateWithGoogle();
-        case ReauthProvider.apple:
-          await authApi.reauthenticateWithApple();
-      }
-    } on AuthPublicSignInCancelled {
-      throw const ReauthenticationCancelled();
-    } on AuthPublicReauthenticationUserMismatch {
-      throw const ReauthenticationAccountMismatch();
+    final result = switch (provider) {
+      ReauthProvider.google => await authApi.reauthenticateWithGoogle(),
+      ReauthProvider.apple => await authApi.reauthenticateWithApple(),
+    };
+    switch (result) {
+      case Ok():
+        return;
+      case Err(error: AuthPublicSignInCancelled()):
+        throw const ReauthenticationCancelled();
+      case Err(error: AuthPublicReauthenticationUserMismatch()):
+        throw const ReauthenticationAccountMismatch();
+      case Err(error: final AuthPublicUnknownFailure failure, :final stackTrace):
+        // DeleteProfileUseCase rethrows unexpected failures, so keep them throwing with their origin.
+        Error.throwWithStackTrace(failure, stackTrace ?? StackTrace.current);
     }
   }
 

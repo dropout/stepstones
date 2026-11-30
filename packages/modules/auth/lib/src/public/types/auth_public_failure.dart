@@ -17,17 +17,26 @@ sealed class AuthPublicSignInFailure {
   Object? get cause;
 }
 
+/// Failures a reauthentication can return; switch over it to handle every case.
+sealed class AuthPublicReauthenticationFailure {
+  String get message;
+  Object? get cause;
+}
+
 /// The user reauthenticated with a different account than the signed-in one.
-final class AuthPublicReauthenticationUserMismatch extends AuthPublicFailure {
+final class AuthPublicReauthenticationUserMismatch extends AuthPublicFailure
+    implements AuthPublicReauthenticationFailure {
   const AuthPublicReauthenticationUserMismatch(super.message, {super.cause});
 }
 
 /// The user dismissed the sign-in or reauthentication prompt.
-final class AuthPublicSignInCancelled extends AuthPublicFailure implements AuthPublicSignInFailure {
+final class AuthPublicSignInCancelled extends AuthPublicFailure
+    implements AuthPublicSignInFailure, AuthPublicReauthenticationFailure {
   const AuthPublicSignInCancelled(super.message, {super.cause});
 }
 
 /// Any other failure; inspect [cause] for details.
-final class AuthPublicUnknownFailure extends AuthPublicFailure implements AuthPublicSignInFailure {
+final class AuthPublicUnknownFailure extends AuthPublicFailure
+    implements AuthPublicSignInFailure, AuthPublicReauthenticationFailure {
   const AuthPublicUnknownFailure(super.message, {super.cause});
 }

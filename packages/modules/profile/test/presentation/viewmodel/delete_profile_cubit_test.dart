@@ -41,8 +41,8 @@ void main() {
       'emits loading then completed when use case completes',
       build: buildCubit,
       setUp: () {
-        when(() => deleteProfileUseCase.execute())
-            .thenAnswer((_) async => DeleteProfileResult.completed);
+        when(() => deleteProfileUseCase.execute()).thenAnswer((_) async =>
+          DeleteProfileResult.completed);
       },
       act: (cubit) => cubit.deleteProfile(),
       expect: () => [
@@ -65,8 +65,8 @@ void main() {
       'emits loading then authRequired when use case requires re-auth',
       build: buildCubit,
       setUp: () {
-        when(() => deleteProfileUseCase.execute())
-            .thenAnswer((_) async => DeleteProfileResult.authRequired);
+        when(() => deleteProfileUseCase.execute()).thenAnswer((_) async => 
+          DeleteProfileResult.authRequired);
       },
       act: (cubit) => cubit.deleteProfile(),
       expect: () => [
@@ -89,8 +89,7 @@ void main() {
       'emits loading then error and records crashlytics when use case throws',
       build: buildCubit,
       setUp: () {
-        when(() => deleteProfileUseCase.execute())
-            .thenThrow(Exception('delete failed'));
+        when(() => deleteProfileUseCase.execute()).thenThrow(Exception('delete failed'));
       },
       act: (cubit) => cubit.deleteProfile(),
       expect: () => [
@@ -146,6 +145,23 @@ void main() {
       setUp: () => stubResult(DeleteProfileResult.notSignedIn),
       act: (cubit) => cubit.reauthenticateAndDelete(ReauthProvider.google),
       expect: () => [const DeleteProfileState.loading(), const DeleteProfileState.error()],
+    );
+
+    blocTest<DeleteProfileCubit, DeleteProfileState>(
+      'reports a bug thrown while reauthenticating and leaves the loading state',
+      build: buildCubit,
+      setUp: () => when(
+        () => deleteProfileUseCase.execute(reauthenticateWith: any(named: 'reauthenticateWith')),
+      ).thenThrow(StateError('bug')),
+      act: (cubit) => cubit.reauthenticateAndDelete(ReauthProvider.google),
+      expect: () => [const DeleteProfileState.loading(), const DeleteProfileState.error()],
+      verify: (_) => verify(
+        () => crashlyticsService.recordError(
+          exception: any(named: 'exception', that: isStateError),
+          stackTrace: any(named: 'stackTrace'),
+          reason: any(named: 'reason'),
+        ),
+      ).called(1),
     );
 
     test('does not emit after being closed while deletion runs', () async {

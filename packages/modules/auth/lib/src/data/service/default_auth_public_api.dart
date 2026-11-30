@@ -10,8 +10,8 @@ import 'package:auth/src/public/api/auth_public_api.dart';
 import 'package:auth/src/public/types/auth_public_failure.dart';
 import 'package:core/core.dart';
 
-/// Default [AuthPublicApi]; errors leave the module only
-/// as [AuthPublicFailure] or [AuthPublicSignInFailure].
+/// Default [AuthPublicApi]; errors leave the module only as [AuthPublicFailure],
+/// [AuthPublicSignInFailure] or [AuthPublicReauthenticationFailure].
 class DefaultAuthPublicApi implements AuthPublicApi {
   final AuthRepository authRepository;
 
@@ -50,10 +50,10 @@ class DefaultAuthPublicApi implements AuthPublicApi {
   Future<Result<AuthSignin, AuthPublicSignInFailure>> signInWithGoogle() => _signInWith(.google);
 
   @override
-  Future<void> reauthenticateWithApple() => _guard(() => authRepository.reauthenticateWithAuthProvider(.apple));
+  Future<Result<void, AuthPublicReauthenticationFailure>> reauthenticateWithApple() => _reauthenticateWith(.apple);
 
   @override
-  Future<void> reauthenticateWithGoogle() => _guard(() => authRepository.reauthenticateWithAuthProvider(.google));
+  Future<Result<void, AuthPublicReauthenticationFailure>> reauthenticateWithGoogle() => _reauthenticateWith(.google);
 
   @override
   Future<String> signUpWithEmailAndPassword({
@@ -81,6 +81,12 @@ class DefaultAuthPublicApi implements AuthPublicApi {
         final result = await signInWithAuthProviderUseCase.execute(provider);
         return (userId: result.user.uid, isFirstSignin: result.isFirstSignin);
       }, mapError: (error) => error.toSignInFailure());
+
+  Future<Result<void, AuthPublicReauthenticationFailure>> _reauthenticateWith(SigninAuthProviderType provider) =>
+      Result.guard(
+        () => authRepository.reauthenticateWithAuthProvider(provider),
+        mapError: (error) => error.toReauthenticationFailure(),
+      );
 
   /// Keeps the original stack trace so crash reports point at the real failure site.
   Future<T> _guard<T>(Future<T> Function() action) async {

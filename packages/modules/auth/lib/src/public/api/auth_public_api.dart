@@ -18,10 +18,10 @@ abstract interface class AuthPublicApi {
   /// Confirms the signed-in user's identity before a sensitive operation, 
   /// without changing auth state.
   ///
-  /// Throws [AuthPublicReauthenticationUserMismatch] when a 
+  /// Returns [AuthPublicReauthenticationUserMismatch] when a
   /// different account is chosen.
-  Future<void> reauthenticateWithApple();
-  Future<void> reauthenticateWithGoogle();
+  Future<Result<void, AuthPublicReauthenticationFailure>> reauthenticateWithApple();
+  Future<Result<void, AuthPublicReauthenticationFailure>> reauthenticateWithGoogle();
 
   Future<String> signUpWithEmailAndPassword({
     required String email,
