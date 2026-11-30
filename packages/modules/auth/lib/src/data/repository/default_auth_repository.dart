@@ -18,17 +18,19 @@ class DefaultAuthRepository with LoggerMixin implements AuthRepository {
   /// Constructs a [DefaultAuthRepository] with the given data providers.
   DefaultAuthRepository({required this.authDataProvider});
 
-  /// Guards auth state change streams to prevent emitting values during sign-in process
+  /// Guards auth state change streams to prevent emitting values
+  /// during sign-in process
   @override
   Stream<UserEntity?> get authStateChange => authDataProvider.authStateChange
-      .takeWhile((_) => (_isSigningIn == false))
-      .map((authUser) => authUser?.toDomain());
+    .where((_) => (_isSigningIn == false))
+    .map((authUser) => authUser?.toDomain());
 
-  /// Guards user change stream to prevent emitting values during sign-in process
+  /// Guards user change stream to prevent emitting values
+  /// during sign-in process
   @override
   Stream<UserEntity?> get userChange => authDataProvider.userChange
-      .takeWhile((_) => (_isSigningIn == false))
-      .map((authUser) => authUser?.toDomain());
+    .where((_) => (_isSigningIn == false))
+    .map((authUser) => authUser?.toDomain());
 
   /// Gets the current user from the data provider
   @override
@@ -39,15 +41,10 @@ class DefaultAuthRepository with LoggerMixin implements AuthRepository {
   @override
   Future<({UserEntity user, bool isFirstSignin})> signInWithAuthProvider(
     SigninAuthProviderType signinMethodType) async {
-    // Guard these operations with a flag
-    _isSigningIn = true;
-    SigninResult signinResult = await authDataProvider.signInWithAuthProvider(
-      signinMethodType.toData(),
+    // Insert profile creation in the guarded block if cannot use Google Cloud Identity Provider blocking function
+    final SigninResult signinResult = await _guardSignIn(
+      () => authDataProvider.signInWithAuthProvider(signinMethodType.toData()),
     );
-    // Insert profile creation here if cannot use Google Cloud Identity Provider
-    // blocking function
-    _isSigningIn = false;
-    // End of guarding operations
     return (
       user: signinResult.user.toDomain(),
       isFirstSignin: signinResult.isFirstSignIn,
@@ -64,12 +61,12 @@ class DefaultAuthRepository with LoggerMixin implements AuthRepository {
     required String email,
     required String password,
   }) async {
-    _isSigningIn = true;
-    final user = await authDataProvider.signUpWithEmailAndPassword(
-      email: email,
-      password: password,
+    final user = await _guardSignIn(
+      () => authDataProvider.signUpWithEmailAndPassword(
+        email: email,
+        password: password,
+      ),
     );
-    _isSigningIn = false;
     return user.toDomain();
   }
 
@@ -79,12 +76,12 @@ class DefaultAuthRepository with LoggerMixin implements AuthRepository {
     required String email,
     required String password,
   }) async {
-    _isSigningIn = true;
-    final user = await authDataProvider.signInWithEmailAndPassword(
-      email: email,
-      password: password,
+    final user = await _guardSignIn(
+      () => authDataProvider.signInWithEmailAndPassword(
+        email: email, 
+        password: password,
+      ),
     );
-    _isSigningIn = false;
     return user.toDomain();
   }
 
@@ -97,5 +94,14 @@ class DefaultAuthRepository with LoggerMixin implements AuthRepository {
   @override
   Future<void> deleteUser() =>
     authDataProvider.deleteUser();
-  
+
+  /// Resets the flag even when [action] fails, otherwise the guarded streams would end on their next event.
+  Future<T> _guardSignIn<T>(Future<T> Function() action) async {
+    _isSigningIn = true;
+    try {
+      return await action();
+    } finally {
+      _isSigningIn = false;
+    }
+  }
 }
