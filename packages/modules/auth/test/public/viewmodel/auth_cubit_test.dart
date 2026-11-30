@@ -115,4 +115,68 @@ void main() {
       });
     });
   }
+
+  group('email and password sign-in', () {
+    void stub(Result<String, AuthPublicEmailSignInFailure> result) => when(
+      () => authApi.signInWithEmailAndPassword(email: 'user@example.com', password: 'secret'),
+    ).thenAnswer((_) async => result);
+
+    Future<void> signIn() => cubit.signinWithEmailAndPassword(email: 'user@example.com', password: 'secret');
+
+    test('emits signed in and opens the profile on success', () async {
+      stub(const Ok('uid'));
+      when(() => profileNavigator.navigateToProfile('uid', type: .replace)).thenAnswer((_) async {});
+
+      await signIn();
+
+      expect(cubit.state, const AuthState.signedIn(userId: 'uid'));
+      verify(() => profileNavigator.navigateToProfile('uid', type: .replace)).called(1);
+    });
+
+    test('emits an error state without reporting invalid credentials', () async {
+      stub(const Err(AuthPublicInvalidCredentials('invalid-credential')));
+
+      await signIn();
+
+      expect(cubit.state, const AuthState.error());
+      verifyNever(
+        () => crashlytics.recordError(
+          exception: any(named: 'exception'),
+          stackTrace: any(named: 'stackTrace'),
+          reason: any(named: 'reason'),
+        ),
+      );
+    });
+
+    test('reports other failures with their stack trace and emits an error state', () async {
+      final cause = Exception('network');
+      final trace = StackTrace.current;
+      stub(Err(AuthPublicUnknownFailure('network', cause: cause), trace));
+
+      await signIn();
+
+      expect(cubit.state, const AuthState.error());
+      verify(
+        () => crashlytics.recordError(exception: cause, stackTrace: trace, reason: any(named: 'reason')),
+      ).called(1);
+    });
+
+    test('reports a thrown bug and emits an error state', () async {
+      final bug = StateError('bug');
+      when(
+        () => authApi.signInWithEmailAndPassword(email: any(named: 'email'), password: any(named: 'password')),
+      ).thenThrow(bug);
+
+      await signIn();
+
+      expect(cubit.state, const AuthState.error());
+      verify(
+        () => crashlytics.recordError(
+          exception: bug,
+          stackTrace: any(named: 'stackTrace'),
+          reason: any(named: 'reason'),
+        ),
+      ).called(1);
+    });
+  });
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:auth/auth.dart';
 import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -73,7 +74,7 @@ void main() {
     'signIn trims the email and waits for the access stream',
     setUp: () =>
         when(() => authApi.signInWithEmailAndPassword(email: 'admin@example.com', password: 'secret'))
-            .thenAnswer((_) async => 'a1'),
+            .thenAnswer((_) async => const Ok('a1')),
     build: buildCubit,
     act: (cubit) async {
       cubit.start();
@@ -86,14 +87,45 @@ void main() {
     ],
   );
 
+  void stubSignIn(Future<Result<String, AuthPublicEmailSignInFailure>> Function() answer) => when(
+    () => authApi.signInWithEmailAndPassword(
+      email: any(named: 'email'),
+      password: any(named: 'password'),
+    ),
+  ).thenAnswer((_) => answer());
+
   blocTest<AdminAccessCubit, AdminAccessState>(
-    'a failed signIn keeps its message until the next attempt',
+    'rejects invalid credentials without reporting them',
+    setUp: () => stubSignIn(() async => const Err(AuthPublicInvalidCredentials('invalid-credential'))),
+    build: buildCubit,
+    act: (cubit) => cubit.signIn(email: 'admin@example.com', password: 'nope'),
+    expect: () => const [AdminAccessState.signingIn(), AdminAccessState.signedOut(signInFailed: true)],
+    verify: (_) => verifyNever(
+      () => crashlytics.recordError(
+        exception: any(named: 'exception'),
+        stackTrace: any(named: 'stackTrace'),
+        reason: any(named: 'reason'),
+      ),
+    ),
+  );
+
+  blocTest<AdminAccessCubit, AdminAccessState>(
+    'reports a thrown bug and leaves the signing-in state',
     setUp: () => when(
       () => authApi.signInWithEmailAndPassword(
         email: any(named: 'email'),
         password: any(named: 'password'),
       ),
-    ).thenThrow(Exception('wrong password')),
+    ).thenThrow(StateError('bug')),
+    build: buildCubit,
+    act: (cubit) => cubit.signIn(email: 'admin@example.com', password: 'secret'),
+    expect: () => const [AdminAccessState.signingIn(), AdminAccessState.signedOut(signInFailed: true)],
+    verify: (_) => verifyErrorRecorded(),
+  );
+
+  blocTest<AdminAccessCubit, AdminAccessState>(
+    'a failed signIn keeps its message until the next attempt',
+    setUp: () => stubSignIn(() async => Err(AuthPublicUnknownFailure('network', cause: Exception('network')))),
     build: buildCubit,
     act: (cubit) async {
       cubit.start();

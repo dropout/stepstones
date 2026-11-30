@@ -111,32 +111,38 @@ class AuthCubit extends Cubit<AuthState>
     void Function(String userId)? onComplete,
     void Function(Object? error, StackTrace stackTrace)? onError,
   }) async {
+    logger.t('Signing in with Email and Password...');
+    emit(const AuthState.signingIn());
+    Result<String, AuthPublicEmailSignInFailure> result;
     try {
-      logger.t('Signing in with Email and Password...');
-      emit(const AuthState.signingIn());
-      final userId = await authApi.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-      emit(AuthState.signedIn(userId: userId));
-      onComplete?.call(userId);
-      _logAnalyticsSuccessfulSignin();
-      logger.t('Successfully signed in with Email and Password');
+      result = await authApi.signInWithEmailAndPassword(email: email, password: password);
+    } catch (error, stackTrace) {
+      // Bugs bypass Result, but sign-in must never leave the user stuck on the loading animation.
+      result = Err(AuthPublicUnknownFailure(error.toString(), cause: error), stackTrace);
+    }
+    switch (result) {
+      case Ok(value: final userId):
+        emit(AuthState.signedIn(userId: userId));
+        onComplete?.call(userId);
+        _logAnalyticsSuccessfulSignin();
+        logger.t('Successfully signed in with Email and Password');
 
-      // Email/password sign-in is currently only used for integration tests,
-      // so we don't need to handle first-time sign-in redirects here.
-      profileNavigator.navigateToProfile(userId, type: .replace);
-    } on AuthPublicSignInCancelled {
-      logger.t('Sign in cancelled');
-      emit(const AuthState.signedOut());
-    } catch (e, stack) {
-      crashlyticsService.recordError(
-        exception: e,
-        stackTrace: stack,
-        reason: 'Unable to sign in with Email and Password',
-      );
-      emit(const AuthState.error());
-      onError?.call(e, stack);
+        // Email/password sign-in is currently only used for integration tests,
+        // so we don't need to handle first-time sign-in redirects here.
+        profileNavigator.navigateToProfile(userId, type: .replace);
+      case Err(error: final AuthPublicInvalidCredentials failure, :final stackTrace):
+        logger.t('Sign in rejected: invalid credentials');
+        emit(const AuthState.error());
+        onError?.call(failure, stackTrace ?? StackTrace.current);
+      case Err(error: final AuthPublicUnknownFailure failure, :final stackTrace):
+        final trace = stackTrace ?? StackTrace.current;
+        crashlyticsService.recordError(
+          exception: failure.cause ?? failure,
+          stackTrace: trace,
+          reason: 'Unable to sign in with Email and Password',
+        );
+        emit(const AuthState.error());
+        onError?.call(failure.cause ?? failure, trace);
     }
   }
 

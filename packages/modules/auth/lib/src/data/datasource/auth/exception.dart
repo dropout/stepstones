@@ -49,6 +49,14 @@ class RequiresRecentLogin implements Exception {
   String toString() => 'RequiresRecentLogin: $msg';
 }
 
+/// The email or password does not match an account.
+class InvalidCredentials implements Exception {
+  final String msg;
+  const InvalidCredentials(this.msg);
+  @override
+  String toString() => 'InvalidCredentials: $msg';
+}
+
 // Specific exception to handle case when user cancels
 // the signin process
 class SignInCancelled implements Exception {

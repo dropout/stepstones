@@ -22,16 +22,18 @@ class _MockSignoutUseCase extends Mock implements SignoutUseCase {}
 
 void main() {
   late _MockSigninUseCase signinUseCase;
+  late _MockEmailSigninUseCase emailSigninUseCase;
   late DefaultAuthPublicApi api;
 
   setUpAll(() => registerFallbackValue(SigninAuthProviderType.google));
 
   setUp(() {
     signinUseCase = _MockSigninUseCase();
+    emailSigninUseCase = _MockEmailSigninUseCase();
     api = DefaultAuthPublicApi(
       authRepository: _MockAuthRepository(),
       signInWithAuthProviderUseCase: signinUseCase,
-      signInWithEmailAndPasswordUseCase: _MockEmailSigninUseCase(),
+      signInWithEmailAndPasswordUseCase: emailSigninUseCase,
       signOutUseCase: _MockSignoutUseCase(),
     );
   });
@@ -83,4 +85,44 @@ void main() {
       });
     });
   }
+
+  group('sign in with email and password', () {
+    Future<Result<String, AuthPublicEmailSignInFailure>> signIn() =>
+        api.signInWithEmailAndPassword(email: 'user@example.com', password: 'secret');
+
+    void stubThrow(Object error) => when(
+      () => emailSigninUseCase.execute(email: any(named: 'email'), password: any(named: 'password')),
+    ).thenThrow(error);
+
+    test('returns the user id as Ok', () async {
+      when(() => emailSigninUseCase.execute(email: 'user@example.com', password: 'secret'))
+          .thenAnswer((_) async => 'uid');
+
+      expect(await signIn(), const Ok<String, AuthPublicEmailSignInFailure>('uid'));
+    });
+
+    test('returns invalid credentials as Err', () async {
+      stubThrow(const InvalidCredentials('invalid-credential'));
+
+      final result = await signIn() as Err<String, AuthPublicEmailSignInFailure>;
+
+      expect(result.error, isA<AuthPublicInvalidCredentials>());
+    });
+
+    test('returns other exceptions as an unknown Err with the cause and stack trace', () async {
+      final cause = Exception('network error');
+      stubThrow(cause);
+
+      final result = await signIn() as Err<String, AuthPublicEmailSignInFailure>;
+
+      expect(result.error, isA<AuthPublicUnknownFailure>().having((f) => f.cause, 'cause', same(cause)));
+      expect(result.stackTrace, isNotNull);
+    });
+
+    test('rethrows Errors because they are bugs', () {
+      stubThrow(StateError('bug'));
+
+      expect(signIn, throwsStateError);
+    });
+  });
 }

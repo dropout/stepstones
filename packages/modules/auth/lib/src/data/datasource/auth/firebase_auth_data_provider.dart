@@ -66,8 +66,16 @@ class FirebaseAuthDataProvider implements AuthDataProvider {
     required String email,
     required String password,
   }) async {
-    UserCredential userCredential = await _auth
-        .signInWithEmailAndPassword(email: email, password: password);
+    final UserCredential userCredential;
+    try {
+      userCredential = await _auth.signInWithEmailAndPassword(email: email, password: password);
+    } on FirebaseAuthException catch (e) {
+      // Email enumeration protection reports every credential problem as invalid-credential.
+      if (const {'invalid-credential', 'wrong-password', 'user-not-found', 'invalid-email'}.contains(e.code)) {
+        throw InvalidCredentials('Sign in with Email and Password failed: ${e.code}');
+      }
+      rethrow;
+    }
 
     if (userCredential.user == null) {
       throw const SignInWithEmailAndPasswordFailure(

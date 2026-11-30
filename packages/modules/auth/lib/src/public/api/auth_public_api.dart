@@ -27,7 +27,8 @@ abstract interface class AuthPublicApi {
     required String email,
     required String password,
   });
-  Future<String> signInWithEmailAndPassword({
+  /// Returns the signed-in user's id, or [AuthPublicInvalidCredentials] for a wrong email or password.
+  Future<Result<String, AuthPublicEmailSignInFailure>> signInWithEmailAndPassword({
     required String email,
     required String password,
   });

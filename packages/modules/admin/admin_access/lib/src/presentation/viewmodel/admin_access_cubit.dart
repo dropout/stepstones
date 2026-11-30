@@ -48,14 +48,31 @@ class AdminAccessCubit extends Cubit<AdminAccessState> with LoggerMixin {
 
   Future<void> signIn({required String email, required String password}) async {
     emit(const AdminAccessState.signingIn());
+    Result<String, AuthPublicEmailSignInFailure> result;
     try {
-      // The access stream emits the resulting state once the token is available.
-      await authApi.signInWithEmailAndPassword(email: email.trim(), password: password);
-    } catch (e, stack) {
-      logger.w('Admin sign-in failed', error: e);
-      crashlyticsService.recordError(exception: e, stackTrace: stack, reason: 'Unable to sign in to admin');
-      if (!isClosed) emit(const AdminAccessState.signedOut(signInFailed: true));
+      result = await authApi.signInWithEmailAndPassword(
+        email: email.trim(), 
+        password: password
+      );
+    } catch (error, stackTrace) {
+      // Bugs bypass Result, but the admin must never be left on the signing-in state.
+      result = Err(AuthPublicUnknownFailure(error.toString(), cause: error), stackTrace);
     }
+    switch (result) {
+      case Ok():
+        // The access stream emits the resulting state once the token is available.
+        return;
+      case Err(error: AuthPublicInvalidCredentials()):
+        logger.w('Admin sign-in rejected: invalid credentials');
+      case Err(error: final AuthPublicUnknownFailure failure, :final stackTrace):
+        logger.w('Admin sign-in failed', error: failure.cause ?? failure);
+        crashlyticsService.recordError(
+          exception: failure.cause ?? failure,
+          stackTrace: stackTrace,
+          reason: 'Unable to sign in to admin',
+        );
+    }
+    if (!isClosed) emit(const AdminAccessState.signedOut(signInFailed: true));
   }
 
   Future<void> recheck() async {

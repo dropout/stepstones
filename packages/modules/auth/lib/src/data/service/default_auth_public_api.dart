@@ -11,8 +11,8 @@ import 'package:auth/src/public/types/auth_public_failure.dart';
 import 'package:core/core.dart';
 
 /// Default [AuthPublicApi]; errors leave the module only as [AuthPublicFailure],
-/// [AuthPublicSignInFailure], [AuthPublicReauthenticationFailure]
-/// or [AuthPublicDeleteUserFailure].
+/// [AuthPublicSignInFailure], [AuthPublicEmailSignInFailure],
+/// [AuthPublicReauthenticationFailure] or [AuthPublicDeleteUserFailure].
 class DefaultAuthPublicApi implements AuthPublicApi {
   final AuthRepository authRepository;
 
@@ -69,13 +69,16 @@ class DefaultAuthPublicApi implements AuthPublicApi {
   });
 
   @override
-  Future<String> signInWithEmailAndPassword({
+  Future<Result<String, AuthPublicEmailSignInFailure>> signInWithEmailAndPassword({
     required String email,
     required String password,
-  }) => _guard(() => signInWithEmailAndPasswordUseCase.execute(
-    email: email, 
-    password: password,
-  ));
+  }) => Result.guard(
+    () => signInWithEmailAndPasswordUseCase.execute(
+      email: email, 
+      password: password,
+    ),
+    mapError: (error) => error.toEmailSignInFailure(),
+  );
 
   @override
   Future<void> signOut() => _guard(authRepository.signOut);

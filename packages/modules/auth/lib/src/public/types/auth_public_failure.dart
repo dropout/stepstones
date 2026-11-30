@@ -11,25 +11,36 @@ sealed class AuthPublicFailure implements Exception {
   String toString() => '$runtimeType: $message';
 }
 
-/// Failures a sign-in can return; switch over it to handle every case.
+/// Failures a sign-in can return;
+/// switch over it to handle every case.
 sealed class AuthPublicSignInFailure {
   String get message;
   Object? get cause;
 }
 
-/// Failures a reauthentication can return; switch over it to handle every case.
+/// Failures an email and password sign-in can return;
+/// switch over it to handle every case.
+sealed class AuthPublicEmailSignInFailure {
+  String get message;
+  Object? get cause;
+}
+
+/// Failures a reauthentication can return; 
+/// switch over it to handle every case.
 sealed class AuthPublicReauthenticationFailure {
   String get message;
   Object? get cause;
 }
 
-/// Failures a user deletion can return; switch over it to handle every case.
+/// Failures a user deletion can return;
+/// switch over it to handle every case.
 sealed class AuthPublicDeleteUserFailure {
   String get message;
   Object? get cause;
 }
 
-/// The operation needs a recent sign-in; reauthenticate and try again.
+/// The operation needs a recent sign-in;
+/// reauthenticate and try again.
 final class AuthPublicRequiresRecentLogin extends AuthPublicFailure implements AuthPublicDeleteUserFailure {
   const AuthPublicRequiresRecentLogin(super.message, {super.cause});
 }
@@ -40,6 +51,11 @@ final class AuthPublicReauthenticationUserMismatch extends AuthPublicFailure
   const AuthPublicReauthenticationUserMismatch(super.message, {super.cause});
 }
 
+/// The email or password does not match an account.
+final class AuthPublicInvalidCredentials extends AuthPublicFailure implements AuthPublicEmailSignInFailure {
+  const AuthPublicInvalidCredentials(super.message, {super.cause});
+}
+
 /// The user dismissed the sign-in or reauthentication prompt.
 final class AuthPublicSignInCancelled extends AuthPublicFailure
     implements AuthPublicSignInFailure, AuthPublicReauthenticationFailure {
@@ -48,7 +64,8 @@ final class AuthPublicSignInCancelled extends AuthPublicFailure
 
 /// Any other failure; inspect [cause] for details.
 final class AuthPublicUnknownFailure extends AuthPublicFailure
-    implements AuthPublicSignInFailure, 
+    implements AuthPublicSignInFailure,
+    AuthPublicEmailSignInFailure,
     AuthPublicReauthenticationFailure,
     AuthPublicDeleteUserFailure {
   const AuthPublicUnknownFailure(super.message, {super.cause});
