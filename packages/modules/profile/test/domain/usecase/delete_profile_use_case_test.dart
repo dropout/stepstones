@@ -31,7 +31,7 @@ void main() {
 
     test('returns authRequired when deletion requires recent login', () async {
       when(() => authService.getAuthenticatedUserId()).thenAnswer((_) async => 'user123');
-      when(() => authService.deleteUser()).thenThrow(Exception('requires-recent-login'));
+      when(() => authService.deleteUser()).thenThrow(const RecentLoginRequired());
 
       final result = await useCase.execute();
 

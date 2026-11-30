@@ -33,6 +33,7 @@ abstract interface class AuthPublicApi {
   });
 
   Future<void> signOut();
-  Future<void> deleteUser();
+  /// Returns [AuthPublicRequiresRecentLogin] when the user must reauthenticate first.
+  Future<Result<void, AuthPublicDeleteUserFailure>> deleteUser();
 
 }

@@ -23,6 +23,17 @@ sealed class AuthPublicReauthenticationFailure {
   Object? get cause;
 }
 
+/// Failures a user deletion can return; switch over it to handle every case.
+sealed class AuthPublicDeleteUserFailure {
+  String get message;
+  Object? get cause;
+}
+
+/// The operation needs a recent sign-in; reauthenticate and try again.
+final class AuthPublicRequiresRecentLogin extends AuthPublicFailure implements AuthPublicDeleteUserFailure {
+  const AuthPublicRequiresRecentLogin(super.message, {super.cause});
+}
+
 /// The user reauthenticated with a different account than the signed-in one.
 final class AuthPublicReauthenticationUserMismatch extends AuthPublicFailure
     implements AuthPublicReauthenticationFailure {
@@ -37,6 +48,8 @@ final class AuthPublicSignInCancelled extends AuthPublicFailure
 
 /// Any other failure; inspect [cause] for details.
 final class AuthPublicUnknownFailure extends AuthPublicFailure
-    implements AuthPublicSignInFailure, AuthPublicReauthenticationFailure {
+    implements AuthPublicSignInFailure, 
+    AuthPublicReauthenticationFailure,
+    AuthPublicDeleteUserFailure {
   const AuthPublicUnknownFailure(super.message, {super.cause});
 }

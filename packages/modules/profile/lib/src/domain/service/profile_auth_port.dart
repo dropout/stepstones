@@ -11,6 +11,11 @@ class ReauthenticationAccountMismatch implements Exception {
   const new();
 }
 
+/// Deleting the account needs a recent sign-in first.
+class RecentLoginRequired implements Exception {
+  const new();
+}
+
 /// Auth operations the profile domain needs from the auth module.
 abstract interface class ProfileAuthPort {
 
@@ -23,6 +28,8 @@ abstract interface class ProfileAuthPort {
   Future<void> reauthenticate(ReauthProvider provider);
 
   /// Deletes the signed-in user's account.
+  ///
+  /// Throws [RecentLoginRequired] when the user must reauthenticate first.
   Future<void> deleteUser();
 
 }

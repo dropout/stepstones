@@ -67,7 +67,7 @@ void main() {
       });
 
       test('returns other exceptions as an unknown Err with the cause and stack trace', () async {
-        final cause = SignInFailure();
+        final cause = Exception('network error');
         when(() => signinUseCase.execute(any())).thenThrow(cause);
 
         final result = await signIn() as Err<AuthSignin, AuthPublicSignInFailure>;

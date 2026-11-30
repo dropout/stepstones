@@ -33,5 +33,15 @@ class DefaultProfileAuthPort implements ProfileAuthPort {
   }
 
   @override
-  Future<void> deleteUser() => authApi.deleteUser();
+  Future<void> deleteUser() async {
+    switch (await authApi.deleteUser()) {
+      case Ok():
+        return;
+      case Err(error: AuthPublicRequiresRecentLogin()):
+        throw const RecentLoginRequired();
+      case Err(error: final AuthPublicUnknownFailure failure, :final stackTrace):
+        // DeleteProfileUseCase rethrows unexpected failures, so keep them throwing with their origin.
+        Error.throwWithStackTrace(failure, stackTrace ?? StackTrace.current);
+    }
+  }
 }

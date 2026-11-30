@@ -65,4 +65,26 @@ void main() {
       expect(stackTrace.toString(), trace.toString());
     });
   });
+  group('deleteUser', () {
+    test('deletes the user', () async {
+      when(() => authApi.deleteUser()).thenAnswer((_) async => const Ok(null));
+
+      await port.deleteUser();
+
+      verify(() => authApi.deleteUser()).called(1);
+    });
+
+    test('maps a required recent login to RecentLoginRequired', () {
+      when(() => authApi.deleteUser())
+          .thenAnswer((_) async => const Err(AuthPublicRequiresRecentLogin('recent login')));
+
+      expect(port.deleteUser, throwsA(isA<RecentLoginRequired>()));
+    });
+
+    test('throws other failures', () {
+      when(() => authApi.deleteUser()).thenAnswer((_) async => const Err(AuthPublicUnknownFailure('network')));
+
+      expect(port.deleteUser, throwsA(isA<AuthPublicUnknownFailure>()));
+    });
+  });
 }

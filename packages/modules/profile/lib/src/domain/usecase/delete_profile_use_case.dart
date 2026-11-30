@@ -40,19 +40,15 @@ class DeleteProfileUseCase with LoggerMixin {
           }
         }
 
-        // Attempt to delete the user account
-        // May throw an exception if the user needs to re-authenticate
+        // Throws RecentLoginRequired if the user needs to re-authenticate
         await authPort.deleteUser();
         logger.t('User account deleted successfully');
 
         return DeleteProfileResult.completed;
       }
-    } on Exception catch (e) {
-      if (e.toString().contains('requires-recent-login')) {
-        logger.t('User deletion requires re-authentication');
-        return DeleteProfileResult.authRequired;
-      }
-      rethrow;
+    } on RecentLoginRequired {
+      logger.t('User deletion requires re-authentication');
+      return DeleteProfileResult.authRequired;
     }
   }
 }

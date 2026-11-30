@@ -112,13 +112,20 @@ class FirebaseAuthDataProvider implements AuthDataProvider {
   }
 
   @override
-  Future<void> deleteUser() {
+  Future<void> deleteUser() async {
     if (_auth.currentUser == null) {
       throw Exception(
-        'Unable to delete user, because it look like its not signed in...',
+        'Trying to delete user, but no user is signed in',
       );
     }
-    return _auth.currentUser!.delete();
+    try {
+      await _auth.currentUser!.delete();
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'requires-recent-login') {
+        throw const RequiresRecentLogin('Deleting the user requires a recent sign-in');
+      }
+      rethrow;
+    }
   }
 
   /// Maps Firebase User to auth data-layer user.

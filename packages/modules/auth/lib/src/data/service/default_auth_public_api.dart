@@ -11,7 +11,8 @@ import 'package:auth/src/public/types/auth_public_failure.dart';
 import 'package:core/core.dart';
 
 /// Default [AuthPublicApi]; errors leave the module only as [AuthPublicFailure],
-/// [AuthPublicSignInFailure] or [AuthPublicReauthenticationFailure].
+/// [AuthPublicSignInFailure], [AuthPublicReauthenticationFailure]
+/// or [AuthPublicDeleteUserFailure].
 class DefaultAuthPublicApi implements AuthPublicApi {
   final AuthRepository authRepository;
 
@@ -60,7 +61,10 @@ class DefaultAuthPublicApi implements AuthPublicApi {
     required String email,
     required String password,
   }) => _guard(() async {
-    final user = await authRepository.signupWithEmailAndPassword(email: email, password: password);
+    final user = await authRepository.signupWithEmailAndPassword(
+      email: email, 
+      password: password,
+    );
     return user.uid;
   });
 
@@ -68,13 +72,18 @@ class DefaultAuthPublicApi implements AuthPublicApi {
   Future<String> signInWithEmailAndPassword({
     required String email,
     required String password,
-  }) => _guard(() => signInWithEmailAndPasswordUseCase.execute(email: email, password: password));
+  }) => _guard(() => signInWithEmailAndPasswordUseCase.execute(
+    email: email, 
+    password: password,
+  ));
 
   @override
   Future<void> signOut() => _guard(authRepository.signOut);
 
   @override
-  Future<void> deleteUser() => _guard(authRepository.deleteUser);
+  Future<Result<void, AuthPublicDeleteUserFailure>> deleteUser() =>
+      Result.guard(authRepository.deleteUser, mapError: (error) => 
+        error.toDeleteUserFailure());
 
   Future<Result<AuthSignin, AuthPublicSignInFailure>> _signInWith(SigninAuthProviderType provider) =>
       Result.guard(() async {

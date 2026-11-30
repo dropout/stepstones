@@ -79,12 +79,6 @@ void main() {
     expect(api.reauthenticateWithGoogle, throwsStateError);
   });
 
-  test('maps deleteUser errors to public failures', () {
-    when(() => repository.deleteUser()).thenThrow(Exception('requires-recent-login'));
-
-    expect(api.deleteUser, throwsA(isA<AuthPublicUnknownFailure>()));
-  });
-
   test('maps auth session stream errors to public failures', () {
     when(() => repository.authStateChange).thenAnswer((_) => Stream.error(const SignInCancelled('cancelled')));
 

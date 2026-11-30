@@ -1,5 +1,5 @@
 // General
-class SignInFailure implements Exception {}
+sealed class SignInFailure implements Exception;
 
 // Google
 class SignInWithGoogleFailure implements Exception {
@@ -39,6 +39,14 @@ class ReauthenticationUserMismatch implements Exception {
   const ReauthenticationUserMismatch(this.msg);
   @override
   String toString() => 'ReauthenticationUserMismatch: $msg';
+}
+
+/// Firebase needs a recent sign-in before this sensitive operation.
+class RequiresRecentLogin implements Exception {
+  final String msg;
+  const RequiresRecentLogin(this.msg);
+  @override
+  String toString() => 'RequiresRecentLogin: $msg';
 }
 
 // Specific exception to handle case when user cancels
