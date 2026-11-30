@@ -19,6 +19,14 @@ class AuthCubit extends Cubit<AuthState>
 
   late StreamSubscription<String?> _userIdStreamSub;
 
+  /// Tracks the version of the current authentication operation.
+  // Incremented each time a new authentication operation starts.
+  // This helps prevent race conditions where an older authentication 
+  // operation completes after a newer one has started.
+  // (Like for example, signing out and then signing back in quickly,
+  // before the signout operation finishes - that would override the newer sign-in state).
+  int _authOperationVersion = 0;
+
   AuthCubit({
     required this.profileNavigator,
     required this.homeNavigator,
@@ -68,6 +76,7 @@ class AuthCubit extends Cubit<AuthState>
     _SignInProvider provider, {
     void Function(String userId, bool isFirstSignin)? onComplete,
   }) async {
+    final operationVersion = ++_authOperationVersion;
     logger.t('Signing in with ${provider.name}');
     emit(const AuthState.signingIn());
     Result<AuthSignin, AuthPublicSignInFailure> result;
@@ -85,12 +94,18 @@ class AuthCubit extends Cubit<AuthState>
     }
     switch (result) {
       case Ok(value: (:final userId, :final isFirstSignin)):
+        if (operationVersion != _authOperationVersion) {
+          return;
+        }
         emit(AuthState.signedIn(userId: userId));
         onComplete?.call(userId, isFirstSignin);
         _logAnalyticsSuccessfulSignin();
         logger.t('Successfully signed in with ${provider.name}');
         _handleSuccessfulSigninRedirect(userId, isFirstSignin);
       case Err(error: AuthPublicSignInCancelled()):
+        if (operationVersion != _authOperationVersion) {
+          return;
+        }
         logger.t('Sign in cancelled');
         emit(const AuthState.signedOut());
       case Err(
@@ -102,6 +117,9 @@ class AuthCubit extends Cubit<AuthState>
           stackTrace: stackTrace,
           reason: 'Unable to sign in with ${provider.name}',
         );
+        if (operationVersion != _authOperationVersion) {
+          return;
+        }
         emit(const AuthState.error());
     }
   }
@@ -113,6 +131,7 @@ class AuthCubit extends Cubit<AuthState>
     void Function(String userId)? onComplete,
     void Function(Object? error, StackTrace stackTrace)? onError,
   }) async {
+    final operationVersion = ++_authOperationVersion;
     logger.t('Signing in with Email and Password...');
     emit(const AuthState.signingIn());
     Result<String, AuthPublicEmailSignInFailure> result;
@@ -124,6 +143,9 @@ class AuthCubit extends Cubit<AuthState>
     }
     switch (result) {
       case Ok(value: final userId):
+        if (operationVersion != _authOperationVersion) {
+          return;
+        }
         emit(AuthState.signedIn(userId: userId));
         onComplete?.call(userId);
         _logAnalyticsSuccessfulSignin();
@@ -133,6 +155,9 @@ class AuthCubit extends Cubit<AuthState>
         // so we don't need to handle first-time sign-in redirects here.
         profileNavigator.navigateToProfile(userId, type: .replace);
       case Err(error: final AuthPublicInvalidCredentials failure, :final stackTrace):
+        if (operationVersion != _authOperationVersion) {
+          return;
+        }
         logger.t('Sign in rejected: invalid credentials');
         emit(const AuthState.error());
         onError?.call(failure, stackTrace ?? StackTrace.current);
@@ -143,6 +168,9 @@ class AuthCubit extends Cubit<AuthState>
           stackTrace: trace,
           reason: 'Unable to sign in with Email and Password',
         );
+        if (operationVersion != _authOperationVersion) {
+          return;
+        }
         emit(const AuthState.error());
         onError?.call(failure.cause ?? failure, trace);
     }
@@ -153,6 +181,7 @@ class AuthCubit extends Cubit<AuthState>
     required String email,
     required String password,
   }) async {
+    final operationVersion = ++_authOperationVersion;
     logger.t('Signing up with Email and Password...');
     emit(const AuthState.signingIn());
     Result<String, AuthPublicSignUpFailure> result;
@@ -164,9 +193,15 @@ class AuthCubit extends Cubit<AuthState>
     }
     switch (result) {
       case Ok(value: final userId):
+        if (operationVersion != _authOperationVersion) {
+          return;
+        }
         emit(AuthState.signedIn(userId: userId));
         logger.t('Successfully signed up with Email and Password');
       case Err(error: AuthPublicEmailAlreadyInUse() || AuthPublicWeakPassword() || AuthPublicInvalidEmail()):
+        if (operationVersion != _authOperationVersion) {
+          return;
+        }
         logger.t('Sign up rejected: ${result.error.message}');
         emit(const AuthState.error());
       case Err(error: final AuthPublicUnknownFailure failure, :final stackTrace):
@@ -175,12 +210,16 @@ class AuthCubit extends Cubit<AuthState>
           stackTrace: stackTrace,
           reason: 'Unable to sign up with Email and Password',
         );
+        if (operationVersion != _authOperationVersion) {
+          return;
+        }
         emit(const AuthState.error());
     }
   }
 
   @override
   Future<void> signOut({Function()? onSignedOut}) async {
+    final operationVersion = ++_authOperationVersion;
     logger.t('Signing out...');
     Result<void, AuthPublicSignOutFailure> result;
     try {
@@ -191,7 +230,9 @@ class AuthCubit extends Cubit<AuthState>
     }
     switch (result) {
       case Ok():
-        _userIdStreamSub.cancel();
+        if (operationVersion != _authOperationVersion) {
+          return;
+        }
         onSignedOut?.call();
         emit(const AuthState.signedOut());
         logger.t('Successfully signed out');

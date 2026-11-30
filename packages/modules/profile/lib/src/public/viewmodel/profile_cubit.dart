@@ -16,8 +16,7 @@ sealed class ProfileState with _$ProfileState {
 
   const factory ProfileState.initial() = ProfileStateInitial;
   const factory ProfileState.loading() = ProfileLoadingState;
-  const factory ProfileState.loaded({required Profile profile}) =
-      ProfileLoadedState;
+  const factory ProfileState.loaded({required Profile profile}) = ProfileLoadedState;
   const factory ProfileState.error() = ProfileErrorState;
 }
 
@@ -34,14 +33,13 @@ class ProfileCubit extends Cubit<ProfileState> with LoggerMixin {
     required this.profilePublicApi,
     required this.crashlyticsService,
   }) : super(const ProfileState.initial()) {
-    // When user signs out we need to cancel the profile subscription:
     _userIdStreamSub = authPublicApi.authSessionStream.listen((authSession) {
-      // Cancel either way the user is authenticated or not
       _profileSubscription?.cancel();
-
-      // Only resubscribe if the user is authenticated
       if (authSession.isAuthenticated) {
+        emit(const ProfileState.loading());
         _createSubscription(authSession.userId!);
+      } else {
+        clearData();
       }
     });
   }
@@ -71,6 +69,8 @@ class ProfileCubit extends Cubit<ProfileState> with LoggerMixin {
   }
 
   void clearData() {
+    _profileSubscription?.cancel();
+    _profileSubscription = null;
     emit(const ProfileState.initial());
     logger.t('Profile data cleared!');
   }

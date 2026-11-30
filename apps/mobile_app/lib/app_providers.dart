@@ -37,13 +37,7 @@ class AppProviders extends StatelessWidget {
               )
           ),
           BlocProvider<ProfileCubit>(
-            create: (_) {
-              final profileCubit = GetIt.I.get<ProfileCubit>();
-              if (initResult.userId != null) {
-                profileCubit.loadProfile(initResult.userId!);
-              }
-              return profileCubit;
-            },
+            create: (_) => GetIt.I.get<ProfileCubit>(),
           ),
           BlocProvider<RemoteSettingsCubit>(
             create: (_) => RemoteSettingsCubit(

@@ -16,12 +16,11 @@ import 'package:profile/src/public/view/profile_image.dart';
 
 import '../../profile_mock_definitions.dart';
 
-
 void main() {
   late MockAuthStateCubit mockAuthBloc;
   late MockProfileCubit mockProfileCubit;
   late MockGoRouter mockGoRouter;
- 
+
   late MockServices mockServices;
   late MockAuthNavigator mockAuthNavigator;
   late MockProfileNavigator mockProfileNavigator;
@@ -145,6 +144,29 @@ void main() {
           });
     });
 
+    testWidgets('will show loading state while a signed-in profile is initializing', (
+      WidgetTester tester,
+    ) async {
+      final userId = Faker().guid.guid();
+      when(() => mockAuthBloc.state).thenReturn(AuthState.signedIn(userId: userId));
+      when(() => mockProfileCubit.state).thenReturn(const ProfileState.initial());
+
+      await tester.pumpWidget(
+        withAllContextProviders(
+          MultiProvider(
+            providers: [
+              Provider<Services>(create: (context) => mockServices),
+              BlocProvider<AuthStateCubit>.value(value: mockAuthBloc),
+              BlocProvider<ProfileCubit>.value(value: mockProfileCubit),
+            ],
+            child: const ProfileButton(),
+          ),
+        ),
+      );
+
+      expect(find.byType(AppLoadingIndicator), findsOneWidget);
+    });
+
     testWidgets('will show error state when profile loading failed', (
       WidgetTester tester,
     ) async {
@@ -216,8 +238,7 @@ void main() {
       when(
         () => mockProfileCubit.state,
       ).thenReturn(ProfileState.loaded(profile: profile));
-      when(() => mockProfileNavigator.navigateToProfile(userId))
-        .thenAnswer((_) async {});
+      when(() => mockProfileNavigator.navigateToProfile(userId)).thenAnswer((_) async {});
 
       final GoRouter goRouter = GoRouter(
         routes: [

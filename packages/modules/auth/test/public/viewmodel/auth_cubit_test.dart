@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auth/auth.dart';
 import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,7 +12,7 @@ class _MockProfileNavigator extends Mock implements ProfileNavigator;
 class _MockHomeNavigator extends Mock implements HomeNavigator;
 
 void main() {
-  late _MockAuthPublicApi authApi;  
+  late _MockAuthPublicApi authApi;
   late _MockProfileNavigator profileNavigator;
   late _MockHomeNavigator homeNavigator;
   late MockCrashlyticsService crashlytics;
@@ -21,8 +23,7 @@ void main() {
     crashlytics = MockCrashlyticsService();
     profileNavigator = _MockProfileNavigator();
     homeNavigator = _MockHomeNavigator();
-    when(() => authApi.authSessionStream)
-        .thenAnswer((_) => const Stream.empty());
+    when(() => authApi.authSessionStream).thenAnswer((_) => const Stream.empty());
     cubit = AuthCubit(
       profileNavigator: profileNavigator,
       homeNavigator: homeNavigator,
@@ -34,25 +35,27 @@ void main() {
 
   tearDown(() => cubit.close());
 
-  final providers = <String, ({
-    Future<Result<AuthSignin, AuthPublicSignInFailure>> Function() Function(_MockAuthPublicApi) apiCall,
-    Future<void> Function(AuthCubit) signIn,
-  })>{
-    'Google': (
-      apiCall: (api) => api.signInWithGoogle,
-      signIn: (cubit) => cubit.signinWithGoogle(),
-    ),
-    'Apple': (
-      apiCall: (api) => api.signInWithApple,
-      signIn: (cubit) => cubit.signinWithApple(),
-    ),
-  };
+  final providers =
+      <
+        String,
+        ({
+          Future<Result<AuthSignin, AuthPublicSignInFailure>> Function() Function(_MockAuthPublicApi) apiCall,
+          Future<void> Function(AuthCubit) signIn,
+        })
+      >{
+        'Google': (
+          apiCall: (api) => api.signInWithGoogle,
+          signIn: (cubit) => cubit.signinWithGoogle(),
+        ),
+        'Apple': (
+          apiCall: (api) => api.signInWithApple,
+          signIn: (cubit) => cubit.signinWithApple(),
+        ),
+      };
 
-  for (final MapEntry(key: provider, value: (:apiCall, :signIn))
-      in providers.entries) {
+  for (final MapEntry(key: provider, value: (:apiCall, :signIn)) in providers.entries) {
     group('$provider sign-in', () {
-      test('returns to signed out without reporting an error when cancelled',
-          () async {
+      test('returns to signed out without reporting an error when cancelled', () async {
         when(() => apiCall(authApi)()).thenAnswer(
           (_) async => const Err(AuthPublicSignInCancelled('cancelled')),
         );
@@ -69,13 +72,11 @@ void main() {
         );
       });
 
-      test('reports other failures with their stack trace and emits an error state',
-          () async {
+      test('reports other failures with their stack trace and emits an error state', () async {
         final cause = Exception('network');
         final trace = StackTrace.current;
-        when(() => apiCall(authApi)()).thenAnswer(
-          (_) async =>
-            Err(AuthPublicUnknownFailure('network', cause: cause), trace));
+        when(() => apiCall(authApi)())
+            .thenAnswer((_) async => Err(AuthPublicUnknownFailure('network', cause: cause), trace));
 
         await signIn(cubit);
 
@@ -109,14 +110,12 @@ void main() {
         when(() => apiCall(authApi)()).thenAnswer(
           (_) async => const Ok((userId: 'uid', isFirstSignin: false)),
         );
-        when(() => homeNavigator.navigateToHome(type: .go, gradientTransition: true))
-          .thenAnswer((_) async {});
+        when(() => homeNavigator.navigateToHome(type: .go, gradientTransition: true)).thenAnswer((_) async {});
 
         await signIn(cubit);
 
         expect(cubit.state, const AuthState.signedIn(userId: 'uid'));
-        verify(() => homeNavigator.navigateToHome(type: .go, gradientTransition: true))
-          .called(1);
+        verify(() => homeNavigator.navigateToHome(type: .go, gradientTransition: true)).called(1);
       });
 
       test('opens onboarding on first sign-in', () async {
@@ -124,12 +123,11 @@ void main() {
           (_) async => const Ok((userId: 'uid', isFirstSignin: true)),
         );
         when(() => profileNavigator.navigateToOnboarding('uid', intent: .firstSignIn, type: .replace))
-          .thenAnswer((_) async {});
+            .thenAnswer((_) async {});
 
         await signIn(cubit);
 
-        verify(() => profileNavigator.navigateToOnboarding('uid', intent: .firstSignIn, type: .replace))
-          .called(1);
+        verify(() => profileNavigator.navigateToOnboarding('uid', intent: .firstSignIn, type: .replace)).called(1);
       });
     });
   }
@@ -175,14 +173,21 @@ void main() {
 
       expect(cubit.state, const AuthState.error());
       verify(
-        () => crashlytics.recordError(exception: cause, stackTrace: trace, reason: any(named: 'reason')),
+        () => crashlytics.recordError(
+          exception: cause,
+          stackTrace: trace,
+          reason: any(named: 'reason'),
+        ),
       ).called(1);
     });
 
     test('reports a thrown bug and emits an error state', () async {
       final bug = StateError('bug');
       when(
-        () => authApi.signInWithEmailAndPassword(email: any(named: 'email'), password: any(named: 'password')),
+        () => authApi.signInWithEmailAndPassword(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+        ),
       ).thenThrow(bug);
 
       await signIn();
@@ -243,14 +248,21 @@ void main() {
 
       expect(cubit.state, const AuthState.error());
       verify(
-        () => crashlytics.recordError(exception: cause, stackTrace: trace, reason: any(named: 'reason')),
+        () => crashlytics.recordError(
+          exception: cause,
+          stackTrace: trace,
+          reason: any(named: 'reason'),
+        ),
       ).called(1);
     });
 
     test('reports a thrown bug and emits an error state', () async {
       final bug = StateError('bug');
       when(
-        () => authApi.signUpWithEmailAndPassword(email: any(named: 'email'), password: any(named: 'password')),
+        () => authApi.signUpWithEmailAndPassword(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+        ),
       ).thenThrow(bug);
 
       await signUp();
@@ -277,6 +289,43 @@ void main() {
       expect(notified, isTrue);
     });
 
+    test('continues observing session changes after sign-out', () async {
+      final sessions = StreamController<AuthSession>();
+      await cubit.close();
+      when(() => authApi.authSessionStream).thenAnswer((_) => sessions.stream);
+      cubit = AuthCubit(
+        profileNavigator: profileNavigator,
+        homeNavigator: homeNavigator,
+        authApi: authApi,
+        analyticsService: MockAnalyticsService(),
+        crashlyticsService: crashlytics,
+      );
+      when(() => authApi.signOut()).thenAnswer((_) async => const Ok(null));
+
+      await cubit.signOut();
+      sessions.add(const (isAuthenticated: true, userId: 'uid'));
+      await Future<void>.delayed(Duration.zero);
+
+      expect(cubit.state, const AuthState.signedIn(userId: 'uid'));
+      await sessions.close();
+    });
+
+    test('does not overwrite a newer sign-in when sign-out finishes late', () async {
+      final signOut = Completer<Result<void, AuthPublicSignOutFailure>>();
+      when(() => authApi.signOut()).thenAnswer((_) => signOut.future);
+      when(() => authApi.signInWithGoogle()).thenAnswer(
+        (_) async => const Ok((userId: 'uid', isFirstSignin: false)),
+      );
+      when(() => homeNavigator.navigateToHome(type: .go, gradientTransition: true)).thenAnswer((_) async {});
+
+      final signOutFuture = cubit.signOut();
+      await cubit.signinWithGoogle();
+      signOut.complete(const Ok(null));
+      await signOutFuture;
+
+      expect(cubit.state, const AuthState.signedIn(userId: 'uid'));
+    });
+
     test('reports a failure with its stack trace and keeps the current state', () async {
       final cause = Exception('network');
       final trace = StackTrace.current;
@@ -289,7 +338,11 @@ void main() {
 
       expect(cubit.state, before);
       verify(
-        () => crashlytics.recordError(exception: cause, stackTrace: trace, reason: any(named: 'reason')),
+        () => crashlytics.recordError(
+          exception: cause,
+          stackTrace: trace,
+          reason: any(named: 'reason'),
+        ),
       ).called(1);
     });
 

@@ -71,14 +71,12 @@ class const ProfileButton({final double size = 96.0, final ImageProvider? profil
     return BlocBuilder<ProfileCubit, ProfileState>(
       builder: (BuildContext context, ProfileState state) {
         switch (state) {
-          case ProfileLoadingState():
+          case ProfileStateInitial() || ProfileLoadingState():
             return buildProfileLoading(context);
           case ProfileErrorState():
             return buildProfileError(context, userId);
           case ProfileLoadedState():
             return buildProfileLoaded(context, state.profile);
-          default:
-            return const SizedBox.shrink();
         }
       },
     );
