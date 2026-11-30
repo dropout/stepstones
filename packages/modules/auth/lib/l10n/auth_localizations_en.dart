@@ -49,8 +49,7 @@ class AuthLocalizationsEn extends AuthLocalizations {
   String get loginSignupBenefitStats => '- Follow your practice over time';
 
   @override
-  String get loginSignupBenefitPresence =>
-      '- Find support in practicing together';
+  String get loginSignupBenefitPresence => '- Find support in practicing together';
 
   @override
   String get loginLegalPart1 => 'By signing in, you accept the\n';

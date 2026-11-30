@@ -25,13 +25,13 @@ class AuthLocalizationsHu extends AuthLocalizations {
   String get loginSigninApple => 'Bejelentkezés Apple-lel';
 
   @override
-  String get loginSigninEmailPassword => 'Bejelentkezés Email-lel';
+  String get loginSigninEmailPassword => 'Bejelentkezés e-maillel';
 
   @override
-  String get loginSigninEmailPasswordScreenTitle => 'Bejelentkezés Email-lel';
+  String get loginSigninEmailPasswordScreenTitle => 'Bejelentkezés e-maillel';
 
   @override
-  String get loginSigninEmailInputLabel => 'Email';
+  String get loginSigninEmailInputLabel => 'E-mail';
 
   @override
   String get loginSigninPasswordInputLabel => 'Jelszó';
@@ -40,24 +40,22 @@ class AuthLocalizationsHu extends AuthLocalizations {
   String get loginSigninEmailPasswordButtonText => 'Bejelentkezés';
 
   @override
-  String get loginSignupBenefitsTitle =>
-      'Oszd meg velünk, és élvezd az előnyöket:';
+  String get loginSignupBenefitsTitle => 'Bejelentkezés után:';
 
   @override
-  String get loginSignupBenefitChanting => 'Hozzáférés az énekek könyvtárához';
+  String get loginSignupBenefitChanting => '- Használhatod az énekkönyvtárat';
 
   @override
-  String get loginSignupBenefitStats => 'Kövesd a gyakorlásod fejlődését';
+  String get loginSignupBenefitStats => '- Követheted a gyakorlásod alakulását';
 
   @override
-  String get loginSignupBenefitPresence =>
-      'Találj támogatást közös gyakorlásban';
+  String get loginSignupBenefitPresence => '- Támogatást találhatsz a közös gyakorlásban';
 
   @override
-  String get loginLegalPart1 => 'A bejelentkezéssel elfogadod az\n';
+  String get loginLegalPart1 => 'A bejelentkezéssel elfogadod a\n';
 
   @override
-  String get loginLegalPart2 => 'ÁSZF-et';
+  String get loginLegalPart2 => 'Felhasználási feltételeket';
 
   @override
   String get loginLegalPart3 => ' és az ';

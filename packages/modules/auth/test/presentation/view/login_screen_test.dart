@@ -48,12 +48,12 @@ void main() {
 
         expect(find.text('Bejelentkezés Google-lal'), findsOneWidget);
         expect(find.text('Bejelentkezés Apple-lel'), findsOneWidget);
-        expect(find.text('Oszd meg velünk, és élvezd az előnyöket:'), findsOneWidget);
-        expect(find.text('Hozzáférés az énekek könyvtárához'), findsOneWidget);
-        expect(find.text('Kövesd a gyakorlásod fejlődését'), findsOneWidget);
-        expect(find.text('Találj támogatást közös gyakorlásban'), findsOneWidget);
+        expect(find.text('Bejelentkezés után:'), findsOneWidget);
+        expect(find.text('- Használhatod az énekkönyvtárat'), findsOneWidget);
+        expect(find.text('- Követheted a gyakorlásod alakulását'), findsOneWidget);
+        expect(find.text('- Támogatást találhatsz a közös gyakorlásban'), findsOneWidget);
 
-        expect(find.textContaining('ÁSZF-et', findRichText: true), findsOneWidget);
+        expect(find.textContaining('Felhasználási feltételeket', findRichText: true), findsOneWidget);
         expect(find.textContaining('Adatvédelmi nyilatkozatot', findRichText: true), findsOneWidget);
       });
 
@@ -177,12 +177,12 @@ void main() {
           await tester.pump(const Duration(milliseconds: 100));
         }
 
-        final termsButton = find.textContaining('ÁSZF-et', findRichText: true);
+        final termsButton = find.textContaining('Felhasználási feltételeket', findRichText: true);
         expect(termsButton, findsOneWidget);
 
         await tester.ensureVisible(termsButton);
         await tester.pump(const Duration(milliseconds: 100));
-        await tester.tapOnText(find.textRange.ofSubstring('ÁSZF-et'));
+        await tester.tapOnText(find.textRange.ofSubstring('Felhasználási feltételeket'));
         verify(() => mockUrlLauncher.launchInAppWebView(any())).called(1);
       });
     });
