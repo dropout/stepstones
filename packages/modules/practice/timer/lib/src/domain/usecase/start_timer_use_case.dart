@@ -91,26 +91,27 @@ class StartTimerUseCase with LoggerMixin {
       }
 
       final profileId = authData.userId!;
-      final profile = await timerAppPort.getProfile(profileId, preferCache: true);
+      final (:id, :firstName, :lastName, :usePresenceFeature, :photoBlurhash, :location) =
+          await timerAppPort.getPresenceProfile(profileId, preferCache: true);
 
       logger.t('Recording timer settings history');
       timerSettingsHistoryRepository.recordTimerSettingsHistory(
-        profile.id,
+        id,
         timerSettings,
       );
 
-      if (profile.settings.usePresenceFeature == false) {
+      if (!usePresenceFeature) {
         logger.t('User has disabled presence feature, skipping showing presence');
         return;
       }
 
       logger.t('Showing presence');
       timerAppPort.showPresence(
-        profileId: profile.id,
-        firstName: profile.firstName,
-        lastName: profile.lastName,
-        photoBlurhash: profile.photoBlurhash,
-        location: profile.location,
+        profileId: id,
+        firstName: firstName,
+        lastName: lastName,
+        photoBlurhash: photoBlurhash,
+        location: location,
         startedAt: clock.now(),
       );
     } catch (e, stack) {

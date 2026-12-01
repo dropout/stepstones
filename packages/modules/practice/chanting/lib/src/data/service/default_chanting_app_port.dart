@@ -30,8 +30,17 @@ class DefaultChantingAppPort implements ChantingAppPort {
   }
 
   @override
-  Future<Profile> getProfile(String profileId, {bool preferCache = false}) =>
-      profilePublicApi.getProfile(profileId, preferCache: preferCache);
+  Future<PresenceProfile> getPresenceProfile(String profileId, {bool preferCache = false}) async {
+    final profile = await profilePublicApi.getProfile(profileId, preferCache: preferCache);
+    return (
+      id: profile.id,
+      firstName: profile.firstName,
+      lastName: profile.lastName,
+      usePresenceFeature: profile.settings.usePresenceFeature,
+      photoBlurhash: profile.photoBlurhash,
+      location: profile.location,
+    );
+  }
 
   @override
   Future<void> showPresence({

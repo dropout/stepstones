@@ -85,21 +85,19 @@ class StartChantingUseCase with LoggerMixin {
         return;
       }
 
-      final profile = await chantingAppPort.getProfile(
-        userId,
-        preferCache: true,
-      );
-      if (!profile.settings.usePresenceFeature) {
+      final (:id, :firstName, :lastName, :usePresenceFeature, :photoBlurhash, :location) =
+          await chantingAppPort.getPresenceProfile(userId, preferCache: true);
+      if (!usePresenceFeature) {
         logger.t('User has disabled presence feature, skipping presence');
         return;
       }
 
       await chantingAppPort.showPresence(
-        profileId: profile.id,
-        firstName: profile.firstName,
-        lastName: profile.lastName,
-        photoBlurhash: profile.photoBlurhash,
-        location: profile.location,
+        profileId: id,
+        firstName: firstName,
+        lastName: lastName,
+        photoBlurhash: photoBlurhash,
+        location: location,
         startedAt: clock.now(),
       );
     } catch (e, stack) {

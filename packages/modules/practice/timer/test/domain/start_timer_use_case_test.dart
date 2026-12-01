@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'package:core/core.dart';
-import 'package:profile/profile.dart';
+import 'package:timer/src/domain/port/timer_app_port.dart';
 import 'package:timer/src/domain/entity/timer_settings_entity.dart';
 import 'package:timer/src/domain/entity/timer_state_entity.dart';
 import 'package:timer/src/domain/enum/timer_stage.dart';
@@ -62,19 +62,14 @@ void main() {
     ).thenAnswer((_) async {});
   });
 
-  Profile createProfile({bool usePresenceFeature = true}) {
-    return Profile(
-      id: 'profile-1',
-      firstName: 'Ada',
-      lastName: 'Lovelace',
-      email: 'ada@stepstones.app',
-      photoBlurhash: null,
-      settings: ProfileSettings(usePresenceFeature: usePresenceFeature),
-      signupDate: DateTime(2026, 1, 1),
-      statsReport: const ProfileStatsReport(),
-      completed: true,
-    );
-  }
+  PresenceProfile createProfile({bool usePresenceFeature = true}) => (
+    id: 'profile-1',
+    firstName: 'Ada',
+    lastName: 'Lovelace',
+    usePresenceFeature: usePresenceFeature,
+    photoBlurhash: null,
+    location: null,
+  );
 
   TimerStateEntity createState({required TimerSettingsEntity timerSettings}) {
     return TimerStateEntity.initial(timerSettings: timerSettings);
@@ -220,7 +215,7 @@ void main() {
       when(() => timerAppPort.getAuthSession()).thenAnswer(
         (_) async => (isAuthenticated: true, userId: profile.id),
       );
-      when(() => timerAppPort.getProfile(profile.id, preferCache: true))
+      when(() => timerAppPort.getPresenceProfile(profile.id, preferCache: true))
           .thenAnswer((_) async => profile);
 
       await useCase.execute(createState(timerSettings: timerSettings));
@@ -256,7 +251,7 @@ void main() {
       when(() => timerAppPort.getAuthSession())
           .thenAnswer((_) async => (isAuthenticated: true, userId: profile.id));
 
-      when(() => timerAppPort.getProfile(profile.id, preferCache: true))
+      when(() => timerAppPort.getPresenceProfile(profile.id, preferCache: true))
           .thenAnswer((_) async => profile);
 
       await useCase.execute(createState(timerSettings: timerSettings));
@@ -289,7 +284,7 @@ void main() {
       );
       final exception = Exception('profile lookup failed');
 
-      when(() => timerAppPort.getProfile('profile-1', preferCache: true))
+      when(() => timerAppPort.getPresenceProfile('profile-1', preferCache: true))
           .thenThrow(exception);
 
       await useCase.execute(

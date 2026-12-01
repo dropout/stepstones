@@ -1,10 +1,19 @@
 import 'package:core/core.dart';
-import 'package:profile/profile.dart';
+
+/// Profile data needed to show the user's presence.
+typedef PresenceProfile = ({
+  String id,
+  String firstName,
+  String lastName,
+  bool usePresenceFeature,
+  String? photoBlurhash,
+  Location? location,
+});
 
 /// A port to interact with application
 abstract interface class TimerAppPort {
   Future<({String? userId, bool isAuthenticated})> getAuthSession();
-  Future<Profile> getProfile(String profileId, {bool preferCache = false});
+  Future<PresenceProfile> getPresenceProfile(String profileId, {bool preferCache = false});
   Future<void> showPresence({
     required String profileId,
     required String firstName,
