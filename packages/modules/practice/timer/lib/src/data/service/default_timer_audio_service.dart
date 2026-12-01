@@ -33,6 +33,10 @@ class DefaultTimerAudioService implements TimerAudioService {
       SoundType.haptic => _playHapticSound(sound),
     };
   
+  @override
+  Future<void> stopSound() =>
+    _audioHandler.customAction(SoTimerHandlerCustomAction.stopSound.name);
+
   /// Starts the timer with the given [timerSettings] by sending a custom action to the [AppAudioHandler].
   @override
   Future<void> start(TimerSettingsEntity timerSettings) =>

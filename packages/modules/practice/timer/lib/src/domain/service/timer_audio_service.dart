@@ -7,6 +7,10 @@ import 'package:timer/src/domain/entity/timer_settings_entity.dart';
 abstract interface class TimerAudioService {
 
   Future<void> playSound(Sound sound);
+
+  /// Fades out the cue that is playing and cancels one still loading.
+  /// Unlike [stop], it leaves the background session alone.
+  Future<void> stopSound();
   Future<void> start(TimerSettingsEntity timerSettings);
   Future<void> pause();
   Future<void> resume();

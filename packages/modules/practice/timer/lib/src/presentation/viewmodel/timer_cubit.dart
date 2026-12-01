@@ -163,6 +163,9 @@ class TimerCubit extends Cubit<TimerStateEntity> with LoggerMixin {
     _playbackStateSub = null;
     eventScheduler.stop();
     eventScheduler.dispose();
+    // Leaving early must silence the starting bell; 
+    // on completion the ending bell plays out.
+    if (state.timerStatus != TimerStatus.completed) audioService.stopSound();
     audioService.stop();
 
     return super.close();

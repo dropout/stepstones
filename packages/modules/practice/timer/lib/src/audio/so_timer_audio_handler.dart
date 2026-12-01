@@ -11,7 +11,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:timer/l10n/timer_localizations.dart';
 import 'package:timer/src/public/model/timer_settings.dart';
 
-enum SoTimerHandlerCustomAction { start, playSound }
+enum SoTimerHandlerCustomAction { start, playSound, stopSound }
 
 /// Custom [AudioHandler] that manages audio for the timer session, including
 /// maintaining an active media session for background execution and lock screen
@@ -39,6 +39,13 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
 
   /// Active [SoundHandle] for the most recently played discrete sound.
   SoundHandle? _soundHandle;
+
+  /// Bumped by [stop]; a [_start] still awaiting setup bails out when it changes.
+  int _sessionGeneration = 0;
+
+  /// Bumped by [_stopSound]; a [_playSound] still loading bails out when it changes.
+  /// Kept apart from [_sessionGeneration] so [_start]'s own reset never drops a cue.
+  int _soundGeneration = 0;
 
   Timer? _positionTimer;
   DateTime? _lastPositionUpdateTime;
@@ -85,6 +92,8 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
         } catch (e) {
           throw ArgumentError('Invalid sound for playSound action: $extras');
         }
+      case SoTimerHandlerCustomAction.stopSound:
+        return _stopSound();
     }
   }
 
@@ -109,6 +118,7 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
 
   @override
   Future<void> stop() async {
+    _sessionGeneration++;
     _stopPositionTimer();
     if (_bgHandle != null && soloud.getIsValidVoiceHandle(_bgHandle!)) {
       await soloud.stop(_bgHandle!);
@@ -135,9 +145,12 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
 
   Future<void> _start(TimerSettings timerSettings) async {
     await stop();
+    final generation = _sessionGeneration;
+    bool cancelled() => generation != _sessionGeneration;
 
     // Load the silent background audio source once and reuse it across sessions.
     _bgSource ??= await soloud.loadAsset(Sound.none.assetPath, mode: .disk);
+    if (cancelled()) return;
     _bgHandle = soloud.play(_bgSource!, looping: true);
 
     // Eagerly load the sounds this session will use so they're ready when cued.
@@ -149,6 +162,8 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
     }
 
     final artworkUri = await _getArtworkUri();
+    // A stop() during setup already stopped the loop; don't reopen the media session.
+    if (cancelled()) return;
     final l10n = _systemLocalizations();
     mediaItem.add(
       MediaItem(
@@ -212,14 +227,25 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
   }
 
   Future<void> _playSound(Sound sound) async {
-    if (_soundHandle != null && soloud.getIsValidVoiceHandle(_soundHandle!)) {
-      await soloud.stop(_soundHandle!);
-    }
-
+    final generation = _soundGeneration;
     final source =
         _soundSources[sound] ?? await soloud.loadAsset(sound.assetPath);
     _soundSources[sound] = source;
+    if (generation != _soundGeneration) return;
+
+    final previous = _soundHandle;
+    if (previous != null && soloud.getIsValidVoiceHandle(previous)) {
+      await soloud.stop(previous);
+    }
     _soundHandle = soloud.play(source);
+  }
+
+  /// Fades out the current cue and cancels any cue still loading.
+  void _stopSound() {
+    _soundGeneration++;
+    final handle = _soundHandle;
+    _soundHandle = null;
+    if (handle != null) soloud.fadeOutAndStop(handle);
   }
 
   void _startPositionTimer() {
@@ -266,6 +292,8 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
   }
 
   void close() {
+    _sessionGeneration++;
+    _soundGeneration++;
     _stopPositionTimer();
     if (_bgHandle != null &&
         soloud.isInitialized &&

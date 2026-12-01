@@ -132,6 +132,7 @@ void main() async {
           .thenAnswer((_) => playbackStateStreamController.stream);
 
       when(() => mockAudioService.stop()).thenAnswer((_) => Future.value(null));
+      when(() => mockAudioService.stopSound()).thenAnswer((_) => Future.value(null));
     });
 
     tearDownAll(() {
@@ -171,6 +172,23 @@ void main() async {
       expect(eventScheduler.listenerCount, 0);
 
       verify(() => mockAudioService.stop()).called(1);
+    });
+
+    test('closing before completion stops the playing cue', () async {
+      final timerCubit = createTimerCubit();
+
+      await timerCubit.close();
+
+      verify(() => mockAudioService.stopSound()).called(1);
+    });
+
+    test('closing after completion lets the ending cue play out', () async {
+      final timerCubit = createTimerCubit();
+      timerCubit.finish();
+
+      await timerCubit.close();
+
+      verifyNever(() => mockAudioService.stopSound());
     });
 
     blocTest<TimerCubit, TimerStateEntity>(
