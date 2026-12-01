@@ -9,9 +9,8 @@ import '../emitters/particle_template.dart';
 import '../forces/forces.dart';
 import '../render/particle_renderer.dart';
 
-/// Port of the original effect: a few dots that drift out, slow down and
-/// shrink over one second. Per-frame constants were converted to per-second
-/// (drag 0.97/frame @60fps, 60 frames of life).
+/// A burst of dots that drift out, slow down, fall under light gravity and
+/// fade out over 1–3 seconds. Colors come from [palette], or a single [color].
 class ShrinkingBurst {
   ShrinkingBurst({Random? random, int? color, List<int>? palette, this.radius = 6, this.maxParticles = 64})
     : palette = _resolvePalette(color, palette),
@@ -20,12 +19,10 @@ class ShrinkingBurst {
         maxParticles: maxParticles,
         random: random,
         forces: [
-          const Drag(coefficient: 1.5), 
+          const Drag(coefficient: 1.5),
           const Gravity(y: 32),
         ],
-        behaviors: [
-          FadeOut()
-        ],
+        behaviors: [FadeOut()],
       );
 
   final ParticleSystem system;
@@ -53,7 +50,7 @@ class ShrinkingBurst {
     minSpeed: 40,
     maxSpeed: 80,
     minLife: 1,
-    maxLife: 3,        
+    maxLife: 3,
     colorPicker: (random) => palette[random.nextInt(palette.length)],
   );
 
@@ -64,7 +61,7 @@ class ShrinkingBurst {
     }
   }
 
-  /// Renders shrinking filled circles, matching the original look.
+  /// Renders filled circles of [radius] scaled by each particle's size.
   ParticleRenderer get renderer => _ShrinkingCircleRenderer(radius);
 }
 

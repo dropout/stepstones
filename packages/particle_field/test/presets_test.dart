@@ -24,17 +24,21 @@ void main() {
     );
   });
 
-  test('shrinking burst drifts, slows, shrinks and expires in ~1s', () {
+  test('shrinking burst drifts, slows, falls, fades and expires within 3s', () {
     final fx = ShrinkingBurst(random: Random(3))..emit(count: 2);
     expect(fx.system.count, 2);
-    final speed0 = hypot(fx.system.buffers.vx[0], fx.system.buffers.vy[0]);
+    final b = fx.system.buffers;
+    final vx0 = b.vx[0].abs();
+    final vy0 = b.vy[0];
     for (var i = 0; i < 30; i++) {
       fx.system.step(1 / 60);
     }
-    final b = fx.system.buffers;
-    expect(hypot(b.vx[0], b.vy[0]), lessThan(speed0 * 0.5));
-    expect(b.size[0], closeTo(0.5, 0.05));
-    for (var i = 0; i < 31; i++) {
+    // Horizontal speed isolates drag from gravity.
+    expect(b.vx[0].abs(), lessThan(vx0 * 0.5));
+    expect(b.vy[0], greaterThan(vy0 * exp(-1.5 * 0.5)));
+    expect(b.color[0] >>> 24, lessThan(255));
+    expect(b.size[0], 1);
+    for (var i = 0; i < 181; i++) {
       fx.system.step(1 / 60);
     }
     expect(fx.system.count, 0);
