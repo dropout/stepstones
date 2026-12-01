@@ -8,9 +8,9 @@ import 'package:mocktail/mocktail.dart';
 import 'package:provider/provider.dart';
 
 import '../../../timer_test_helper.dart';
+
 // transitive dependency required for shareValue() on Stream<PlaybackState>
 // ignore: depend_on_referenced_packages
-
 
 class FakeBuildContext extends Fake implements BuildContext {}
 
@@ -31,8 +31,6 @@ void main() {
     testWidgets('renders with initial value', (WidgetTester tester) async {
       final PageStorageBucket bucket = PageStorageBucket();
 
-
-
       // when(() => mockAudioService.isPlayingStream)
       //   .thenAnswer((_) => Stream<bool>.value(false));
 
@@ -47,7 +45,7 @@ void main() {
             create: (_) => mockServices,
             child: PageStorage(
               bucket: bucket,
-              child: SoundInputView(initialValue: Sound.none)
+              child: SoundInputView(initialValue: Sound.none),
             ),
           ),
         ),
@@ -110,6 +108,87 @@ void main() {
       expect(changedValue, Sound.smallBell);
       expect(completer.isCompleted, isTrue);
       expect(state.selectedIndex, 1);
+    });
+
+    testWidgets('hides preview control until page settles', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        TimerTestHelper.withLocalizationProvider(
+          Provider<Services>(
+            create: (_) => mockServices,
+            child: SoundInputView(initialValue: Sound.smallBell),
+          ),
+        ),
+      );
+
+      final Finder fade = find.byKey(
+        const ValueKey('sound_input_play_button_fade_smallBell'),
+      );
+
+      expect(
+        tester.widget<AnimatedOpacity>(fade).opacity,
+        1,
+      );
+      expect(
+        tester
+            .widget<AnimatedOpacity>(
+              find.byKey(
+                const ValueKey('sound_input_play_button_fade_triangle'),
+              ),
+            )
+            .opacity,
+        0,
+      );
+
+      await tester.fling(
+        find.byType(PageView),
+        const Offset(-100, 0),
+        1000,
+      );
+      await tester.pump();
+
+      expect(
+        tester.widget<AnimatedOpacity>(fade).opacity,
+        0,
+      );
+
+      await tester.tap(find.byType(PageView));
+      await tester.pump();
+
+      expect(
+        tester.widget<AnimatedOpacity>(fade).opacity,
+        0,
+      );
+      expect(
+        tester
+            .widget<AnimatedOpacity>(
+              find.byKey(
+                const ValueKey('sound_input_play_button_fade_triangle'),
+              ),
+            )
+            .opacity,
+        0,
+      );
+
+      await tester.pumpAndSettle();
+
+      final state = tester.state<SoundInputViewState>(
+        find.byType(SoundInputView),
+      );
+      final settledSound = Sound.values[state.selectedIndex];
+      expect(
+        tester
+            .widget<AnimatedOpacity>(
+              find.byKey(
+                ValueKey(
+                  'sound_input_play_button_fade_${settledSound.name}',
+                ),
+              ),
+            )
+            .opacity,
+        1,
+      );
     });
   });
 }

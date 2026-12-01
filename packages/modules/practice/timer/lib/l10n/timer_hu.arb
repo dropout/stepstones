@@ -11,6 +11,8 @@
   "intervalThreeIntervalsText": "Az ülés negyedénél, felénél és háromnegyedénél.",
   "inputEndingSoundLabel": "Záróhang",
   "selectActionLabel": "Kiválasztás",
+  "soundPreviewPlayLabel": "Hang lejátszása",
+  "soundPreviewStopLabel": "Hang leállítása",
   "startTimerButtonText": "Start",
   "noSound": "Nincs hang",
   "inputSoundChukpi": "Chukpi",

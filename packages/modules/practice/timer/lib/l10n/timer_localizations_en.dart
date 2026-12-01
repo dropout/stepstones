@@ -43,6 +43,12 @@ class TimerLocalizationsEn extends TimerLocalizations {
   String get selectActionLabel => 'Select';
 
   @override
+  String get soundPreviewPlayLabel => 'Play sound';
+
+  @override
+  String get soundPreviewStopLabel => 'Stop sound';
+
+  @override
   String get startTimerButtonText => 'Start';
 
   @override

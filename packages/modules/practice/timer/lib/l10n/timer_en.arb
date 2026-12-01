@@ -11,6 +11,8 @@
   "intervalThreeIntervalsText": "At one quarter, one half and three quarters.",
   "inputEndingSoundLabel": "Ending sound",
   "selectActionLabel": "Select",
+  "soundPreviewPlayLabel": "Play sound",
+  "soundPreviewStopLabel": "Stop sound",
   "startTimerButtonText": "Start",
   "noSound": "No sound",
   "inputSoundChukpi": "Chukpi",

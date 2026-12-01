@@ -158,6 +158,18 @@ abstract class TimerLocalizations {
   /// **'Select'**
   String get selectActionLabel;
 
+  /// No description provided for @soundPreviewPlayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Play sound'**
+  String get soundPreviewPlayLabel;
+
+  /// No description provided for @soundPreviewStopLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sound'**
+  String get soundPreviewStopLabel;
+
   /// No description provided for @startTimerButtonText.
   ///
   /// In en, this message translates to:

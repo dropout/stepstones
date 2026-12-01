@@ -43,6 +43,12 @@ class TimerLocalizationsHu extends TimerLocalizations {
   String get selectActionLabel => 'Kiválasztás';
 
   @override
+  String get soundPreviewPlayLabel => 'Hang lejátszása';
+
+  @override
+  String get soundPreviewStopLabel => 'Hang leállítása';
+
+  @override
   String get startTimerButtonText => 'Start';
 
   @override
