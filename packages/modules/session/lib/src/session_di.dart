@@ -55,8 +55,8 @@ extension SessionModuleDependencyInjection on GetIt {
     );
     registerFactory<UpdateProfileWithSessionUseCase>(
       () => UpdateProfileWithSessionUseCase(
-        sessionAppPort: GetIt.I.get<SessionAppPort>(),
-        sessionRepository: GetIt.I.get<SessionRepository>(),
+        sessionAppPort: get<SessionAppPort>(),
+        sessionRepository: get<SessionRepository>(),
       ),
     );
 

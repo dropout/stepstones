@@ -26,7 +26,7 @@ extension StatsModuleDependencyInjection on GetIt {
 
     // Repositories
     registerLazySingleton<StatsRepository>(() {
-      final firebaseProvider = GetIt.I.get<FirebaseProvider>();
+      final firebaseProvider = get<FirebaseProvider>();
       return BucketFillingRepository(
         statisticsRepository: FirestoreStatsRepository(
           dataProviderFactory: FirebaseStatsDataProviderFactory(
@@ -39,16 +39,16 @@ extension StatsModuleDependencyInjection on GetIt {
     // ViewModels
     registerFactory<StatsBucketCubit>(() {
       return StatsBucketCubit(
-        statsPublicApi: GetIt.I.get<StatsPublicApi>(),
-        crashlyticsService: GetIt.I.get<CrashlyticsService>(),
+        statsPublicApi: get<StatsPublicApi>(),
+        crashlyticsService: get<CrashlyticsService>(),
       );
     });
 
     // Public API
     registerLazySingleton<StatsPublicApi>(() {
       return DefaultStatsPublicApi(
-        statisticsRepository: GetIt.I.get<StatsRepository>(),
-        profilePublicApi: GetIt.I.get<ProfilePublicApi>(),
+        statisticsRepository: get<StatsRepository>(),
+        profilePublicApi: get<ProfilePublicApi>(),
       );
     });
 

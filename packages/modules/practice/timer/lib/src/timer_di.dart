@@ -29,11 +29,8 @@ import 'package:timer/src/presentation/viewmodel/timer_settings_history/timer_se
 
 extension TimerModuleDependencyInjection on GetIt {
   void registerTimerModuleDependencies() {
-    
-    registerLazySingleton<TimerNavigator>(
-      () => DefaultTimerNavigator(get<GoRouter>())
-    );
-    
+    registerLazySingleton<TimerNavigator>(() => DefaultTimerNavigator(get<GoRouter>()));
+
     // Audio handler
     registerFactory<SoTimerAudioHandler>(
       () => SoTimerAudioHandler(soloud: SoLoud.instance),
@@ -41,10 +38,11 @@ extension TimerModuleDependencyInjection on GetIt {
 
     // Data providers
     registerLazySingleton<TimerSettingsHistoryDataProviderFactory>(
-      () => (profileId) => FirebaseTimerSettingsHistoryDataProvider(
-        get<FirebaseProvider>().firestore,
-        profileId,
-      ),
+      () =>
+          (profileId) => FirebaseTimerSettingsHistoryDataProvider(
+            get<FirebaseProvider>().firestore,
+            profileId,
+          ),
     );
 
     // Repositories
@@ -68,11 +66,7 @@ extension TimerModuleDependencyInjection on GetIt {
     );
 
     // Use Cases
-    registerFactoryParam<
-      ConfigureEventSchedulerUseCase,
-      TimerEventScheduler,
-      void
-    >((eventScheduler, _) {
+    registerFactoryParam<ConfigureEventSchedulerUseCase, TimerEventScheduler, void>((eventScheduler, _) {
       return ConfigureEventSchedulerUseCase(eventScheduler: eventScheduler);
     });
 
@@ -81,24 +75,22 @@ extension TimerModuleDependencyInjection on GetIt {
       _,
     ) {
       return StartTimerUseCase(
-        timerAppPort: GetIt.I.get<TimerAppPort>(),
-        timerAudioService: GetIt.I.get<DefaultTimerAudioService>(),
+        timerAppPort: get<TimerAppPort>(),
+        timerAudioService: get<DefaultTimerAudioService>(),
         eventScheduler: eventScheduler,
-        timerSettingsHistoryRepository: GetIt.I
-            .get<TimerSettingsHistoryRepository>(),
-        crashlyticsService: GetIt.I.get<CrashlyticsService>(),
+        timerSettingsHistoryRepository: get<TimerSettingsHistoryRepository>(),
+        crashlyticsService: get<CrashlyticsService>(),
       );
     });
 
-    registerFactoryParam<
-      CompleteTimerUseCase,
-      TimerAudioService,
-      TimerEventScheduler
-    >((timerAudioService, eventScheduler) {
+    registerFactoryParam<CompleteTimerUseCase, TimerAudioService, TimerEventScheduler>((
+      timerAudioService,
+      eventScheduler,
+    ) {
       return CompleteTimerUseCase(
         timerAudioService: timerAudioService,
         eventScheduler: eventScheduler,
-        idGeneratorService: GetIt.I.get<IdGeneratorService>(),
+        idGeneratorService: get<IdGeneratorService>(),
       );
     });
 
@@ -122,7 +114,7 @@ extension TimerModuleDependencyInjection on GetIt {
       timerSettings,
       _,
     ) {
-      final audioService = GetIt.I.get<DefaultTimerAudioService>();
+      final audioService = get<DefaultTimerAudioService>();
       final timerEventScheduler = TimerEventScheduler(
         source: TimerAudioServiceElapsedTimeSource(audioService),
       );
@@ -139,7 +131,8 @@ extension TimerModuleDependencyInjection on GetIt {
         completeTimerUseCase: get<CompleteTimerUseCase>(
           param1: audioService,
           param2: timerEventScheduler,
-        ), timerSettings: timerSettings,
+        ),
+        timerSettings: timerSettings,
       );
     });
   }

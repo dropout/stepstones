@@ -37,101 +37,101 @@ extension ProfileModuleDependencyInjection on GetIt {
 
     // Data providers
     registerLazySingleton<ProfileDataProvider>(
-      () => FirebaseProfileDataProvider(GetIt.I.get<FirebaseProvider>().firestore),
+      () => FirebaseProfileDataProvider(get<FirebaseProvider>().firestore),
     );
 
     // Repositories
     registerLazySingleton<ProfileRepository>(
-      () => DefaultProfileRepository(profileDataProvider: GetIt.I.get<ProfileDataProvider>()),
+      () => DefaultProfileRepository(profileDataProvider: get<ProfileDataProvider>()),
     );
 
     registerLazySingleton<StatsAuditRepository>(
-      () => FirebaseStatsAuditRepository(GetIt.I.get<FirebaseProvider>().firestore),
+      () => FirebaseStatsAuditRepository(get<FirebaseProvider>().firestore),
     );
 
     // Services
-    registerLazySingleton<ProfileAuthPort>(() => DefaultProfileAuthPort(authApi: GetIt.I.get<AuthPublicApi>()));
+    registerLazySingleton<ProfileAuthPort>(() => DefaultProfileAuthPort(authApi: get<AuthPublicApi>()));
     registerLazySingleton<SafeImageDetectorFactory>(() => DefaultSafeImageDetectorFactory());
     registerLazySingleton<ProfileStatsReportUpdaterService>(() => ProfileStatsReportUpdaterService());
     registerLazySingleton<StatsAuditService>(
       () => StatsAuditService(
-        repository: GetIt.I.get<StatsAuditRepository>(),
-        statsUpdater: GetIt.I.get<ProfileStatsReportUpdaterService>(),
+        repository: get<StatsAuditRepository>(),
+        statsUpdater: get<ProfileStatsReportUpdaterService>(),
       ),
     );
 
     // Use cases
     registerLazySingleton(
       () => LoadProfileUseCase(
-        profileRepository: GetIt.I.get<ProfileRepository>(),
-        profileStatsUpdater: GetIt.I.get<ProfileStatsReportUpdaterService>(),
-        statsAuditService: GetIt.I.get<StatsAuditService>(),
+        profileRepository: get<ProfileRepository>(),
+        profileStatsUpdater: get<ProfileStatsReportUpdaterService>(),
+        statsAuditService: get<StatsAuditService>(),
       ),
     );
 
     registerLazySingleton(
       () => LoadProfileStreamUseCase(
-        profileRepository: GetIt.I.get<ProfileRepository>(),
-        profileStatsUpdater: GetIt.I.get<ProfileStatsReportUpdaterService>(),
-        statsAuditService: GetIt.I.get<StatsAuditService>(),
+        profileRepository: get<ProfileRepository>(),
+        profileStatsUpdater: get<ProfileStatsReportUpdaterService>(),
+        statsAuditService: get<StatsAuditService>(),
       ),
     );
 
     registerLazySingleton(
       () => UpdateProfileStatsWithSessionUseCase(
-        profileRepository: GetIt.I.get<ProfileRepository>(),
-        profileStatsReportUpdaterService: GetIt.I.get<ProfileStatsReportUpdaterService>(),
-        statsAuditService: GetIt.I.get<StatsAuditService>(),
+        profileRepository: get<ProfileRepository>(),
+        profileStatsReportUpdaterService: get<ProfileStatsReportUpdaterService>(),
+        statsAuditService: get<StatsAuditService>(),
       ),
     );
 
     registerLazySingleton(
       () => UpdateProfileUseCase(
-        profileRepository: GetIt.I.get<ProfileRepository>(),
-        storageRepository: GetIt.I.get<StorageRepository>(),
+        profileRepository: get<ProfileRepository>(),
+        storageRepository: get<StorageRepository>(),
       ),
     );
 
-    registerLazySingleton(() => UpdateProfileSettingsUseCase(profileRepository: GetIt.I.get<ProfileRepository>()));
+    registerLazySingleton(() => UpdateProfileSettingsUseCase(profileRepository: get<ProfileRepository>()));
 
     registerLazySingleton(
       () => ResetOnboardingUseCase(
-        profileRepository: GetIt.I.get<ProfileRepository>(),
-        preferences: GetIt.I.get<SharedPreferencesService>(),
+        profileRepository: get<ProfileRepository>(),
+        preferences: get<SharedPreferencesService>(),
       ),
     );
 
-    registerLazySingleton(() => DeleteProfileUseCase(authPort: GetIt.I.get<ProfileAuthPort>()));
+    registerLazySingleton(() => DeleteProfileUseCase(authPort: get<ProfileAuthPort>()));
 
     // View models
     registerFactory<ProfileEditCubit>(
       () => ProfileEditCubit(
-        crashlyticsService: GetIt.I.get<CrashlyticsService>(),
-        loadProfileUseCase: GetIt.I.get<LoadProfileUseCase>(),
-        updateProfileUseCase: GetIt.I.get<UpdateProfileUseCase>(),
-        updateProfileSettingsUseCase: GetIt.I.get<UpdateProfileSettingsUseCase>(),
+        crashlyticsService: get<CrashlyticsService>(),
+        loadProfileUseCase: get<LoadProfileUseCase>(),
+        updateProfileUseCase: get<UpdateProfileUseCase>(),
+        updateProfileSettingsUseCase: get<UpdateProfileSettingsUseCase>(),
       ),
     );
 
     registerFactory<ProfileImagePickerCubit>(
       () => ProfileImagePickerCubit(
-        safeImageDetectorFactory: GetIt.I.get<SafeImageDetectorFactory>(),
-        crashlyticsService: GetIt.I.get<CrashlyticsService>(),
+        safeImageDetectorFactory: get<SafeImageDetectorFactory>(),
+        crashlyticsService: get<CrashlyticsService>(),
       ),
     );
 
     registerFactory<LocationPromptCubit>(
       () => LocationPromptCubit(
-        preferences: GetIt.I.get<SharedPreferencesService>(),
-        updateProfileUseCase: GetIt.I.get<UpdateProfileUseCase>(),
-        crashlyticsService: GetIt.I.get<CrashlyticsService>(),
+        preferences: get<SharedPreferencesService>(),
+        updateProfileUseCase: get<UpdateProfileUseCase>(),
+        crashlyticsService: get<CrashlyticsService>(),
       ),
     );
 
     registerFactory<DeleteProfileCubit>(
       () => DeleteProfileCubit(
-        deleteProfileUseCase: GetIt.I.get<DeleteProfileUseCase>(),
-        crashlyticsService: GetIt.I.get<CrashlyticsService>(),
+        deleteProfileUseCase: get<DeleteProfileUseCase>(),
+        crashlyticsService: get<CrashlyticsService>(),
       ),
     );
 
@@ -147,9 +147,9 @@ extension ProfileModuleDependencyInjection on GetIt {
     // API
     registerLazySingleton<ProfilePublicApi>(
       () => DefaultProfilePublicApi(
-        loadProfileUseCase: GetIt.I.get<LoadProfileUseCase>(),
-        loadProfileStreamUseCase: GetIt.I.get<LoadProfileStreamUseCase>(),
-        updateProfileStatsWithSessionUseCase: GetIt.I.get<UpdateProfileStatsWithSessionUseCase>(),
+        loadProfileUseCase: get<LoadProfileUseCase>(),
+        loadProfileStreamUseCase: get<LoadProfileStreamUseCase>(),
+        updateProfileStatsWithSessionUseCase: get<UpdateProfileStatsWithSessionUseCase>(),
       ),
     );
   }

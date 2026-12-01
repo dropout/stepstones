@@ -24,35 +24,35 @@ extension SocialModuleDependencyInjection on GetIt {
     
     // Data Providers
     registerLazySingleton<PresenceDataProvider>(() =>
-      FirebasePresenceDataProvider(GetIt.I.get<FirebaseProvider>().firestore),
+      FirebasePresenceDataProvider(get<FirebaseProvider>().firestore),
     );
 
     // Repositories
     registerLazySingleton<PresenceRepository>(
       () => DefaultPresenceRepository(
-        presenceDataProvider: GetIt.I.get<PresenceDataProvider>(),
+        presenceDataProvider: get<PresenceDataProvider>(),
       ),
     );
 
     // Use Cases
     registerLazySingleton(
       () => QueryPresenceUseCase(
-        presenceRepository: GetIt.I.get<PresenceRepository>(),
+        presenceRepository: get<PresenceRepository>(),
       ),
     );
 
     // ViewModels
     registerFactory<PresenceCubit>(() {
       return PresenceCubit(
-        queryPresenceDataUseCase: GetIt.I.get<QueryPresenceUseCase>(),
-        crashlyticsService: GetIt.I.get<CrashlyticsService>(),
+        queryPresenceDataUseCase: get<QueryPresenceUseCase>(),
+        crashlyticsService: get<CrashlyticsService>(),
       );
     });
 
     // Public API
     registerLazySingleton<SocialPublicApi>(
       () => DefaultSocialPublicApi(
-        presenceRepository: GetIt.I.get<PresenceRepository>(),
+        presenceRepository: get<PresenceRepository>(),
       ),
     );
 

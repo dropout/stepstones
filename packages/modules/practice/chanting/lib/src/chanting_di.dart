@@ -48,28 +48,28 @@ extension ChantingModuleDependencyInjection on GetIt {
     // Data Providers
     registerLazySingleton<ChantCacheDataProvider>(() => DriftChantCacheDataProvider(ChantCacheDatabase()));
     registerLazySingleton<ChantDataProvider>(
-      () => FirebaseChantsDataProvider(GetIt.I.get<FirebaseProvider>().firestore),
+      () => FirebaseChantsDataProvider(get<FirebaseProvider>().firestore),
     );
 
     // Repositories
     registerLazySingleton<ChantRepository>(
-      () => FirebaseChantRepository(chantDataProvider: GetIt.I.get<ChantDataProvider>()),
+      () => FirebaseChantRepository(chantDataProvider: get<ChantDataProvider>()),
     );
 
     registerLazySingleton<ChantCacheRepository>(
       () => DefaultChantCacheDataRepository(
-        chantCacheDataProvider: GetIt.I.get<ChantCacheDataProvider>(),
-        chantCacheFileSystem: GetIt.I.get<ChantCacheFileSystem>(),
+        chantCacheDataProvider: get<ChantCacheDataProvider>(),
+        chantCacheFileSystem: get<ChantCacheFileSystem>(),
       ),
     );
 
     // Services
-    registerFactory<ChantingAudioService>(() => DefaultChantingAudioService(GetIt.I.get<AppAudioHandler>()));
+    registerFactory<ChantingAudioService>(() => DefaultChantingAudioService(get<AppAudioHandler>()));
     registerFactory<ChantingAppPort>(
       () => DefaultChantingAppPort(
-        authPublicApi: GetIt.I.get<AuthPublicApi>(),
-        profilePublicApi: GetIt.I.get<ProfilePublicApi>(),
-        socialPublicApi: GetIt.I.get<SocialPublicApi>(),
+        authPublicApi: get<AuthPublicApi>(),
+        profilePublicApi: get<ProfilePublicApi>(),
+        socialPublicApi: get<SocialPublicApi>(),
       ),
     );
     registerLazySingleton<LyricsService>(() => DefaultLyricsService());
@@ -77,73 +77,73 @@ extension ChantingModuleDependencyInjection on GetIt {
       () => ChantCacheFileSystem(documentsDirectoryProvider: getApplicationDocumentsDirectory),
     );
     registerLazySingleton<ChantLocalResourcesService>(
-      () => ChantLocalResourceResolver(chantCacheFileSystem: GetIt.I.get<ChantCacheFileSystem>()),
+      () => ChantLocalResourceResolver(chantCacheFileSystem: get<ChantCacheFileSystem>()),
     );
     registerLazySingleton<ChantAssetDownloadService>(
       () => ChantAssetDownloader(
-        chantCacheRepo: GetIt.I.get<ChantCacheRepository>(),
-        chantCacheFileSystem: GetIt.I.get<ChantCacheFileSystem>(),
-        storageDataProvider: GetIt.I.get<StorageDataProvider>(),
+        chantCacheRepo: get<ChantCacheRepository>(),
+        chantCacheFileSystem: get<ChantCacheFileSystem>(),
+        storageDataProvider: get<StorageDataProvider>(),
       ),
     );
     registerLazySingleton<ChantCacheValidationService>(
       () => ChantCacheValidator(
-        chantCacheRepo: GetIt.I.get<ChantCacheRepository>(),
-        fileAccess: GetIt.I.get<ChantCacheFileSystem>(),
+        chantCacheRepo: get<ChantCacheRepository>(),
+        fileAccess: get<ChantCacheFileSystem>(),
       ),
     );
 
     // Use Cases
     registerFactory<CacheChantsUseCase>(
       () => CacheChantsUseCase(
-        chantCacheRepo: GetIt.I.get<ChantCacheRepository>(),
-        chantCacheValidator: GetIt.I.get<ChantCacheValidationService>(),
-        chantAssetDownloader: GetIt.I.get<ChantAssetDownloadService>(),
-        localResourceResolver: GetIt.I.get<ChantLocalResourcesService>(),
+        chantCacheRepo: get<ChantCacheRepository>(),
+        chantCacheValidator: get<ChantCacheValidationService>(),
+        chantAssetDownloader: get<ChantAssetDownloadService>(),
+        localResourceResolver: get<ChantLocalResourcesService>(),
       ),
     );
     registerFactory<StartChantingUseCase>(
       () => StartChantingUseCase(
-        chantRepo: GetIt.I.get<ChantRepository>(),
-        cacheChantsUseCase: GetIt.I.get<CacheChantsUseCase>(),
-        chantingAudioService: GetIt.I.get<ChantingAudioService>(),
-        chantingAppPort: GetIt.I.get<ChantingAppPort>(),
+        chantRepo: get<ChantRepository>(),
+        cacheChantsUseCase: get<CacheChantsUseCase>(),
+        chantingAudioService: get<ChantingAudioService>(),
+        chantingAppPort: get<ChantingAppPort>(),
       ),
     );
-    registerFactory<LoadLyricsUseCase>(() => LoadLyricsUseCase(lyricsService: GetIt.I.get<LyricsService>()));
+    registerFactory<LoadLyricsUseCase>(() => LoadLyricsUseCase(lyricsService: get<LyricsService>()));
     registerFactory<PlaybackStateChangeUseCase>(() => PlaybackStateChangeUseCase());
     registerFactory<CompleteChantingUseCase>(() => CompleteChantingUseCase());
 
     // ViewModels
     registerFactory<ChantingSettingsCubit>(
       () => ChantingSettingsCubit(
-        chantingApi: GetIt.I.get<ChantingPublicApi>(),
-        sharedPreferencesService: GetIt.I.get<SharedPreferencesService>(),
-        crashlyticsService: GetIt.I.get<CrashlyticsService>(),
+        chantingApi: get<ChantingPublicApi>(),
+        sharedPreferencesService: get<SharedPreferencesService>(),
+        crashlyticsService: get<CrashlyticsService>(),
       ),
     );
     registerFactoryParam<ChantingCubit, ChantingSettings, void>(
       (chantingSettings, _) => ChantingCubit(
         chantingSettings: chantingSettings,
-        sessionNavigator: GetIt.I.get<SessionNavigator>(),
-        audioService: GetIt.I.get<ChantingAudioService>(),
-        crashlyticsService: GetIt.I.get<CrashlyticsService>(),
-        startChantingUseCase: GetIt.I.get<StartChantingUseCase>(),
-        loadLyricsUseCase: GetIt.I.get<LoadLyricsUseCase>(),
-        playbackStateChangeUseCase: GetIt.I.get<PlaybackStateChangeUseCase>(),
-        completeChantingUseCase: GetIt.I.get<CompleteChantingUseCase>(),
+        sessionNavigator: get<SessionNavigator>(),
+        audioService: get<ChantingAudioService>(),
+        crashlyticsService: get<CrashlyticsService>(),
+        startChantingUseCase: get<StartChantingUseCase>(),
+        loadLyricsUseCase: get<LoadLyricsUseCase>(),
+        playbackStateChangeUseCase: get<PlaybackStateChangeUseCase>(),
+        completeChantingUseCase: get<CompleteChantingUseCase>(),
       ),
     );
 
     // Public API
     registerLazySingleton<ChantingPublicApi>(
       () => DefaultChantingPublicApi(
-        chantRepository: GetIt.I.get<ChantRepository>(),
-        chantCacheRepository: GetIt.I.get<ChantCacheRepository>(),
+        chantRepository: get<ChantRepository>(),
+        chantCacheRepository: get<ChantCacheRepository>(),
       ),
     );
     registerLazySingleton<ClearCacheCapability>(
-      () => ChantingCacheClearCapability(chantCacheRepository: GetIt.I.get<ChantCacheRepository>()),
+      () => ChantingCacheClearCapability(chantCacheRepository: get<ChantCacheRepository>()),
     );
   }
 }
