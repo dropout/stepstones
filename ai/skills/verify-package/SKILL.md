@@ -28,7 +28,7 @@ If tests fail only in a package you didn't touch, re-run once on a clean tree to
 
 ## 2. Boundary checks
 
-Run `bash support/maintenance_scripts/check_module_boundaries.sh packages/modules/<m>` (no args = all modules). It automates the greps below for domain isolation, cross-package `src` imports, data->presentation, public entity leaks and barrel exports. Exit code 1 means violations; compare against pre-existing ones (the repo currently has legacy hits, see below) and report only new ones.
+Run `bash support/maintenance_scripts/check_module_boundaries.sh packages/modules/<m>` (no args = all modules). It automates the greps below for domain isolation, cross-package `src` imports, data->presentation, public entity leaks and barrel exports. Exit code 1 means a new violation.
 
 Manual equivalents:
 
@@ -39,10 +39,10 @@ Replace `<m>` with the module dir.
 - **Data -> presentation:** `grep -rn "presentation" packages/modules/<m>/lib/src/data` must be empty.
 - **Presentation -> data:** presentation may import data only for mappers (`data/mapper`); no repositories/providers/services implementations.
 - **Public leakage:** `grep -rn "domain/entity" packages/modules/<m>/lib/src/public` must be empty (public models only), and the barrel must not export `domain/`, `data/`, `presentation/`.
-- **GetIt:** `grep -rn "GetIt" packages/modules/<m>/lib/src` should hit only `*_di.dart`, `Screen` widgets and legacy files.
+- **GetIt:** `grep -rn "GetIt" packages/modules/<m>/lib/src` should hit only `*_di.dart`, `Screen` widgets and files listed in `docs/known_debt.md` (D13, D14).
 - **Hardcoded strings:** new user-facing text in widgets must be in `.arb` files.
 
-Known: the `stepstones_lints` analyzer plugin is for editor feedback only and is not enabled yet, so the script is the source of truth for boundaries. The script tolerates `package:flutter/foundation.dart` in domain and other-module imports in `domain/port/` files (only for the known `SessionAppPort` debt; flag any new one); it reports existing legacy violations in donate, profile, social, stats, chanting and session.
+Known: the `stepstones_lints` analyzer plugin is for editor feedback only and is not enabled yet, so the script is the source of truth for boundaries. The script tolerates `package:flutter/foundation.dart` in domain and other-module imports in `domain/port/` files (only for debt D1); it currently reports no violations, so any hit is new. Known debt: `docs/known_debt.md`.
 
 ## 3. Layer-specific tests expected
 

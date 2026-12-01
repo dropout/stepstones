@@ -51,7 +51,7 @@ Move a class to `domain/service/` (as a service or manager, see `domain-layer`) 
 
 Leave only the platform primitives (read file, write file, download bytes) behind a small interface in the data layer.
 
-Current offender: `ChantAssetDownloader` (download orchestration plus cache-entry state through `ChantCacheRepository`). Split such code into a domain service or manager for the rules and state (as `ChantCacheValidator` already is) plus data primitives (`ChantCacheFileSystem`, `StorageDataProvider`).
+Current offender (debt D7 in `docs/known_debt.md`): `ChantAssetDownloader` (download orchestration plus cache-entry state through `ChantCacheRepository`). Split such code into a domain service or manager for the rules and state (as `ChantCacheValidator` already is) plus data primitives (`ChantCacheFileSystem`, `StorageDataProvider`).
 
 ## DI
 

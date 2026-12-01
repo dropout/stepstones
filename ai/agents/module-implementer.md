@@ -35,7 +35,7 @@ If a contract you need from another package does not exist, do not create it the
 - Write only inside the assigned package. Exceptions, only when the brief says so: app wiring listed in `module-scaffold` section 5, `AGENTS.md` layout line.
 - Never edit generated files (`*.freezed.dart`, `*.g.dart`, generated l10n). Regenerate instead.
 - Never import another package's `src/`. Use its barrel.
-- Don't fix unrelated legacy deviations; mention them in the report.
+- Don't fix unrelated deviations (`docs/known_debt.md`); mention new ones in the report.
 
 ## Workflow
 

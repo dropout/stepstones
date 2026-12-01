@@ -73,9 +73,4 @@ Typed `go_router_builder` routes in `<m>_routes.dart`; see `packages/modules/pro
 
 ## 8. Legacy deviations (do not copy)
 
-- `TimerCubit` / `ChantingCubit` use a raw domain entity as state (`Cubit<TimerStateEntity>`); new cubits use their own freezed state that models loading and error.
-- `TimerCubit` depends on a data mapper, takes `TimerSettings` and starts work in its constructor; prefer an explicit `start()`/`load()` from the screen.
-- `TimerSettingsHistoryCubit` binds `initial()` to `_Initial`, uses `@freezed class`, and depends on a repository and another cubit (`TimerSettingsCubit`). Avoid cubit-to-cubit dependencies; pass values or use a use case.
-- `ProfileSettingsScreen` keeps a commented-out `BlocBuilder`; don't leave dead code.
-- `ProfileScreen` loads in `initState` and signs out through `AuthStateCubit` from its error branch; load in `BlocProvider.create` and keep such decisions in a cubit or use case.
-- `core/DefaultScreenSetup` uses primary-constructor syntax (`class const X(...)`, Dart >= 3.13); don't introduce it in module code unless the file already uses it.
+Existing cubits and screens that break these rules are listed in `docs/known_debt.md` (D8–D14). Don't use them as examples.
