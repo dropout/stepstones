@@ -1,6 +1,6 @@
 import 'package:stats/src/domain/entity/stats_session_entity.dart';
 import 'package:stats/src/domain/repository/stats_repository.dart';
-import 'package:stats/src/domain/service/stats_profile_port.dart';
+import 'package:stats/src/domain/port/stats_profile_port.dart';
 
 class LogSessionStatsUseCase {
 

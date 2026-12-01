@@ -106,7 +106,7 @@ flowchart LR
 ```
 
 1. The session [package manifest](../packages/modules/session/pubspec.yaml) declares a dependency on `stats`.
-2. [SaveSessionStatsUseCase](../packages/modules/session/lib/src/domain/usecase/save_session_stats_use_case.dart) calls [SessionAppPort](../packages/modules/session/lib/src/domain/service/session_app_port.dart), a contract owned by the session domain.
+2. [SaveSessionStatsUseCase](../packages/modules/session/lib/src/domain/usecase/save_session_stats_use_case.dart) calls [SessionAppPort](../packages/modules/session/lib/src/domain/port/session_app_port.dart), a contract owned by the session domain.
 3. [DefaultSessionAppPort](../packages/modules/session/lib/src/data/service/default_session_app_port.dart) implements the port. It imports `package:stats/stats.dart`, maps the session's internal `SessionEntity` to the public `StatsSession` model, and calls `StatsPublicApi.logSessionStats`.
 4. The stats [barrel](../packages/modules/stats/lib/stats.dart) exports `StatsPublicApi` and `StatsSession`; the session [DI setup](../packages/modules/session/lib/src/session_di.dart) connects the port, adapter, public API, and use case.
 

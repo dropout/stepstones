@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:core/core.dart';
 import 'package:profile/src/domain/failure/auth_failure.dart';
-import 'package:profile/src/domain/service/profile_auth_port.dart';
+import 'package:profile/src/domain/port/profile_auth_port.dart';
 import 'package:profile/src/presentation/viewmodel/delete_profile_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

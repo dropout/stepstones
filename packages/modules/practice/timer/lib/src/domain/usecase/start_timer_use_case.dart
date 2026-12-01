@@ -6,7 +6,7 @@ import 'package:timer/src/domain/entity/timer_state_entity.dart';
 import 'package:timer/src/domain/enum/timer_stage.dart';
 import 'package:timer/src/domain/repository/timer_settings_history_repository.dart';
 import 'package:timer/src/domain/service/timer_audio_service.dart';
-import 'package:timer/src/domain/service/timer_app_port.dart';
+import 'package:timer/src/domain/port/timer_app_port.dart';
 
 
 /// A use case that starts the timer:

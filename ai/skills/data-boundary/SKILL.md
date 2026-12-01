@@ -13,7 +13,7 @@ other module --> <Module>PublicApi (public/api, interface)
                     ^ implemented by data/service/Default<Module>PublicApi
                         uses use cases + mappers (entity -> public model)
 
-this module's domain --> <X>Port (domain/service, interface)
+this module's domain --> <X>Port (domain/port, interface)
                     ^ implemented by data/service/Default<X>Port
                         delegates to <Other>PublicApi
 ```

@@ -1,7 +1,7 @@
 import 'package:core/core.dart';
 
 import '../entity/session_entity.dart';
-import '../service/session_app_port.dart';
+import '../port/session_app_port.dart';
 
 
 /// Saves the STATISTICS DATA of a session to the StatsPublicApi 

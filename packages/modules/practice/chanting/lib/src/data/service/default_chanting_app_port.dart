@@ -1,5 +1,5 @@
 import 'package:auth/auth.dart';
-import 'package:chanting/src/domain/service/chanting_app_port.dart';
+import 'package:chanting/src/domain/port/chanting_app_port.dart';
 import 'package:core/core.dart';
 import 'package:profile/profile.dart';
 import 'package:social/social.dart';

@@ -1,6 +1,6 @@
 import 'package:core/core.dart';
 import 'package:profile/src/domain/failure/auth_failure.dart';
-import 'package:profile/src/domain/service/profile_auth_port.dart';
+import 'package:profile/src/domain/port/profile_auth_port.dart';
 
 class DeleteProfileUseCase({
   required final ProfileAuthPort authPort,

@@ -7,7 +7,7 @@ import 'package:core/core.dart';
 import 'package:profile/profile.dart';
 import 'package:social/social.dart';
 import 'package:chanting/src/data/service/default_chanting_app_port.dart';
-import 'package:chanting/src/domain/service/chanting_app_port.dart';
+import 'package:chanting/src/domain/port/chanting_app_port.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'package:chanting/src/chanting_module.dart';

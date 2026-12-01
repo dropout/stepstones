@@ -11,7 +11,7 @@ import 'package:social/social.dart';
 import 'package:timer/src/audio/so_timer_audio_handler.dart';
 import 'package:timer/src/data/service/default_timer_app_port.dart';
 import 'package:timer/src/data/service/default_timer_navigator.dart';
-import 'package:timer/src/domain/service/timer_app_port.dart';
+import 'package:timer/src/domain/port/timer_app_port.dart';
 import 'package:timer/src/public/model/timer_settings.dart';
 import 'package:timer/src/public/viewmodel/timer_settings_cubit.dart';
 import 'package:timer/src/data/service/default_timer_audio_service.dart';

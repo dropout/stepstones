@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:profile/src/domain/service/profile_auth_port.dart';
+import 'package:profile/src/domain/port/profile_auth_port.dart';
 import 'package:profile/src/presentation/view/screen/delete_profile_screen.dart';
 import 'package:profile/src/presentation/viewmodel/delete_profile_cubit.dart';
 import 'package:provider/provider.dart';

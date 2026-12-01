@@ -11,7 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:session/src/data/datasource/faker_session_extension.dart';
 import 'package:session/src/data/mapper/update_profile_stats_result_mapper.dart';
 import 'package:session/src/domain/entity/session_entity.dart';
-import 'package:session/src/domain/service/session_app_port.dart';
+import 'package:session/src/domain/port/session_app_port.dart';
 import 'package:session/src/public/view/session_result.dart';
 import 'package:session/src/public/view/signed_in_completed_view.dart';
 import 'package:social/social.dart';

@@ -1,5 +1,5 @@
 import 'package:profile/profile.dart';
-import 'package:stats/src/domain/service/stats_profile_port.dart';
+import 'package:stats/src/domain/port/stats_profile_port.dart';
 
 class DefaultStatsProfilePort implements StatsProfilePort {
   final ProfilePublicApi profilePublicApi;

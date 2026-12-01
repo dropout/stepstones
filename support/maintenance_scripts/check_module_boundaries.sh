@@ -26,12 +26,12 @@ for dir in "${MODULES[@]}"; do
   if [ -d "$src/domain" ]; then
     while IFS= read -r hit; do
       file="${hit%%:*}"
-      case "$file" in */domain/port/*|*_port.dart) continue ;; esac
+      case "$file" in */domain/port/*) continue ;; esac
       report domain-isolation "$hit"
     done < <(grep -rnE "^import 'package:(flutter_[a-z_]+|cloud_firestore|firebase_[a-z_]+|drift|go_router|get_it|material_ui)[/']|^import 'package:flutter/(material|widgets|cupertino)\\.dart'|^import 'package:$name/src/(data|presentation|public)/" "$src/domain" --include=*.dart)
     while IFS= read -r hit; do
       file="${hit%%:*}"
-      case "$file" in */domain/port/*|*_port.dart) continue ;; esac
+      case "$file" in */domain/port/*) continue ;; esac
       report domain-cross-module "$hit"
     done < <(grep -rnE "^import 'package:(auth|donate|home|profile|social|stats|timer|session|chanting|app_events)/" "$src/domain" --include=*.dart | grep -v "package:$name/")
   fi

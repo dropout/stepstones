@@ -3,7 +3,7 @@ import 'package:profile/profile.dart';
 import '../../domain/entity/session_entity.dart';
 import 'package:stats/stats.dart';
 
-import '../../domain/service/session_app_port.dart';
+import '../../domain/port/session_app_port.dart';
 
 class DefaultSessionAppPort implements SessionAppPort {
   final ProfilePublicApi profilePublicApi;

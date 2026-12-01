@@ -44,10 +44,7 @@ String? domainModuleRootFor(String filePath) {
   final moduleRoot = filePath.substring(0, index);
   if (!moduleRoot.contains('/packages/modules/')) return null;
 
-  if (filePath.contains('${_domainSegment}port/') ||
-      filePath.endsWith('_port.dart')) {
-    return null;
-  }
+  if (filePath.contains('${_domainSegment}port/')) return null;
   return moduleRoot;
 }
 

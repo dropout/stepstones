@@ -4,7 +4,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:core/core.dart';
 import 'package:profile/profile.dart';
 import 'package:session/src/domain/repository/session_repository.dart';
-import 'package:session/src/domain/service/session_app_port.dart';
+import 'package:session/src/domain/port/session_app_port.dart';
 import 'package:session/src/domain/usecase/save_session_stats_use_case.dart';
 import 'package:session/src/domain/usecase/update_profile_with_session_use_case.dart';
 import 'package:session/src/presentation/viewmodel/session_completed/session_completed_cubit.dart';

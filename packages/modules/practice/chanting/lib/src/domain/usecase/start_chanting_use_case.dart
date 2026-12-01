@@ -5,7 +5,7 @@ import 'package:chant_schema/chant_schema.dart';
 import 'package:chanting/src/domain/entity/chant_local_resources_entity.dart';
 import 'package:chanting/src/domain/exception/chants_unavailable_offline_exception.dart';
 import 'package:chanting/src/domain/repository/chant_repository.dart';
-import 'package:chanting/src/domain/service/chanting_app_port.dart';
+import 'package:chanting/src/domain/port/chanting_app_port.dart';
 import 'package:chanting/src/domain/service/chanting_audio_service.dart';
 import 'package:chanting/src/domain/usecase/cache_chants_use_case.dart';
 

@@ -2,7 +2,7 @@ import 'package:auth/auth.dart';
 import 'package:core/core.dart';
 import 'package:profile/profile.dart';
 import 'package:social/social.dart';
-import 'package:timer/src/domain/service/timer_app_port.dart';
+import 'package:timer/src/domain/port/timer_app_port.dart';
 
 class DefaultTimerAppPort implements TimerAppPort {
   /// Used to check if the user is authenticated and get the user's ID.

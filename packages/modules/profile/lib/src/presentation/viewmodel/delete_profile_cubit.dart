@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:profile/src/domain/failure/auth_failure.dart';
-import 'package:profile/src/domain/service/profile_auth_port.dart';
+import 'package:profile/src/domain/port/profile_auth_port.dart';
 import 'package:profile/src/domain/usecase/delete_profile_use_case.dart';
 import 'package:core/core.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';

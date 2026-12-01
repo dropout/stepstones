@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:profile/src/domain/service/profile_auth_port.dart';
+import 'package:profile/src/domain/port/profile_auth_port.dart';
 import 'package:profile/src/presentation/viewmodel/delete_profile_cubit.dart';
 import 'package:profile/l10n/profile_localizations.dart';
 import 'package:auth/l10n/auth_localizations.dart';

@@ -11,7 +11,7 @@ import 'data/service/default_session_app_port.dart';
 import 'data/service/default_session_navigator.dart';
 import 'data/service/default_session_public_api.dart';
 import 'domain/repository/session_repository.dart';
-import 'domain/service/session_app_port.dart';
+import 'domain/port/session_app_port.dart';
 import 'domain/usecase/save_session_stats_use_case.dart';
 import 'domain/usecase/update_profile_with_session_use_case.dart';
 import 'presentation/viewmodel/session_completed/session_completed_cubit.dart';

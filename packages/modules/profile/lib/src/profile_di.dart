@@ -6,7 +6,7 @@ import 'package:core/core.dart';
 import 'package:go_router/go_router.dart';
 import 'package:profile/src/data/service/default_profile_auth_port.dart';
 import 'package:profile/src/data/service/default_profile_navigator.dart';
-import 'package:profile/src/domain/service/profile_auth_port.dart';
+import 'package:profile/src/domain/port/profile_auth_port.dart';
 import 'package:profile/src/domain/usecase/load_profile_use_case.dart';
 import 'package:profile/src/domain/usecase/load_profile_stream_use_case.dart';
 import 'package:profile/src/domain/usecase/update_profile_stats_with_session_use_case.dart';

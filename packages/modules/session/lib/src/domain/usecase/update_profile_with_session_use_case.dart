@@ -1,6 +1,6 @@
 import '../entity/session_entity.dart';
 import '../repository/session_repository.dart';
-import '../service/session_app_port.dart';
+import '../port/session_app_port.dart';
 
 
 /// Persists a completed session into profile 

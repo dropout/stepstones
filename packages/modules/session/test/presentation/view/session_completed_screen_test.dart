@@ -12,7 +12,7 @@ import 'package:session/src/data/datasource/faker_session_extension.dart';
 import 'package:session/src/data/mapper/session_mapper.dart';
 import 'package:session/src/data/mapper/update_profile_stats_result_mapper.dart';
 import 'package:session/src/domain/entity/session_entity.dart';
-import 'package:session/src/domain/service/session_app_port.dart';
+import 'package:session/src/domain/port/session_app_port.dart';
 import 'package:session/src/presentation/view/session_completed_screen.dart';
 import 'package:session/src/presentation/viewmodel/session_completed/session_completed_cubit.dart';
 import 'package:session/src/public/view/session_result.dart';

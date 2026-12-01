@@ -58,7 +58,7 @@ Never import `data/`, `presentation/`, `flutter/widgets`, `cloud_firestore`, `fi
 
 Use a **port** whenever a use case or domain service needs something from outside the module's domain: another module, a platform capability, an SDK, audio, network, etc. Ports are how use cases stay free of outside dependencies.
 
-- Define a narrow `abstract interface class` in `domain/service/`, e.g. `TimerAppPort`, `ChantingAppPort`.
+- Define a narrow `abstract interface class` in `domain/port/<name>_port.dart`, e.g. `TimerAppPort`, `ChantingAppPort`. Boundary checks allow other modules' public API only in `domain/port/`.
 - Express methods in domain terms using primitives, records, or own entities (`Future<({String? userId, bool isAuthenticated})> getAuthSession()`), not the vocabulary of the external SDK.
 - A port is the **only** place in the domain layer where another module's public API types may appear, and only when mapping would add no value (e.g. `TimerAppPort.getProfile` returns the profile module's public `Profile`). Prefer primitives or own entities when practical.
 - The adapter lives in `data/service/default_<name>_port.dart` and delegates to `AuthPublicApi`, `ProfilePublicApi`, etc. Keep adapters thin: translate and delegate, no business rules.
