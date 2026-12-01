@@ -6,99 +6,59 @@ license: MIT
 
 # Stepstones Data Persistence
 
-Read `data-layer` first for folder map and rules. This skill covers `data/datasource/` and `data/repository/`.
+Read `data-layer` first. Covers `data/datasource/` and `data/repository/`.
 
-## Pattern: provider + repository
+`XRepository` (domain interface) <- `DefaultXRepository` (thin, delegates) -> `XDataProvider` (module-private interface) <- `FirebaseXDataProvider`.
 
-```text
-domain/repository/XRepository          (interface, entities)
-        ^ implements
-data/repository/DefaultXRepository     (thin; delegates to provider)
-        v uses
-data/datasource/XDataProvider          (interface, module-private)
-        ^ implements
-data/datasource/FirebaseXDataProvider  (Firestore + converter)
-```
+Reference (`packages/modules/profile/lib/src/`): `data/datasource/profile_data_provider.dart`, `data/datasource/firebase_profile_data_provider.dart`, `data/repository/default_profile_repository.dart`, DI in `profile_di.dart`.
 
-Reference: `profile` (`profile_data_provider.dart`, `firebase_profile_data_provider.dart`, `default_profile_repository.dart`).
+## DataProvider
 
-### DataProvider interface
+- `abstract interface class XDataProvider implements DataProvider<XEntity>` (core: `create/read/readStream/update/delete/exists`) plus only module-specific queries (`query({int limit})`, `queryStream`, `queryAll({bool preferCache})`).
+- Never exported from the barrel. Returns entities only: never `DocumentSnapshot`, Drift rows or public models.
 
-- `abstract interface class XDataProvider implements DataProvider<XEntity>` from core (`create/read/readStream/update/delete/exists`), plus only the module-specific queries (`query({int limit})`, `queryStream`, `queryAll({bool preferCache})`).
-- Module-private: never exported through the barrel.
-- Providers return entities. They never return `DocumentSnapshot`, Drift rows, or public models.
+## Firebase provider
 
-### Firebase provider
+- `FirebaseXDataProvider extends FirebaseDataProvider<XEntity> implements XDataProvider`; passes `collection(...).withConverter<XEntity>(fromFirestore: (s, _) => fromFireStore(s, XEntity.fromJson), toFirestore: (e, _) => e.toFireStore())` to `super`.
+- The entity `implements SerializableEntity` (core) so `toFireStore()` exists.
+- Queries: a private `_buildQuery(...)` on `collectionRef`, run with `buildListFromQuery(query, preferCache: ...)` / `buildStreamFromQuery(query)`.
+- Sub-collections take the parent id as a constructor parameter (`FirebaseTimerSettingsHistoryDataProvider(fireStore, profileId)`).
+- Missing documents throw core's `DocumentNotFoundException`; catch it only where "not found" has business meaning (create-or-update).
+- `preferCache: true` reads the Firestore cache first; `filterCached: true` on streams drops cache-only snapshots. Pass both through unchanged from repository to provider.
 
-- `class FirebaseXDataProvider extends FirebaseDataProvider<XEntity> implements XDataProvider`.
-- Pass the typed collection to `super` with the converter:
+## Serialization
 
-```dart
-FirebaseProfileDataProvider(FirebaseFirestore fireStore) : super(
-  fireStore.collection('profiles').withConverter<ProfileEntity>(
-    fromFirestore: (snapshot, _) => fromFireStore(snapshot, ProfileEntity.fromJson),
-    toFirestore: (profile, _) => profile.toFireStore(),
-  ),
-);
-```
+- freezed/json_serializable on the entity with core converters (`DateTimeConverter`, `DurationConverter`, ...); no hand-written DTO unless the stored shape differs.
+- When renaming or adding a field, check the Firebase functions in `support/firebase/` that write the same documents; some records are created server-side.
+- Storage-specific fields are converted at the write site with a one-line why (`FirebaseStatsAuditRepository` writes `expireAt` as a Firestore `Timestamp` for TTL).
 
-- Queries are built in a private `_buildQuery(...)` on `collectionRef` and executed with `buildListFromQuery(query, preferCache: ...)` / `buildStreamFromQuery(query)`.
-- Sub-collections: take the parent id as a constructor parameter (`FirebaseTimerSettingsHistoryDataProvider(fireStore, profileId)`).
-- Entity must `implements SerializableEntity` (core) so `toFireStore()` is available.
-- Missing documents throw `DocumentNotFoundException` (core). Catch it only where "not found" has business meaning (create-or-update flows).
-- `preferCache: true` reads the Firestore cache first; `filterCached: true` on streams drops cache-only snapshots. Pass them through unchanged from repository to provider.
+## Repository implementation
 
-### Serialization
+- Standard: `DefaultXRepository extends CrudRepositoryOps<XEntity> implements XRepository`, `required this.xDataProvider` and `: super(xDataProvider)`; add only the query delegations the interface declares.
+- Logic beyond delegation (create-or-increment, batching, merging local and remote) only for storage mechanics; business rules go to the domain.
+- Providers come through the constructor, never constructed in methods. A provider whose path depends on runtime data is built by an injected factory: `DefaultTimerSettingsHistoryRepository` calls `providerFactory(profileId)` per call.
+- Intentional exception: `FirebaseStatsAuditRepository` writes a single-purpose audit batch straight to Firestore behind the domain interface, since a CRUD provider would add unused operations. Introduce a narrow provider if reuse or substitution becomes necessary; document any new exception.
 
-- Entities are serialized by freezed/json_serializable: `fromJson` factory, `@JsonSerializable(explicitToJson: true)`, converters from core (`@DateTimeConverter()`, `DurationConverter`, ...). No hand-written DTO unless the stored shape differs from the entity.
-- When a field is renamed or added, check the Firebase functions in `support/firebase/` that write the same documents. Some records are created server-side.
-- Storage-specific fields are added or converted at the write site with a one-line why. `FirebaseStatsAuditRepository` converts the entity's `expireAt` to a Firestore `Timestamp` for TTL, rather than storing its JSON integer.
+## Drift
 
-### Repository implementation
+- Tables and database in `src/drift/`; `DriftXDataProvider implements XDataProvider` (`chanting`'s `drift_chant_cache_data_provider.dart`). Schema changes need a migration.
+- Rows are data-layer types: map with `toDomain()` / `toRow()` extensions (`data-boundary`) before leaving the repository.
+- `clock.now()`, not `DateTime.now()`.
 
-- Standard case: `class DefaultXRepository extends CrudRepositoryOps<XEntity> implements XRepository`, constructor `required this.xDataProvider` with `: super(xDataProvider)`. Add only the query delegations the interface declares.
-- Logic beyond delegation (create-or-increment, batching, merging local and remote) is allowed in a repository only when it is about **storage mechanics**. Business rules go to the domain (service/use case).
-- Repositories receive providers through the constructor, never construct them inside methods.
-- Intentional exception: `FirebaseStatsAuditRepository` writes a single-purpose audit batch directly to Firestore behind the domain repository interface. The standard CRUD provider would add unused operations; introduce a narrow provider if reuse or independent substitution becomes necessary.
+## Firebase Storage
 
-### Drift (local database)
+Use core's `StorageDataProvider` (`uploadFile`, `downloadFile`, `getDownloadURL`, `deleteFile`, `deleteFolder`) and `StorageRepository`; never `FirebaseStorage` directly.
 
-- Table and database live in `src/drift/`. A `DriftXDataProvider implements XDataProvider` wraps queries; its interface is module-private.
-- Row classes are data-layer types. Convert with mapper extensions (`toDomain()` / `toRow()`, see `data-boundary`) before returning from the repository.
-- Use `clock.now()`, not `DateTime.now()`.
+## Faker extensions
 
-### Storage (Firebase Storage)
-
-- Use core's `StorageDataProvider` (`uploadFile`, `downloadFile`, `getDownloadURL`, `deleteFile`, `deleteFolder`) and `StorageRepository`. Do not call `FirebaseStorage` directly.
-
-### Faker extensions
-
-`datasource/faker_*_extension.dart` builds fixtures for tests and Widgetbook (`extension on Faker`). Update them when an entity or public model gains a required field.
+`datasource/faker_*_extension.dart` (`extension on Faker`) builds fixtures for tests and Widgetbook; update it when an entity or public model gains a required field.
 
 ## DI
 
-```dart
-registerLazySingleton<ProfileDataProvider>(
-  () => FirebaseProfileDataProvider(GetIt.I.get<FirebaseProvider>().firestore),
-);
-registerLazySingleton<ProfileRepository>(
-  () => DefaultProfileRepository(profileDataProvider: GetIt.I.get<ProfileDataProvider>()),
-);
-```
-
-Providers whose path depends on runtime data (profile id) are created by an injected factory registered in DI. `DefaultTimerSettingsHistoryRepository` creates a provider for the requested profile on each call.
+Providers and repositories are `registerLazySingleton` by interface type (see `profile_di.dart`); a runtime-path provider is registered as a factory typedef (`registerLazySingleton<TimerSettingsHistoryDataProviderFactory>` in `timer_di.dart`) and injected into the repository.
 
 ## Testing
 
-- Repository: mock the provider interface; assert delegation and the create-or-update branches.
-- Provider: use the emulator configuration in `packages/firebase_provider/`; do not mock `Query`.
-- Serialization: round-trip `toJson` / `fromJson` for every stored entity.
-
-
-## Checklist
-
-- [ ] Provider returns entities only; query built via `_buildQuery`.
-- [ ] Entity implements `SerializableEntity`; JSON round-trip tested.
-- [ ] Repository uses an injected provider in the standard case and is registered by interface type; document intentional exceptions.
-- [ ] No SDK or Drift type crosses the repository boundary.
-- [ ] Server-written fields checked against `support/firebase/`.
+- Repository: mock the provider interface; assert delegation and create-or-update branches.
+- Provider: the emulator configuration in `packages/firebase_provider/`; don't mock `Query`.
+- Serialization: `toJson`/`fromJson` round trip for every stored entity.

@@ -26,7 +26,7 @@ Create/update, all inside the module:
 2. **Cubit + state** (when the screen has data/actions): `lib/src/presentation/viewmodel/<snake_name>_cubit.dart` with a freezed sealed state (`initial/loading/loaded/error`), crashlytics error handling, constructor-injected interfaces. Register with `registerFactory` in `lib/src/<m>_di.dart`.
 3. **Route**: add to `lib/src/<m>_routes.dart`:
    - `@TypedGoRoute<<Base>Route>(path: '/<camelCasePath>[/:param]', name: '<UPPER_SNAKE>')`
-   - `class <Base>Route extends GoRouteData with AuthRedirectHook, $<Base>Route`, `build` returns the screen, `redirect` calls `authRedirectHook(context, state)` (omit the hook for public screens).
+   - `class <Base>Route extends AuthGuardedRouteData with $<Base>Route` (core; redirects signed-out users to login), `build` returns the screen. Public screens extend `GoRouteData` instead.
    - Don't edit `*.g.dart`; run `dart run build_runner build --delete-conflicting-outputs` in the package.
 4. **Wiring**: the barrel already exports `src/<m>_routes.dart`, and the app router spreads `...$<m>Routes`. If the module has no routes yet, follow `ai/skills/module-scaffold` section 5. If other modules must navigate here, add it to the module's navigator/public API instead of exposing the screen.
 5. **Tests**: `bloc_test` for the cubit and a widget test for loading/loaded/error under `test/presentation/`. Add a Widgetbook use case if the module has them (`ai/skills/widgetbook`).

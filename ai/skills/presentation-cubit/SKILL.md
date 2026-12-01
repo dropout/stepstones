@@ -5,204 +5,77 @@ description: Create or modify the presentation layer of a Stepstones module - Cu
 
 # Presentation layer (Cubit + passive UI)
 
-Flow: `Screen -> Cubit -> UseCase / Service / Repository / PublicApi -> Data`.
-Widgets render state and forward user intent. They contain no business logic.
-Related skills: `domain-layer` (use cases, entities), `data-boundary` (public API, mappers), `widgetbook`, `flutter-localization-extraction`.
+Flow: `Screen -> Cubit -> UseCase / Service / Repository / PublicApi -> Data`. Widgets render state and forward intent; no business logic.
+Related: `domain-layer`, `data-boundary` (public API, mappers), `widgetbook`, `flutter-localization-extraction`.
+
+Reference files (profile module): `src/presentation/viewmodel/delete_profile_cubit.dart` (state, cubit, `Result` handling, `isClosed`), `src/presentation/view/screen/delete_profile_screen.dart` (screen), `src/profile_routes.dart` (routes), `src/profile_di.dart` (DI).
 
 ## 1. Layout and visibility
 
-```
-packages/modules/<m>/lib/src/
-  presentation/
-    view/            # screens + widgets private to the module
-    viewmodel/       # private cubits + states
-  public/
-    viewmodel/       # cubits other modules/app consume (e.g. ProfileCubit)
-    view/            # widgets other modules embed
-  <m>_routes.dart    # typed go_router routes
-  <m>_di.dart        # DI (see below)
-```
-
-- Default to `presentation/`. Put a cubit/widget in `public/` only if another module or the app shell needs it.
-- Public cubits expose **public models only** (`src/public/model`), never entities.
-- Private cubits may use entities and the data-layer mappers (`toApi()` / `toDomain()`), as long as the viewmodel is not exported.
-- Never import another module's `src/`. Use its public API / barrel.
+- `src/presentation/view/` (screens in `view/screen/`) and `src/presentation/viewmodel/`: private to the module. Default here.
+- `src/public/view/` and `src/public/viewmodel/`: only for widgets/cubits another module or the app shell needs (e.g. `ProfileCubit`).
+- Public cubits expose public models only (`src/public/model`), never entities. Private cubits may use entities and the data mappers (`toApi()` / `toDomain()`).
+- Never import another module's `src/`.
 
 ## 2. State
 
-Use a freezed sealed class, one concrete class per state, explicit and immutable:
-
-```dart
-part 'delete_profile_cubit.freezed.dart';
-
-@freezed
-sealed class DeleteProfileState with _$DeleteProfileState {
-  const DeleteProfileState._();
-  const factory DeleteProfileState.initial() = DeleteProfileInitialState;
-  const factory DeleteProfileState.loading() = DeleteProfileLoadingState;
-  const factory DeleteProfileState.completed() = DeleteProfileCompletedState;
-  const factory DeleteProfileState.error() = DeleteProfileErrorState;
-}
-```
-
-- Factory names: `initial`, `loading`, `loaded(...)`, `completed`, `error`. Bind each to a named class `<Feature><Name>State` so screens can `switch` exhaustively.
-- Do not bind to private `_Initial`-style classes: widgets cannot pattern-match them.
-- A single-shape state (no status variants) is fine: `@freezed sealed class XState { const factory XState({required ...}) = _XState; }`. Use it for settings-style cubits.
-- Keep the state file next to the cubit (same file) unless it is shared.
-- Prefer `@freezed sealed class` over the legacy `@freezed class` form.
+- freezed `sealed class` with one named factory per state: `initial`, `loading`, `loaded(...)`, `completed`, `error`. Bind each to a public class `<Feature><Name>State` (e.g. `DeleteProfileLoadingState`) so screens can `switch` exhaustively; never to a private `_Initial`.
+- Single-shape state (settings-style cubits) is fine: `const factory XState({...}) = _XState;`.
+- Prefer `@freezed sealed class` over legacy `@freezed class`. Keep the state in the cubit file unless shared.
 
 ## 3. Cubit
 
-```dart
-class DeleteProfileCubit extends Cubit<DeleteProfileState> with LoggerMixin {
-  final DeleteProfileUseCase deleteProfileUseCase;
-  final CrashlyticsService crashlyticsService;
-
-  DeleteProfileCubit({
-    required this.deleteProfileUseCase,
-    required this.crashlyticsService,
-  }) : super(const DeleteProfileState.initial());
-
-  Future<void> deleteProfile(String profileId) async {
-    emit(const DeleteProfileState.loading());
-    try {
-      await deleteProfileUseCase.execute(profileId);
-      emit(const DeleteProfileState.completed());
-    } catch (e, stack) {
-      crashlyticsService.recordError(
-        exception: e,
-        stackTrace: stack,
-        reason: 'Unable to delete profile',
-      );
-      emit(const DeleteProfileState.error());
-    }
-  }
-}
-```
-
-Rules:
-- `extends Cubit<State> with LoggerMixin`. Use `Bloc` only when events genuinely help (debounce, transformers).
-- Dependencies: `final`, named, constructor-injected. Types are interfaces (use cases, repositories, ports, `*PublicApi`, core services). Never call `GetIt` inside a cubit.
-- Skip a use case when it would be a one-line pass-through (CRUD, single service call); the cubit may call the repository/service directly. Anything orchestrating more than one dependency or containing rules belongs in a use case.
-- Every async action: `try/catch (e, stack)` -> `crashlyticsService.recordError(exception:, stackTrace:, reason:)` -> emit the error state. `reason` is a short human sentence.
-- For a call returning `Result`, switch over it: expected failures emit their state without being reported; unknown failures are recorded with their `cause` and the `Err`'s stack trace. Keep the catch-all for bugs (see `docs/module_development_guidelines.md#error-handling`).
-- Don't swallow errors silently and don't emit raw exception text to the UI. Localized copy lives in the screen.
-- Check `isClosed` before emitting after an `await` on something that can outlive the cubit (streams, timers, long downloads).
-- Streams: store `StreamSubscription`s in fields and cancel them in `close()` (`await sub.cancel(); return super.close();`).
-- Optional `onComplete` / `onError` callbacks are acceptable for one-shot flows that navigate afterwards (see `ProfileEditCubit`). Prefer a terminal state + `BlocListener` for new code.
-- Hydrated settings cubits use `HydratedCubit` with `fromJson`/`toJson` and live in `public/viewmodel` when shared.
-- No `BuildContext`, no widgets, no `Navigator`/`GoRouter` in cubits. Navigation from a cubit goes through a navigator port implemented in the data layer (see `data-platform-services`).
-- Methods return `Future<void>`/`void`. State is the output; don't return data to the widget.
+- `extends Cubit<State> with LoggerMixin`. `Bloc` only when events help (debounce, transformers).
+- Dependencies: `final`, required named constructor params, typed as interfaces (use cases, repositories, ports, `*PublicApi`, core services). Never `GetIt` inside a cubit.
+- Skip a use case that would be a one-line pass-through; call the repository/service directly. Orchestration of several dependencies or rules belongs in a use case.
+- Every async action: `try/catch (e, stack)` -> `crashlyticsService.recordError(exception:, stackTrace:, reason:)` (`reason` a short sentence) -> emit error state.
+- For a call returning `Result`, switch over it: expected failures emit their state without being reported; unknown failures are recorded with their `cause` and the `Err`'s stack trace. Keep the catch-all for bugs (`docs/module_development_guidelines.md#error-handling`).
+- Never swallow errors or emit raw exception text; localized copy lives in the screen.
+- Check `isClosed` before emitting after an `await` on something that can outlive the cubit (streams, timers, long downloads, screen popped mid-call).
+- Store `StreamSubscription`s in fields; cancel them in `close()` before `super.close()`.
+- One-shot flows that navigate afterwards may take `onComplete` / `onError` callbacks (`ProfileEditCubit`); prefer a terminal state + `BlocListener` in new code.
+- Shared hydrated settings cubits: `HydratedCubit` with `fromJson`/`toJson` in `public/viewmodel`.
+- No `BuildContext`, widgets or `Navigator`/`GoRouter` in cubits; navigate through a navigator port (`data-platform-services`).
+- Methods return `Future<void>`/`void`; state is the only output.
 
 ## 4. Screens
 
-```dart
-class DeleteProfileScreen extends StatelessWidget {
-  const DeleteProfileScreen({super.key, required this.profileId});
-  final String profileId;
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider<DeleteProfileCubit>(
-      create: (_) => GetIt.I.get<DeleteProfileCubit>(),
-      child: DeleteProfileScreenContent(profileId: profileId),
-    );
-  }
-}
-```
-
-- `Screen` = provider/wiring. `ScreenContent` (or private widgets) = rendering. Cubit actions that must run on creation use cascade in `create:` (`..load()`); parameters go through `GetIt.I.get<X>(param1: ...)` with `registerFactoryParam`.
-- `GetIt` is allowed in the `Screen` only. Child widgets use `context.read<XCubit>()`.
-- Render with `BlocBuilder` + exhaustive `switch (state)` on the sealed state. Side effects (navigation, snackbars, dialogs) use `BlocListener`/`BlocConsumer`, never `builder`.
-- Use `buildWhen`/`BlocSelector` when only a slice of state matters or the builder is expensive.
-- Reuse core widgets: `DefaultScreenSetup` (+ `.loading` / `.error`), `AppErrorDisplay`, `AppLoadingDisplay`. UI imports `material_ui` (not `material.dart`).
-- Strings: `<Module>Localizations.of(context).key` from `package:<m>/l10n/<m>_localizations.dart`. No hardcoded user-facing text (use `flutter-localization-extraction`).
-- Analytics: `context.services.analyticsService.logEvent(...)`. Not inside the cubit unless it is domain-level event tracking.
-- Add stable `Key`s to screen roots and key interaction points; tests rely on them.
-- Keep `build` free of work: no repository calls, no parsing, no sorting of large lists. Do it in the cubit/mapper.
+- `<Name>Screen` only provides the cubit: `BlocProvider(create: (_) => GetIt.I.get<XCubit>()..load())`; parameters via `GetIt.I.get<X>(param1: ...)` with `registerFactoryParam`. `GetIt` is allowed only here; children use `context.read<XCubit>()`.
+- `<Name>ScreenContent` (or private widgets) renders with `BlocBuilder` + exhaustive `switch (state)`. Side effects (navigation, snackbars, dialogs) go in `BlocListener`/`BlocConsumer`, never `builder`. Use `buildWhen`/`BlocSelector` when only a slice matters or the builder is expensive.
+- Reuse core widgets: `DefaultScreenSetup` (+ `.loading` / `.error`), `AppErrorDisplay`, `AppLoadingDisplay`. Import `material_ui`, not `material.dart`.
+- Strings via `<Module>Localizations.of(context)`; no hardcoded user-facing text (`flutter-localization-extraction`).
+- Analytics from the widget: `context.services.analyticsService.logEvent(...)`; in a cubit only for domain-level event tracking.
+- Stable `Key`s on screen roots and key interaction points; tests rely on them.
+- `build` does no work (no repository calls, parsing, sorting large lists).
 - Stateful widgets only for ephemeral UI state (controllers, animations, form keys). `initState` may trigger a load only if the cubit is provided above the screen.
 
 ## 5. Routes
 
-`<m>_routes.dart`, typed routes with `go_router_builder`:
+Typed `go_router_builder` routes in `<m>_routes.dart`; see `packages/modules/profile/lib/src/profile_routes.dart`.
 
-```dart
-part 'profile_routes.g.dart';
-
-@TypedGoRoute<ProfileWizardRoute>(
-  path: '/profileWizard/:profileId',
-  name: 'PROFILE_WIZARD',
-)
-class ProfileWizardRoute extends GoRouteData
-    with AuthRedirectHook, $ProfileWizardRoute {
-  const ProfileWizardRoute({required this.profileId});
-  final String profileId;
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      ProfileWizardScreen(profileId: profileId);
-
-  @override
-  String? redirect(BuildContext context, GoRouterState state) =>
-      authRedirectHook(context, state);
-}
-```
-
-- Path: camelCase segments with `:param` (`/profileSettings/:profileId`); name: UPPER_SNAKE (`PROFILE_SETTINGS`). Path params must match constructor field names.
-- One route class per screen, parameters as typed fields (use `$extra` only for non-serializable objects).
-- Use `AuthRedirectHook` for authenticated screens.
-- Routes are consumed by navigators in the data layer (`<M>Navigator` implementing a port) and by the app shell's router. Register new routes in the app shell route list only through the module's public export.
+- One route class per screen; params as typed fields matching the path params (`$extra` only for non-serializable objects).
+- Path camelCase with `:param` (`/profileSettings/:profileId`); name UPPER_SNAKE (`PROFILE_SETTINGS`).
+- Authenticated screens extend core's `AuthGuardedRouteData`; otherwise `GoRouteData`. Comment why when a route is deliberately unguarded.
+- Routes are consumed by the module's navigator (data layer) and the app router via the barrel export.
 - Run `dart run build_runner build --delete-conflicting-outputs` in the package after route/state changes.
 
-## 6. DI registration
+## 6. DI registration (`<m>_di.dart`)
 
-In `<m>_di.dart`, on the `GetIt` extension:
-
-```dart
-registerFactory<DeleteProfileCubit>(
-  () => DeleteProfileCubit(
-    deleteProfileUseCase: get<DeleteProfileUseCase>(),
-    crashlyticsService: get<CrashlyticsService>(),
-  ),
-);
-```
-
-- Cubits: `registerFactory` (or `registerFactoryParam`). Never singleton, unless it is intentionally app-wide state (hydrated settings, auth) and documented.
-- Register after use cases/repositories so lookups resolve at call time. Use `get<T>()` consistently inside the module.
-- Interface types for dependencies; the concrete cubit type for registration.
+- Cubits: `registerFactory` (or `registerFactoryParam`), typed with the concrete cubit; dependencies resolved by interface. Singleton only for intentional app-wide state (hydrated settings, auth), documented.
+- Register after the use cases/repositories it needs; use one lookup style (`get<T>()` or `GetIt.I.get<T>()`) consistently within the module.
 
 ## 7. Testing
 
-- Cubit tests: `bloc_test` + `mocktail`. Mocks live in `test/<m>_mock_definitions.dart`; shared setup in `test/<m>_test_helper.dart`.
-- Path mirrors source: `test/presentation/viewmodel/<name>_cubit_test.dart`.
-- Per cubit method cover: success emission sequence, failure emission sequence **and** `crashlyticsService.recordError` verification, and `close()` cancelling subscriptions.
-- Use `blocTest` with `build`, `act`, `expect`, `verify`. For streams use `StreamController` and close it in teardown. Use `clock`/`withClock` instead of `DateTime.now()` for time.
-- Widget tests: `test/presentation/view/`, provide mocked cubits with `BlocProvider.value` (or `MockBloc`/`MockCubit` + `whenListen`), wrap with the localization delegates and mocked `Services`. Cover loading, loaded and error states.
-- Add a Widgetbook use case for new screens/widgets (see `widgetbook`).
-- Run: `cd packages/modules/<m> && flutter test` then `melos run analyze`.
+- `bloc_test` + `mocktail`; mocks in `test/<m>_mock_definitions.dart`, shared setup in `test/<m>_test_helper.dart`; cubit tests at `test/presentation/viewmodel/<name>_cubit_test.dart`.
+- Per cubit method: success sequence, failure sequence with `recordError` verified, and `close()` cancelling subscriptions. Streams via `StreamController` closed in teardown; time via `clock`/`withClock`.
+- Widget tests in `test/presentation/view/`: mocked cubits (`BlocProvider.value`, or `MockCubit` + `whenListen`), localization delegates and mocked `Services`; cover loading, loaded and error.
+- New screens/widgets get a Widgetbook use case (`widgetbook`). Then `verify-package`.
 
 ## 8. Legacy deviations (do not copy)
 
-- `TimerCubit` extends `Cubit<TimerStateEntity>`: the state is a raw domain entity, not a presentation state. It also depends on a data-layer mapper and has a doc typo ("call"). New cubits use their own freezed state.
-- `TimerCubit` is constructed with a `TimerSettings` argument and starts work (configures the scheduler, subscribes) in its constructor. Prefer an explicit `start()`/`load()` called from the screen.
-- `TimerSettingsHistoryCubit` binds `initial()` to private `_Initial` and uses `@freezed class` rather than `sealed`. It also depends on the repository and another cubit (`TimerSettingsCubit`) directly. Cubit-to-cubit dependencies make testing and lifecycle hard; pass values or use a use case.
-- `ProfileSettingsScreen` / `ProfileWizardScreen` carry large commented-out `BlocBuilder` blocks. Don't leave dead code.
-- `ProfileScreen` calls `context.read<ProfileCubit>().loadProfile(...)` in `initState`. Prefer loading in `BlocProvider.create`.
-- `ProfileScreen` error branch signs the user out through `AuthStateCubit` from inside the widget tree callback. Keep this decision in a cubit or use case.
-- Some cubits use `onComplete`/`onError` callbacks instead of terminal states.
-- Direct `Cubit<Entity>` or `Cubit<List<Entity>>` states without wrappers (no loading/error). Always model loading and error.
-- `core/DefaultScreenSetup` is declared with primary-constructor syntax (`class const X({...}) extends ...`). This is valid only with the current Dart SDK (>= 3.13); do not introduce it in new module code unless the file already uses it.
-- The generic `ai/prompts/create-screen-with-route.prompt.md` assumes `lib/widget/screen` and `app_routes.dart`; follow this skill's layout instead.
-
-## 9. Checklist
-
-- [ ] Cubit and state in `presentation/viewmodel` (or `public/viewmodel` with justification).
-- [ ] Freezed sealed state, named state classes, loading + error modelled.
-- [ ] Constructor-injected interfaces; no `GetIt`, `BuildContext` or navigation inside the cubit.
-- [ ] try/catch with `crashlyticsService.recordError`; subscriptions cancelled in `close()`.
-- [ ] Public cubits expose public models only; private cubits map entities at the edge.
-- [ ] `Screen` provides the cubit; content widget renders via exhaustive `switch`; side effects in listeners.
-- [ ] Strings localized; keys added; core widgets reused.
-- [ ] Route class added with `AuthRedirectHook` if needed; codegen run.
-- [ ] DI: `registerFactory` in `<m>_di.dart`.
-- [ ] bloc_test + widget tests + Widgetbook use case; `melos run analyze` clean.
+- `TimerCubit` / `ChantingCubit` use a raw domain entity as state (`Cubit<TimerStateEntity>`); new cubits use their own freezed state that models loading and error.
+- `TimerCubit` depends on a data mapper, takes `TimerSettings` and starts work in its constructor; prefer an explicit `start()`/`load()` from the screen.
+- `TimerSettingsHistoryCubit` binds `initial()` to `_Initial`, uses `@freezed class`, and depends on a repository and another cubit (`TimerSettingsCubit`). Avoid cubit-to-cubit dependencies; pass values or use a use case.
+- `ProfileSettingsScreen` keeps a commented-out `BlocBuilder`; don't leave dead code.
+- `ProfileScreen` loads in `initState` and signs out through `AuthStateCubit` from its error branch; load in `BlocProvider.create` and keep such decisions in a cubit or use case.
+- `core/DefaultScreenSetup` uses primary-constructor syntax (`class const X(...)`, Dart >= 3.13); don't introduce it in module code unless the file already uses it.

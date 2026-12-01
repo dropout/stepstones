@@ -15,8 +15,8 @@ A class in `data/service/` exists because it touches a platform or SDK that the 
 | Kind | Examples | Domain contract |
 |---|---|---|
 | SDK/platform service | `DefaultTimerAudioService` (audio handler, haptics) | `TimerAudioService` in `domain/service/` |
-| File system / OS access | `ChantCacheFileSystem` | none, or a narrow interface |
-| Transfer/IO helpers | `ChantAssetDownloader`, `file_validation_extension.dart` | used by a domain manager or repository |
+| File system / OS access | `ChantCacheFileSystem` | `ChantCacheFileAccess` in `domain/service/` |
+| Transfer/IO helpers | `ChantAssetDownloader`, `file_validation_extension.dart` | `ChantAssetDownloadService` in `domain/service/` |
 | Navigator | `DefaultProfileNavigator`, `DefaultTimerNavigator` | `<Module>Navigator` base class |
 
 ## Rules
@@ -51,7 +51,7 @@ Move a class to `domain/service/` (as a service or manager, see `domain-layer`) 
 
 Leave only the platform primitives (read file, write file, download bytes) behind a small interface in the data layer.
 
-Current offenders: `ChantAssetDownloader` (download orchestration plus cache-entry state) and `ChantCacheValidator` (validation rules, imports Drift rows). New code splits them as a domain manager (rules and state, alongside `ChantCacheManager`) plus data primitives (`ChantCacheFileSystem`, `StorageDataProvider`).
+Current offender: `ChantAssetDownloader` (download orchestration plus cache-entry state through `ChantCacheRepository`). Split such code into a domain service or manager for the rules and state (as `ChantCacheValidator` already is) plus data primitives (`ChantCacheFileSystem`, `StorageDataProvider`).
 
 ## DI
 

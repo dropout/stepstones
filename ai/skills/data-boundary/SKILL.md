@@ -6,76 +6,40 @@ license: MIT
 
 # Stepstones Data Boundary
 
-Read `data-layer` first. This skill covers the places where a module meets the outside: **outbound** (`*PublicApi`, public models) and **inbound** (`*Port` adapters), plus the mappers used by both.
-
-```text
-other module --> <Module>PublicApi (public/api, interface)
-                    ^ implemented by data/service/Default<Module>PublicApi
-                        uses use cases + mappers (entity -> public model)
-
-this module's domain --> <X>Port (domain/port, interface)
-                    ^ implemented by data/service/Default<X>Port
-                        delegates to <Other>PublicApi
-```
+Read `data-layer` first. Outbound: `<Module>PublicApi` (interface in `public/api`) implemented by `data/service/Default<Module>PublicApi`. Inbound: `<X>Port` (declared in `domain/port`, see `domain-layer`) implemented by `data/service/Default<X>Port`, which calls other modules' public APIs. Mappers serve both.
 
 ## Public API (outbound)
 
-- Interface in `src/public/api/<module>_public_api.dart`; exported from the barrel. Implementation in `src/data/service/default_<module>_public_api.dart`.
-- Public models live in `src/public/model/` (freezed, no domain types). They are the **only** model types other modules see.
-- Each method: run the use case (or repository call for trivial reads), then map entity -> public model with `.toApi()`; incoming public models map to entities with `.toDomain()`.
-- No business rules in the public API; it is translation and an orchestration entry only.
-- Errors: a method with expected failures returns `Result` with a sealed per-operation failure type in `public/types/`, built with `Result.guard` and a data-layer mapper (see `auth_public_failure.dart`, `auth_public_failure_mapper.dart`). Members without expected failures stay plain. See `docs/module_development_guidelines.md#error-handling`.
-- Streams: `.map((e) => e.toApi())`.
-- Keep the surface small; add methods only for confirmed cross-module needs, and check the module hierarchy (a lower module must not need a higher one).
+- Interface `src/public/api/<module>_public_api.dart`, exported from the barrel; implementation `src/data/service/default_<module>_public_api.dart`.
+- Public models in `src/public/model/` (freezed, no domain types) are the only model types other modules see. Keep them separate from entities even when identical: they are a compatibility contract.
+- Each method runs a use case (or a repository call for trivial reads), then maps with `.toApi()`; incoming models map with `.toDomain()`; streams use `.map((e) => e.toApi())`. No business rules.
+- Inject use cases through the constructor; don't construct them per call.
+- Expected failures: return `Result` with a sealed per-operation failure type in `public/types/`, built with `Result.guard` and a data-layer mapper (`auth`'s `public/types/auth_public_failure.dart`, `data/mapper/auth_public_failure_mapper.dart`). Members without expected failures stay plain. See `docs/module_development_guidelines.md#error-handling`.
+- Keep the surface small: add methods only for confirmed cross-module needs, and check the hierarchy (a lower module must never need a higher one).
 
 ## Port adapters (inbound)
 
-- `class DefaultXPort implements XPort` in `data/service/`, receiving `<Other>PublicApi` instances via the constructor (`DefaultTimerAppPort(authPublicApi, profilePublicApi, socialPublicApi)`).
-- One short doc comment per injected API stating what the port uses it for.
-- Translate and delegate only; reshape to the port's primitive/record types (`getAuthSession` returns `({String? userId, bool isAuthenticated})`). No branching business logic, no caching.
-- Domain declares the port (see `domain-layer`); the adapter is the only code importing the other module.
+- `class DefaultXPort implements XPort` in `data/service/`, receiving `<Other>PublicApi`s as required named constructor params (`DefaultTimerAppPort(authPublicApi:, profilePublicApi:, socialPublicApi:)`), each with a one-line doc comment on what the port uses it for.
+- Translate and delegate only, reshaping to the port's primitives/records (`getAuthSession` -> `({String? userId, bool isAuthenticated})`). No business branching, no caching. Map another module's `Result` failures with `mapError`; never turn an `Err` back into an exception.
+- The adapter is the only code that imports the other module.
 
 ## Mappers
 
-Location: `data/mapper/<entity>_mapper.dart`. Form: **extension methods**, never mapper classes.
+`data/mapper/<entity>_mapper.dart`, always extension methods, never mapper classes.
 
 | Kind | Methods | Example |
 |---|---|---|
-| Entity <-> public model | `Entity.toApi()` / `PublicModel.toDomain()` | `profile_mapper.dart` |
-| Entity <-> Drift row | `Row.toDomain()` / `Entity.toRow()` | `chant_cache_mapper.dart` |
-| SDK type -> entity | `SdkType.toDomain()` | `playback_state_mapper.dart` |
+| Entity <-> public model | `Entity.toApi()` / `PublicModel.toDomain()` | `profile/.../profile_mapper.dart` |
+| Entity <-> Drift row | `Row.toDomain()` / `Entity.toRow()` | `chanting/.../chant_cache_mapper.dart` |
+| SDK type -> entity | `SdkType.toDomain()` | `timer/.../playback_state_mapper.dart` |
 
-Rules:
+- One extension pair per file; extension names unique within the module so imports don't clash. Prefix conflicting imports (`as domain`, `as api`).
+- Nested models have their own mapper, called from the parent (`settings.toApi()`).
+- Enums: exhaustive `switch` (`profile_session_mapper.dart`) so a new case breaks compilation; `values.byName(...)` only for persisted names guaranteed to match.
+- Pure: no I/O, `DateTime.now()` or logging.
+- Import public models from `src/public/model/...`, not from re-export files like `timer`'s `src/timer_module.dart`.
 
-- One extension pair per file, with extension names unique across the module so imports do not clash. Import conflicting types with a prefix (`as domain`, `as api`).
-- Nested models get their own mapper and are called from the parent (`settings.toApi()`).
-- Map enums explicitly with an exhaustive `switch` (`ProfileSessionType` in `profile_session_mapper.dart`) so adding a case breaks compilation. Use `values.byName(...)` only for persisted names that are guaranteed to match.
-- Mappers are pure: no I/O, no `DateTime.now()`, no logging.
-- Import public models from `src/public/model/...`, not from the module barrel (`timer_module.dart`).
-- Keep the public model separate from the entity even when they look identical; the public model is a compatibility contract.
+## DI and tests
 
-## DI
-
-```dart
-registerLazySingleton<ProfilePublicApi>(() => DefaultProfilePublicApi(
-  loadProfileUseCase: get(), loadProfileStreamUseCase: get(),
-  updateProfileStatsWithSessionUseCase: get()));
-registerLazySingleton<TimerAppPort>(() => DefaultTimerAppPort(
-  authPublicApi: get(), profilePublicApi: get(), socialPublicApi: get()));
-```
-
-Prefer injecting use cases into the public API instead of constructing them per call.
-
-## Testing
-
-- Mappers: round trips and one case per enum value.
-- Public API: mock repositories/use cases; assert that returned values are public models.
-- Port adapters: mock the other module's `*PublicApi`; assert delegation and reshaping.
-
-## Checklist
-
-- [ ] Only public models cross the module barrel; no entity is exported.
-- [ ] Every new public model has a mapper pair; enum mapping is exhaustive.
-- [ ] Port adapter only translates and delegates.
-- [ ] Mappers are pure extension methods imported from `src/...` paths.
-- [ ] Registered by interface type in the module DI file.
+- Register public APIs and ports with `registerLazySingleton` by interface type (`profile_di.dart`, `timer_di.dart`).
+- Mappers: round trips and one case per enum value. Public API: mock use cases/repositories, assert public models come back. Port adapters: mock the other `*PublicApi`, assert delegation and reshaping.

@@ -81,7 +81,7 @@ Allowed:
 
 1. Import from another module's package barrel (for example `package:profile/profile.dart`), using its public API, including deliberately exported reusable UI.
 2. Import from `core` shared abstractions.
-3. In a domain port, import another module's package barrel only when the port needs a stable public contract type.
+3. In a domain port, use only primitives, records, `core` types and the module's own entities; the adapter maps other modules' public types. `SessionAppPort` importing `profile` is known debt.
 
 Not allowed:
 
