@@ -67,24 +67,27 @@ void main() {
     testWidgets('speech bubble points to the toggle on either side of the screen', (tester) async {
       for (final alignment in [Alignment.topRight, Alignment.bottomLeft]) {
         await tester.pumpWidget(
-          HomeTestHelper.withLocalizationProvider(
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: Overlay(
-                initialEntries: [
-                  OverlayEntry(
-                    builder: (_) => Align(
-                      alignment: alignment,
-                      child: const Padding(
-                        padding: EdgeInsets.all(20),
-                        child: SessionTypeToggle(activeMode: .sitting, onModeChanged: null),
+          Provider<Services>.value(
+            value: mockServices,
+            child: HomeTestHelper.withLocalizationProvider(
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: Overlay(
+                  initialEntries: [
+                    OverlayEntry(
+                      builder: (_) => Align(
+                        alignment: alignment,
+                        child: const Padding(
+                          padding: EdgeInsets.all(20),
+                          child: SessionTypeToggle(activeMode: .sitting, onModeChanged: null),
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+              locale: const Locale('en'),
             ),
-            locale: const Locale('en'),
           ),
         );
 
@@ -92,6 +95,7 @@ void main() {
         await tester.tap(toggle);
         await tester.pump(const Duration(milliseconds: 300));
         expect(find.text('Chanting is available after you sign in.'), findsOneWidget);
+        verify(() => mockHapticsService.error()).called(1);
 
         final bubble = find.byWidgetPredicate(
           (widget) => widget is DecoratedBox && widget.decoration is ShapeDecoration,
