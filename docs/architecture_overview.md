@@ -129,7 +129,7 @@ The application uses Flutter as its cross-platform framework with Dart as the pr
 | Localization | Flutter gen-l10n; app and feature-package localizations |
 
 ### 3.3. Minimum Supported Versions
-- iOS: 16.0+
+- iOS: 15.6+
 - Android: 8.0+ (API level 26+)
 
 ## 4. Data Layer & Persistence

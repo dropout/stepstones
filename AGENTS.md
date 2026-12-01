@@ -10,6 +10,7 @@ Stepstones is a Flutter meditation timer app (Dart) built as feature modules fol
 
 - Generated code (`*.g.dart`, `*.freezed.dart`, l10n) is committed; a fresh checkout or worktree needs no codegen.
 - New git worktree: `bash support/maintenance_scripts/setup_worktree.sh` copies the Firebase configs from the main checkout and runs pub get (Claude Code worktrees also get them via `.worktreeinclude`).
+- Crashlytics collection is disabled in debug builds (`firebase_provider`); debug errors only reach the console.
 - Running an app needs the gitignored flavor Firebase configs: `ios/config/<flavor>/GoogleService-Info.plist` and `android/app/src/<flavor>/google-services.json`. Analyze and tests do not.
 - Run, build and release commands: [docs/commands.md](docs/commands.md).
 
@@ -38,7 +39,8 @@ Stepstones is a Flutter meditation timer app (Dart) built as feature modules fol
 - Modules wire their own DI and expose only their public API (the package barrel).
 - Higher-level modules may depend on lower-level ones, never the reverse (`profile` -> `auth`, not back). `core` depends on no module.
 - Check boundaries after changes: `bash support/maintenance_scripts/check_module_boundaries.sh [module_dir...]` (legacy violations are known; don't add new ones).
-- Details: [architecture overview](docs/architecture_overview.md), [module development](docs/module_development_guidelines.md), [module dependencies](docs/module_dependency_guidelines.md).
+- Module-specific notes: `apps/mobile_app`, `core`, `auth`, `profile`, `session`, `social`, `stats`, `timer` and `chanting` have their own `AGENTS.md`; read it before changing that package.
+- Details: [module development](docs/module_development_guidelines.md), [module dependencies](docs/module_dependency_guidelines.md).
 
 ## Comments and Output
 - Inline comments: one short sentence max, explaining *why*, never restating *what*.

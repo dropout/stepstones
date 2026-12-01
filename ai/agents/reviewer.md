@@ -27,7 +27,7 @@ Review the diff range given in the brief against the brief's acceptance criteria
 4. **Error handling**: per `docs/module_development_guidelines.md#error-handling`: expected failures as `Result` at module boundaries, never thrown or converted back to exceptions; cubits switch exhaustively, report only unknown failures, and keep a catch-all for bugs; no swallowed errors; no raw exception text in UI.
 5. **Contracts**: signatures match the brief; DI registrations (factory vs singleton, order) correct; routes registered and typed; l10n keys in `en` and `hu`.
 6. **Tests**: new behavior covered, failure paths covered, no skipped/flaky tests; tests assert behavior, not implementation details.
-7. **Hygiene**: generated files not hand-edited, no dead/commented-out code, comments follow the one-sentence rule, no unnecessary dependencies.
+7. **Hygiene**: the module's `AGENTS.md` updated when its public API, ports, dependencies or Firestore paths change; generated files not hand-edited, no dead/commented-out code, comments follow the one-sentence rule, no unnecessary dependencies.
 
 Do not report style nits, formatting, or preferences that analyze/format would catch.
 

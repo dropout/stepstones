@@ -1,0 +1,21 @@
+# mobile_app
+
+The composition root: flavor entry points, startup, DI order, the combined router and the root widget. Feature logic belongs in modules, not here.
+
+## Flavors
+- Entry points `lib/main_{dev,test,staging,prod}.dart`; dev and test call `useEmulator()`, staging and prod use their Firebase projects. The iOS scheme for `test` is `qa`.
+- Minimum platforms: iOS 15.6, Android API 26 (`minSdk`). Check new plugins against both.
+
+## Startup (`lib/bootstrap/initializer.dart`)
+Order matters; later steps depend on earlier ones:
+1. HydratedBloc storage in the app documents directory.
+2. `SoLoud.instance.init()`, then `AudioService.init` with `DefaultAppAudioHandler` (`lib/audio/`) wrapping the timer and chanting handlers; then `AudioSession` configuration.
+3. `GoRouter` from the modules' `$<x>Routes`.
+4. GetIt: `FirebaseProvider`, `GoRouter`, `AppAudioHandler`, then `registerDependencies()` in `lib/bootstrap/app_di.dart`.
+5. Shader preloading, remote settings defaults and fetch, initial auth session.
+
+## DI order (`app_di.dart`)
+core -> auth -> profile -> social -> session -> stats -> timer -> chanting -> home -> donate. A new module registers after everything it resolves at registration time.
+
+## Integration tests
+`integration_test/` uses journeys + robots; signed-in journeys log in with email/password from `--dart-define=TEST_USER_EMAIL/PASSWORD` (see `docs/commands.md`).

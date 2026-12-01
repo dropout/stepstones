@@ -17,7 +17,7 @@ and data-layer details inside the module.
 This is a workspace package intended for use by the Stepstones Flutter app.
 Bootstrap the repository as described in [docs/commands.md](../../../docs/commands.md).
 Configure Firebase for each app flavor, including the required platform files
-described in [AGENTS.md](../../../AGENTS.md#critical-setup-pitfalls), and enable
+described in [AGENTS.md](../../../AGENTS.md#setup), and enable
 the desired authentication providers in Firebase.
 
 During app initialization, register the `FirebaseProvider` and `GoRouter`, then
