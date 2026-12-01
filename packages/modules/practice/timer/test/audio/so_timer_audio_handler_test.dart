@@ -38,10 +38,13 @@ void main() {
     soloud = MockSoLoud();
     when(() => soloud.isInitialized).thenReturn(true);
     when(() => soloud.getIsValidVoiceHandle(any())).thenReturn(true);
-    when(() => soloud.loadAsset(Sound.smallBell.assetPath)).thenAnswer((_) async => bellSource);
+    when(
+      () => soloud.loadAsset(Sound.smallBell.assetPath, mode: any(named: 'mode')),
+    ).thenAnswer((_) async => bellSource);
     when(() => soloud.play(bellSource)).thenReturn(bellHandle);
     handler = SoTimerAudioHandler(
       soloud: soloud,
+      sources: SoundSourceCache(soloud),
       temporaryDirectoryProvider: () async => Directory.systemTemp,
     );
   });
@@ -56,7 +59,9 @@ void main() {
 
   test('stopSound while the cue is loading prevents it from playing', () async {
     final loading = Completer<AudioSource>();
-    when(() => soloud.loadAsset(Sound.smallBell.assetPath)).thenAnswer((_) => loading.future);
+    when(
+      () => soloud.loadAsset(Sound.smallBell.assetPath, mode: any(named: 'mode')),
+    ).thenAnswer((_) => loading.future);
 
     final play = playBell();
     await stopSound();
@@ -84,5 +89,13 @@ void main() {
     verifyNever(() => soloud.play(bgSource, looping: any(named: 'looping')));
     expect(handler.playbackState.value.processingState, AudioProcessingState.idle);
     expect(handler.mediaItem.value, isNull);
+  });
+
+  test('close leaves the shared sources loaded', () async {
+    when(() => soloud.stop(any())).thenAnswer((_) async {});
+    await playBell();
+    handler.close();
+
+    verifyNever(() => soloud.disposeSource(any()));
   });
 }

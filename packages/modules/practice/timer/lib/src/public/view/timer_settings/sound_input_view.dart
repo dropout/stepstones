@@ -95,7 +95,10 @@ class SoundInputViewState extends State<SoundInputView>
 
   @override
   void initState() {
-    audioService = SimpleAudioService(soloud: SoLoud.instance);
+    audioService = SimpleAudioService(
+      soloud: SoLoud.instance,
+      sources: SoundSourceCache.instance,
+    );
     tabController = TabController(length: Sound.values.length, vsync: this);
 
     if (widget.initialValue != null) {

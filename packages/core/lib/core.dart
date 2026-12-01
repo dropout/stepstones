@@ -6,6 +6,7 @@ export 'src/core_di.dart';
 
 export 'src/audio/app_audio_handler.dart';
 export 'src/audio/soloud_fade_out.dart';
+export 'src/audio/sound_source_cache.dart';
 
 export 'src/data/converter/date_time_converter.dart';
 export 'src/data/converter/date_time_or_null_converter.dart';

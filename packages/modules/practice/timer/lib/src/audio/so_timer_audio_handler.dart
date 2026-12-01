@@ -23,19 +23,15 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
   static const handlerId = 'TimerAudioHandler';
 
   final SoLoud soloud;
+
+  /// Shared with the sound previews; this handler never disposes its sources.
+  final SoundSourceCache sources;
   final AssetBundle _assetBundle;
   final Future<Directory> Function() temporaryDirectoryProvider;
   Future<Uri?>? _artworkUri;
 
-  /// Cached [AudioSource] for the silent background audio used to hold
-  /// the OS media session open. Kept across sessions to avoid reloading.
-  AudioSource? _bgSource;
-
   /// Active [SoundHandle] for the looping background audio.
   SoundHandle? _bgHandle;
-
-  /// Cache of preloaded [AudioSource]s for bell sounds, keyed by [Sound].
-  final Map<Sound, AudioSource> _soundSources = {};
 
   /// Active [SoundHandle] for the most recently played discrete sound.
   SoundHandle? _soundHandle;
@@ -53,6 +49,7 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
 
   SoTimerAudioHandler({
     required this.soloud,
+    required this.sources,
     AssetBundle? assetBundle,
     this.temporaryDirectoryProvider = getTemporaryDirectory,
   }) : _assetBundle = assetBundle ?? rootBundle,
@@ -85,8 +82,7 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
           final soundValue = extras!['sound'] as String;
           final sound = Sound.values.firstWhere(
             (s) => s.name == soundValue,
-            orElse: () =>
-                throw ArgumentError('Unknown sound value: $soundValue'),
+            orElse: () => throw ArgumentError('Unknown sound value: $soundValue'),
           );
           return await _playSound(sound);
         } catch (e) {
@@ -148,17 +144,16 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
     final generation = _sessionGeneration;
     bool cancelled() => generation != _sessionGeneration;
 
-    // Load the silent background audio source once and reuse it across sessions.
-    _bgSource ??= await soloud.loadAsset(Sound.none.assetPath, mode: .disk);
+    final bgSource = await sources.get(Sound.none, mode: .disk);
     if (cancelled()) return;
-    _bgHandle = soloud.play(_bgSource!, looping: true);
+    _bgHandle = soloud.play(bgSource, looping: true);
 
     // Eagerly load the sounds this session will use so they're ready when cued.
     for (final sound in {
       timerSettings.startingSound,
       timerSettings.endingSound,
     }) {
-      _soundSources[sound] ??= await soloud.loadAsset(sound.assetPath);
+      await sources.get(sound);
     }
 
     final artworkUri = await _getArtworkUri();
@@ -228,9 +223,7 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
 
   Future<void> _playSound(Sound sound) async {
     final generation = _soundGeneration;
-    final source =
-        _soundSources[sound] ?? await soloud.loadAsset(sound.assetPath);
-    _soundSources[sound] = source;
+    final source = await sources.get(sound);
     if (generation != _soundGeneration) return;
 
     final previous = _soundHandle;
@@ -271,10 +264,7 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
   }
 
   void _broadcastPlaybackState() {
-    final isPlaying =
-        _bgHandle != null &&
-        soloud.getIsValidVoiceHandle(_bgHandle!) &&
-        !soloud.getPause(_bgHandle!);
+    final isPlaying = _bgHandle != null && soloud.getIsValidVoiceHandle(_bgHandle!) && !soloud.getPause(_bgHandle!);
     playbackState.add(
       PlaybackState(
         controls: [],
@@ -295,25 +285,13 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
     _sessionGeneration++;
     _soundGeneration++;
     _stopPositionTimer();
-    if (_bgHandle != null &&
-        soloud.isInitialized &&
-        soloud.getIsValidVoiceHandle(_bgHandle!)) {
+    if (_bgHandle != null && soloud.isInitialized && soloud.getIsValidVoiceHandle(_bgHandle!)) {
       soloud.stop(_bgHandle!);
     }
     _bgHandle = null;
-    if (_soundHandle != null &&
-        soloud.isInitialized &&
-        soloud.getIsValidVoiceHandle(_soundHandle!)) {
+    if (_soundHandle != null && soloud.isInitialized && soloud.getIsValidVoiceHandle(_soundHandle!)) {
       soloud.stop(_soundHandle!);
     }
     _soundHandle = null;
-    if (soloud.isInitialized) {
-      if (_bgSource != null) soloud.disposeSource(_bgSource!);
-      for (final source in _soundSources.values) {
-        soloud.disposeSource(source);
-      }
-    }
-    _bgSource = null;
-    _soundSources.clear();
   }
 }

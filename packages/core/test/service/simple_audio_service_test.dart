@@ -13,23 +13,36 @@ void main() {
   late SimpleAudioService service;
   const handleA = SoundHandle(1);
   const handleB = SoundHandle(2);
-  final sourceA = AudioSource(const SoundHash(10));
-  final sourceB = AudioSource(const SoundHash(20));
+  late AudioSource sourceA;
+  late AudioSource sourceB;
+
+  void finish(AudioSource source, SoundHandle handle) => source.soundEventsController.add((
+    event: SoundEventType.handleIsNoMoreValid,
+    sound: source,
+    handle: handle,
+  ));
 
   setUpAll(() {
     registerFallbackValue(AudioSource(const SoundHash(99)));
     registerFallbackValue(const SoundHandle(99));
     registerFallbackValue(Duration.zero);
+    registerFallbackValue(LoadMode.memory);
   });
 
   setUp(() {
     soloud = MockSoLoud();
-    service = SimpleAudioService(soloud: soloud);
+    sourceA = AudioSource(const SoundHash(10));
+    sourceB = AudioSource(const SoundHash(20));
+    service = SimpleAudioService(soloud: soloud, sources: SoundSourceCache(soloud));
     when(() => soloud.isInitialized).thenReturn(true);
     when(() => soloud.getIsValidVoiceHandle(any())).thenReturn(true);
     when(() => soloud.disposeSource(any())).thenAnswer((_) async {});
-    when(() => soloud.loadAsset(Sound.smallBell.assetPath)).thenAnswer((_) async => sourceA);
-    when(() => soloud.loadAsset(Sound.triangle.assetPath)).thenAnswer((_) async => sourceB);
+    when(
+      () => soloud.loadAsset(Sound.smallBell.assetPath, mode: any(named: 'mode')),
+    ).thenAnswer((_) async => sourceA);
+    when(
+      () => soloud.loadAsset(Sound.triangle.assetPath, mode: any(named: 'mode')),
+    ).thenAnswer((_) async => sourceB);
     when(() => soloud.play(sourceA)).thenReturn(handleA);
     when(() => soloud.play(sourceB)).thenReturn(handleB);
   });
@@ -51,7 +64,9 @@ void main() {
 
   test('stop while the asset is loading prevents playback', () async {
     final loading = Completer<AudioSource>();
-    when(() => soloud.loadAsset(Sound.smallBell.assetPath)).thenAnswer((_) => loading.future);
+    when(
+      () => soloud.loadAsset(Sound.smallBell.assetPath, mode: any(named: 'mode')),
+    ).thenAnswer((_) => loading.future);
 
     final play = service.play(Sound.smallBell);
     await service.stop();
@@ -59,7 +74,6 @@ void main() {
     await play;
 
     verifyNever(() => soloud.play(any()));
-    verify(() => soloud.disposeSource(sourceA)).called(1);
   });
 
   test('the replaced sound finishing does not report the new one as stopped', () async {
@@ -70,11 +84,32 @@ void main() {
     await service.play(Sound.triangle);
     verify(() => soloud.fadeVolume(handleA, 0, defaultSoundFadeOut)).called(1);
 
-    sourceA.allInstancesFinishedController.add(null);
+    finish(sourceA, handleA);
     await Future<void>.delayed(Duration.zero);
 
     expect(states, [true, true]);
-    verify(() => soloud.disposeSource(sourceA)).called(1);
     await sub.cancel();
+  });
+
+  test('the playing sound finishing reports not playing', () async {
+    final states = <bool>[];
+    final sub = service.isPlayingStream.listen(states.add);
+
+    await service.play(Sound.smallBell);
+    finish(sourceA, handleA);
+    await Future<void>.delayed(Duration.zero);
+
+    expect(states, [true, false]);
+    await sub.cancel();
+  });
+
+  test('replaying a sound reuses its source and never disposes it', () async {
+    await service.play(Sound.smallBell);
+    finish(sourceA, handleA);
+    await Future<void>.delayed(Duration.zero);
+    await service.play(Sound.smallBell);
+
+    verify(() => soloud.loadAsset(Sound.smallBell.assetPath, mode: any(named: 'mode'))).called(1);
+    verifyNever(() => soloud.disposeSource(any()));
   });
 }

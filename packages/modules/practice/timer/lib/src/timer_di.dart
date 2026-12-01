@@ -33,7 +33,10 @@ extension TimerModuleDependencyInjection on GetIt {
 
     // Audio handler
     registerFactory<SoTimerAudioHandler>(
-      () => SoTimerAudioHandler(soloud: SoLoud.instance),
+      () => SoTimerAudioHandler(
+        soloud: SoLoud.instance,
+        sources: SoundSourceCache.instance,
+      ),
     );
 
     // Data providers

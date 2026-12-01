@@ -11,8 +11,7 @@ import 'package:timer/timer.dart';
 
 /// The main audio handler for the app that manages switching
 /// between different audio handlers
-class DefaultAppAudioHandler extends SwitchAudioHandler
-    implements AppAudioHandler {
+class DefaultAppAudioHandler extends SwitchAudioHandler implements AppAudioHandler {
   /// The action name for switching audio handlers.
   static const switchAction = 'switchToHandler';
 
@@ -39,14 +38,14 @@ class DefaultAppAudioHandler extends SwitchAudioHandler
     _listenForRouteChanges();
   }
 
-Future<void> _listenForRouteChanges() async {
-  final session = await AudioSession.instance;
-  void onRouteChange(_) => _routeChangeController.add(null);
+  Future<void> _listenForRouteChanges() async {
+    final session = await AudioSession.instance;
+    void onRouteChange(_) => _routeChangeController.add(null);
 
-  _routeChangeSubs
-    ..add(session.devicesChangedEventStream.listen(onRouteChange))
-    ..add(session.becomingNoisyEventStream.listen(onRouteChange));
-}
+    _routeChangeSubs
+      ..add(session.devicesChangedEventStream.listen(onRouteChange))
+      ..add(session.becomingNoisyEventStream.listen(onRouteChange));
+  }
 
   @override
   Future<Duration> get outputLatency async {
@@ -113,5 +112,6 @@ Future<void> _listenForRouteChanges() async {
     }
     _soLoudChantingAudioHandler.close();
     _timerAudioHandler.close();
+    unawaited(SoundSourceCache.instance.dispose());
   }
 }

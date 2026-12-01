@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:core/src/audio/soloud_fade_out.dart';
+import 'package:core/src/audio/sound_source_cache.dart';
 import 'package:core/src/domain/enum/sound.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 
@@ -8,6 +9,9 @@ import 'package:flutter_soloud/flutter_soloud.dart';
 /// maintaining an active media session with the OS.
 class SimpleAudioService {
   final SoLoud _soloud;
+
+  /// Shared with other players, so sources are never disposed here.
+  final SoundSourceCache _sources;
 
   /// How long a sound takes to fade out when stopped or replaced.
   final Duration fadeOut;
@@ -20,7 +24,11 @@ class SimpleAudioService {
 
   final StreamController<bool> _isPlayingController = StreamController<bool>.broadcast();
 
-  SimpleAudioService({required this._soloud, this.fadeOut = defaultSoundFadeOut});
+  SimpleAudioService({
+    required this._soloud,
+    required this._sources,
+    this.fadeOut = defaultSoundFadeOut,
+  });
 
   bool get isPlaying {
     final handle = _soundHandle;
@@ -37,24 +45,25 @@ class SimpleAudioService {
     final generation = ++_generation;
     _fadeOutCurrent();
 
-    final source = await _soloud.loadAsset(sound.assetPath);
-    if (generation != _generation || _isPlayingController.isClosed) {
-      await _soloud.disposeSource(source);
-      return;
-    }
+    final source = await _sources.get(sound);
+    if (generation != _generation || _isPlayingController.isClosed) return;
 
     final handle = _soloud.play(source);
     _soundHandle = handle;
     _isPlayingController.add(true);
+    // Per-handle events: other players may be using the same shared source.
     unawaited(
-      source.allInstancesFinished.first.then((_) {
-        if (_soloud.isInitialized) _soloud.disposeSource(source);
-        // A faded-out sound finishing must not flip the state of a newer one.
-        if (_soundHandle != handle || _isPlayingController.isClosed) return;
-        _soundHandle = null;
-        _isPlayingController.add(false);
-      }),
+      source.soundEvents
+          .firstWhere((e) => e.handle == handle)
+          .then<void>((_) => _onFinished(handle), onError: (Object _) => _onFinished(handle)),
     );
+  }
+
+  void _onFinished(SoundHandle handle) {
+    // A faded-out sound finishing must not flip the state of a newer one.
+    if (_soundHandle != handle || _isPlayingController.isClosed) return;
+    _soundHandle = null;
+    _isPlayingController.add(false);
   }
 
   Future<void> stop() async {
@@ -72,7 +81,6 @@ class SimpleAudioService {
     if (handle != null) _soloud.fadeOutAndStop(handle, fade: fadeOut);
   }
 
-  /// The fading sound frees its own source once it finishes.
   Future<void> dispose() async {
     _generation++;
     _fadeOutCurrent();

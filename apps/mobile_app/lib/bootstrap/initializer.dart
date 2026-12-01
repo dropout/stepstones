@@ -47,7 +47,10 @@ class Initializer with LoggerMixin {
     await SoLoud.instance.init();
     final audioHandler = await audio_service.AudioService.init(
       builder: () => DefaultAppAudioHandler(
-        SoTimerAudioHandler(soloud: SoLoud.instance),
+        SoTimerAudioHandler(
+          soloud: SoLoud.instance,
+          sources: SoundSourceCache.instance,
+        ),
         SoLoudChantingAudioHandler(soloud: SoLoud.instance),
       ),
       config: const audio_service.AudioServiceConfig(
