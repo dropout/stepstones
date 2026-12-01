@@ -18,7 +18,7 @@ Scope verification to the packages you changed. Run from the package directory u
 | Tests | always | `flutter test --no-pub -r failures-only` (single file: append `test/path/x_test.dart`; pure Dart packages: `dart test -r failures-only`) |
 | Dependents | public API / barrel / core changed | `flutter analyze --no-pub` in each dependent package (grep pubspecs for the name) and in `apps/mobile_app` |
 
-`--no-pub` skips dependency resolution; drop it only after a `pubspec.yaml` change. `-r failures-only` prints just failing tests.
+`--no-pub` skips dependency resolution; drop it only after a `pubspec.yaml` change. `-r failures-only` prints just failing tests. `LoggerMixin` logs below warning are muted under `flutter test`; add `--dart-define=TEST_LOGS=true` to see them.
 
 Generated files are committed: skip codegen when no annotated source or `.arb` changed, and commit regenerated files with their sources.
 
