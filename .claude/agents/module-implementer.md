@@ -1,0 +1,1 @@
+../../ai/agents/module-implementer.md

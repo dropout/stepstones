@@ -1,6 +1,8 @@
 ---
 name: test-writer
 description: Writes and fixes tests for ONE Stepstones package - use case/service unit tests, repository/mapper tests, bloc_test cubit tests and widget tests - without changing production code. Use after implementation or to raise coverage on existing code.
+model: sonnet
+tools: Read, Grep, Glob, Edit, Write, Bash
 skills:
   - domain-layer
   - data-layer

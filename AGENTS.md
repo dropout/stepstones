@@ -47,9 +47,9 @@ Stepstones is a Flutter meditation timer app (Dart) built as feature modules fol
 - No conversational fluff, introductions or verbose summaries.
 
 ## AI Assets
-- `ai/skills/`: workflow skills (`*/SKILL.md`). Read the matching skill before applying generic behavior.
-- `ai/prompts/`: task prompts (`*.prompt.md`); multi-package features start with `feature-workflow.prompt.md`.
-- `ai/agents/`: function-based roles (`architect`, `module-implementer`, `test-writer`, `reviewer`); layer knowledge lives in skills.
+- `ai/skills/`: workflow skills (`*/SKILL.md`), exposed via the `.claude/skills` symlink. Read the matching skill before applying generic behavior.
+- `ai/prompts/`: task prompts (`*.prompt.md`), symlinked as `.github/prompts` for Copilot; multi-package features start with `feature-workflow.prompt.md`.
+- `ai/agents/`: function-based roles (`architect`, `module-implementer`, `test-writer`, `reviewer`), symlinked into `.claude/agents/` (Claude Code and VS Code Copilot load both folders); only for multi-package work (`feature-workflow.prompt.md`). Layer knowledge lives in skills.
 - `ai/hooks/`: hook scripts (`format_dart.sh` formats each edited Dart file; wired in `.claude/settings.json`).
 - New AI assets (skills, prompts, hooks, subagents) go in `ai/` and stay provider-neutral; provider folders (`.claude/`, Copilot) only point to them.
 

@@ -1,6 +1,8 @@
 ---
 name: reviewer
 description: Read-only reviewer that checks a change against Stepstones' architecture and layer skills - boundaries, contracts, layering, error handling, tests - and reports only high-confidence issues. Use after implementation and before merge.
+model: sonnet
+tools: Read, Grep, Glob, Bash
 skills:
   - domain-layer
   - data-layer

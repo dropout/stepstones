@@ -1,6 +1,7 @@
 ---
 name: architect
 description: Plans multi-module features. Decomposes a request into per-package task briefs with explicit contracts, orders them by dependency, delegates to module-implementer / test-writer / reviewer, and integrates results. Use for any change that touches more than one package or changes a public contract.
+model: inherit
 skills:
   - module-scaffold
   - verify-package

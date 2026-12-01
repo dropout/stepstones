@@ -5,7 +5,12 @@ argument-hint: "e.g. 'Add streak reminder setting to profile and show it on home
 agent: agent
 ---
 
-Deliver the requested feature using the roles in `ai/agents/`.
+Deliver the requested feature using the roles in `ai/agents/` (Claude Code: subagents of the same name).
+
+## When to use the roles
+- Multi-package work or a public contract change: this workflow.
+- Single-package change: one agent, then `ai/skills/verify-package`; skip the roles.
+- Either way, the `reviewer` role runs before a change counts as done.
 
 Input: feature description. If it is vague on behavior, scope or affected modules, ask the user (one question at a time) before planning.
 
