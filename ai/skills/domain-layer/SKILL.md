@@ -42,7 +42,7 @@ Another module, a platform capability, an SDK, audio, network: the use case talk
 - Narrow `abstract interface class` in `domain/port/<name>_port.dart` (`TimerAppPort`, `ChantingAppPort`), shaped by what the domain needs, not mirroring the external API; split it when responsibilities diverge.
 - Methods in domain terms: primitives, records or own entities (`getAuthSession()` returns `({String? userId, bool isAuthenticated})`; `getPresenceProfile` returns a `PresenceProfile` record). Never another module's types, even its public models; the adapter maps them. Known debt: `SessionAppPort` still exposes `Profile` (`session/AGENTS.md`); don't copy it.
 - Adapter: `data/service/default_<name>_port.dart` (`data-boundary`).
-- Expected failures of a wrapped `Result` API: the port returns `Result` with failures defined once in `domain/failure/` (`profile`'s `auth_failure.dart`); see `docs/module_development_guidelines.md#error-handling`.
+- Expected failures of a wrapped `Result` API: the port returns `Result` with failures defined once in `domain/failure/` (`profile`'s `auth_failure.dart`); source: `docs/module_development_guidelines.md#ports`.
 
 ## Use cases
 

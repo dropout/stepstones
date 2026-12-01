@@ -5,7 +5,7 @@ description: Create a new feature module (package) in the Stepstones monorepo an
 
 # Module scaffold
 
-First confirm the module is justified and where it sits in the hierarchy (root `AGENTS.md`, `docs/module_dependency_guidelines.md`): it may depend only on lower-level modules, with no cycles. Layer details: `domain-layer`, `data-layer`, `presentation-cubit`.
+First confirm the module is justified and where it sits in the hierarchy (graph: `docs/module_dependency_guidelines.md#direct-feature-module-dependencies`): it may depend only on lower-level modules, with no cycles. Layer details: `domain-layer`, `data-layer`, `presentation-cubit`.
 
 ## 1. Folder layout
 

@@ -40,7 +40,7 @@ Stepstones is a Flutter meditation timer app (Dart) built as feature modules fol
 - Higher-level modules may depend on lower-level ones, never the reverse (`profile` -> `auth`, not back). `core` depends on no module.
 - Check boundaries after changes: `bash support/maintenance_scripts/check_module_boundaries.sh [module_dir...]` (legacy violations are known; don't add new ones).
 - Module-specific notes: `apps/mobile_app`, `core`, `auth`, `profile`, `session`, `social`, `stats`, `timer` and `chanting` have their own `AGENTS.md`; read it before changing that package.
-- Details: [module development](docs/module_development_guidelines.md), [module dependencies](docs/module_dependency_guidelines.md).
+- Layer rules: skills `domain-layer`, `data-layer`, `data-boundary`, `presentation-cubit`, `module-scaffold`. New cross-module dependency: check the [module graph](docs/module_dependency_guidelines.md#direct-feature-module-dependencies) and [contract ownership](docs/module_dependency_guidelines.md#where-should-a-contract-live).
 
 ## Comments and Output
 - Inline comments: one short sentence max, explaining *why*, never restating *what*.

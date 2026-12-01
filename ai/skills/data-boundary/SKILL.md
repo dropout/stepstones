@@ -14,7 +14,7 @@ Read `data-layer` first. Outbound: `<Module>PublicApi` (interface in `public/api
 - Public models in `src/public/model/` (freezed, no domain types) are the only model types other modules see. Keep them separate from entities even when identical: they are a compatibility contract.
 - Each method runs a use case (or a repository call for trivial reads), then maps with `.toApi()`; incoming models map with `.toDomain()`; streams use `.map((e) => e.toApi())`. No business rules.
 - Inject use cases through the constructor; don't construct them per call.
-- Expected failures: return `Result` with a sealed per-operation failure type in `public/types/`, built with `Result.guard` and a data-layer mapper (`auth`'s `public/types/auth_public_failure.dart`, `data/mapper/auth_public_failure_mapper.dart`). Members without expected failures stay plain. See `docs/module_development_guidelines.md#error-handling`.
+- Expected failures: return `Result` with a sealed per-operation failure type in `public/types/`, built with `Result.guard` and a data-layer mapper (`auth`'s `public/types/auth_public_failure.dart`, `data/mapper/auth_public_failure_mapper.dart`). Members without expected failures stay plain. Source: `docs/module_development_guidelines.md#results-at-module-boundaries`.
 - Keep the surface small: add methods only for confirmed cross-module needs, and check the hierarchy (a lower module must never need a higher one).
 
 ## Port adapters (inbound)

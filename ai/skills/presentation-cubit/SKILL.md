@@ -29,7 +29,7 @@ Reference files (profile module): `src/presentation/viewmodel/delete_profile_cub
 - Dependencies: `final`, required named constructor params, typed as interfaces (use cases, repositories, ports, `*PublicApi`, core services). Never `GetIt` inside a cubit.
 - Skip a use case that would be a one-line pass-through; call the repository/service directly. Orchestration of several dependencies or rules belongs in a use case.
 - Every async action: `try/catch (e, stack)` -> `crashlyticsService.recordError(exception:, stackTrace:, reason:)` (`reason` a short sentence) -> emit error state.
-- For a call returning `Result`, switch over it: expected failures emit their state without being reported; unknown failures are recorded with their `cause` and the `Err`'s stack trace. Keep the catch-all for bugs (`docs/module_development_guidelines.md#error-handling`).
+- For a call returning `Result`, switch over it: expected failures emit their state without being reported; unknown failures are recorded with their `cause` and the `Err`'s stack trace. Keep the catch-all for bugs (sign-in example: `docs/module_development_guidelines.md#cubits`).
 - Never swallow errors or emit raw exception text; localized copy lives in the screen.
 - Check `isClosed` before emitting after an `await` on something that can outlive the cubit (streams, timers, long downloads, screen popped mid-call).
 - Store `StreamSubscription`s in fields; cancel them in `close()` before `super.close()`.
