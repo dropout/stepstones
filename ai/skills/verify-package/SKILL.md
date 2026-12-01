@@ -13,7 +13,7 @@ Scope verification to the packages you changed. Run from the package directory u
 |---|---|---|
 | Codegen | freezed/json/routes/DI-annotated files changed | `dart run build_runner build --delete-conflicting-outputs` (narrow with `--build-filter="lib/src/<area>/**"`) |
 | Localization | `.arb` changed | `flutter gen-l10n` |
-| Format | only without the Claude format hook (`ai/hooks/format_dart.sh`) | `dart format --page-width 120 --trailing-commas preserve lib test` |
+| Format | only without the Claude format hook (`ai/hooks/format_dart.sh`) | `bash <repo-root>/support/maintenance_scripts/format_package.sh` (skips generated files) |
 | Analyze | always | `flutter analyze --no-pub` |
 | Tests | always | `flutter test --no-pub -r failures-only` (single file: append `test/path/x_test.dart`; pure Dart packages: `dart test -r failures-only`) |
 | Dependents | public API / barrel / core changed | `flutter analyze --no-pub` in each dependent package (grep pubspecs for the name) and in `apps/mobile_app` |

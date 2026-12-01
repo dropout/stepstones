@@ -240,7 +240,7 @@ flutter test test/domain/start_timer_use_case_test.dart
 Before completing a change, run the applicable generators, then format, analyze, and test each affected package from its directory:
 
 ```bash
-dart format --page-width 120 --trailing-commas preserve lib test
+bash <repo-root>/support/maintenance_scripts/format_package.sh  # skips generated files
 flutter analyze
 flutter test
 ```
