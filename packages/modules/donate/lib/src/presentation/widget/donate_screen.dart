@@ -66,7 +66,9 @@ class _DonateScreenState extends State<DonateScreen> {
                     padding: const EdgeInsets.all(DesignSpec.space16),
                     child: Text(
                       DonateLocalizations.of(context).donatePaymentUnavailable,
-                      style: Theme.of(context).textTheme.bodyLarge,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontWeight: .w600,
+                      ),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -90,13 +92,16 @@ class _DonateScreenState extends State<DonateScreen> {
       appBar: CustomAppBar(
         leading: const CustomBackButton(),
       ),
-      body: Stack(
-        fit: StackFit.expand,
-        clipBehavior: Clip.none,
-        children: [
-          buildContentArea(context),
-          buildBottomArea(context),
-        ],
+      body: ParchmentBackground(
+        seed: DateTime.now().millisecondsSinceEpoch + DonateLocalizations.of(context).donate.hashCode.toDouble(),
+        child: Stack(
+          fit: StackFit.expand,
+          clipBehavior: Clip.none,
+          children: [
+            buildContentArea(context),
+            buildBottomArea(context),
+          ],
+        ),
       ),
     );
   }
@@ -115,16 +120,20 @@ class _DonateScreenState extends State<DonateScreen> {
                 style: Theme.of(context).textTheme.headlineLarge!.copyWith(fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
               ),
-              Gap.small(),
+              Gap.large(),
               Text(
                 DonateLocalizations.of(context).donateBody1(AppInfo.name),
-                style: Theme.of(context).textTheme.bodyLarge,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontWeight: .w500,
+                ),
                 textAlign: TextAlign.center,
               ),
               Gap.small(),
               Text(
                 DonateLocalizations.of(context).donateBody2,
-                style: Theme.of(context).textTheme.bodyLarge,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontWeight: .w500,
+                ),
                 textAlign: TextAlign.center,
               ),
               Gap.small(),

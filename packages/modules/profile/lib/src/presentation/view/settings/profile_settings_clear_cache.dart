@@ -62,7 +62,7 @@ class _ProfileSettingsClearCacheState extends State<ProfileSettingsClearCache> {
                 textAlign: TextAlign.start,
                 style: context.theme.textTheme.bodyLarge?.copyWith(
                   color: Colors.black,
-                  fontWeight: .w500,
+                  fontWeight: .w600,
                 ),
               ),
               if (loadingState == .processing || loadingState == .completed)
@@ -79,7 +79,9 @@ class _ProfileSettingsClearCacheState extends State<ProfileSettingsClearCache> {
           padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space20),
           child: Text(
             ProfileLocalizations.of(context).clearCacheDescription,
-            style: context.theme.textTheme.bodyMedium,
+            style: context.theme.textTheme.bodyMedium?.copyWith(
+              fontWeight: .w500,
+            ),
           ),
         ),
       ],

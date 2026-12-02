@@ -37,7 +37,8 @@ class ProfileSettingsButton extends StatelessWidget {
             child: Text(
               text,
               textAlign: TextAlign.start,
-              style: context.theme.textTheme.titleSmall?.copyWith(
+              style: context.theme.textTheme.bodyLarge?.copyWith(
+                fontWeight: .w600,
                 color: Colors.black,
               ),
             ),
@@ -48,7 +49,9 @@ class ProfileSettingsButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space20),
           child: Text(
             helperText!,
-            style: context.theme.textTheme.bodyMedium,
+            style: context.theme.textTheme.bodyMedium?.copyWith(
+              fontWeight: .w500,
+            ),
           ),
         ),
       ],

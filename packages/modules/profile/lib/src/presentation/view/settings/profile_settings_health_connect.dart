@@ -185,7 +185,7 @@ class _ProfileSettingsHealthConnectState
                   title: Text(
                     localizationDto.title,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: .w500,
+                      fontWeight: .w600,
                     ),                    
                   ),
                   tileColor: AppColors.backgroundPaperLight,
@@ -213,7 +213,12 @@ class _ProfileSettingsHealthConnectState
         Gap.small(),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space20),
-          child: Text(localizationDto.helperText, style: context.theme.textTheme.bodyMedium),
+          child: Text(
+            localizationDto.helperText,
+            style: context.theme.textTheme.bodyMedium?.copyWith(
+              fontWeight: .w500,
+            ),
+          ),
         ),
       ],
     );

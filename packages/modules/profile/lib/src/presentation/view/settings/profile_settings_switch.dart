@@ -38,7 +38,7 @@ class ProfileSettingsSwitch extends StatelessWidget {
                   title: Text(
                     title,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: .w500
+                      fontWeight: .w600
                     ),
                   ),
                   decoration: InputDecoration(
@@ -70,7 +70,12 @@ class ProfileSettingsSwitch extends StatelessWidget {
             padding: const EdgeInsets.symmetric(
               horizontal: DesignSpec.space20,
             ),
-            child: Text(helperText!, style: context.theme.textTheme.bodyMedium),
+            child: Text(
+              helperText!, 
+              style: context.theme.textTheme.bodyMedium?.copyWith(
+                fontWeight: .w500,
+              ),
+            ),
           ),
       ],
     );
