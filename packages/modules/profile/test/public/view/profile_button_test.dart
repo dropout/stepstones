@@ -92,7 +92,7 @@ void main() {
 
             // ACT: Simulate the user action that triggers navigation
             final buttonFinder = find.byKey(
-              const Key('profile_button_signed_out_ink_well'),
+              const Key('profile_button_signed_out_pressable'),
             );
             expect(buttonFinder, findsOneWidget);
             await tester.tap(buttonFinder);
@@ -272,7 +272,7 @@ void main() {
       expect(find.byType(ProfileImage), findsOneWidget);
 
       await tester.tap(
-        find.byKey(const Key('profile_button_signed_in_ink_well')),
+        find.byKey(const Key('profile_button_signed_in_pressable')),
       );
       await tester.pumpAndSettle();
 
@@ -339,7 +339,7 @@ void main() {
       expect(find.byType(ProfileImage), findsOneWidget);
 
       await tester.tap(
-        find.byKey(const Key('profile_button_signed_in_ink_well')),
+        find.byKey(const Key('profile_button_signed_in_pressable')),
       );
       await tester.pumpAndSettle();
 
