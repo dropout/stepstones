@@ -7,7 +7,6 @@ import 'package:timer/src/data/mapper/timer_settings_mapper.dart';
 import 'package:timer/src/public/model/timer_settings_history_record.dart';
 import 'package:timer/src/public/viewmodel/timer_settings_cubit.dart';
 import 'package:timer/src/timer_module.dart';
-import 'package:timer/src/domain/entity/timer_settings_history_record_entity.dart';
 import 'package:timer/src/domain/repository/timer_settings_history_repository.dart';
 
 part 'timer_settings_history_cubit.freezed.dart';
@@ -15,10 +14,7 @@ part 'timer_settings_history_cubit.freezed.dart';
 @freezed
 class TimerSettingsHistoryState with _$TimerSettingsHistoryState {
   const factory TimerSettingsHistoryState.initial() = _Initial;
-
-  const factory TimerSettingsHistoryState.loading() =
-      TimerSettingsHistoryLoading;
-
+  const factory TimerSettingsHistoryState.loading() = TimerSettingsHistoryLoading;
   const factory TimerSettingsHistoryState.loaded({
     required List<TimerSettingsHistoryRecord> timerSettingsList,
   }) = TimerSettingsHistoryLoaded;
@@ -27,8 +23,7 @@ class TimerSettingsHistoryState with _$TimerSettingsHistoryState {
 }
 
 /// Manages the state of the timer settings history feature.
-class TimerSettingsHistoryCubit extends Cubit<TimerSettingsHistoryState>
-    with LoggerMixin {
+class TimerSettingsHistoryCubit extends Cubit<TimerSettingsHistoryState> with LoggerMixin {
   final TimerSettingsHistoryRepository timerSettingsHistoryRepository;
   final CrashlyticsService crashlyticsService;
   final TimerSettingsCubit timerSettingsCubit;
@@ -40,16 +35,26 @@ class TimerSettingsHistoryCubit extends Cubit<TimerSettingsHistoryState>
     required this.timerSettingsCubit,
   }) : super(const TimerSettingsHistoryState.initial());
 
-  /// Loads the timer settings history for the given profile ID.
+  static const _historyLimit = 5;
+
+  /// Loads the timer settings history for the given profile ID, excluding
+  /// the settings currently in use.
   Future<void> loadSettings(String profileId) async {
     try {
       emit(const TimerSettingsHistoryState.loading());
-      List<TimerSettingsHistoryRecordEntity> timerSettingsList =
-          await timerSettingsHistoryRepository.query(profileId, limit: 5);
+      // One extra record so excluding the current settings still fills the list.
+      final records = await timerSettingsHistoryRepository.query(
+        profileId,
+        limit: _historyLimit + 1,
+      );
+      final currentId = timerSettingsCubit.state.timerSettings.id;
+      final timerSettingsList = records
+          .map((e) => e.toApi())
+          .where((e) => e.timerSettings.id != currentId)
+          .take(_historyLimit)
+          .toList();
       emit(
-        TimerSettingsHistoryState.loaded(
-          timerSettingsList: timerSettingsList.map((e) => e.toApi()).toList(),
-        ),
+        TimerSettingsHistoryState.loaded(timerSettingsList: timerSettingsList),
       );
       logger.t(
         'Loaded ${timerSettingsList.length} timer settings from history',
@@ -79,8 +84,7 @@ class TimerSettingsHistoryCubit extends Cubit<TimerSettingsHistoryState>
       crashlyticsService.recordError(
         exception: e,
         stackTrace: stack,
-        reason:
-            'Unable to timer save timer settings to timer settings history!',
+        reason: 'Unable to timer save timer settings to timer settings history!',
       );
     }
   }
