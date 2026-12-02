@@ -32,38 +32,40 @@ class const ProfileButton({final double size = 96.0, final ImageProvider? profil
   }
 
   Widget buildSignedOut(BuildContext context) {
-    return Stack(
-      children: <Widget>[
-        DecoratedBox(
-          position: DecorationPosition.background,
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.black,
-          ),
-          child: SizedBox.square(
-            dimension: size,
-            child: Center(
-              child: Icon(
-                key: const Key('profile_button_signed_out_icon'),
-                Icons.person_rounded,
-                size: 32.0,
-                color: AppColors.backgroundPaperLight,
+    return PressScale(
+      child: Stack(
+        children: <Widget>[
+          DecoratedBox(
+            position: DecorationPosition.background,
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.black,
+            ),
+            child: SizedBox.square(
+              dimension: size,
+              child: Center(
+                child: Icon(
+                  key: const Key('profile_button_signed_out_icon'),
+                  Icons.person_rounded,
+                  size: 32.0,
+                  color: AppColors.backgroundPaperLight,
+                ),
               ),
             ),
           ),
-        ),
-        Positioned.fill(
-          child: Material(
-            shape: const CircleBorder(),
-            color: Colors.transparent,
-            child: InkWell(
-              key: const Key('profile_button_signed_out_ink_well'),
-              customBorder: const CircleBorder(),
-              onTap: () => _signedOutTap(context),
+          Positioned.fill(
+            child: Material(
+              shape: const CircleBorder(),
+              color: Colors.transparent,
+              child: InkWell(
+                key: const Key('profile_button_signed_out_ink_well'),
+                customBorder: const CircleBorder(),
+                onTap: () => _signedOutTap(context),
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -97,51 +99,55 @@ class const ProfileButton({final double size = 96.0, final ImageProvider? profil
   }
 
   Widget buildProfileLoaded(BuildContext context, Profile profile) {
-    return Stack(
-      children: <Widget>[
-        DecoratedBox(
-          position: .foreground,
-          decoration: BoxDecoration(
-            shape: .circle,
-            border: Border.all(color: Colors.black, width: 3.0),
-          ),
-          child: ProfileImage(
-            profileId: profile.id,
-            profileName: profile.displayName,
-            profilePhotoBlurhash: profile.photoBlurhash,
-            size: size,
-            imageProvider: profileImageProvider,
-          ),
-        ),
-        Positioned.fill(
-          child: Material(
-            shape: const CircleBorder(),
-            color: Colors.transparent,
-            child: InkWell(
-              key: const Key('profile_button_signed_in_ink_well'),
-              customBorder: const CircleBorder(),
-              onTap: () => _signedInTap(context, profile),
+    return PressScale(
+      child: Stack(
+        children: <Widget>[
+          DecoratedBox(
+            position: .foreground,
+            decoration: BoxDecoration(
+              shape: .circle,
+              border: Border.all(color: Colors.black, width: 3.0),
+            ),
+            child: ProfileImage(
+              profileId: profile.id,
+              profileName: profile.displayName,
+              profilePhotoBlurhash: profile.photoBlurhash,
+              size: size,
+              imageProvider: profileImageProvider,
             ),
           ),
-        ),
-      ],
+          Positioned.fill(
+            child: Material(
+              shape: const CircleBorder(),
+              color: Colors.transparent,
+              child: InkWell(
+                key: const Key('profile_button_signed_in_ink_well'),
+                customBorder: const CircleBorder(),
+                onTap: () => _signedInTap(context, profile),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   Widget buildProfileError(BuildContext context, String profileId) {
-    return GestureDetector(
-      onTap: () {
-        context.services.profileNavigator.navigateToProfile(
-          profileId,
-          type: .go,
-        );
-        context.hapticsTap();
-      },
-      child: Icon(
-        key: Key('profile_button_error_icon'),
-        Icons.warning_amber_rounded,
-        size: 48.0,
-        color: Colors.black,
+    return PressScale(
+      child: GestureDetector(
+        onTap: () {
+          context.services.profileNavigator.navigateToProfile(
+            profileId,
+            type: .go,
+          );
+          context.hapticsTap();
+        },
+        child: Icon(
+          key: Key('profile_button_error_icon'),
+          Icons.warning_amber_rounded,
+          size: 48.0,
+          color: Colors.black,
+        ),
       ),
     );
   }
