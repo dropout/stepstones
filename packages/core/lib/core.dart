@@ -117,6 +117,7 @@ export 'src/presentation/view/util/intersperse.dart';
 export 'src/presentation/view/util/maxwidth_constraints.dart';
 export 'src/presentation/view/util/painting.dart';
 export 'src/presentation/view/util/press_scale.dart';
+export 'src/presentation/view/util/pressable.dart';
 export 'src/presentation/view/util/screen.dart';
 export 'src/presentation/view/util/separator_gem.dart';
 export 'src/presentation/view/util/signed_in.dart';

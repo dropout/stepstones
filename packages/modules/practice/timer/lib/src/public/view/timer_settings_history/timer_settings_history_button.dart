@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:timer/src/presentation/view/timer_settings_history_sheet.dart';
 
 
-
 class TimerSettingsHistoryButton extends StatelessWidget {
   final String profileId;
 
@@ -14,32 +13,25 @@ class TimerSettingsHistoryButton extends StatelessWidget {
       context,
       (_) => TimerSettingsHistorySheet(profileId: profileId),
     );
-
-    // context.services.overlayService.ttingsHistory(context, profileId);
-    context.hapticsTap();
   }
 
   @override
   Widget build(BuildContext context) {
-    return RawMaterialButton(
-      elevation: 0,
-      hoverElevation: 0,
-      focusElevation: 0,
-      highlightElevation: 0,
-      shape: const CircleBorder(),
-
-      onPressed: () => _onButtonTap(context),
-      constraints: const BoxConstraints(),
-      fillColor: AppColors.buttonBackground,
-      child: const SizedBox.expand(
-        child: Padding(
-          padding: EdgeInsets.only(
-            right: 2.0, // it's hard to center an icon in circle
-          ),
-          child: Icon(
-            Icons.history,
-            color: AppColors.buttonForeground,
-            size: 28,
+    return Pressable(
+      onTap: () => _onButtonTap(context),
+      child: const Material(
+        shape: CircleBorder(),
+        color: AppColors.buttonBackground,
+        child: SizedBox.expand(
+          child: Padding(
+            padding: EdgeInsets.only(
+              right: 2.0, // it's hard to center an icon in circle
+            ),
+            child: Icon(
+              Icons.history,
+              color: AppColors.buttonForeground,
+              size: 28,
+            ),
           ),
         ),
       ),

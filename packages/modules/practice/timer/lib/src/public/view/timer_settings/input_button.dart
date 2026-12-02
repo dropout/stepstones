@@ -19,30 +19,28 @@ class InputButton extends StatelessWidget {
     ),
     this.child,
     this.textStyle,
-    super.key
+    super.key,
   });
 
   @override
   Widget build(BuildContext context) {
-    return RawMaterialButton(
-      padding: padding,
-      onPressed: onTap,
-      elevation: 0,
-      hoverElevation: 0,
-      focusElevation: 0,
-      highlightElevation: 0,
-      constraints: const BoxConstraints(), // removes unnecessary padding
-      shape: shape,
-      // fillColor: Colors.black, // background color
-      fillColor: AppColors.buttonBackground, // background color
-      splashColor: AppColors.splashColor,
-      clipBehavior: Clip.none,
-      child: DefaultTextStyle(
-        style: textStyle ?? Theme.of(context).textTheme.titleMedium!.copyWith(
-          color: AppColors.buttonForeground,
-          fontWeight: FontWeight.w800,
+    return Pressable(
+      onTap: onTap,
+      child: Material(
+        shape: shape,
+        color: AppColors.buttonBackground,
+        child: Padding(
+          padding: padding,
+          child: DefaultTextStyle(
+            style:
+                textStyle ??
+                Theme.of(context).textTheme.titleMedium!.copyWith(
+                  color: AppColors.buttonForeground,
+                  fontWeight: FontWeight.w800,
+                ),
+            child: child ?? const SizedBox.shrink(),
+          ),
         ),
-        child: child ?? const SizedBox.shrink(),
       ),
     );
   }

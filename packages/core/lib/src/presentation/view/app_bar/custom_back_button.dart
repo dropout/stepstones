@@ -1,7 +1,10 @@
-import 'package:core/src/presentation/design_spec.dart';
-import 'package:core/src/presentation/view/util/app_context.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+
+import 'package:core/src/presentation/design_spec.dart';
+import 'package:core/src/presentation/view/util/app_context.dart';
+import 'package:core/src/presentation/view/util/press_scale.dart';
+
 
 class CustomBackButton extends StatefulWidget {
 
@@ -105,40 +108,42 @@ class _CustomBackButtonState extends State<CustomBackButton>
     final foregroundColor = widget.foregroundColor ?? Colors.white;
 
     return RepaintBoundary(
-      child: GestureDetector(
-        onTap: () => _onTap(context),
-        onTapDown: (_) => _onTapDown(context),
-        child: SizedBox.square(
-          dimension: 48,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: backgroundColor,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: Color.lerp(backgroundColor, Colors.white, 0.33)!,
-                width: 2.0,
+      child: PressScale(
+        child: GestureDetector(
+          onTap: () => _onTap(context),
+          onTapDown: (_) => _onTapDown(context),
+          child: SizedBox.square(
+            dimension: 48,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: backgroundColor,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: Color.lerp(backgroundColor, Colors.white, 0.33)!,
+                  width: 2.0,
+                ),
               ),
-            ),
-            child: ClipOval(
-              child: AnimatedBuilder(
-                animation: animController,
-                builder: (BuildContext context, Widget? child) {
-                  return Stack(
-                    children: [
-                      Align(
-                        alignment: Alignment(alignmentAnimation.value, 0.0),
-                        child: Icon(
-                          Icons.arrow_back,
-                          color: foregroundColor,
-                          size: DesignSpec.space24,
-                        )
-                      ),
-                    ]
-                  );
-                },
+              child: ClipOval(
+                child: AnimatedBuilder(
+                  animation: animController,
+                  builder: (BuildContext context, Widget? child) {
+                    return Stack(
+                      children: [
+                        Align(
+                          alignment: Alignment(alignmentAnimation.value, 0.0),
+                          child: Icon(
+                            Icons.arrow_back,
+                            color: foregroundColor,
+                            size: DesignSpec.space24,
+                          )
+                        ),
+                      ]
+                    );
+                  },
+                ),
               ),
-            ),
-          )
+            )
+          ),
         ),
       ),
     );

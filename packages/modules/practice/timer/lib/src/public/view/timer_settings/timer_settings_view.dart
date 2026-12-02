@@ -68,7 +68,6 @@ class TimerSettingsView extends StatelessWidget {
 
   void _onStartButtonTap(BuildContext context) {
     TimerRoute().push(context);
-    context.hapticsTap();
   }
 
   @override

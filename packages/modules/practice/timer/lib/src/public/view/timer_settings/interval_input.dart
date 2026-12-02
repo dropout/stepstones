@@ -54,7 +54,6 @@ class IntervalInput extends StatelessWidget {
       ),
       enableDrag: false,
     );
-    context.hapticsTap();
   }
 
   @override
@@ -164,7 +163,7 @@ class _IntervalInputViewState extends State<IntervalInputView> {
         ),
       ),
     );
-  }  
+  }
 }
 
 // A custom toggle button widget that allows specific behaviour and styling
@@ -188,8 +187,7 @@ class CustomToggleButton extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final gridItemWidth =
-            (constraints.maxWidth / columnCount) -
-            DesignSpec.space16 / 2; // Calculate width for each item
+            (constraints.maxWidth / columnCount) - DesignSpec.space16 / 2; // Calculate width for each item
         final gridItemHeight = 160.0; // Fixed height for each item
 
         return Column(
@@ -306,7 +304,7 @@ class CustomToggleButtonItem extends StatelessWidget {
                       begin: Colors.black,
                       end: textColor,
                     ),
-                    duration: Durations.short4,                    
+                    duration: Durations.short4,
                     builder: (context, tColor, child) {
                       return Column(
                         mainAxisAlignment: MainAxisAlignment.end,
@@ -315,10 +313,7 @@ class CustomToggleButtonItem extends StatelessWidget {
                           Text(
                             title,
                             style: Theme.of(context).textTheme.titleLarge!
-                              .copyWith(
-                                color: tColor, 
-                                fontWeight: FontWeight.w800
-                              ),
+                                .copyWith(color: tColor, fontWeight: FontWeight.w800),
                           ),
                           Text(
                             text,
@@ -329,19 +324,18 @@ class CustomToggleButtonItem extends StatelessWidget {
                           Gap.small(),
                           IntervalBar(
                             intervalCount: intervalCount,
-                            highlightColor:
-                                isSelected ? Colors.white : Colors.black,
+                            highlightColor: isSelected ? Colors.white : Colors.black,
                           ),
                         ],
                       );
-                    }
+                    },
                   ),
                 ),
               );
             },
           ),
         ),
-   
+
         Positioned(
           top: DesignSpec.space12,
           right: DesignSpec.space12,

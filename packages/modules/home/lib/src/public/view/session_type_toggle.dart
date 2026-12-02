@@ -25,23 +25,20 @@ class SessionTypeToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (onModeChanged == null) {
-      return _DisabledSessionTypeToggle(child: _builder(
-        context, 
-        activeMode,
-        bgColor: Colors.grey.shade700,
-        fgColor: Colors.grey.shade400,
-      ));
+      return _DisabledSessionTypeToggle(
+        child: _builder(
+          context,
+          activeMode,
+          bgColor: Colors.grey.shade700,
+          fgColor: Colors.grey.shade400,
+        ),
+      );
     }
 
-    return GestureDetector(
-      onTap: () {
-        HomeScreenViewState newMode =
-            (activeMode == HomeScreenViewState.sitting)
-            ? HomeScreenViewState.chanting
-            : HomeScreenViewState.sitting;
-        onModeChanged!(newMode);
-        context.hapticsTap();
-      },
+    return Pressable(
+      onTap: () => onModeChanged!(
+        activeMode == HomeScreenViewState.sitting ? HomeScreenViewState.chanting : HomeScreenViewState.sitting,
+      ),
       child: AnimatedSwitcher(
         duration: Durations.medium2,
         switchInCurve: Curves.easeOut,
@@ -57,7 +54,9 @@ class SessionTypeToggle extends StatelessWidget {
     );
   }
 
-  Widget _builder(BuildContext context, HomeScreenViewState item, {
+  Widget _builder(
+    BuildContext context,
+    HomeScreenViewState item, {
     Color bgColor = AppColors.buttonBackground,
     Color fgColor = AppColors.buttonForeground,
   }) {
@@ -91,8 +90,7 @@ class _DisabledSessionTypeToggle extends StatefulWidget {
       _DisabledSessionTypeToggleState();
 }
 
-class _DisabledSessionTypeToggleState
-    extends State<_DisabledSessionTypeToggle> {
+class _DisabledSessionTypeToggleState extends State<_DisabledSessionTypeToggle> {
   final _tooltipKey = GlobalKey<TooltipState>();
   Timer? _timer;
   bool _visible = false;
@@ -213,8 +211,7 @@ class _SpeechBubbleBorder extends ShapeBorder {
         : Rect.fromLTRB(rect.left, rect.top, rect.right, rect.bottom - 8);
     final edge = below ? body.top : body.bottom;
     final tip = below ? rect.top : rect.bottom;
-    final bodyPath = Path()
-      ..addRRect(RRect.fromRectAndRadius(body, const Radius.circular(16)));
+    final bodyPath = Path()..addRRect(RRect.fromRectAndRadius(body, const Radius.circular(16)));
     final tipPath = Path()
       ..moveTo(x - 8, edge)
       ..lineTo(x, tip)

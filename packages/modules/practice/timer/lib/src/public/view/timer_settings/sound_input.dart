@@ -44,7 +44,6 @@ class SoundInput extends StatelessWidget {
         onSelect: (Sound sound) => _onSelected(context, sound),
       ),
     );
-    context.hapticsTap();
   }
   
   @override
@@ -61,7 +60,7 @@ class SoundInput extends StatelessWidget {
         style: Theme.of(context).textTheme.titleMedium!.copyWith(
           color: AppColors.buttonForeground,
           fontWeight: FontWeight.w800,
-        )
+        ),
       ),
     );
   }

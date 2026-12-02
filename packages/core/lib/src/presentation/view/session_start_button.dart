@@ -36,13 +36,11 @@ class SessionStartButton extends StatefulWidget {
   State<SessionStartButton> createState() => _SessionStartButtonState();
 }
 
-class _SessionStartButtonState extends State<SessionStartButton>
-    with SingleTickerProviderStateMixin {
+class _SessionStartButtonState extends State<SessionStartButton> with SingleTickerProviderStateMixin {
   // shader animation
   late final AnimationController _animationController;
   late final int _startTime;
-  double get _elapsedTimeInSeconds =>
-      (DateTime.now().millisecondsSinceEpoch - _startTime) / 1000;
+  double get _elapsedTimeInSeconds => (DateTime.now().millisecondsSinceEpoch - _startTime) / 1000;
 
   @override
   void initState() {
@@ -92,46 +90,34 @@ class _SessionStartButtonState extends State<SessionStartButton>
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: ShapeDecoration(
-        shape: StadiumBorder(), 
-        color: AppColors.crimsonRed,
-      ),
-      child: Stack(
-        children: [
-          // Background shape with silk_flow shader
-          // Positioned.fill will make the size of its child the same as its
-          // siblings size, which is in this case the padding with text
-          Positioned.fill(child: buildBg(context)),
-
-          // Text
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: DesignSpec.space32,
-              vertical: DesignSpec.space16,
-            ),
-            child: Text(
-              context.coreL10n.startTimerButtonText.toUpperCase(),
-              style: context.theme.textTheme.titleLarge?.copyWith(
-                color: widget.textColor,
-                fontWeight: FontWeight.w900,
-                fontSize: 24,
+    return Pressable(
+      onTap: widget.onTap,
+      pressedScale: 0.95,
+      child: DecoratedBox(
+        decoration: const ShapeDecoration(
+          shape: StadiumBorder(),
+          color: AppColors.crimsonRed,
+        ),
+        child: Stack(
+          children: [
+            // Positioned.fill sizes the shader to its sibling, the padded text.
+            Positioned.fill(child: buildBg(context)),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: DesignSpec.space32,
+                vertical: DesignSpec.space16,
+              ),
+              child: Text(
+                context.coreL10n.startTimerButtonText.toUpperCase(),
+                style: context.theme.textTheme.titleLarge?.copyWith(
+                  color: widget.textColor,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 24,
+                ),
               ),
             ),
-          ),
-
-          // Inkwell effect
-          Positioned.fill(
-            child: Material(
-              shape: const StadiumBorder(),
-              color: Colors.transparent,
-              child: InkWell(
-                customBorder: const StadiumBorder(),
-                onTap: widget.onTap,
-              ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -225,8 +211,7 @@ class RenderStartButtonText extends RenderBox {
   TextSpan _buttonText;
   late final TextPainter _buttonTextPainter;
 
-  RenderStartButtonText({required TextSpan buttonText})
-    : _buttonText = buttonText {
+  RenderStartButtonText({required TextSpan buttonText}) : _buttonText = buttonText {
     _buttonTextPainter = TextPainter(
       text: buttonText,
       textDirection: TextDirection.ltr,

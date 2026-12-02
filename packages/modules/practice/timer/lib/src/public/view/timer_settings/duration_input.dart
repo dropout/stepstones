@@ -13,10 +13,10 @@ class const DurationInput({
 
   /// The selected duration value.
   required final Duration value,
-  
+
   // To show session start and end time correctly in the input view
   required final Duration preparationTime,
-  
+
   /// The service used to manage overlays, such as showing modal bottom sheets.
   required final OverlayService overlayService,
 
@@ -32,7 +32,6 @@ class const DurationInput({
   final void Function(Duration duration)? onChange,
   super.key,
 }) extends StatelessWidget {
-
   void _onSelected(BuildContext context, Duration duration) {
     onChange?.call(duration);
     context.hapticsTap();
@@ -52,7 +51,6 @@ class const DurationInput({
       ),
       enableDrag: false,
     );
-    context.hapticsTap();
   }
 
   @override
@@ -67,7 +65,7 @@ class const DurationInput({
         fontWeight: FontWeight.w900,
       ),
       child: SizedBox.square(
-        dimension: DesignSpec.circleSm, 
+        dimension: DesignSpec.circleSm,
         child: Center(
           child: Text(
             value.inMinutes.toString(),

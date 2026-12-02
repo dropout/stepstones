@@ -90,7 +90,6 @@ class ChantingSettingsView extends StatelessWidget {
     if (selectedChants.isNotEmpty) {
       ChantingRoute($extra: ChantingSettings(selectedChants: selectedChants))
           .push(context);
-      context.hapticsTap();
     }
   }
 
