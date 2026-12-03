@@ -6,38 +6,21 @@ import 'package:stats/src/data/datasource/day_details_data_provider.dart';
 import 'package:stats/src/data/datasource/firebase_stats_data_provider_factory.dart';
 import 'package:stats/src/data/datasource/stats_bucket_data_provider.dart';
 import 'package:stats/src/domain/repository/stats_repository.dart';
-import 'package:stats/src/domain/port/stats_profile_port.dart';
+import 'package:stats/src/domain/usecase/log_session_stats_use_case.dart';
 import 'package:stats/src/public/api/stats_public_api.dart';
 
+class MockStatsDataProviderFactory extends Mock implements FirebaseStatsDataProviderFactory {}
 
-class MockStatsDataProviderFactory 
-  extends Mock
-  implements FirebaseStatsDataProviderFactory {}
+class MockStatsBucketDataProvider extends Mock implements StatsBucketDataProvider {}
 
-class MockStatsBucketDataProvider 
-  extends Mock
-  implements StatsBucketDataProvider {}
+class MockDayDetailsDataProvider extends Mock implements DayDetailsDataProvider {}
 
-class MockDayDetailsDataProvider 
-  extends Mock 
-  implements DayDetailsDataProvider {}
-  
-class MockStatisticsRepository 
-  extends Mock
-  implements StatsRepository {}
+class MockStatisticsRepository extends Mock implements StatsRepository {}
 
-class MockStatsPublicApi 
-  extends Mock
-  implements StatsPublicApi {}
+class MockStatsPublicApi extends Mock implements StatsPublicApi {}
 
-class MockProfilePublicApi 
-  extends Mock
-  implements ProfilePublicApi {}
+class MockProfilePublicApi extends Mock implements ProfilePublicApi {}
 
-class MockStatsProfilePort
-  extends Mock
-  implements StatsProfilePort {}
+class MockLogSessionStatsUseCase extends Mock implements LogSessionStatsUseCase {}
 
-class MockProfileCubit
-  extends MockCubit<ProfileState>
-  implements ProfileCubit {}
+class MockProfileCubit extends MockCubit<ProfileState> implements ProfileCubit {}

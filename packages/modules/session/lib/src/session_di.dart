@@ -4,16 +4,15 @@ import 'package:go_router/go_router.dart';
 import 'package:firebase_provider/firebase_provider.dart';
 import 'package:core/core.dart';
 import 'package:profile/profile.dart';
-import 'package:stats/stats.dart';
 
+import 'data/event/session_completed_handler.dart';
 import 'data/repository/firebase_session_repository.dart';
 import 'data/service/default_session_app_port.dart';
 import 'data/service/default_session_navigator.dart';
 import 'data/service/default_session_public_api.dart';
 import 'domain/repository/session_repository.dart';
 import 'domain/port/session_app_port.dart';
-import 'domain/usecase/save_session_stats_use_case.dart';
-import 'domain/usecase/update_profile_with_session_use_case.dart';
+import 'domain/usecase/record_completed_session_use_case.dart';
 import 'presentation/viewmodel/session_completed/session_completed_cubit.dart';
 import 'presentation/viewmodel/sessions/sessions_cubit.dart';
 import 'public/api/session_public_api.dart';
@@ -24,10 +23,7 @@ extension SessionModuleDependencyInjection on GetIt {
 
     // Navigator
     registerLazySingleton<SessionNavigator>(
-      () => DefaultSessionNavigator(
-        get<GoRouter>(),
-        idGeneratorService: get<IdGeneratorService>(),
-      ),
+      () => DefaultSessionNavigator(get<GoRouter>()),
     );
 
     // Repositories
@@ -39,32 +35,32 @@ extension SessionModuleDependencyInjection on GetIt {
 
     // Services
     registerLazySingleton<SessionAppPort>(() {
-      // Replace with your actual implementation of SessionAppPort
       return DefaultSessionAppPort(
-        profilePublicApi: get<ProfilePublicApi>(),
-        statsPublicApi: get<StatsPublicApi>(),
         mindfulMinutesService: get<MindfulMinutesService>(),
       );
     });
 
     // Use Cases
-    registerFactory<SaveSessionStatsUseCase>(
-      () => SaveSessionStatsUseCase(
+    registerLazySingleton<RecordCompletedSessionUseCase>(
+      () => RecordCompletedSessionUseCase(
+        sessionRepository: get<SessionRepository>(),
         sessionAppPort: get<SessionAppPort>(),
       ),
     );
-    registerFactory<UpdateProfileWithSessionUseCase>(
-      () => UpdateProfileWithSessionUseCase(
-        sessionAppPort: get<SessionAppPort>(),
-        sessionRepository: get<SessionRepository>(),
+
+    // Event handlers
+    registerLazySingleton<SessionCompletedHandler>(
+      () => SessionCompletedHandler(
+        eventBus: get<AppEventBus>(),
+        recordCompletedSessionUseCase: get<RecordCompletedSessionUseCase>(),
+        crashlyticsService: get<CrashlyticsService>(),
       ),
     );
 
     // ViewModels
     registerFactory<SessionCompletedCubit>(() {
-      return SessionCompletedCubit(      
-        updateProfileWithSessionUseCase: get<UpdateProfileWithSessionUseCase>(),
-        saveSessionStatsUseCase: get<SaveSessionStatsUseCase>(),
+      return SessionCompletedCubit(
+        profilePublicApi: get<ProfilePublicApi>(),
         crashlyticsService: get<CrashlyticsService>(),
       );
     });
@@ -83,5 +79,10 @@ extension SessionModuleDependencyInjection on GetIt {
       );
     });
 
+  }
+
+  /// Starts the session bus handlers; call once at startup after registering dependencies.
+  void startSessionEventHandlers() {
+    get<SessionCompletedHandler>().start();
   }
 }

@@ -4,6 +4,7 @@ abstract class SessionNavigator extends BaseNavigator {
   SessionNavigator(super.router);
 
   Future<void> navigateToSessionCompletedScreen({
+    required String sessionId,
     required DateTime startTime,
     required DateTime endTime,
     required Duration duration,
@@ -16,5 +17,4 @@ abstract class SessionNavigator extends BaseNavigator {
     String profileId, {
     NavigationType type = NavigationType.push,
   });
-  
 }

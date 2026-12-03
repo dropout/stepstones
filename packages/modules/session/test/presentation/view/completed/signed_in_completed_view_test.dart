@@ -9,9 +9,8 @@ import 'package:mocktail/mocktail.dart';
 import 'package:profile/profile.dart';
 import 'package:provider/provider.dart';
 import 'package:session/src/data/datasource/faker_session_extension.dart';
-import 'package:session/src/data/mapper/update_profile_stats_result_mapper.dart';
+import 'package:session/src/data/mapper/session_mapper.dart';
 import 'package:session/src/domain/entity/session_entity.dart';
-import 'package:session/src/domain/port/session_app_port.dart';
 import 'package:session/src/public/view/session_result.dart';
 import 'package:session/src/public/view/signed_in_completed_view.dart';
 import 'package:social/social.dart';
@@ -64,20 +63,25 @@ void main() {
     GetIt.I.reset();
   });
 
-  late ProfileUpdateResult updateResult;
+  late Profile profile;
 
   Future<void> pumpView(
     WidgetTester tester, {
     required bool showStats,
     required bool usePresence,
+    bool withChange = true,
     Location? updatedLocation,
   }) async {
     final SessionEntity session = Faker().createSessionEntity();
-    updateResult = (
-      updatedProfile: Faker().createProfile().copyWith(location: updatedLocation),
-      oldProfile: Faker().createProfile(),
-      session: session,
-    );
+    profile = Faker().createProfile().copyWith(location: updatedLocation);
+    final change = withChange
+        ? SessionStatsChange(
+            sessionId: session.id,
+            before: const ProfileStatsReport(),
+            after: const ProfileStatsReport(),
+            appliedAt: DateTime(2026),
+          )
+        : null;
 
     await tester.pumpWidget(
       Localizations(
@@ -86,8 +90,9 @@ void main() {
         child: Provider<Services>.value(
           value: mockServices,
           child: SignedInCompletedView(
-            profileId: updateResult.updatedProfile.id,
-            updateResult: updateResult.toApi(),
+            profile: profile,
+            session: session.toApi(),
+            statsChange: change,
             showStatsOnFinishScreen: showStats,
             usePresenceFeature: usePresence,
           ),
@@ -169,7 +174,7 @@ void main() {
 
       verify(
         () => mockPresenceCubit.loadPresenceData(
-          ownProfileId: updateResult.updatedProfile.id,
+          ownProfileId: profile.id,
           limit: 18,
           windowSize: const Duration(minutes: 120),
         ),
@@ -191,6 +196,15 @@ void main() {
           windowSize: any(named: 'windowSize'),
         ),
       );
+    });
+
+    testWidgets('hides stats until the stats change is available', (tester) async {
+      await pumpView(tester, showStats: true, usePresence: true, withChange: false);
+
+      expect(find.byType(SessionResult), findsOneWidget);
+      expect(find.byType(MilestoneProgressView), findsNothing);
+      expect(find.byType(ProgressSummary), findsNothing);
+      expect(find.byType(PresenceArea), findsOneWidget);
     });
 
     testWidgets('hides stats when stats disabled', (tester) async {

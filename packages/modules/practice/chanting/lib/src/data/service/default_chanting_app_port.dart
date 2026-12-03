@@ -1,5 +1,7 @@
+import 'package:app_events/app_events.dart';
 import 'package:auth/auth.dart';
 import 'package:chanting/src/domain/port/chanting_app_port.dart';
+import 'package:clock/clock.dart';
 import 'package:core/core.dart';
 import 'package:profile/profile.dart';
 import 'package:social/social.dart';
@@ -14,7 +16,11 @@ class DefaultChantingAppPort implements ChantingAppPort {
   /// Used to show the user's presence when chanting starts.
   final SocialPublicApi socialPublicApi;
 
+  /// Used to publish the session completed event.
+  final AppEventBus eventBus;
+
   const DefaultChantingAppPort({
+    required this.eventBus,
     required this.authPublicApi,
     required this.profilePublicApi,
     required this.socialPublicApi,
@@ -57,5 +63,26 @@ class DefaultChantingAppPort implements ChantingAppPort {
     photoBlurhash: photoBlurhash,
     location: location,
     startedAt: startedAt,
+  );
+
+  @override
+  Future<void> publishSessionCompleted({
+    required String sessionId,
+    required String profileId,
+    required DateTime startTime,
+    required DateTime endTime,
+    required Duration duration,
+    required List<String> completedChantIds,
+  }) async => eventBus.publish(
+    SessionCompletedEvent(
+      sessionId: sessionId,
+      profileId: profileId,
+      type: SessionType.chanting,
+      startTime: startTime,
+      endTime: endTime,
+      duration: duration,
+      completedChantIds: completedChantIds,
+      timestamp: clock.now(),
+    ),
   );
 }

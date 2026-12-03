@@ -15,7 +15,7 @@ enum DomainImportViolation {
     "the module's own data/, presentation/ and public/ layers depend on domain, not the other way round",
   ),
   otherModule(
-    'other feature modules may only be reached through a port in domain/port/',
+    'other feature modules are reached through a port adapter in data/, not from domain/',
   );
 
   const DomainImportViolation(this.reason);
@@ -35,8 +35,7 @@ const _ownOuterLayers = ['src/data/', 'src/presentation/', 'src/public/'];
 
 /// Returns the module package root (the directory holding `lib/`) when
 /// [filePath] is a feature-module domain file this rule checks, else `null`.
-///
-/// Ports are skipped because they are the sanctioned bridge to other modules.
+/// Ports are checked too: their adapters in data/ map other modules' types.
 String? domainModuleRootFor(String filePath) {
   final index = filePath.indexOf(_domainSegment);
   if (index == -1) return null;
@@ -44,7 +43,6 @@ String? domainModuleRootFor(String filePath) {
   final moduleRoot = filePath.substring(0, index);
   if (!moduleRoot.contains('/packages/modules/')) return null;
 
-  if (filePath.contains('${_domainSegment}port/')) return null;
   return moduleRoot;
 }
 

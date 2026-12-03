@@ -25,6 +25,7 @@ export 'src/data/repository/crud_repository.dart';
 export 'src/data/repository/default_storage_repository.dart';
 
 export 'src/event_bus/event_bus.dart';
+export 'src/event_bus/app_event_handler.dart';
 
 export 'src/domain/entity/city_search_result.dart';
 export 'src/domain/entity/serializable_entity.dart';

@@ -12,6 +12,8 @@ part 'profile_stats_report.freezed.dart';
 @freezed
 sealed class ProfileStatsReport with _$ProfileStatsReport {
 
+  const ProfileStatsReport._();
+
   const factory ProfileStatsReport({
     @Default(ConsecutiveDays()) ConsecutiveDays consecutiveDays,
     @Default(MilestoneProgress()) MilestoneProgress milestoneProgress,
@@ -22,5 +24,9 @@ sealed class ProfileStatsReport with _$ProfileStatsReport {
     @DateTimeOrNullConverter() DateTime? firstSessionDate,
     @DateTimeOrNullConverter() DateTime? lastSessionDate,
   }) = _ProfileStatsReport;
+
+  /// True when this (newer) report has a longer streak than [before].
+  bool consecutiveDaysProgressCheck(ProfileStatsReport before) =>
+    before.consecutiveDays.current < consecutiveDays.current;
 
 }

@@ -15,11 +15,12 @@ service cloud.firestore {
     }
 
     // Allow the profile owner to access documents in profile subcollections,
-    // while keeping statsAudit governed by its more restrictive rule below.
+    // while keeping statsAudit and sessionStatsChanges governed by their
+    // more restrictive rules below.
     match /profiles/{profileId}/{subcollection}/{document=**} {
       allow read, write: if request.auth != null
         && request.auth.uid == profileId
-        && subcollection != 'statsAudit';
+        && !(subcollection in ['statsAudit', 'sessionStatsChanges']);
     }
 
     // Stats audit trail: owner can write, nobody can read or delete from clients.
@@ -27,6 +28,21 @@ service cloud.firestore {
       allow create, update: if request.auth != null
         && request.auth.uid == profileId;
       allow read, delete: if false;
+    }
+
+    // Stats change records are write-once, so a batch that hits an existing
+    // record is rejected as a whole.
+    match /profiles/{profileId}/sessionStatsChanges/{sessionId} {
+      allow read: if request.auth != null
+        && request.auth.uid == profileId;
+      allow create: if request.auth != null
+        && request.auth.uid == profileId
+        && request.resource.data.keys().hasOnly(['before', 'after', 'appliedAt'])
+        && request.resource.data.keys().hasAll(['before', 'after', 'appliedAt'])
+        && request.resource.data.before is map
+        && request.resource.data.after is map
+        && request.resource.data.appliedAt is timestamp;
+      allow update, delete: if false;
     }
 
     // Authenticated users can read chants; only admins can write them.

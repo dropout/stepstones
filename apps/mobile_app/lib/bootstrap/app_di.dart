@@ -29,6 +29,11 @@ extension AppDependencyInjection on GetIt {
     registerHomeModuleDependencies();
     registerDonateModuleDependencies();
 
+    // Bus handlers start before any UI runs so no completion event is missed.
+    startSessionEventHandlers();
+    startProfileEventHandlers();
+    startStatsEventHandlers();
+
     // Demo recording: fake presence list with portrait photos.
     // await useFakePresenceForRecording();
   }

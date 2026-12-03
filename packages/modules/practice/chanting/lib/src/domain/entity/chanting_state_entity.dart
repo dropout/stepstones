@@ -40,7 +40,7 @@ sealed class ChantingStateEntity with _$ChantingStateEntity {
     @Default(Duration.zero) Duration elapsedSessionTime,
     @Default([]) List<String> completedChantIds,
 
-    // Snapshot at the last finished chant, used when the session ends early.
+    // Snapshot at the last finished chant, used to report the completed session.
     @Default(Duration.zero) Duration completedChantsElapsedTime,
     DateTime? lastChantCompletedAt,
   }) = _ChantingStateEntity;

@@ -9,8 +9,12 @@ import {
   deleteDoc,
   doc,
   getDoc,
+  getDocs,
+  collection,
   setDoc,
+  Timestamp,
   updateDoc,
+  writeBatch,
 } from "firebase/firestore";
 import {getBytes, ref, uploadBytes} from "firebase/storage";
 
@@ -116,3 +120,89 @@ test("profile storage stays owner-writable", async () => {
   await assertSucceeds(uploadBytes(ref(user.storage(), path), bytes));
   await assertFails(uploadBytes(ref(admin.storage(), path), bytes));
 });
+
+const profilePath = "profiles/user-1";
+const changesPath = `${profilePath}/sessionStatsChanges`;
+const recordPath = `${changesPath}/session-1`;
+const record = () => ({
+  before: {totalSessions: 1},
+  after: {totalSessions: 2},
+  appliedAt: Timestamp.now(),
+});
+
+async function seedProfileAndRecord() {
+  await env.withSecurityRulesDisabled(async (context) => {
+    const db = context.firestore();
+    await setDoc(doc(db, profilePath), {stats: {totalSessions: 1}});
+    await setDoc(doc(db, recordPath), record());
+  });
+}
+
+test("the owner can create and read stats change records", async () => {
+  const db = user.firestore();
+  await assertSucceeds(setDoc(doc(db, recordPath), record()));
+  await assertSucceeds(getDoc(doc(db, recordPath)));
+  await assertSucceeds(getDocs(collection(db, changesPath)));
+});
+
+test("stats change records must have the expected shape", async () => {
+  const db = user.firestore();
+  await assertFails(setDoc(doc(db, recordPath), {...record(), extra: 1}));
+  await assertFails(setDoc(doc(db, recordPath),
+    {before: {}, after: {}}));
+  await assertFails(setDoc(doc(db, recordPath),
+    {...record(), appliedAt: "2026-01-01"}));
+});
+
+test("stats change records cannot be overwritten, updated or deleted",
+  async () => {
+    await seedProfileAndRecord();
+    const db = user.firestore();
+    await assertFails(setDoc(doc(db, recordPath), record()));
+    await assertFails(
+      updateDoc(doc(db, recordPath), {after: {totalSessions: 3}}));
+    await assertFails(deleteDoc(doc(db, recordPath)));
+  });
+
+test("other users and signed-out clients cannot touch stats change records",
+  async () => {
+    await seedProfileAndRecord();
+    const other = env.authenticatedContext("user-2").firestore();
+    const path = `${changesPath}/session-2`;
+    await assertFails(getDoc(doc(other, recordPath)));
+    await assertFails(getDocs(collection(other, changesPath)));
+    await assertFails(setDoc(doc(other, path), record()));
+    await assertFails(getDoc(doc(anonymous.firestore(), recordPath)));
+    await assertFails(setDoc(doc(anonymous.firestore(), path), record()));
+  });
+
+test("a batch with an existing stats change record is rejected as a whole",
+  async () => {
+    await seedProfileAndRecord();
+    const db = user.firestore();
+    const batch = writeBatch(db);
+    batch.update(doc(db, profilePath), {"stats.totalSessions": 2});
+    batch.set(doc(db, recordPath), record());
+    await assertFails(batch.commit());
+
+    await env.withSecurityRulesDisabled(async (context) => {
+      const profile = await getDoc(doc(context.firestore(), profilePath));
+      if (profile.data().stats.totalSessions !== 1) {
+        throw new Error("profile was updated by a rejected batch");
+      }
+    });
+  });
+
+test("a batch with a new stats change record updates the profile",
+  async () => {
+    await seedProfileAndRecord();
+    const db = user.firestore();
+    const batch = writeBatch(db);
+    batch.update(doc(db, profilePath), {"stats.totalSessions": 2});
+    batch.set(doc(db, `${changesPath}/session-2`), record());
+    await assertSucceeds(batch.commit());
+    const profile = await getDoc(doc(db, profilePath));
+    if (profile.data().stats.totalSessions !== 2) {
+      throw new Error("profile was not updated by the batch");
+    }
+  });

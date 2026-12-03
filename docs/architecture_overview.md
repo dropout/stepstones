@@ -100,11 +100,11 @@ flowchart TB
     app -->|app-level storage and platform services| device
 ```
 
-Feature packages communicate through public APIs or explicit contracts; those individual relationships are intentionally omitted here. The app also has a separate `widgetbook` package. The workspace's `app_events` package is not directly composed by `mobile_app` in its current package manifest, so neither is shown as an app runtime dependency.
+Feature packages communicate through public APIs or explicit contracts; those individual relationships are intentionally omitted here. The app also has a separate `widgetbook` package. The `app_events` package holds cross-module events and reaches `mobile_app` only through feature packages.
 
 ### 2.3. App Initialization and Composition
 
-Flavor entry points initialize Firebase; development and test use the Firebase emulator. `Initializer` configures HydratedBloc storage, SoLoud and the audio service, audio-session behavior, GoRouter routes, GetIt registrations, shader preloading, and remote settings. The app then builds localized routes and providers from the initialization result. Module dependency registration is centralized in the mobile app and delegated to each module's registration function.
+Flavor entry points initialize Firebase; development and test use the Firebase emulator. `Initializer` configures HydratedBloc storage, SoLoud and the audio service, audio-session behavior, GoRouter routes, GetIt registrations, shader preloading, and remote settings. The app then builds localized routes and providers from the initialization result. Module dependency registration is centralized in the mobile app and delegated to each module's registration function. Right after registration, the app starts the session, profile and stats event handlers so no bus event is missed.
 
 
 ## 3. Tech Stack & Dependencies
@@ -181,7 +181,7 @@ Email/password sign-in is also implemented and is currently used by integration 
 
 #### Timer completion and session logging
 
-The timer uses audio playback position as its elapsed-time source so it can continue while backgrounded. At completion, the timer routes a session model to the session-completed screen. That flow creates the session document, updates profile practice totals, writes statistics, and logs to the platform Mindful Minutes API only when permission is granted.
+The timer uses audio playback position as its elapsed-time source so it can continue while backgrounded. At completion, `CompleteTimerUseCase` generates the session ID and, for signed-in users, publishes `SessionCompletedEvent` on core's `AppEventBus` through `TimerAppPort`; the cubit then routes to the session-completed screen with that ID. Modules react on their own: profile applies the session to its stats in one batch with a `sessionStatsChanges/{sessionId}` record and publishes `ProfileStatsUpdatedEvent`, stats logs the session from that event, and session creates the session document, then logs to the platform Mindful Minutes API only when permission is granted. The completion screen starts no writes; it watches the profile's record and shows progress when it appears, or the result without stats after a 20-second timeout. Chanting completes the same way through `ChantingAppPort`.
 
 ```mermaid
 sequenceDiagram
@@ -191,14 +191,13 @@ sequenceDiagram
     participant Audio as Timer audio service
     participant Scheduler as TimerEventScheduler
     participant Complete as CompleteTimerUseCase
+    participant Bus as AppEventBus
     participant SessionNav as SessionNavigator
     participant Completion as SessionCompletedCubit
-    participant SessionUseCase as UpdateProfileWithSessionUseCase
-    participant SessionRepo as SessionRepository
+    participant ProfileH as profile: SessionCompletedHandler
+    participant SessionH as session: SessionCompletedHandler
+    participant StatsH as stats: ProfileStatsUpdatedHandler
     participant Firestore as Cloud Firestore
-    participant AppPort as SessionAppPort
-    participant Profile as ProfilePublicApi
-    participant Stats as StatsPublicApi
     participant Health as Mindful Minutes API
 
     Timer->>Scheduler: Configure completion callback
@@ -211,19 +210,24 @@ sequenceDiagram
     Scheduler-->>Timer: Timer-complete callback
     Timer->>Complete: Complete timer
     Complete->>Audio: Play ending sound, then stop
-    Timer->>SessionNav: Navigate with times, duration, type
-    SessionNav-->>Completion: Completed Session
-    Completion->>SessionUseCase: Update profile with session
-    SessionUseCase->>SessionRepo: Create session
-    SessionRepo->>Firestore: Write profiles/{profileId}/sessions/{sessionId}
-    SessionUseCase->>AppPort: Update profile session totals
-    AppPort->>Profile: updateProfileStatsWithSession()
-    Completion->>AppPort: Save session statistics
-    AppPort->>Stats: logSessionStats()
-    Completion->>AppPort: Check Mindful Minutes authorization
-    opt Authorized
-        AppPort->>Health: Log session time range
+    Complete->>Complete: sessionId = IdGeneratorService.sessionId()
+    opt Signed in
+        Complete->>Bus: SessionCompletedEvent (via TimerAppPort)
     end
+    Timer->>SessionNav: Navigate with sessionId, times, duration, type
+    SessionNav-->>Completion: Completed Session
+    Completion->>Firestore: Watch profiles/{profileId}/sessionStatsChanges/{sessionId}
+    Bus->>ProfileH: SessionCompletedEvent
+    ProfileH->>Firestore: Batch: profile stats + sessionStatsChanges/{sessionId}
+    ProfileH->>Bus: ProfileStatsUpdatedEvent (only when applied)
+    Bus->>StatsH: ProfileStatsUpdatedEvent
+    StatsH->>Firestore: Stats buckets + day_details
+    Bus->>SessionH: SessionCompletedEvent
+    SessionH->>Firestore: Write profiles/{profileId}/sessions/{sessionId}
+    opt Mindful Minutes authorized
+        SessionH->>Health: Log session time range
+    end
+    Firestore-->>Completion: Record (before, after) -> progress
 ```
 
 #### Chant preparation and playback

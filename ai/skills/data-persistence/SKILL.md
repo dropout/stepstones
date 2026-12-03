@@ -37,7 +37,10 @@ Reference (`packages/modules/profile/lib/src/`): `data/datasource/profile_data_p
 - Standard: `DefaultXRepository extends CrudRepositoryOps<XEntity> implements XRepository`, `required this.xDataProvider` and `: super(xDataProvider)`; add only the query delegations the interface declares.
 - Logic beyond delegation (create-or-increment, batching, merging local and remote) only for storage mechanics; business rules go to the domain.
 - Providers come through the constructor, never constructed in methods. A provider whose path depends on runtime data is built by an injected factory: `DefaultTimerSettingsHistoryRepository` calls `providerFactory(profileId)` per call.
-- Intentional exception: `FirebaseStatsAuditRepository` writes a single-purpose audit batch straight to Firestore behind the domain interface, since a CRUD provider would add unused operations. Introduce a narrow provider if reuse or substitution becomes necessary; document any new exception.
+- Intentional exceptions: `FirebaseStatsAuditRepository` and `FirebaseSessionStatsChangeRepository` write batches straight to Firestore behind the domain interface, since CRUD providers can't write several documents atomically. Introduce a narrow provider if reuse or substitution becomes necessary; document any new exception in `docs/known_debt.md`.
+- Multi-document batch: the repository uses Firestore directly; the business rule comes in as a domain callback (`applySession(profileId, sessionId, ProfileEntity Function(ProfileEntity) apply)`), so the repository only reads, batches and writes. Reuse the document's JSON codec (`profile_firestore_codec.dart`) instead of copying the mapping.
+- Offline-capable batches read from the cache and don't await the server commit; record a rejected commit to Crashlytics from the commit future.
+- Create-only documents (records, audits) are enforced in `firestore.rules` (create and read only, excluded from generic subcollection rules), with rules tests; the client-side existence check only avoids a doomed write.
 
 ## Drift
 

@@ -8,6 +8,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import 'package:core/src/domain/repository/storage_repository.dart';
+import 'package:core/src/event_bus/event_bus.dart';
 import 'package:core/src/presentation/viewmodel/auth_state_cubit.dart';
 import 'package:core/src/service/analytics_service.dart';
 import 'package:core/src/service/crashlytics_service.dart';
@@ -23,6 +24,7 @@ import 'package:core/src/util/services.dart';
 class MockServices extends Mock implements Services {}
 class MockHapticsService extends Mock implements HapticsService {}
 class MockIdGeneratorService extends Mock implements IdGeneratorService {}
+class MockAppEventBus extends Mock implements AppEventBus {}
 class MockOverlayService extends Mock implements OverlayService {}
 class MockWakelockService extends Mock implements WakelockService {}
 class MockUrlLauncher extends Mock implements UrlLauncher {}

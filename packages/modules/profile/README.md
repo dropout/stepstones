@@ -38,9 +38,12 @@ GetIt.I.registerSingleton<FirebaseProvider>(firebaseProvider);
 await GetIt.I.registerCoreDependencies();
 GetIt.I.registerAuthModuleDependencies();
 GetIt.I.registerProfileModuleDependencies();
+// After all modules are registered:
+GetIt.I.startProfileEventHandlers();
 ```
 
-The app should provide a shared `ProfileCubit` where profile widgets or screens
+The profile handler applies each `SessionCompletedEvent` from core's
+`AppEventBus` to the profile stats. The app should provide a shared `ProfileCubit` where profile widgets or screens
 need it. See the [mobile app bootstrap](../../../apps/mobile_app/lib/bootstrap/initializer.dart)
 and [dependency registration](../../../apps/mobile_app/lib/bootstrap/app_di.dart)
 for the current setup.
@@ -71,6 +74,8 @@ print(profile.displayName);
 ```
 
 `ProfilePublicApi` also exposes `getProfileStream` and
-`updateProfileStatsWithSession`. The module exports public profile models,
+`watchSessionStatsChange`, which emits a session's before/after stats once it
+has been applied. After applying a session, the module publishes
+`ProfileStatsUpdatedEvent`. The module exports public profile models,
 statistics widgets, and reusable widgets such as `ProfileButton` and
 `ProfileAvatar`.

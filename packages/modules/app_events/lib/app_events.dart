@@ -1,3 +1,3 @@
 library;
 
-export 'src/timer_started_event.dart';
+export 'src/session_completed_event.dart';

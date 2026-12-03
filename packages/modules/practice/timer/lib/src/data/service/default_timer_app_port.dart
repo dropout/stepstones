@@ -1,24 +1,21 @@
+import 'package:app_events/app_events.dart';
 import 'package:auth/auth.dart';
+import 'package:clock/clock.dart';
 import 'package:core/core.dart';
 import 'package:profile/profile.dart';
 import 'package:social/social.dart';
 import 'package:timer/src/domain/port/timer_app_port.dart';
 
-class DefaultTimerAppPort implements TimerAppPort {
+class DefaultTimerAppPort({
   /// Used to check if the user is authenticated and get the user's ID.
-  final AuthPublicApi authPublicApi;
-
+  required final AuthPublicApi authPublicApi,
   /// Used to read the user's profile and get the user's settings.
-  final ProfilePublicApi profilePublicApi;
-
+  required final ProfilePublicApi profilePublicApi,
   /// Used to show the user's presence when the timer starts.
-  final SocialPublicApi socialPublicApi;
-
-  const DefaultTimerAppPort({
-    required this.authPublicApi,
-    required this.profilePublicApi,
-    required this.socialPublicApi,
-  });
+  required final SocialPublicApi socialPublicApi,
+  /// Used to publish the session completed event.
+  required final AppEventBus eventBus,
+}) implements TimerAppPort {
 
   @override
   Future<({String? userId, bool isAuthenticated})> getAuthSession() async {
@@ -57,5 +54,25 @@ class DefaultTimerAppPort implements TimerAppPort {
       startedAt: startedAt,
     );
   }
-  
+
+  @override
+  Future<void> publishSessionCompleted({
+    required String sessionId,
+    required String profileId,
+    required DateTime startTime,
+    required DateTime endTime,
+    required Duration duration,
+  }) async {
+    eventBus.publish(
+      SessionCompletedEvent(
+        sessionId: sessionId,
+        profileId: profileId,
+        type: SessionType.timer,
+        startTime: startTime,
+        endTime: endTime,
+        duration: duration,
+        timestamp: clock.now(),
+      ),
+    );
+  }
 }

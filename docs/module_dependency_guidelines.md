@@ -58,16 +58,19 @@ flowchart TB
    timer --> auth
    timer --> profile
    timer --> social
+   timer --> app_events
    session --> profile
    session --> social
-   session --> stats
+   session --> app_events
    chanting --> auth
    chanting --> profile
    chanting --> session
    chanting --> social
+   chanting --> app_events
+   profile --> app_events
 ```
 
-The `practice` box groups packages by folder; it is not itself a package. In this feature-to-feature graph, `auth` is the lowest-level feature dependency. `donate` and `app_events` currently have no declared dependencies on other feature packages.
+The `practice` box groups packages by folder; it is not itself a package. In this feature-to-feature graph, `auth` is the lowest-level feature dependency. `donate` and `app_events` have no declared dependencies on other feature packages.
 
 ## Layering inside a module
 
@@ -81,7 +84,7 @@ Allowed:
 
 1. Import from another module's package barrel (for example `package:profile/profile.dart`), using its public API, including deliberately exported reusable UI.
 2. Import from `core` shared abstractions.
-3. In a domain port, use only primitives, records, `core` types and the module's own entities; the adapter maps other modules' public types. `SessionAppPort` importing `profile` is known debt.
+3. In a domain port, use only primitives, records, `core` types and the module's own entities; the adapter maps other modules' public types.
 
 Not allowed:
 
@@ -89,28 +92,36 @@ Not allowed:
 2. Import private/internal files from another module.
 3. Depend on another module's internal Cubits, screens, or widgets.
 
-## Example: session consumes stats
+## Example: session completion through the event bus
 
-When a completed session is logged, the session module asks the stats module to record statistics. The arrow shows the runtime call path for that operation:
+When a practice session completes, the timer doesn't call the modules that record it. It publishes one event on core's `AppEventBus`, and each module reacts on its own:
 
 ```mermaid
 flowchart LR
-    usecase["session: SaveSessionStatsUseCase"]
-    port["session: SessionAppPort<br/>domain contract"]
-    adapter["session: DefaultSessionAppPort<br/>data adapter"]
-    api["stats: StatsPublicApi<br/>exported via stats.dart"]
+    usecase["timer: CompleteTimerUseCase"]
+    port["timer: TimerAppPort<br/>domain contract"]
+    adapter["timer: DefaultTimerAppPort<br/>data adapter"]
+    bus["core: AppEventBus"]
+    profileHandler["profile: SessionCompletedHandler"]
+    sessionHandler["session: SessionCompletedHandler"]
+    statsHandler["stats: ProfileStatsUpdatedHandler"]
 
     usecase --> port
     port -->|implemented by| adapter
-    adapter -->|"maps SessionEntity to StatsSession"| api
+    adapter -->|SessionCompletedEvent| bus
+    bus --> profileHandler
+    bus --> sessionHandler
+    profileHandler -->|ProfileStatsUpdatedEvent| bus
+    bus --> statsHandler
 ```
 
-1. The session [package manifest](../packages/modules/session/pubspec.yaml) declares a dependency on `stats`.
-2. [SaveSessionStatsUseCase](../packages/modules/session/lib/src/domain/usecase/save_session_stats_use_case.dart) calls [SessionAppPort](../packages/modules/session/lib/src/domain/port/session_app_port.dart), a contract owned by the session domain.
-3. [DefaultSessionAppPort](../packages/modules/session/lib/src/data/service/default_session_app_port.dart) implements the port. It imports `package:stats/stats.dart`, maps the session's internal `SessionEntity` to the public `StatsSession` model, and calls `StatsPublicApi.logSessionStats`.
-4. The stats [barrel](../packages/modules/stats/lib/stats.dart) exports `StatsPublicApi` and `StatsSession`; the session [DI setup](../packages/modules/session/lib/src/session_di.dart) connects the port, adapter, public API, and use case.
+1. `CompleteTimerUseCase` generates the session ID and, only when the user is signed in, calls `TimerAppPort.publishSessionCompleted`. The domain knows no event type; `DefaultTimerAppPort` maps the call to `SessionCompletedEvent` from `app_events` and publishes it. Chanting does the same through `ChantingAppPort`.
+2. Profile's `SessionCompletedHandler` applies the session to the profile stats and publishes `ProfileStatsUpdatedEvent`, exported from the profile barrel, only when the session was applied.
+3. Session's `SessionCompletedHandler` creates the session document, then logs Mindful Minutes.
+4. Stats' `ProfileStatsUpdatedHandler` logs session stats after profile, so it gets the updated streak without a port to profile.
+5. Handlers live in `data/event/`, implement core's `AppEventHandler`, and are started by `mobile_app` through `start<Module>EventHandlers()` right after DI registration.
 
-The existing port also handles profile and health operations; the example focuses on its stats operation. This port-and-adapter approach isolates domain orchestration from another module's implementation. Not every cross-module interaction needs a port: presentation can consume a deliberately exported public widget directly.
+Neither timer nor profile depends on session or stats. Use the bus when a module reacts to something another module did; use a port and a public API when a domain needs an answer or a capability from another module. Presentation can still consume a deliberately exported public widget directly.
 
 ## Where should a contract live?
 
@@ -119,7 +130,8 @@ Choose the owner by responsibility and dependency direction, not by the number o
 | Need | Preferred location | Example |
 |---|---|---|
 | An operation or model belongs to a feature and other modules need it. | The owning feature's public API, exported through its barrel. Keep its internal entities and implementations private. | `StatsPublicApi` and `StatsSession` belong to `stats`. |
-| A feature's domain needs an external capability for its own workflow. | A port in the consuming feature's domain, implemented by an adapter in its data layer. The adapter can use another feature's public API. | `SessionAppPort` belongs to `session`; `DefaultSessionAppPort` calls `StatsPublicApi`. |
+| A feature's domain needs an external capability for its own workflow. | A port in the consuming feature's domain, implemented by an adapter in its data layer. The adapter can use another feature's public API. | `TimerAppPort` belongs to `timer`; `DefaultTimerAppPort` calls `AuthPublicApi` and `SocialPublicApi`, and publishes on the bus. |
+| An event other modules react to. | With its publisher, exported through its barrel. If a listener sits below the publisher in the graph, the event goes to `app_events` instead, so the listener doesn't depend upward. | `ProfileStatsUpdatedEvent` lives in `profile` (stats sits above profile); `SessionCompletedEvent` lives in `app_events` (profile and session sit below timer and chanting). |
 | A capability or concept is foundational, stable, and independent of any feature. | `core`, provided its contract and types do not make `core` depend on a feature. | `HapticsService` is a shared device-capability contract. |
 
 Before moving or creating a contract in `core`, ask:

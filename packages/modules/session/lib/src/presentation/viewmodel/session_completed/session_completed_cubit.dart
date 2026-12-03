@@ -1,86 +1,96 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'package:core/core.dart';
-import '../../../data/mapper/session_mapper.dart';
-import '../../../data/mapper/update_profile_stats_result_mapper.dart';
-import '../../../domain/usecase/save_session_stats_use_case.dart';
-import '../../../domain/usecase/update_profile_with_session_use_case.dart';
-import '../../../public/model/session.dart';
-import '../../../public/model/update_profile_stats_result.dart';
-
+import 'package:profile/profile.dart';
 
 part 'session_completed_cubit.freezed.dart';
 
 @freezed
-class SessionCompletedState with _$SessionCompletedState {
-  
-  const SessionCompletedState._();
+sealed class SessionCompletedState with _$SessionCompletedState {
+  const factory SessionCompletedState.waiting() = SessionCompletedWaitingState;
 
-  const factory SessionCompletedState.initial() = SessionCompletedInitialState;
-  const factory SessionCompletedState.loading() = SessionCompletedLoadingState;
-  const factory SessionCompletedState.error() = SessionCompletedErrorState;
+  const factory SessionCompletedState.progress({
+    required SessionStatsChange change,
+  }) = SessionCompletedProgressState;
 
-  const factory SessionCompletedState.saving({
-    required UpdateProfileStatsResult updateResult,
-  }) = SessionCompletedSavingState;
-
-  const factory SessionCompletedState.saved({
-    required UpdateProfileStatsResult updateResult,
-  }) = SessionCompletedSavedState;
-
+  const factory SessionCompletedState.unavailable() = SessionCompletedUnavailableState;
 }
 
+/// Presents the stats change that profile recorded for a session; it triggers no writes.
+class SessionCompletedCubit extends Cubit<SessionCompletedState> with LoggerMixin {
+  final ProfilePublicApi profilePublicApi;
+  final CrashlyticsService crashlyticsService;
+  final Duration timeout;
 
-/// Cubit to manage the state of session completion and logging
-/// When a session is completed, this cubit handles updating the profile stats,
-/// logging the session to statistics, and emitting states to reflect the progress.
-/// Addresses the requirements of displaying data and progress on SessionCompletedScreen.
-class SessionCompletedCubit({
-  required final UpdateProfileWithSessionUseCase updateProfileWithSessionUseCase,
-  required final SaveSessionStatsUseCase saveSessionStatsUseCase,
-  required final CrashlyticsService crashlyticsService,
-}) extends Cubit<SessionCompletedState>
-    with LoggerMixin {
+  StreamSubscription<SessionStatsChange?>? _subscription;
+  Timer? _timer;
 
-  this : super(const SessionCompletedState.initial());
+  SessionCompletedCubit({
+    required this.profilePublicApi,
+    required this.crashlyticsService,
+    this.timeout = const Duration(seconds: 20),
+  }) : super(const SessionCompletedState.waiting());
 
-  Future<void> logSession(
-    String profileId,
-    Session session, {
-    void Function(UpdateProfileStatsResult updateResults)? onComplete,
-    void Function(Object? error, StackTrace stack)? onError,
-  }) async {
-    try {
-      // Loading state will be indicated by the UI
-      emit(const SessionCompletedState.loading());
+  /// Watches the progress of a session for the given profile and session IDs.
+  /// Emits [SessionCompletedState.progress] when a stats change is recorded.
+  /// Emits [SessionCompletedState.unavailable] if no stats change is recorded within the timeout.
+  Future<void> watchProgress(String profileId, String sessionId) async {
+    // Cancel any existing subscriptions and timers before starting a new watch.
+    await _cancel();
 
-      final result = await updateProfileWithSessionUseCase.execute(
-        profileId,
-        session.toDomain(),
-      );
-
-      // UI can show update results while save the 
-      emit(SessionCompletedState.saving(updateResult: result.toApi()));
-
-      await saveSessionStatsUseCase.execute(
-        profileId, 
-        session.toDomain()
-      );
-
-      // Emit saved state
-      emit(SessionCompletedState.saved(updateResult: result.toApi()));
-
-      onComplete?.call(result.toApi());
-      logger.t('Session successfully logged!');
-    } catch (e, stack) {
+    // Start a timer that will emit unavailable state if 
+    // no stats change is recorded within the timeout.
+    _timer = Timer(timeout, () {
+      _cancel();
+      if (isClosed) return;
       crashlyticsService.recordError(
-        exception: e,
-        stackTrace: stack,
-        reason: 'Error logging session in SessionCompletedCubit',
+        exception: TimeoutException(
+          'No stats change recorded for session $sessionId',
+          timeout,
+        ),
+        stackTrace: StackTrace.current,
+        reason: 'Session stats change did not arrive in time',
       );
-      emit(const SessionCompletedState.error());
-      onError?.call(e, stack);
-    }
+      emit(const SessionCompletedState.unavailable());
+    });
+
+    // Listen for session stats changes from the profile public API.
+    // Emit progress state when a stats change is received.
+    _subscription = profilePublicApi
+        .watchSessionStatsChange(profileId, sessionId)
+        .listen(
+          (change) {
+            if (change == null || isClosed) return;
+            _cancel();
+            emit(SessionCompletedState.progress(change: change));
+          },
+          onError: (Object e, StackTrace stack) {
+            _cancel();
+            crashlyticsService.recordError(
+              exception: e,
+              stackTrace: stack,
+              reason: 'Error watching session stats change',
+            );
+            if (!isClosed) emit(const SessionCompletedState.unavailable());
+          },
+        );
+  }
+
+  /// Cancels any active session stats change subscriptions and timers.
+  Future<void> _cancel() async {
+    _timer?.cancel();
+    _timer = null;      
+    final subscription = _subscription;
+    _subscription = null;
+    await subscription?.cancel();
+  }
+
+  @override
+  Future<void> close() async {
+    await _cancel();
+    return super.close();
   }
 }

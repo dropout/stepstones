@@ -56,15 +56,13 @@ extension SessionCompletedStatePatterns on SessionCompletedState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SessionCompletedInitialState value)?  initial,TResult Function( SessionCompletedLoadingState value)?  loading,TResult Function( SessionCompletedErrorState value)?  error,TResult Function( SessionCompletedSavingState value)?  saving,TResult Function( SessionCompletedSavedState value)?  saved,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SessionCompletedWaitingState value)?  waiting,TResult Function( SessionCompletedProgressState value)?  progress,TResult Function( SessionCompletedUnavailableState value)?  unavailable,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case SessionCompletedInitialState() when initial != null:
-return initial(_that);case SessionCompletedLoadingState() when loading != null:
-return loading(_that);case SessionCompletedErrorState() when error != null:
-return error(_that);case SessionCompletedSavingState() when saving != null:
-return saving(_that);case SessionCompletedSavedState() when saved != null:
-return saved(_that);case _:
+case SessionCompletedWaitingState() when waiting != null:
+return waiting(_that);case SessionCompletedProgressState() when progress != null:
+return progress(_that);case SessionCompletedUnavailableState() when unavailable != null:
+return unavailable(_that);case _:
   return orElse();
 
 }
@@ -82,18 +80,13 @@ return saved(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SessionCompletedInitialState value)  initial,required TResult Function( SessionCompletedLoadingState value)  loading,required TResult Function( SessionCompletedErrorState value)  error,required TResult Function( SessionCompletedSavingState value)  saving,required TResult Function( SessionCompletedSavedState value)  saved,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SessionCompletedWaitingState value)  waiting,required TResult Function( SessionCompletedProgressState value)  progress,required TResult Function( SessionCompletedUnavailableState value)  unavailable,}){
 final _that = this;
 switch (_that) {
-case SessionCompletedInitialState():
-return initial(_that);case SessionCompletedLoadingState():
-return loading(_that);case SessionCompletedErrorState():
-return error(_that);case SessionCompletedSavingState():
-return saving(_that);case SessionCompletedSavedState():
-return saved(_that);case _:
-  throw StateError('Unexpected subclass');
-
-}
+case SessionCompletedWaitingState():
+return waiting(_that);case SessionCompletedProgressState():
+return progress(_that);case SessionCompletedUnavailableState():
+return unavailable(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -107,15 +100,13 @@ return saved(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SessionCompletedInitialState value)?  initial,TResult? Function( SessionCompletedLoadingState value)?  loading,TResult? Function( SessionCompletedErrorState value)?  error,TResult? Function( SessionCompletedSavingState value)?  saving,TResult? Function( SessionCompletedSavedState value)?  saved,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SessionCompletedWaitingState value)?  waiting,TResult? Function( SessionCompletedProgressState value)?  progress,TResult? Function( SessionCompletedUnavailableState value)?  unavailable,}){
 final _that = this;
 switch (_that) {
-case SessionCompletedInitialState() when initial != null:
-return initial(_that);case SessionCompletedLoadingState() when loading != null:
-return loading(_that);case SessionCompletedErrorState() when error != null:
-return error(_that);case SessionCompletedSavingState() when saving != null:
-return saving(_that);case SessionCompletedSavedState() when saved != null:
-return saved(_that);case _:
+case SessionCompletedWaitingState() when waiting != null:
+return waiting(_that);case SessionCompletedProgressState() when progress != null:
+return progress(_that);case SessionCompletedUnavailableState() when unavailable != null:
+return unavailable(_that);case _:
   return null;
 
 }
@@ -132,14 +123,12 @@ return saved(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function()?  error,TResult Function( UpdateProfileStatsResult updateResult)?  saving,TResult Function( UpdateProfileStatsResult updateResult)?  saved,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  waiting,TResult Function( SessionStatsChange change)?  progress,TResult Function()?  unavailable,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case SessionCompletedInitialState() when initial != null:
-return initial();case SessionCompletedLoadingState() when loading != null:
-return loading();case SessionCompletedErrorState() when error != null:
-return error();case SessionCompletedSavingState() when saving != null:
-return saving(_that.updateResult);case SessionCompletedSavedState() when saved != null:
-return saved(_that.updateResult);case _:
+case SessionCompletedWaitingState() when waiting != null:
+return waiting();case SessionCompletedProgressState() when progress != null:
+return progress(_that.change);case SessionCompletedUnavailableState() when unavailable != null:
+return unavailable();case _:
   return orElse();
 
 }
@@ -157,17 +146,12 @@ return saved(_that.updateResult);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function()  error,required TResult Function( UpdateProfileStatsResult updateResult)  saving,required TResult Function( UpdateProfileStatsResult updateResult)  saved,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  waiting,required TResult Function( SessionStatsChange change)  progress,required TResult Function()  unavailable,}) {final _that = this;
 switch (_that) {
-case SessionCompletedInitialState():
-return initial();case SessionCompletedLoadingState():
-return loading();case SessionCompletedErrorState():
-return error();case SessionCompletedSavingState():
-return saving(_that.updateResult);case SessionCompletedSavedState():
-return saved(_that.updateResult);case _:
-  throw StateError('Unexpected subclass');
-
-}
+case SessionCompletedWaitingState():
+return waiting();case SessionCompletedProgressState():
+return progress(_that.change);case SessionCompletedUnavailableState():
+return unavailable();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -181,14 +165,12 @@ return saved(_that.updateResult);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function()?  error,TResult? Function( UpdateProfileStatsResult updateResult)?  saving,TResult? Function( UpdateProfileStatsResult updateResult)?  saved,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  waiting,TResult? Function( SessionStatsChange change)?  progress,TResult? Function()?  unavailable,}) {final _that = this;
 switch (_that) {
-case SessionCompletedInitialState() when initial != null:
-return initial();case SessionCompletedLoadingState() when loading != null:
-return loading();case SessionCompletedErrorState() when error != null:
-return error();case SessionCompletedSavingState() when saving != null:
-return saving(_that.updateResult);case SessionCompletedSavedState() when saved != null:
-return saved(_that.updateResult);case _:
+case SessionCompletedWaitingState() when waiting != null:
+return waiting();case SessionCompletedProgressState() when progress != null:
+return progress(_that.change);case SessionCompletedUnavailableState() when unavailable != null:
+return unavailable();case _:
   return null;
 
 }
@@ -199,8 +181,8 @@ return saved(_that.updateResult);case _:
 /// @nodoc
 
 
-class SessionCompletedInitialState extends SessionCompletedState {
-  const SessionCompletedInitialState(): super._();
+class SessionCompletedWaitingState implements SessionCompletedState {
+  const SessionCompletedWaitingState();
   
 
 
@@ -210,7 +192,7 @@ class SessionCompletedInitialState extends SessionCompletedState {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionCompletedInitialState);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionCompletedWaitingState);
 }
 
 
@@ -219,7 +201,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'SessionCompletedState.initial()';
+    return 'SessionCompletedState.waiting()';
 }
 
 
@@ -231,129 +213,65 @@ String toString() {
 /// @nodoc
 
 
-class SessionCompletedLoadingState extends SessionCompletedState {
-  const SessionCompletedLoadingState(): super._();
+class SessionCompletedProgressState implements SessionCompletedState {
+  const SessionCompletedProgressState({required this.change});
   
 
-
-
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionCompletedLoadingState);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-    return 'SessionCompletedState.loading()';
-}
-
-
-}
-
-
-
-
-/// @nodoc
-
-
-class SessionCompletedErrorState extends SessionCompletedState {
-  const SessionCompletedErrorState(): super._();
-  
-
-
-
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionCompletedErrorState);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-    return 'SessionCompletedState.error()';
-}
-
-
-}
-
-
-
-
-/// @nodoc
-
-
-class SessionCompletedSavingState extends SessionCompletedState {
-  const SessionCompletedSavingState({required this.updateResult}): super._();
-  
-
- final  UpdateProfileStatsResult updateResult;
+ final  SessionStatsChange change;
 
 /// Create a copy of SessionCompletedState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$SessionCompletedSavingStateCopyWith<SessionCompletedSavingState> get copyWith => _$SessionCompletedSavingStateCopyWithImpl<SessionCompletedSavingState>(this, _$identity);
+$SessionCompletedProgressStateCopyWith<SessionCompletedProgressState> get copyWith => _$SessionCompletedProgressStateCopyWithImpl<SessionCompletedProgressState>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionCompletedSavingState&&(identical(other.updateResult, updateResult) || other.updateResult == updateResult));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionCompletedProgressState&&(identical(other.change, change) || other.change == change));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,updateResult);
+    return Object.hash(runtimeType,change);
 }
 
 @override
 String toString() {
-    return 'SessionCompletedState.saving(updateResult: $updateResult)';
+    return 'SessionCompletedState.progress(change: $change)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $SessionCompletedSavingStateCopyWith<$Res> implements $SessionCompletedStateCopyWith<$Res> {
-  factory $SessionCompletedSavingStateCopyWith(SessionCompletedSavingState value, $Res Function(SessionCompletedSavingState) _then) = _$SessionCompletedSavingStateCopyWithImpl;
+abstract mixin class $SessionCompletedProgressStateCopyWith<$Res> implements $SessionCompletedStateCopyWith<$Res> {
+  factory $SessionCompletedProgressStateCopyWith(SessionCompletedProgressState value, $Res Function(SessionCompletedProgressState) _then) = _$SessionCompletedProgressStateCopyWithImpl;
 @useResult
 $Res call({
- UpdateProfileStatsResult updateResult
+ SessionStatsChange change
 });
 
 
-$UpdateProfileStatsResultCopyWith<$Res> get updateResult;
+$SessionStatsChangeCopyWith<$Res> get change;
 
 }
 /// @nodoc
-class _$SessionCompletedSavingStateCopyWithImpl<$Res>
-    implements $SessionCompletedSavingStateCopyWith<$Res> {
-  _$SessionCompletedSavingStateCopyWithImpl(this._self, this._then);
+class _$SessionCompletedProgressStateCopyWithImpl<$Res>
+    implements $SessionCompletedProgressStateCopyWith<$Res> {
+  _$SessionCompletedProgressStateCopyWithImpl(this._self, this._then);
 
-  final SessionCompletedSavingState _self;
-  final $Res Function(SessionCompletedSavingState) _then;
+  final SessionCompletedProgressState _self;
+  final $Res Function(SessionCompletedProgressState) _then;
 
 /// Create a copy of SessionCompletedState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? updateResult = null,}) {
-  return _then(SessionCompletedSavingState(
-updateResult: null == updateResult ? _self.updateResult : updateResult // ignore: cast_nullable_to_non_nullable
-as UpdateProfileStatsResult,
+@pragma('vm:prefer-inline') $Res call({Object? change = null,}) {
+  return _then(SessionCompletedProgressState(
+change: null == change ? _self.change : change // ignore: cast_nullable_to_non_nullable
+as SessionStatsChange,
   ));
 }
 
@@ -361,10 +279,10 @@ as UpdateProfileStatsResult,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$UpdateProfileStatsResultCopyWith<$Res> get updateResult {
+$SessionStatsChangeCopyWith<$Res> get change {
   
-  return $UpdateProfileStatsResultCopyWith<$Res>(_self.updateResult, (value) {
-    return _then(_self.copyWith(updateResult: value));
+  return $SessionStatsChangeCopyWith<$Res>(_self.change, (value) {
+    return _then(_self.copyWith(change: value));
   });
 }
 }
@@ -372,78 +290,33 @@ $UpdateProfileStatsResultCopyWith<$Res> get updateResult {
 /// @nodoc
 
 
-class SessionCompletedSavedState extends SessionCompletedState {
-  const SessionCompletedSavedState({required this.updateResult}): super._();
+class SessionCompletedUnavailableState implements SessionCompletedState {
+  const SessionCompletedUnavailableState();
   
 
- final  UpdateProfileStatsResult updateResult;
 
-/// Create a copy of SessionCompletedState
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$SessionCompletedSavedStateCopyWith<SessionCompletedSavedState> get copyWith => _$SessionCompletedSavedStateCopyWithImpl<SessionCompletedSavedState>(this, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionCompletedSavedState&&(identical(other.updateResult, updateResult) || other.updateResult == updateResult));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionCompletedUnavailableState);
 }
 
 
 @override
-int get hashCode {
-    return Object.hash(runtimeType,updateResult);
-}
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'SessionCompletedState.saved(updateResult: $updateResult)';
+    return 'SessionCompletedState.unavailable()';
 }
 
 
 }
 
-/// @nodoc
-abstract mixin class $SessionCompletedSavedStateCopyWith<$Res> implements $SessionCompletedStateCopyWith<$Res> {
-  factory $SessionCompletedSavedStateCopyWith(SessionCompletedSavedState value, $Res Function(SessionCompletedSavedState) _then) = _$SessionCompletedSavedStateCopyWithImpl;
-@useResult
-$Res call({
- UpdateProfileStatsResult updateResult
-});
 
 
-$UpdateProfileStatsResultCopyWith<$Res> get updateResult;
-
-}
-/// @nodoc
-class _$SessionCompletedSavedStateCopyWithImpl<$Res>
-    implements $SessionCompletedSavedStateCopyWith<$Res> {
-  _$SessionCompletedSavedStateCopyWithImpl(this._self, this._then);
-
-  final SessionCompletedSavedState _self;
-  final $Res Function(SessionCompletedSavedState) _then;
-
-/// Create a copy of SessionCompletedState
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? updateResult = null,}) {
-  return _then(SessionCompletedSavedState(
-updateResult: null == updateResult ? _self.updateResult : updateResult // ignore: cast_nullable_to_non_nullable
-as UpdateProfileStatsResult,
-  ));
-}
-
-/// Create a copy of SessionCompletedState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$UpdateProfileStatsResultCopyWith<$Res> get updateResult {
-  
-  return $UpdateProfileStatsResultCopyWith<$Res>(_self.updateResult, (value) {
-    return _then(_self.copyWith(updateResult: value));
-  });
-}
-}
 
 // dart format on

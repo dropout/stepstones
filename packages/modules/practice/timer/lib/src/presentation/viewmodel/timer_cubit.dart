@@ -27,10 +27,8 @@ class TimerAudioServiceElapsedTimeSource implements ElapsedTimeSource {
   const TimerAudioServiceElapsedTimeSource(this.timerAudioService);
 
   @override
-  Stream<Duration> get elapsedTimeStream => timerAudioService
-      .playbackStateStream
-      .map((playbackState) => playbackState.position)
-      .distinct();
+  Stream<Duration> get elapsedTimeStream =>
+      timerAudioService.playbackStateStream.map((playbackState) => playbackState.position).distinct();
 }
 
 /// Cubit that manages the state of a timer,
@@ -38,7 +36,6 @@ class TimerAudioServiceElapsedTimeSource implements ElapsedTimeSource {
 /// In this viewmodel, we skip usecases that would
 /// contain a single line service calßl for pragmatic reasons.
 class TimerCubit extends Cubit<TimerStateEntity> with LoggerMixin {
-  
   // Services
   final SessionNavigator sessionNavigator;
   final TimerAudioService audioService;
@@ -145,13 +142,23 @@ class TimerCubit extends Cubit<TimerStateEntity> with LoggerMixin {
   void _onTimerCompleted(Duration elapsedTime) async {
     final result = await completeTimerUseCase.execute(state, elapsedTime);
     emit(result.timerState);
-    logger.t('Navigating to session completed screen');
 
+    // While letting user continue, we record any publish errors for later inspection.
+    final publishError = result.publishError;
+    if (publishError != null) {
+      crashlyticsService.recordError(
+        exception: publishError,
+        stackTrace: result.publishStackTrace,
+        reason: 'Unable to publish the completed timer session',
+      );
+    }
+
+    logger.t('Navigating to session completed screen');
     sessionNavigator.navigateToSessionCompletedScreen(
-      startTime: 
-          state.startTime ?? DateTime.now().subtract(state.elapsedTime),
-      endTime: state.endTime ?? DateTime.now(),
-      duration: state.elapsedTime,
+      sessionId: result.session.id,
+      startTime: result.session.startTime,
+      endTime: result.session.endTime,
+      duration: result.session.duration,
       sessionType: .timer,
       navigationType: .go,
     );
@@ -163,7 +170,7 @@ class TimerCubit extends Cubit<TimerStateEntity> with LoggerMixin {
     _playbackStateSub = null;
     eventScheduler.stop();
     eventScheduler.dispose();
-    // Leaving early must silence the starting bell; 
+    // Leaving early must silence the starting bell;
     // on completion the ending bell plays out.
     if (state.timerStatus != TimerStatus.completed) audioService.stopSound();
     audioService.stop();

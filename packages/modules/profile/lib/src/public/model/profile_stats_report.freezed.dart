@@ -230,8 +230,8 @@ return $default(_that.consecutiveDays,_that.milestoneProgress,_that.milestoneCou
 /// @nodoc
 
 
-class _ProfileStatsReport implements ProfileStatsReport {
-  const _ProfileStatsReport({this.consecutiveDays = const ConsecutiveDays(), this.milestoneProgress = const MilestoneProgress(), this.milestoneCount = 0, this.completedMinutesCount = 0, this.completedSessionsCount = 0, this.completedDaysCount = 0, @DateTimeOrNullConverter() this.firstSessionDate, @DateTimeOrNullConverter() this.lastSessionDate});
+class _ProfileStatsReport extends ProfileStatsReport {
+  const _ProfileStatsReport({this.consecutiveDays = const ConsecutiveDays(), this.milestoneProgress = const MilestoneProgress(), this.milestoneCount = 0, this.completedMinutesCount = 0, this.completedSessionsCount = 0, this.completedDaysCount = 0, @DateTimeOrNullConverter() this.firstSessionDate, @DateTimeOrNullConverter() this.lastSessionDate}): super._();
   
 
 @override@JsonKey() final  ConsecutiveDays consecutiveDays;

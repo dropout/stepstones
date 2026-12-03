@@ -34,7 +34,7 @@ Manual equivalents:
 
 Replace `<m>` with the module dir.
 
-- **Domain isolation:** `grep -rn "^import" packages/modules/<m>/lib/src/domain` must show only: `dart:*`, pure packages, `package:core/core.dart`, `package:<m>/src/domain/...`. Another module's barrel is not allowed, not even in `domain/port/` (only the known `SessionAppPort` debt). No `flutter`, `cloud_firestore`, `firebase_*`, `drift`, `data/`, `presentation/`.
+- **Domain isolation:** `grep -rn "^import" packages/modules/<m>/lib/src/domain` must show only: `dart:*`, pure packages, `package:core/core.dart`, `package:<m>/src/domain/...`. Another module's barrel is not allowed, not even in `domain/port/`. No `flutter`, `cloud_firestore`, `firebase_*`, `drift`, `data/`, `presentation/`.
 - **No cross-module `src`:** `grep -rn "package:[a-z_]*/src/" packages/modules/<m>/lib | grep -v "package:<m>/src/"` must be empty (core's `src` is also off-limits; use `package:core/core.dart`).
 - **Data -> presentation:** `grep -rn "presentation" packages/modules/<m>/lib/src/data` must be empty.
 - **Presentation -> data:** presentation may import data only for mappers (`data/mapper`); no repositories/providers/services implementations.
@@ -42,7 +42,7 @@ Replace `<m>` with the module dir.
 - **GetIt:** `grep -rn "GetIt" packages/modules/<m>/lib/src` should hit only `*_di.dart`, `Screen` widgets and files listed in `docs/known_debt.md` (D13, D14).
 - **Hardcoded strings:** new user-facing text in widgets must be in `.arb` files.
 
-Known: the `stepstones_lints` analyzer plugin is for editor feedback only and is not enabled yet, so the script is the source of truth for boundaries. The script tolerates `package:flutter/foundation.dart` in domain and other-module imports in `domain/port/` files (only for debt D1); it currently reports no violations, so any hit is new. Known debt: `docs/known_debt.md`.
+Known: the `stepstones_lints` analyzer plugin is for editor feedback only and is not enabled yet, so the script is the source of truth for boundaries. The script tolerates only `package:flutter/foundation.dart` in domain; it currently reports no violations, so any hit is new. Known debt: `docs/known_debt.md`.
 
 ## 3. Layer-specific tests expected
 

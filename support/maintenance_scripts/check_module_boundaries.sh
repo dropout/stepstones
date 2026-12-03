@@ -22,18 +22,12 @@ for dir in "${MODULES[@]}"; do
   name="$(basename "$dir")"
   src="$dir/lib/src"
 
-  # Domain may import dart:, pure packages, core, its own domain, and other modules only inside ports (flutter/foundation tolerated).
+  # Domain may import dart:, pure packages, core and its own domain only, ports included (flutter/foundation tolerated).
   if [ -d "$src/domain" ]; then
-    while IFS= read -r hit; do
-      file="${hit%%:*}"
-      case "$file" in */domain/port/*) continue ;; esac
-      report domain-isolation "$hit"
-    done < <(grep -rnE "^import 'package:(flutter_[a-z_]+|cloud_firestore|firebase_[a-z_]+|drift|go_router|get_it|material_ui)[/']|^import 'package:flutter/(material|widgets|cupertino)\\.dart'|^import 'package:$name/src/(data|presentation|public)/" "$src/domain" --include=*.dart)
-    while IFS= read -r hit; do
-      file="${hit%%:*}"
-      case "$file" in */domain/port/*) continue ;; esac
-      report domain-cross-module "$hit"
-    done < <(grep -rnE "^import 'package:(auth|donate|home|profile|social|stats|timer|session|chanting|app_events)/" "$src/domain" --include=*.dart | grep -v "package:$name/")
+    while IFS= read -r hit; do report domain-isolation "$hit"; done \
+      < <(grep -rnE "^import 'package:(flutter_[a-z_]+|cloud_firestore|firebase_[a-z_]+|drift|go_router|get_it|material_ui)[/']|^import 'package:flutter/(material|widgets|cupertino)\\.dart'|^import 'package:$name/src/(data|presentation|public)/" "$src/domain" --include=*.dart)
+    while IFS= read -r hit; do report domain-cross-module "$hit"; done \
+      < <(grep -rnE "^import 'package:(auth|donate|home|profile|social|stats|timer|session|chanting|app_events)/" "$src/domain" --include=*.dart | grep -v "package:$name/")
   fi
 
   # Cross-package src imports.

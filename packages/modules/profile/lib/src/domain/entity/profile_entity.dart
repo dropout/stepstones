@@ -35,10 +35,6 @@ abstract class ProfileEntity with _$ProfileEntity implements SerializableEntity,
   factory ProfileEntity.fromJson(Map<String, Object?> json) =>
     _$ProfileEntityFromJson(json);
 
-  bool consecutiveDaysProgressCheck(ProfileEntity oldProfile) =>
-    (oldProfile.statsReport.consecutiveDays.current
-      < statsReport.consecutiveDays.current);
-
   @override
   String get displayName => 
     '$firstName $lastName';

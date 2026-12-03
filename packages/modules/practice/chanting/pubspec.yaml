@@ -20,6 +20,7 @@ dependencies:
   firebase_provider: ^1.0.0
 
   # Feature modules
+  app_events: ^0.0.1
   session: ^0.0.1
   social: ^0.0.1
   profile: ^0.0.1

@@ -67,6 +67,7 @@ extension ChantingModuleDependencyInjection on GetIt {
     registerFactory<ChantingAudioService>(() => DefaultChantingAudioService(get<AppAudioHandler>()));
     registerFactory<ChantingAppPort>(
       () => DefaultChantingAppPort(
+        eventBus: get<AppEventBus>(),
         authPublicApi: get<AuthPublicApi>(),
         profilePublicApi: get<ProfilePublicApi>(),
         socialPublicApi: get<SocialPublicApi>(),
@@ -112,7 +113,12 @@ extension ChantingModuleDependencyInjection on GetIt {
     );
     registerFactory<LoadLyricsUseCase>(() => LoadLyricsUseCase(lyricsService: get<LyricsService>()));
     registerFactory<PlaybackStateChangeUseCase>(() => PlaybackStateChangeUseCase());
-    registerFactory<CompleteChantingUseCase>(() => CompleteChantingUseCase());
+    registerFactory<CompleteChantingUseCase>(
+      () => CompleteChantingUseCase(
+        idGeneratorService: get<IdGeneratorService>(),
+        chantingAppPort: get<ChantingAppPort>(),
+      ),
+    );
 
     // ViewModels
     registerFactory<ChantingSettingsCubit>(

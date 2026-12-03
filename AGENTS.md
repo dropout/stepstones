@@ -35,6 +35,7 @@ Stepstones is a Flutter meditation timer app (Dart) built as feature modules fol
 - Dependency rule: `presentation` and `data` depend on `domain`; `domain` depends on neither and stays free of Flutter UI, Firebase, Drift, routing and DI.
 - Call flow: Widget -> Cubit/Bloc -> Use Case / Service -> repository contract, implemented in `data`. Widgets stay declarative; no business logic in them.
 - A domain needing another module's capability declares a port (`domain/port/<x>_port.dart`); `data/service/default_<x>_port.dart` adapts the other module's public API to it.
+- Cross-module reactions go through core's `AppEventBus`: the domain publishes via its port; an event lives with its publisher, or in `app_events` when a listener sits below the publisher; handlers live in `data/event/` and are started from `mobile_app` after DI registration.
 - Prefer Cubit over Bloc for simple flows; use freezed for state and domain models.
 - Modules wire their own DI and expose only their public API (the package barrel).
 - Higher-level modules may depend on lower-level ones, never the reverse (`profile` -> `auth`, not back). `core` depends on no module.

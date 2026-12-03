@@ -22,4 +22,13 @@ abstract interface class TimerAppPort {
     String? photoBlurhash,
     Location? location,
   });
+
+  /// Announces a completed timer session; callers publish only for signed-in users.
+  Future<void> publishSessionCompleted({
+    required String sessionId,
+    required String profileId,
+    required DateTime startTime,
+    required DateTime endTime,
+    required Duration duration,
+  });
 }

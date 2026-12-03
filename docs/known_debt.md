@@ -11,8 +11,6 @@ The boundary script (`support/maintenance_scripts/check_module_boundaries.sh`) c
 
 | ID | Where | Rule broken | Notes |
 |---|---|---|---|
-| D1 | `session/lib/src/domain/port/session_app_port.dart` | Domain stays free of other modules, ports included | `ProfileUpdateResult` exposes `Profile`; the completion views need whole profiles. Fix under discussion: a generic port, or move the profile update out of the session domain. |
-| D2 | `check_module_boundaries.sh`, `stepstones_lints` (`domain_import_path_rules.dart`) | Same as D1 | Both still accept other-module imports in `domain/port/`, only for D1. Remove the tolerance once D1 is fixed. |
 | D3 | `packages/stepstones_lints` | Boundaries checked while editing | The analyzer plugin exists but isn't enabled; the script is the source of truth. |
 | D4 | `practice/chanting/pubspec.yaml` | No unnecessary dependencies | Declares `session` but never imports it; completion goes through core `SessionNavigator`. |
 | D5 | `core/lib/src/navigator/chanting_navigator.dart` | No dead code | Empty file, still exported from `core.dart`. |
@@ -32,6 +30,6 @@ These are intentional, so they aren't scheduled for removal. Don't widen them.
 
 - **`flutter/foundation.dart` in domain:** allowed for freezed entities; the script ignores it.
 - **`Default*Navigator`:** may import its own module's `*_routes.dart` from `data/service/`.
-- **`FirebaseStatsAuditRepository` (profile):** writes its audit batch straight to Firestore instead of through a CRUD data provider. Add a narrow provider if reuse appears.
+- **`FirebaseStatsAuditRepository`, `FirebaseSessionStatsChangeRepository` (profile):** write their multi-document batches straight to Firestore instead of through a CRUD data provider, which can't batch. Add a narrow provider if reuse appears.
 - **Widgetbook:** `apps/widgetbook` imports chanting and profile `src/` files to preview internal widgets. These previews are not public API.
 - **`core/DefaultScreenSetup`:** uses primary-constructor syntax (`class const X(...)`). Don't introduce it elsewhere unless the file already uses it.

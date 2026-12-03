@@ -32,24 +32,22 @@ void main() {
 
     testWidgets('can be created with its default values', (WidgetTester tester) async {
 
-      Profile oldProfile = Faker().createProfile();
-      Profile updatedProfile = Faker().createProfile().copyWith(
-        statsReport: oldProfile.statsReport.copyWith(
-          completedSessionsCount: oldProfile.statsReport.completedSessionsCount + 1,
-          completedMinutesCount: oldProfile.statsReport.completedMinutesCount + 20,
-          completedDaysCount: oldProfile.statsReport.completedDaysCount + 1,
-          milestoneProgress: oldProfile.statsReport.milestoneProgress.copyWith(
-            completedDaysCount: 3,
-            targetDaysCount: 7,
-          ),
+      final before = Faker().createProfile().statsReport;
+      final after = before.copyWith(
+        completedSessionsCount: before.completedSessionsCount + 1,
+        completedMinutesCount: before.completedMinutesCount + 20,
+        completedDaysCount: before.completedDaysCount + 1,
+        milestoneProgress: before.milestoneProgress.copyWith(
+          completedDaysCount: 3,
+          targetDaysCount: 7,
         ),
       );
 
       await tester.pumpWidget(
         ProfileTestHelper.withLocalizationProvider(
           ProgressSummary(
-            oldProfile: oldProfile,
-            updatedProfile: updatedProfile,
+            before: before,
+            after: after,
           ),
         )
       );
@@ -61,11 +59,11 @@ void main() {
         as ProgressSummaryItem;
       expect(
         sessionsSummaryItem.oldValue,
-        oldProfile.statsReport.completedSessionsCount
+        before.completedSessionsCount
       );
       expect(
         sessionsSummaryItem.newValue,
-        updatedProfile.statsReport.completedSessionsCount
+        after.completedSessionsCount
       );
 
       // Minutes
@@ -74,11 +72,11 @@ void main() {
         as ProgressSummaryItem;
       expect(
         minutesSummaryItem.oldValue,
-        oldProfile.statsReport.completedMinutesCount
+        before.completedMinutesCount
       );
       expect(
         minutesSummaryItem.newValue,
-        updatedProfile.statsReport.completedMinutesCount
+        after.completedMinutesCount
       );
 
       // Days
@@ -87,11 +85,11 @@ void main() {
         as ProgressSummaryItem;
       expect(
         daysSummaryItem.oldValue,
-        oldProfile.statsReport.completedDaysCount
+        before.completedDaysCount
       );
       expect(
         daysSummaryItem.newValue,
-        updatedProfile.statsReport.completedDaysCount
+        after.completedDaysCount
       );
 
     });

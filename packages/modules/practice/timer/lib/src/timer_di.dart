@@ -65,6 +65,7 @@ extension TimerModuleDependencyInjection on GetIt {
         authPublicApi: get<AuthPublicApi>(),
         profilePublicApi: get<ProfilePublicApi>(),
         socialPublicApi: get<SocialPublicApi>(),
+        eventBus: get<AppEventBus>(),
       ),
     );
 
@@ -94,6 +95,7 @@ extension TimerModuleDependencyInjection on GetIt {
         timerAudioService: timerAudioService,
         eventScheduler: eventScheduler,
         idGeneratorService: get<IdGeneratorService>(),
+        timerAppPort: get<TimerAppPort>(),
       );
     });
 

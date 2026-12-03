@@ -7,6 +7,7 @@ import 'package:get_it/get_it.dart';
 
 import 'package:session/src/presentation/viewmodel/session_completed/session_completed_cubit.dart';
 import 'package:session/src/public/model/session.dart';
+import 'package:session/src/public/view/session_result.dart';
 import 'package:session/src/public/view/signed_in_completed_view.dart';
 import 'package:session/src/public/view/signed_out_completed_view.dart';
 
@@ -25,7 +26,7 @@ class const SessionCompletedScreen({
         clipBehavior: Clip.none,
         children: [
           SignedIn(
-            yes: (_, profileId) => buildProfileCubitState(context, profileId),
+            yes: (_, profileId) => buildSignedIn(context, profileId),
             no: SignedOutCompletedView(session: session),
           ),
           CompletedScreenBottomArea(),
@@ -34,72 +35,34 @@ class const SessionCompletedScreen({
     );
   }
 
-  Widget buildProfileCubitState(BuildContext context, String profileId) {
-    return BlocBuilder<ProfileCubit, ProfileState>(
-      builder: (context, state) {
-        switch (state) {
-          case ProfileStateInitial():
-            return AppLoadingDisplay();
-          case ProfileLoadingState():
-            return AppLoadingDisplay();
-          case ProfileErrorState():
-            return AppErrorDisplay();
-          case ProfileLoadedState():
-            return buildSessionCompletedCubitState(context, state);
-        }
-      },
-    );
-  }
-
-  Widget buildSessionCompletedCubitState(
-    BuildContext context,
-    ProfileLoadedState state,
-  ) {
+  Widget buildSignedIn(BuildContext context, String profileId) {
     return SmartBlocProvider<SessionCompletedCubit, SessionCompletedState>(
       key: ValueKey(session.id),
-      create: (context) {
-        final cubit = GetIt.I.get<SessionCompletedCubit>();
-        cubit.logSession(state.profile.id, session);
-        return cubit;
-      },
-      builder: (context, state) {
-        switch (state) {
-          case SessionCompletedInitialState():
-            return const AppLoadingDisplay();
-          case SessionCompletedLoadingState():
-            return const AppLoadingDisplay();
-          case SessionCompletedErrorState():
-            return const AppErrorDisplay();
-          case SessionCompletedSavingState():
-            return SignedInCompletedView(
-              profileId: state.updateResult.updatedProfile.id,
-              updateResult: state.updateResult,
-              showStatsOnFinishScreen: state
-                  .updateResult
-                  .updatedProfile
-                  .settings
-                  .showStats,
-              usePresenceFeature: state
-                  .updateResult
-                  .updatedProfile
-                  .settings
-                  .usePresenceFeature,
-            );
-          case SessionCompletedSavedState():
-            return SignedInCompletedView(
-              profileId: state.updateResult.updatedProfile.id,
-              updateResult: state.updateResult,
-              showStatsOnFinishScreen: state
-                  .updateResult
-                  .updatedProfile
-                  .settings
-                  .showStats,
-              usePresenceFeature:
-                  state.updateResult.updatedProfile.settings.usePresenceFeature,
-            );
-          default:
-            return SizedBox.shrink();
-        }
+      create: (context) =>
+          GetIt.I.get<SessionCompletedCubit>()
+            ..watchProgress(profileId, session.id),
+      builder: (context, completedState) {
+        final statsChange = switch (completedState) {
+          SessionCompletedProgressState(:final change) => change,
+          _ => null,
+        };
+        return BlocBuilder<ProfileCubit, ProfileState>(
+          builder: (context, profileState) {
+            return switch (profileState) {
+              ProfileLoadedState(:final profile) => SignedInCompletedView(
+                profile: profile,
+                session: session,
+                statsChange: statsChange,
+                showStatsOnFinishScreen: profile.settings.showStats,
+                usePresenceFeature: profile.settings.usePresenceFeature,
+              ),
+              // The result needs no profile, so it shows while the profile loads or fails.
+              _ => SizedBox.expand(
+                child: Center(child: SessionResult(session: session)),
+              ),
+            };
+          },
+        );
       },
     );
   }

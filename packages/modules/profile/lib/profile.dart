@@ -7,10 +7,13 @@ export 'src/profile_routes.dart';
 
 export 'src/public/api/profile_public_api.dart';
 
+export 'src/public/event/profile_stats_updated_event.dart';
+
 export 'src/public/model/profile.dart';
 export 'src/public/model/profile_session.dart';
 export 'src/public/model/profile_settings.dart';
 export 'src/public/model/profile_stats_report.dart';
+export 'src/public/model/session_stats_change.dart';
 export 'src/public/model/consecutive_days.dart';
 export 'src/public/model/milestone_progress.dart';
 

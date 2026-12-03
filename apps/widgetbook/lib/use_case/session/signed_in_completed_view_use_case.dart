@@ -33,9 +33,19 @@ Widget buildSignedInCompletedView(BuildContext context) {
     label: 'Show location prompt',
     initialValue: false,
   );
+  final statsAvailable = context.knobs.boolean(
+    label: 'Stats available',
+    initialValue: true,
+  );
   final presenceOptions = FakePresenceOptions.fromKnobs(context);
   final endTime = DateTime.now();
-  final profile = Profile.anonymous().copyWith(
+  final profile = Profile.anonymous();
+  final session = Session(
+    id: 'preview-session',
+    type: type,
+    startTime: endTime.subtract(Duration(minutes: durationMinutes)),
+    endTime: endTime,
+    duration: Duration(minutes: durationMinutes),
   );
 
   return FakePresenceScope(
@@ -59,20 +69,26 @@ Widget buildSignedInCompletedView(BuildContext context) {
     builder: (context) => ColoredBox(
       color: Colors.black,
       child: SignedInCompletedView(
-        profileId: profile.id,
+        profile: profile,
+        session: session,
+        statsChange: statsAvailable
+          ? SessionStatsChange(
+              sessionId: session.id,
+              before: const ProfileStatsReport(
+                completedSessionsCount: 10,
+                completedMinutesCount: 150,
+                completedDaysCount: 6,
+              ),
+              after: ProfileStatsReport(
+                completedSessionsCount: 11,
+                completedMinutesCount: 150 + durationMinutes,
+                completedDaysCount: 7,
+              ),
+              appliedAt: endTime,
+            )
+          : null,
         showStatsOnFinishScreen: true,
         usePresenceFeature: true,
-        updateResult: UpdateProfileStatsResult(
-          oldProfile: profile,
-          updatedProfile: profile,
-          session: Session(
-            id: 'preview-session',
-            type: type,
-            startTime: endTime.subtract(Duration(minutes: durationMinutes)),
-            endTime: endTime,
-            duration: Duration(minutes: durationMinutes),
-          ),
-        ),
       ),
     ),
   );

@@ -20,16 +20,9 @@ void main() {
       );
     });
 
-    test('skips ports', () {
+    test('checks ports', () {
       expect(
         domainModuleRootFor('$timerRoot/lib/src/domain/port/x.dart'),
-        isNull,
-      );
-    });
-
-    test('checks port-named files outside domain/port/', () {
-      expect(
-        domainModuleRootFor('$timerRoot/lib/src/domain/service/app_port.dart'),
         timerRoot,
       );
     });

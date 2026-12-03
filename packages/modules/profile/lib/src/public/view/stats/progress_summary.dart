@@ -2,14 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:profile/l10n/profile_localizations.dart';
 
 import 'package:core/core.dart';
-import 'package:profile/src/public/model/profile.dart';
+import 'package:profile/src/public/model/profile_stats_report.dart';
 
 import 'progress_summary_item.dart';
 
 
 class const ProgressSummary({
-  required final Profile oldProfile,
-  required final Profile updatedProfile,
+  required final ProfileStatsReport before,
+  required final ProfileStatsReport after,
   super.key,
 }) extends StatefulWidget {
   @override
@@ -28,30 +28,30 @@ class _ProgressSummaryState extends State<ProgressSummary> {
         children: [
           ProgressSummaryItem(
             key: const Key('progress_summary_sessions'),
-            oldValue: widget.oldProfile.statsReport.completedSessionsCount,
-            newValue: widget.updatedProfile.statsReport.completedSessionsCount,
+            oldValue: widget.before.completedSessionsCount,
+            newValue: widget.after.completedSessionsCount,
             label: ProfileLocalizations.of(context).sessionsPlural(
-              widget.updatedProfile.statsReport.completedSessionsCount
+              widget.after.completedSessionsCount
             ),
             animationDelay: Durations.short1,
           ),
           Gap.flexible(size: DesignSpec.space48),
           ProgressSummaryItem(
             key: const Key('progress_summary_minutes'),
-            oldValue: widget.oldProfile.statsReport.completedMinutesCount,
-            newValue: widget.updatedProfile.statsReport.completedMinutesCount,
+            oldValue: widget.before.completedMinutesCount,
+            newValue: widget.after.completedMinutesCount,
             label: ProfileLocalizations.of(context).minutesPlural(
-              widget.updatedProfile.statsReport.completedMinutesCount
+              widget.after.completedMinutesCount
             ),
             animationDelay: Durations.medium1,
           ),
           Gap.flexible(size: DesignSpec.space48),
           ProgressSummaryItem(
             key: const Key('progress_summary_days'),
-            oldValue: widget.oldProfile.statsReport.completedDaysCount,
-            newValue: widget.updatedProfile.statsReport.completedDaysCount,
+            oldValue: widget.before.completedDaysCount,
+            newValue: widget.after.completedDaysCount,
             label: ProfileLocalizations.of(context).daysPlural(
-              widget.updatedProfile.statsReport.completedDaysCount
+              widget.after.completedDaysCount
             ),
             animationDelay: Durations.long1,
           )

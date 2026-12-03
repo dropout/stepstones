@@ -165,23 +165,29 @@ class ChantingCubit({
   void _onPlaylistCompleted(_) async {
     if (_sessionEnded) return;
     _sessionEnded = true;
-    logger.t('Playlist completed');
-    final result = await completeChantingUseCase.execute(state);
-    emit(result.state);
+    try {
+      logger.t('Playlist completed');
+      final result = await completeChantingUseCase.execute(state);
+      _recordPublishError(result);
+      emit(result.state);
 
-    // Navigate to the session completed screen with the completed session data
-    logger.t('Navigating to session completed screen');
-    sessionNavigator.navigateToSessionCompletedScreen(
-      startTime: state.startTime ?? DateTime.now().subtract(state.elapsedSessionTime),
-      endTime: state.endTime ?? DateTime.now(),
-      duration: state.elapsedSessionTime,
-      sessionType: .chanting,
-      completedChantIds: state.completedChantIds,
-      // destroys current view,
-      // ensures screen dispose is called and wakelock disabled
-      // doesnt make sense to go back to chantingview after finish
-      navigationType: .go,
-    );
+      // Navigate to the session completed screen with the completed session data
+      logger.t('Navigating to session completed screen');
+      sessionNavigator.navigateToSessionCompletedScreen(
+        sessionId: result.sessionId,
+        startTime: result.startTime,
+        endTime: result.endTime,
+        duration: result.duration,
+        sessionType: .chanting,
+        completedChantIds: result.completedChantIds,
+        // destroys current view,
+        // ensures screen dispose is called and wakelock disabled
+        // doesnt make sense to go back to chantingview after finish
+        navigationType: .go,
+      );
+    } catch (e, st) {
+      crashlyticsService.recordError(exception: e, stackTrace: st, reason: 'Error completing chanting session');
+    }
   }
 
   /// Ends the session early, logging only the finished chants.
@@ -190,9 +196,11 @@ class ChantingCubit({
     _sessionEnded = true;
     try {
       await audioService.pause();
-      final session = state.finishedChantsSession;
+      final session = await completeChantingUseCase.execute(state);
+      _recordPublishError(session);
       logger.t('Finishing session early with ${session.completedChantIds.length} chants');
       await sessionNavigator.navigateToSessionCompletedScreen(
+        sessionId: session.sessionId,
         startTime: session.startTime,
         endTime: session.endTime,
         duration: session.duration,
@@ -205,6 +213,16 @@ class ChantingCubit({
       crashlyticsService.recordError(exception: e, stackTrace: st, reason: 'Error finishing chanting session early');
     }
   }
+
+  void _recordPublishError(CompletedChantingSession result) {
+    final error = result.publishError;
+    if (error == null) return;
+    crashlyticsService.recordError(
+      exception: error,
+      stackTrace: result.publishStackTrace,
+      reason: 'Error publishing chanting session completed event',
+    );
+  }  
 
   /// Pauses playback while the exit prompt is shown.
   Future<void> pauseForExitPrompt() async {

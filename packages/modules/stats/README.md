@@ -35,9 +35,12 @@ GetIt.I.registerSingleton<FirebaseProvider>(firebaseProvider);
 await GetIt.I.registerCoreDependencies();
 GetIt.I.registerProfileModuleDependencies();
 GetIt.I.registerStatsModuleDependencies();
+// After all modules are registered:
+GetIt.I.startStatsEventHandlers();
 ```
 
-The Stats module uses Firestore and the Profile public API. The app should
+The Stats module uses Firestore and the Profile public API. It logs session
+stats when profile publishes `ProfileStatsUpdatedEvent`. The app should
 provide a shared `ProfileCubit` for the profile statistics screen. See the
 [mobile app bootstrap](../../../apps/mobile_app/lib/bootstrap/initializer.dart)
 and [dependency registration](../../../apps/mobile_app/lib/bootstrap/app_di.dart)
@@ -52,25 +55,13 @@ screen rather than navigating to the module route directly:
 await context.services.statsNavigator.navigateToProfileStats(profileId);
 ```
 
-Other modules can use `StatsPublicApi` to log a session or query aggregated
-stats:
+Other modules can use `StatsPublicApi` to query aggregated stats:
 
 ```dart
 import 'package:get_it/get_it.dart';
 import 'package:stats/stats.dart';
 
 final stats = GetIt.I<StatsPublicApi>();
-
-await stats.logSessionStats(
-  profileId,
-  StatsSession(
-    id: sessionId,
-    type: StatsSessionType.sitting,
-    startTime: startTime,
-    endTime: endTime,
-    duration: duration,
-  ),
-);
 
 final buckets = await stats.queryBuckets(
   profileId: profileId,

@@ -22,4 +22,14 @@ abstract interface class ChantingAppPort {
     String? photoBlurhash,
     Location? location,
   });
+
+  /// Announces a finished session to the rest of the app.
+  Future<void> publishSessionCompleted({
+    required String sessionId,
+    required String profileId,
+    required DateTime startTime,
+    required DateTime endTime,
+    required Duration duration,
+    required List<String> completedChantIds,
+  });
 }

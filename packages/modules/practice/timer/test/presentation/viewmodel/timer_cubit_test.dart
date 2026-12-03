@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'package:core/core.dart';
+import 'package:timer/src/domain/entity/timer_session_entity.dart';
 import 'package:timer/src/data/mapper/timer_settings_mapper.dart';
 import 'package:timer/src/domain/entity/playback_state_entity.dart';
 import 'package:timer/src/domain/entity/timer_state_entity.dart';
@@ -28,11 +29,10 @@ void main() async {
     });
 
     test('emits elapsed time based on audio service playback state', () async {
-      final StreamController<PlaybackStateEntity>
-      playbackStateStreamController = StreamController<PlaybackStateEntity>();
+      final StreamController<PlaybackStateEntity> playbackStateStreamController =
+          StreamController<PlaybackStateEntity>();
 
-      when(() => mockAudioService.playbackStateStream)
-          .thenAnswer((_) => playbackStateStreamController.stream);
+      when(() => mockAudioService.playbackStateStream).thenAnswer((_) => playbackStateStreamController.stream);
 
       final List<Duration> emittedDurations = [];
       final subscription = elapsedTimeSource.elapsedTimeStream.listen(
@@ -94,8 +94,11 @@ void main() async {
     setUpAll(() {
       defaultTimerSettings = TimerSettings();
       registerFallbackValue(TimerSettings());
-      playbackStateStreamController =
-          StreamController<PlaybackStateEntity>.broadcast();
+      registerFallbackValue(Duration.zero);
+      registerFallbackValue(DateTime(2026));
+      registerFallbackValue(SessionType.timer);
+      registerFallbackValue(NavigationType.go);
+      playbackStateStreamController = StreamController<PlaybackStateEntity>.broadcast();
 
       registerFallbackValue(
         TimerStateEntity(
@@ -128,8 +131,7 @@ void main() async {
       mockPlaybackStateChangeUseCase = MockPlaybackStateChangeUseCase();
       mockCompleteTimerUseCase = MockCompleteTimerUseCase();
 
-      when(() => mockAudioService.playbackStateStream)
-          .thenAnswer((_) => playbackStateStreamController.stream);
+      when(() => mockAudioService.playbackStateStream).thenAnswer((_) => playbackStateStreamController.stream);
 
       when(() => mockAudioService.stop()).thenAnswer((_) => Future.value(null));
       when(() => mockAudioService.stopSound()).thenAnswer((_) => Future.value(null));
@@ -157,6 +159,133 @@ void main() async {
       ).called(1);
 
       // close the cubit to clean up resources
+      await timerCubit.close();
+    });
+
+    test('navigates with the id and times of the session it completed', () async {
+      void Function(Duration)? onCompleted;
+      when(
+        () => mockConfigureEventSchedulerUseCase.execute(
+          timerSettings: defaultTimerSettings.toDomain(),
+          onWarmupCompleted: any(named: 'onWarmupCompleted'),
+          onInterval: any(named: 'onInterval'),
+          onTimerCompleted: any(named: 'onTimerCompleted'),
+        ),
+      ).thenAnswer((i) {
+        onCompleted = i.namedArguments[#onTimerCompleted] as void Function(Duration);
+      });
+      final start = DateTime(2026, 3, 1, 8);
+      final end = DateTime(2026, 3, 1, 8, 10);
+      final session = TimerSessionEntity(
+        id: 'session-1',
+        type: TimerSessionEntityType.sitting,
+        startTime: start,
+        endTime: end,
+        duration: const Duration(minutes: 10),
+      );
+      when(() => mockCompleteTimerUseCase.execute(any(), any())).thenAnswer(
+        (_) async => (
+          session: session,
+          publishError: null,
+          publishStackTrace: null,
+          timerState: TimerStateEntity.initial(
+            timerSettings: defaultTimerSettings.toDomain(),
+          ).copyWith(timerStatus: TimerStatus.completed),
+        ),
+      );
+      when(
+        () => sessionNavigator.navigateToSessionCompletedScreen(
+          sessionId: any(named: 'sessionId'),
+          startTime: any(named: 'startTime'),
+          endTime: any(named: 'endTime'),
+          duration: any(named: 'duration'),
+          sessionType: any(named: 'sessionType'),
+          navigationType: any(named: 'navigationType'),
+        ),
+      ).thenAnswer((_) async {});
+
+      final timerCubit = createTimerCubit();
+      onCompleted!(const Duration(minutes: 10));
+      await Future<void>.delayed(Duration.zero);
+
+      verify(
+        () => sessionNavigator.navigateToSessionCompletedScreen(
+          sessionId: 'session-1',
+          startTime: start,
+          endTime: end,
+          duration: const Duration(minutes: 10),
+          sessionType: SessionType.timer,
+          navigationType: NavigationType.go,
+        ),
+      ).called(1);
+      await timerCubit.close();
+    });
+
+    test('still navigates and records the error when publishing failed', () async {
+      void Function(Duration)? onCompleted;
+      when(
+        () => mockConfigureEventSchedulerUseCase.execute(
+          timerSettings: defaultTimerSettings.toDomain(),
+          onWarmupCompleted: any(named: 'onWarmupCompleted'),
+          onInterval: any(named: 'onInterval'),
+          onTimerCompleted: any(named: 'onTimerCompleted'),
+        ),
+      ).thenAnswer((i) {
+        onCompleted = i.namedArguments[#onTimerCompleted] as void Function(Duration);
+      });
+      final start = DateTime(2026, 3, 1, 8);
+      final end = DateTime(2026, 3, 1, 8, 10);
+      final session = TimerSessionEntity(
+        id: 'session-1',
+        type: TimerSessionEntityType.sitting,
+        startTime: start,
+        endTime: end,
+        duration: const Duration(minutes: 10),
+      );
+      when(() => mockCompleteTimerUseCase.execute(any(), any())).thenAnswer(
+        (_) async => (
+          session: session,
+          publishError: StateError('boom'),
+          publishStackTrace: StackTrace.empty,
+          timerState: TimerStateEntity.initial(
+            timerSettings: defaultTimerSettings.toDomain(),
+          ).copyWith(timerStatus: TimerStatus.completed),
+        ),
+      );
+      when(
+        () => sessionNavigator.navigateToSessionCompletedScreen(
+          sessionId: any(named: 'sessionId'),
+          startTime: any(named: 'startTime'),
+          endTime: any(named: 'endTime'),
+          duration: any(named: 'duration'),
+          sessionType: any(named: 'sessionType'),
+          navigationType: any(named: 'navigationType'),
+        ),
+      ).thenAnswer((_) async {});
+
+      final recordingCrashlytics = MockCrashlyticsService();
+      loggingCrashlyticsService = recordingCrashlytics;
+      final timerCubit = createTimerCubit();
+      onCompleted!(const Duration(minutes: 10));
+      await Future<void>.delayed(Duration.zero);
+
+      verify(
+        () => sessionNavigator.navigateToSessionCompletedScreen(
+          sessionId: 'session-1',
+          startTime: start,
+          endTime: end,
+          duration: const Duration(minutes: 10),
+          sessionType: SessionType.timer,
+          navigationType: NavigationType.go,
+        ),
+      ).called(1);
+      verify(
+        () => recordingCrashlytics.recordError(
+          exception: any(named: 'exception'),
+          stackTrace: any(named: 'stackTrace'),
+          reason: any(named: 'reason'),
+        ),
+      ).called(1);
       await timerCubit.close();
     });
 
@@ -242,8 +371,7 @@ void main() async {
     blocTest<TimerCubit, TimerStateEntity>(
       'can pause',
       build: () {
-        when(() => mockAudioService.pause())
-            .thenAnswer((_) => Future.value(null));
+        when(() => mockAudioService.pause()).thenAnswer((_) => Future.value(null));
         final timerCubit = createTimerCubit();
         return timerCubit;
       },
@@ -259,8 +387,7 @@ void main() async {
     blocTest<TimerCubit, TimerStateEntity>(
       'can resume',
       build: () {
-        when(() => mockAudioService.resume())
-            .thenAnswer((_) => Future.value(null));
+        when(() => mockAudioService.resume()).thenAnswer((_) => Future.value(null));
         final timerCubit = createTimerCubit();
         return timerCubit;
       },
@@ -276,8 +403,7 @@ void main() async {
     blocTest<TimerCubit, TimerStateEntity>(
       'can finish timer',
       build: () {
-        when(() => mockAudioService.stop())
-            .thenAnswer((_) => Future.value(null));
+        when(() => mockAudioService.stop()).thenAnswer((_) => Future.value(null));
 
         final timerCubit = createTimerCubit();
         return timerCubit;

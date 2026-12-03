@@ -4,25 +4,28 @@ import 'package:core/core.dart';
 import 'package:profile/profile.dart';
 import 'package:social/social.dart';
 
-import 'package:session/src/public/model/update_profile_stats_result.dart';
+import 'package:session/src/public/model/session.dart';
 import 'package:session/src/public/view/session_result.dart';
 
 
 class const SignedInCompletedView({
-  required final String profileId,
-  required final UpdateProfileStatsResult updateResult,
+  required final Profile profile,
+  required final Session session,
+  /// Null until profile has recorded the session's stats change.
+  final SessionStatsChange? statsChange,
   final bool showStatsOnFinishScreen = true,
   final bool usePresenceFeature = true,
   super.key,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    if (usePresenceFeature == false && showStatsOnFinishScreen == false) {
+    final change = showStatsOnFinishScreen ? statsChange : null;
+    if (usePresenceFeature == false && change == null) {
       return SizedBox.expand(
         child: Center(
           child: SessionResult(
-            session: updateResult.session,
-            profile: updateResult.updatedProfile,
+            session: session,
+            profile: profile,
           ),
         ),
       );
@@ -45,32 +48,31 @@ class const SignedInCompletedView({
                 children: [
                   Gap.xl(),
                   SessionResult(
-                    session: updateResult.session,
-                    profile: updateResult.updatedProfile,
+                    session: session,
+                    profile: profile,
                   ),
                   Gap.xxl(),
-                  if (showStatsOnFinishScreen)
+                  if (change != null) ...[
                     MilestoneProgressView(
-                      statsReport: updateResult.updatedProfile.statsReport,
-                      showAnimation: updateResult.updatedProfile
-                          .consecutiveDaysProgressCheck(
-                            updateResult.oldProfile,
-                          ),
+                      statsReport: change.after,
+                      showAnimation: change.after.consecutiveDaysProgressCheck(
+                        change.before,
+                      ),
                       textColor: Colors.white,
                     ),
-                  if (showStatsOnFinishScreen) Gap.large(),
-                  if (showStatsOnFinishScreen)
+                    Gap.large(),
                     ProgressSummary(
-                      oldProfile: updateResult.oldProfile,
-                      updatedProfile: updateResult.updatedProfile,
+                      before: change.before,
+                      after: change.after,
                     ),
+                  ],
                   if (usePresenceFeature) Gap.xxl(),
                   if (usePresenceFeature)
                     PresenceArea.withCubit(
-                      profileId: updateResult.updatedProfile.id,
+                      profileId: profile.id,
                       onCubitCreated: (cubit) {
                         cubit.loadPresenceData(
-                          ownProfileId: updateResult.updatedProfile.id,
+                          ownProfileId: profile.id,
                           limit: 18,
                           windowSize: const Duration(minutes: 120),
                         );
@@ -87,7 +89,7 @@ class const SignedInCompletedView({
                           children: [
                             if (hasPresence)
                               LocationPromptCard(
-                                profile: updateResult.updatedProfile,
+                                profile: profile,
                               ),
                             area,
                           ],

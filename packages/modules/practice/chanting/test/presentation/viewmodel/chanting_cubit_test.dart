@@ -20,6 +20,8 @@ import '../../chanting_mock_definitions.dart';
 void main() {
   late MockChantingAudioService audioService;
   late MockSessionNavigator sessionNavigator;
+  late MockIdGeneratorService idGenerator;
+  late MockChantingAppPort chantingAppPort;
   late MockCrashlyticsService crashlyticsService;
   late StreamController<String> chantCompleted;
   late StreamController<void> playlistCompleted;
@@ -40,6 +42,10 @@ void main() {
   setUp(() {
     audioService = MockChantingAudioService();
     sessionNavigator = MockSessionNavigator();
+    idGenerator = MockIdGeneratorService();
+    chantingAppPort = MockChantingAppPort();
+    when(() => idGenerator.sessionId()).thenReturn('session-id');
+    when(() => chantingAppPort.getAuthSession()).thenAnswer((_) async => (userId: null, isAuthenticated: false));
     crashlyticsService = MockCrashlyticsService();
     chantCompleted = StreamController<String>.broadcast();
     playlistCompleted = StreamController<void>.broadcast();
@@ -60,6 +66,7 @@ void main() {
     when(() => audioService.stop()).thenAnswer((_) async {});
     when(
       () => sessionNavigator.navigateToSessionCompletedScreen(
+        sessionId: any(named: 'sessionId'),
         startTime: any(named: 'startTime'),
         endTime: any(named: 'endTime'),
         duration: any(named: 'duration'),
@@ -85,11 +92,15 @@ void main() {
     startChantingUseCase: startChantingUseCase,
     loadLyricsUseCase: loadLyricsUseCase,
     playbackStateChangeUseCase: PlaybackStateChangeUseCase(),
-    completeChantingUseCase: CompleteChantingUseCase(),
+    completeChantingUseCase: CompleteChantingUseCase(
+      idGeneratorService: idGenerator,
+      chantingAppPort: chantingAppPort,
+    ),
   );
 
   void verifyNavigatedTimes(int times) => verify(
     () => sessionNavigator.navigateToSessionCompletedScreen(
+      sessionId: any(named: 'sessionId'),
       startTime: any(named: 'startTime'),
       endTime: any(named: 'endTime'),
       duration: any(named: 'duration'),
@@ -338,6 +349,7 @@ void main() {
       verify(() => audioService.pause()).called(1);
       verify(
         () => sessionNavigator.navigateToSessionCompletedScreen(
+          sessionId: 'session-id',
           startTime: start,
           endTime: completedAt,
           duration: const Duration(minutes: 5),
@@ -354,6 +366,7 @@ void main() {
       await cubit.finishEarly();
       verifyNever(
         () => sessionNavigator.navigateToSessionCompletedScreen(
+          sessionId: any(named: 'sessionId'),
           startTime: any(named: 'startTime'),
           endTime: any(named: 'endTime'),
           duration: any(named: 'duration'),
@@ -384,6 +397,7 @@ void main() {
       await pumpEventQueue();
       when(
         () => sessionNavigator.navigateToSessionCompletedScreen(
+          sessionId: any(named: 'sessionId'),
           startTime: any(named: 'startTime'),
           endTime: any(named: 'endTime'),
           duration: any(named: 'duration'),
@@ -402,6 +416,68 @@ void main() {
           reason: any(named: 'reason'),
         ),
       ).called(1);
+      await cubit.close();
+    });
+  });
+
+  group('publish failure', () {
+    final error = Exception('publish');
+
+    void stubFailingPublish() {
+      when(() => chantingAppPort.getAuthSession()).thenAnswer((_) async => (userId: 'user', isAuthenticated: true));
+      when(
+        () => chantingAppPort.publishSessionCompleted(
+          sessionId: any(named: 'sessionId'),
+          profileId: any(named: 'profileId'),
+          startTime: any(named: 'startTime'),
+          endTime: any(named: 'endTime'),
+          duration: any(named: 'duration'),
+          completedChantIds: any(named: 'completedChantIds'),
+        ),
+      ).thenThrow(error);
+    }
+
+    void verifyNavigatedWithId() => verify(
+      () => sessionNavigator.navigateToSessionCompletedScreen(
+        sessionId: 'session-id',
+        startTime: any(named: 'startTime'),
+        endTime: any(named: 'endTime'),
+        duration: any(named: 'duration'),
+        sessionType: any(named: 'sessionType'),
+        completedChantIds: any(named: 'completedChantIds'),
+        navigationType: any(named: 'navigationType'),
+      ),
+    ).called(1);
+
+    void verifyErrorRecorded() => verify(
+      () => crashlyticsService.recordError(
+        exception: error,
+        stackTrace: any(named: 'stackTrace'),
+        reason: 'Error publishing chanting session completed event',
+      ),
+    ).called(1);
+
+    test('playlist completion still navigates and records the error', () async {
+      stubFailingPublish();
+      final cubit = buildCubit();
+      playlistCompleted.add(null);
+      await pumpEventQueue();
+
+      verifyNavigatedWithId();
+      verifyErrorRecorded();
+      await cubit.close();
+    });
+
+    test('finishEarly still navigates and records the error', () async {
+      stubFailingPublish();
+      final cubit = buildCubit();
+      chantCompleted.add('chant-a');
+      await pumpEventQueue();
+
+      await cubit.finishEarly();
+
+      verifyNavigatedWithId();
+      verifyErrorRecorded();
       await cubit.close();
     });
   });

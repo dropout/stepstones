@@ -3,13 +3,11 @@ import '../../public/model/session.dart';
 import '../../session_routes.dart';
 
 class DefaultSessionNavigator extends SessionNavigator {
-  final IdGeneratorService idGeneratorService;
-
-  DefaultSessionNavigator(super.router, {
-  required this.idGeneratorService});
+  DefaultSessionNavigator(super.router);
 
   @override
   Future<void> navigateToSessionCompletedScreen({
+    required String sessionId,
     required DateTime startTime,
     required DateTime endTime,
     required Duration duration,
@@ -18,7 +16,7 @@ class DefaultSessionNavigator extends SessionNavigator {
     NavigationType navigationType = NavigationType.push,
   }) async { 
     final session = Session(
-      id: idGeneratorService.sessionId(),
+      id: sessionId,
       startTime: startTime,
       endTime: endTime,
       duration: duration,

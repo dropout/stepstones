@@ -5,17 +5,11 @@ import 'package:core/core.dart';
 import 'package:profile/profile.dart';
 import 'package:session/src/domain/repository/session_repository.dart';
 import 'package:session/src/domain/port/session_app_port.dart';
-import 'package:session/src/domain/usecase/save_session_stats_use_case.dart';
-import 'package:session/src/domain/usecase/update_profile_with_session_use_case.dart';
+import 'package:session/src/domain/usecase/record_completed_session_use_case.dart';
 import 'package:session/src/presentation/viewmodel/session_completed/session_completed_cubit.dart';
 
 import 'package:social/social.dart';
-import 'package:stats/stats.dart';
 
-
-class MockStatsPublicApi 
-  extends Mock 
-  implements StatsPublicApi;
 
 class MockProfilePublicApi 
   extends Mock 
@@ -25,13 +19,9 @@ class MockPresenceCubit
   extends MockCubit<PresenceState>    
   implements PresenceCubit;
 
-class MockLogSessionUseCase 
-  extends Mock 
-  implements SaveSessionStatsUseCase;
-
-class MockUpdateProfileWithSessionUseCase 
+class MockRecordCompletedSessionUseCase
   extends Mock
-  implements UpdateProfileWithSessionUseCase;
+  implements RecordCompletedSessionUseCase;
 
 class MockMindfulMinutesService 
   extends Mock 

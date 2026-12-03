@@ -1,5 +1,6 @@
 import 'package:firebase_provider/firebase_provider.dart';
 import 'package:profile/src/data/datasource/profile_data_provider.dart';
+import 'package:profile/src/data/datasource/profile_firestore_codec.dart';
 
 import 'package:core/core.dart';
 
@@ -13,8 +14,8 @@ class FirebaseProfileDataProvider
   FirebaseProfileDataProvider(FirebaseFirestore fireStore) : super(
     fireStore.collection('profiles')
       .withConverter<ProfileEntity>(
-        fromFirestore: (snapshot, _) => fromFireStore(snapshot, ProfileEntity.fromJson),
-        toFirestore: (profile, _) => profile.toFireStore()
+        fromFirestore: profileFromFirestore,
+        toFirestore: profileToFirestore,
       )
   );
 

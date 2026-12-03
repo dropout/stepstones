@@ -1,36 +1,18 @@
 import 'package:stats/src/data/mapper/stats_bucket_mapper.dart';
-import 'package:stats/src/data/service/default_stats_profile_port.dart';
 import 'package:stats/src/data/mapper/stats_granularity_mapper.dart';
-import 'package:stats/src/data/mapper/stats_session_mapper.dart';
-import 'package:stats/src/domain/usecase/log_session_stats_use_case.dart';
 import 'package:stats/src/domain/usecase/query_session_stats_use_case.dart';
 import 'package:stats/src/public/api/stats_public_api.dart';
 import 'package:stats/src/public/enum/stats_granularity.dart';
 import 'package:stats/src/public/model/stats_bucket.dart';
-import 'package:stats/src/public/model/stats_session.dart';
 import 'package:stats/src/domain/repository/stats_repository.dart';
-import 'package:profile/profile.dart';
 
 
 class DefaultStatsPublicApi implements StatsPublicApi {
   final StatsRepository statisticsRepository;
-  final ProfilePublicApi profilePublicApi;
 
   const DefaultStatsPublicApi({
     required this.statisticsRepository,
-    required this.profilePublicApi,
   });
-
-  @override
-  Future<void> logSessionStats(
-    String profileId,
-    StatsSession session,
-  ) async => LogSessionStatsUseCase(
-      statsRepository: statisticsRepository,
-      profilePort: DefaultStatsProfilePort(
-        profilePublicApi: profilePublicApi,
-      ),
-    ).execute(profileId, session.toDomain());  
 
   @override 
   Future<List<StatsBucket>> queryBuckets({

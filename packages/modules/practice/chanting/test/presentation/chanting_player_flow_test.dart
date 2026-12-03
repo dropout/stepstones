@@ -52,6 +52,8 @@ void main() {
     final audio = MockChantingAudioService();
     final app = MockChantingAppPort();
     final navigator = MockSessionNavigator();
+    final idGenerator = MockIdGeneratorService();
+    when(() => idGenerator.sessionId()).thenReturn('session-id');
     final crashlytics = MockCrashlyticsService();
     final media = StreamController<ChantTrackEntity?>.broadcast(sync: true);
     final playback = StreamController<ChantPlaybackStateEntity>.broadcast(sync: true);
@@ -84,6 +86,7 @@ void main() {
     when(() => app.getAuthSession()).thenAnswer((_) async => (userId: null, isAuthenticated: false));
     when(
       () => navigator.navigateToSessionCompletedScreen(
+        sessionId: any(named: 'sessionId'),
         startTime: any(named: 'startTime'),
         endTime: any(named: 'endTime'),
         duration: any(named: 'duration'),
@@ -119,7 +122,7 @@ void main() {
         startChantingUseCase: start,
         loadLyricsUseCase: LoadLyricsUseCase(lyricsService: DefaultLyricsService()),
         playbackStateChangeUseCase: PlaybackStateChangeUseCase(),
-        completeChantingUseCase: CompleteChantingUseCase(),
+        completeChantingUseCase: CompleteChantingUseCase(idGeneratorService: idGenerator, chantingAppPort: app),
       ),
     );
     addTearDown(cubit.close);
@@ -151,6 +154,7 @@ void main() {
     expect(cubit.state.endTime, completedAt);
     verify(
       () => navigator.navigateToSessionCompletedScreen(
+        sessionId: 'session-id',
         startTime: startedAt!,
         endTime: completedAt,
         duration: const Duration(seconds: 5),

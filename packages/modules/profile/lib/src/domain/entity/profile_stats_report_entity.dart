@@ -14,6 +14,8 @@ part 'profile_stats_report_entity.g.dart';
 @freezed
 sealed class ProfileStatsReportEntity with _$ProfileStatsReportEntity {
 
+  const ProfileStatsReportEntity._();
+
   @JsonSerializable(explicitToJson: true)
   const factory ProfileStatsReportEntity({
     @Default(ConsecutiveDaysEntity()) ConsecutiveDaysEntity consecutiveDays,
@@ -28,5 +30,9 @@ sealed class ProfileStatsReportEntity with _$ProfileStatsReportEntity {
 
   factory ProfileStatsReportEntity.fromJson(Map<String, Object?> json) =>
     _$ProfileStatsReportEntityFromJson(json);
+
+  /// True when this (newer) report has a longer streak than [before].
+  bool consecutiveDaysProgressCheck(ProfileStatsReportEntity before) =>
+    before.consecutiveDays.current < consecutiveDays.current;
 
 }

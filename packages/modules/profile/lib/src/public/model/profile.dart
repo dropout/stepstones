@@ -43,15 +43,10 @@ abstract class Profile with _$Profile {
     );
   }
 
-  bool consecutiveDaysProgressCheck(Profile oldProfile) =>
-    (oldProfile.statsReport.consecutiveDays.current
-      < statsReport.consecutiveDays.current);
-
   String get displayName => 
     '$firstName $lastName';
 
   String get profileImageStoragePath =>
     '/profiles/$id/photo.jpg';  
-
   
 }

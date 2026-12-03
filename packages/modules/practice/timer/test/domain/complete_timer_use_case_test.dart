@@ -23,27 +23,44 @@ void main() {
   late MockTimerAudioService timerAudioService;
   late MockTimerEventScheduler eventScheduler;
   late MockIdGeneratorService idGeneratorService;
+  late MockTimerAppPort timerAppPort;
   late CompleteTimerUseCase useCase;
 
   setUpAll(() {
     registerFallbackValue(Sound.none);
+    registerFallbackValue(DateTime(2026));
+    registerFallbackValue(Duration.zero);
   });
 
   setUp(() {
     timerAudioService = MockTimerAudioService();
     eventScheduler = MockTimerEventScheduler();
     idGeneratorService = MockIdGeneratorService();
+    timerAppPort = MockTimerAppPort();
 
     useCase = CompleteTimerUseCase(
       timerAudioService: timerAudioService,
       eventScheduler: eventScheduler,
       idGeneratorService: idGeneratorService,
+      timerAppPort: timerAppPort,
     );
 
     when(
       () => timerAudioService.playSound(any()),
     ).thenAnswer((_) => Future.value());
     when(() => timerAudioService.stop()).thenAnswer((_) => Future.value());
+    when(() => timerAppPort.getAuthSession()).thenAnswer(
+      (_) async => (userId: 'user-1', isAuthenticated: true),
+    );
+    when(
+      () => timerAppPort.publishSessionCompleted(
+        sessionId: any(named: 'sessionId'),
+        profileId: any(named: 'profileId'),
+        startTime: any(named: 'startTime'),
+        endTime: any(named: 'endTime'),
+        duration: any(named: 'duration'),
+      ),
+    ).thenAnswer((_) async {});
     when(() => idGeneratorService.sessionId()).thenReturn('session-1');
   });
 
@@ -131,9 +148,7 @@ void main() {
 
       // Production code derives this from a raw DateTime.now(), not the injected clock.
       final expectedStartTime = before.subtract(const Duration(minutes: 5));
-      final difference = result.session.startTime
-          .difference(expectedStartTime)
-          .abs();
+      final difference = result.session.startTime.difference(expectedStartTime).abs();
       expect(difference, lessThan(const Duration(seconds: 1)));
     },
   );
@@ -169,4 +184,63 @@ void main() {
       expect(result.timerState.endTime, fixedTime);
     },
   );
+
+  test('publishes the session once with its id when signed in', () async {
+    final startTime = DateTime(2026, 3, 1, 8, 0);
+    final endTime = DateTime(2026, 3, 1, 8, 10);
+
+    final result = await useCase.execute(
+      createState(startTime: startTime, endTime: endTime),
+      const Duration(minutes: 5),
+    );
+
+    expect(result.session.id, 'session-1');
+    verify(
+      () => timerAppPort.publishSessionCompleted(
+        sessionId: 'session-1',
+        profileId: 'user-1',
+        startTime: startTime,
+        endTime: endTime,
+        duration: const Duration(minutes: 5),
+      ),
+    ).called(1);
+    verify(() => idGeneratorService.sessionId()).called(1);
+  });
+
+  test('does not publish when signed out but still returns the session', () async {
+    when(() => timerAppPort.getAuthSession()).thenAnswer(
+      (_) async => (userId: null, isAuthenticated: false),
+    );
+
+    final result = await useCase.execute(createState(), const Duration(minutes: 5));
+
+    expect(result.session.id, 'session-1');
+    verifyNever(
+      () => timerAppPort.publishSessionCompleted(
+        sessionId: any(named: 'sessionId'),
+        profileId: any(named: 'profileId'),
+        startTime: any(named: 'startTime'),
+        endTime: any(named: 'endTime'),
+        duration: any(named: 'duration'),
+      ),
+    );
+  });
+
+  test('keeps the session and surfaces the error when publishing throws', () async {
+    when(
+      () => timerAppPort.publishSessionCompleted(
+        sessionId: any(named: 'sessionId'),
+        profileId: any(named: 'profileId'),
+        startTime: any(named: 'startTime'),
+        endTime: any(named: 'endTime'),
+        duration: any(named: 'duration'),
+      ),
+    ).thenThrow(StateError('boom'));
+
+    final result = await useCase.execute(createState(), const Duration(minutes: 5));
+
+    expect(result.session.id, 'session-1');
+    expect(result.publishError, isA<StateError>());
+    expect(result.timerState.timerStatus, TimerStatus.completed);
+  });
 }

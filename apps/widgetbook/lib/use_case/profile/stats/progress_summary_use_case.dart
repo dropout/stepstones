@@ -47,17 +47,15 @@ Widget buildProgressSummary(BuildContext context) {
 		max: 12,
 	);
 
-	Profile buildProfile({
+	ProfileStatsReport buildReport({
 		required int sessions,
 		required int minutes,
 		required int days,
 	}) {
-		return Profile.anonymous().copyWith(
-			statsReport: ProfileStatsReport(
-				completedSessionsCount: sessions,
-				completedMinutesCount: minutes,
-				completedDaysCount: days,
-			),
+		return ProfileStatsReport(
+			completedSessionsCount: sessions,
+			completedMinutesCount: minutes,
+			completedDaysCount: days,
 		);
 	}
 
@@ -65,12 +63,12 @@ Widget buildProgressSummary(BuildContext context) {
 		color: Colors.black,
 		child: Center(
 			child: ProgressSummary(
-				oldProfile: buildProfile(
+				before: buildReport(
 					sessions: oldSessions,
 					minutes: oldMinutes,
 					days: oldDays,
 				),
-				updatedProfile: buildProfile(
+				after: buildReport(
 					sessions: newSessions,
 					minutes: newMinutes,
 					days: newDays,

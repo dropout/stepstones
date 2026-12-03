@@ -4,41 +4,34 @@ import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:profile/src/data/datasource/faker_profile_extension.dart';
 import 'package:profile/src/data/mapper/profile_mapper.dart';
-import 'package:profile/src/data/mapper/profile_session_mapper.dart';
+import 'package:profile/src/data/mapper/session_stats_change_mapper.dart';
+import 'package:profile/src/domain/entity/session_stats_change_entity.dart';
+import 'package:profile/src/domain/repository/session_stats_change_repository.dart';
 import 'package:profile/src/data/service/default_profile_public_api.dart';
 import 'package:profile/src/domain/repository/profile_repository.dart';
 import 'package:profile/src/domain/repository/stats_audit_repository.dart';
 import 'package:profile/src/domain/usecase/load_profile_stream_use_case.dart';
 import 'package:profile/src/domain/usecase/load_profile_use_case.dart';
-import 'package:profile/src/domain/usecase/update_profile_stats_with_session_use_case.dart';
-import 'package:profile/src/public/model/profile_session.dart';
 import 'package:profile/src/profile_di.dart';
 import 'package:profile/src/public/api/profile_public_api.dart';
 
-class MockLoadProfileUseCase extends Mock implements LoadProfileUseCase {}
+import '../../profile_mock_definitions.dart';
 
-class MockLoadProfileStreamUseCase extends Mock implements LoadProfileStreamUseCase {}
-
-class MockUpdateProfileStatsWithSessionUseCase extends Mock implements UpdateProfileStatsWithSessionUseCase {}
-
-class MockProfileRepository extends Mock implements ProfileRepository {}
-
-class MockStatsAuditRepository extends Mock implements StatsAuditRepository {}
 
 void main() {
   late MockLoadProfileUseCase loadProfile;
   late MockLoadProfileStreamUseCase loadProfileStream;
-  late MockUpdateProfileStatsWithSessionUseCase updateStats;
+  late MockSessionStatsChangeRepository statsChanges;
   late DefaultProfilePublicApi api;
 
   setUp(() {
     loadProfile = MockLoadProfileUseCase();
     loadProfileStream = MockLoadProfileStreamUseCase();
-    updateStats = MockUpdateProfileStatsWithSessionUseCase();
+    statsChanges = MockSessionStatsChangeRepository();
     api = DefaultProfilePublicApi(
       loadProfileUseCase: loadProfile,
       loadProfileStreamUseCase: loadProfileStream,
-      updateProfileStatsWithSessionUseCase: updateStats,
+      sessionStatsChangeRepository: statsChanges,
     );
   });
 
@@ -58,23 +51,18 @@ void main() {
     verify(() => loadProfileStream.execute(entity.id, filterCached: true)).called(1);
   });
 
-  test('maps the session and both updated profile results', () async {
-    final original = Faker().createProfileEntity();
-    final updated = original.copyWith(firstName: 'Updated');
-    final session = ProfileSession(
-      id: 'session',
-      type: ProfileSessionType.chanting,
-      startTime: DateTime(2026, 1, 1),
-      endTime: DateTime(2026, 1, 1, 0, 10),
-      duration: const Duration(minutes: 10),
+  test('maps session stats changes and null while the record is missing', () async {
+    final before = Faker().createProfileStatsReportEntity();
+    final entity = SessionStatsChangeEntity(
+      sessionId: 'session',
+      before: before,
+      after: before.copyWith(completedSessionsCount: 1),
+      appliedAt: DateTime(2026, 1, 1),
     );
-    when(() => updateStats.execute(original.id, session.toDomain()))
-        .thenAnswer((_) async => (originalProfile: original, updatedProfile: updated));
+    when(() => statsChanges.watch('profile', 'session'))
+        .thenAnswer((_) => Stream.fromIterable([null, entity]));
 
-    final result = await api.updateProfileStatsWithSession(original.id, session);
-
-    expect(result, (originalProfile: original.toApi(), updatedProfile: updated.toApi()));
-    verify(() => updateStats.execute(original.id, session.toDomain())).called(1);
+    expect(await api.watchSessionStatsChange('profile', 'session').toList(), [null, entity.toApi()]);
   });
 
   test('propagates use case errors', () async {
@@ -90,6 +78,7 @@ void main() {
     getIt.allowReassignment = true;
     getIt.registerSingleton<ProfileRepository>(MockProfileRepository());
     getIt.registerSingleton<StatsAuditRepository>(MockStatsAuditRepository());
+    getIt.registerSingleton<SessionStatsChangeRepository>(MockSessionStatsChangeRepository());
     addTearDown(() async {
       await getIt.reset();
       getIt.allowReassignment = false;
@@ -99,6 +88,6 @@ void main() {
 
     expect(resolved.loadProfileUseCase, same(getIt<LoadProfileUseCase>()));
     expect(resolved.loadProfileStreamUseCase, same(getIt<LoadProfileStreamUseCase>()));
-    expect(resolved.updateProfileStatsWithSessionUseCase, same(getIt<UpdateProfileStatsWithSessionUseCase>()));
+    expect(resolved.sessionStatsChangeRepository, same(getIt<SessionStatsChangeRepository>()));
   });
 }
