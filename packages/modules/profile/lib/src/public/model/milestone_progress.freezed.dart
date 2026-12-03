@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$MilestoneProgress {
 
- int get completedDaysCount; int get targetDaysCount; List<ProfileSession> get sessions;
+ int get completedDaysCount; int get targetDaysCount;
 /// Create a copy of MilestoneProgress
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $MilestoneProgressCopyWith<MilestoneProgress> get copyWith => _$MilestoneProgres
 @override
 bool operator ==(Object other) {
   final _this = this as MilestoneProgress;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MilestoneProgress&&(identical(other.completedDaysCount, _this.completedDaysCount) || other.completedDaysCount == _this.completedDaysCount)&&(identical(other.targetDaysCount, _this.targetDaysCount) || other.targetDaysCount == _this.targetDaysCount)&&const DeepCollectionEquality().equals(other.sessions, _this.sessions));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MilestoneProgress&&(identical(other.completedDaysCount, _this.completedDaysCount) || other.completedDaysCount == _this.completedDaysCount)&&(identical(other.targetDaysCount, _this.targetDaysCount) || other.targetDaysCount == _this.targetDaysCount));
 }
 
 
 @override
 int get hashCode {
   final _this = this as MilestoneProgress;
-  return Object.hash(runtimeType,_this.completedDaysCount,_this.targetDaysCount,const DeepCollectionEquality().hash(_this.sessions));
+  return Object.hash(runtimeType,_this.completedDaysCount,_this.targetDaysCount);
 }
 
 @override
 String toString() {
   final _this = this as MilestoneProgress;
-  return 'MilestoneProgress(completedDaysCount: ${_this.completedDaysCount}, targetDaysCount: ${_this.targetDaysCount}, sessions: ${_this.sessions})';
+  return 'MilestoneProgress(completedDaysCount: ${_this.completedDaysCount}, targetDaysCount: ${_this.targetDaysCount})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $MilestoneProgressCopyWith<$Res>  {
   factory $MilestoneProgressCopyWith(MilestoneProgress value, $Res Function(MilestoneProgress) _then) = _$MilestoneProgressCopyWithImpl;
 @useResult
 $Res call({
- int completedDaysCount, int targetDaysCount, List<ProfileSession> sessions
+ int completedDaysCount, int targetDaysCount
 });
 
 
@@ -68,12 +68,11 @@ class _$MilestoneProgressCopyWithImpl<$Res>
 
 /// Create a copy of MilestoneProgress
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? completedDaysCount = null,Object? targetDaysCount = null,Object? sessions = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? completedDaysCount = null,Object? targetDaysCount = null,}) {
   return _then(MilestoneProgress(
 completedDaysCount: null == completedDaysCount ? _self.completedDaysCount : completedDaysCount // ignore: cast_nullable_to_non_nullable
 as int,targetDaysCount: null == targetDaysCount ? _self.targetDaysCount : targetDaysCount // ignore: cast_nullable_to_non_nullable
-as int,sessions: null == sessions ? _self.sessions : sessions // ignore: cast_nullable_to_non_nullable
-as List<ProfileSession>,
+as int,
   ));
 }
 
@@ -155,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int completedDaysCount,  int targetDaysCount,  List<ProfileSession> sessions)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int completedDaysCount,  int targetDaysCount)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MilestoneProgress() when $default != null:
-return $default(_that.completedDaysCount,_that.targetDaysCount,_that.sessions);case _:
+return $default(_that.completedDaysCount,_that.targetDaysCount);case _:
   return orElse();
 
 }
@@ -176,10 +175,10 @@ return $default(_that.completedDaysCount,_that.targetDaysCount,_that.sessions);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int completedDaysCount,  int targetDaysCount,  List<ProfileSession> sessions)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int completedDaysCount,  int targetDaysCount)  $default,) {final _that = this;
 switch (_that) {
 case _MilestoneProgress():
-return $default(_that.completedDaysCount,_that.targetDaysCount,_that.sessions);}
+return $default(_that.completedDaysCount,_that.targetDaysCount);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -193,10 +192,10 @@ return $default(_that.completedDaysCount,_that.targetDaysCount,_that.sessions);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int completedDaysCount,  int targetDaysCount,  List<ProfileSession> sessions)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int completedDaysCount,  int targetDaysCount)?  $default,) {final _that = this;
 switch (_that) {
 case _MilestoneProgress() when $default != null:
-return $default(_that.completedDaysCount,_that.targetDaysCount,_that.sessions);case _:
+return $default(_that.completedDaysCount,_that.targetDaysCount);case _:
   return null;
 
 }
@@ -208,18 +207,11 @@ return $default(_that.completedDaysCount,_that.targetDaysCount,_that.sessions);c
 
 
 class _MilestoneProgress extends MilestoneProgress {
-  const _MilestoneProgress({this.completedDaysCount = 0, this.targetDaysCount = 7,  List<ProfileSession> sessions = const []}): _sessions = sessions,super._();
+  const _MilestoneProgress({this.completedDaysCount = 0, this.targetDaysCount = 7}): super._();
   
 
 @override@JsonKey() final  int completedDaysCount;
 @override@JsonKey() final  int targetDaysCount;
- final  List<ProfileSession> _sessions;
-@override@JsonKey() List<ProfileSession> get sessions {
-  if (_sessions is EqualUnmodifiableListView) return _sessions;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_sessions);
-}
-
 
 /// Create a copy of MilestoneProgress
 /// with the given fields replaced by the non-null parameter values.
@@ -231,18 +223,18 @@ _$MilestoneProgressCopyWith<_MilestoneProgress> get copyWith => __$MilestoneProg
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MilestoneProgress&&(identical(other.completedDaysCount, completedDaysCount) || other.completedDaysCount == completedDaysCount)&&(identical(other.targetDaysCount, targetDaysCount) || other.targetDaysCount == targetDaysCount)&&const DeepCollectionEquality().equals(other.sessions, _sessions));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MilestoneProgress&&(identical(other.completedDaysCount, completedDaysCount) || other.completedDaysCount == completedDaysCount)&&(identical(other.targetDaysCount, targetDaysCount) || other.targetDaysCount == targetDaysCount));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,completedDaysCount,targetDaysCount,const DeepCollectionEquality().hash(_sessions));
+    return Object.hash(runtimeType,completedDaysCount,targetDaysCount);
 }
 
 @override
 String toString() {
-    return 'MilestoneProgress(completedDaysCount: $completedDaysCount, targetDaysCount: $targetDaysCount, sessions: $sessions)';
+    return 'MilestoneProgress(completedDaysCount: $completedDaysCount, targetDaysCount: $targetDaysCount)';
 }
 
 
@@ -253,7 +245,7 @@ abstract mixin class _$MilestoneProgressCopyWith<$Res> implements $MilestoneProg
   factory _$MilestoneProgressCopyWith(_MilestoneProgress value, $Res Function(_MilestoneProgress) _then) = __$MilestoneProgressCopyWithImpl;
 @override @useResult
 $Res call({
- int completedDaysCount, int targetDaysCount, List<ProfileSession> sessions
+ int completedDaysCount, int targetDaysCount
 });
 
 
@@ -270,12 +262,11 @@ class __$MilestoneProgressCopyWithImpl<$Res>
 
 /// Create a copy of MilestoneProgress
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? completedDaysCount = null,Object? targetDaysCount = null,Object? sessions = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? completedDaysCount = null,Object? targetDaysCount = null,}) {
   return _then(_MilestoneProgress(
 completedDaysCount: null == completedDaysCount ? _self.completedDaysCount : completedDaysCount // ignore: cast_nullable_to_non_nullable
 as int,targetDaysCount: null == targetDaysCount ? _self.targetDaysCount : targetDaysCount // ignore: cast_nullable_to_non_nullable
-as int,sessions: null == sessions ? _self._sessions : sessions // ignore: cast_nullable_to_non_nullable
-as List<ProfileSession>,
+as int,
   ));
 }
 

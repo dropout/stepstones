@@ -10,7 +10,6 @@ export const ProfileStatisticsReportSchema = z.object({
   milestoneProgress: z.object({
     completedDaysCount: z.number(),
     targetDaysCount: z.number(),
-    sessions: z.array(z.unknown()),
   }),
   milestoneCount: z.number(),
   completedMinutesCount: z.number(),
@@ -46,7 +45,6 @@ export type ConsecutiveDays = z.infer<typeof ConsecutiveDaysSchema>;
 export const MilestoneProgressSchema = z.object({
   completedDaysCount: z.number(),
   targetDaysCount: z.number(),
-  sessions: z.array(z.unknown()),
 });
 export type MilestoneProgress = z.infer<typeof MilestoneProgressSchema>;
 

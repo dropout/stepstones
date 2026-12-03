@@ -155,7 +155,6 @@ class ProfileStatsReportUpdaterService with LoggerMixin {
         return updatedStatsReport.copyWith(
           milestoneProgress: MilestoneProgressEntity(
             completedDaysCount: 1,
-            sessions: [session],
           ),
         );
       }
@@ -166,7 +165,6 @@ class ProfileStatsReportUpdaterService with LoggerMixin {
         return updatedStatsReport.copyWith(
           milestoneProgress: milestoneProgress.copyWith(
             completedDaysCount: milestoneProgress.completedDaysCount + 1,
-            sessions: [...milestoneProgress.sessions, session],
           ),
         );
       }
@@ -223,7 +221,6 @@ class ProfileStatsReportUpdaterService with LoggerMixin {
       ),
       milestoneProgress: statsReport.milestoneProgress.copyWith(
         completedDaysCount: 0,
-        sessions: [],
       ),
     );
 

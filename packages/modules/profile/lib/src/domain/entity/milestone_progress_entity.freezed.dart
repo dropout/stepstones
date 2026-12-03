@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$MilestoneProgressEntity implements DiagnosticableTreeMixin {
 
- int get completedDaysCount; int get targetDaysCount; List<ProfileSessionEntity> get sessions;
+ int get completedDaysCount; int get targetDaysCount;
 /// Create a copy of MilestoneProgressEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,26 +31,26 @@ void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   final _this = this as MilestoneProgressEntity;
   properties
     ..add(DiagnosticsProperty('type', 'MilestoneProgressEntity'))
-    ..add(DiagnosticsProperty('completedDaysCount', _this.completedDaysCount))..add(DiagnosticsProperty('targetDaysCount', _this.targetDaysCount))..add(DiagnosticsProperty('sessions', _this.sessions));
+    ..add(DiagnosticsProperty('completedDaysCount', _this.completedDaysCount))..add(DiagnosticsProperty('targetDaysCount', _this.targetDaysCount));
 }
 
 @override
 bool operator ==(Object other) {
   final _this = this as MilestoneProgressEntity;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MilestoneProgressEntity&&(identical(other.completedDaysCount, _this.completedDaysCount) || other.completedDaysCount == _this.completedDaysCount)&&(identical(other.targetDaysCount, _this.targetDaysCount) || other.targetDaysCount == _this.targetDaysCount)&&const DeepCollectionEquality().equals(other.sessions, _this.sessions));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MilestoneProgressEntity&&(identical(other.completedDaysCount, _this.completedDaysCount) || other.completedDaysCount == _this.completedDaysCount)&&(identical(other.targetDaysCount, _this.targetDaysCount) || other.targetDaysCount == _this.targetDaysCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as MilestoneProgressEntity;
-  return Object.hash(runtimeType,_this.completedDaysCount,_this.targetDaysCount,const DeepCollectionEquality().hash(_this.sessions));
+  return Object.hash(runtimeType,_this.completedDaysCount,_this.targetDaysCount);
 }
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   final _this = this as MilestoneProgressEntity;
-  return 'MilestoneProgressEntity(completedDaysCount: ${_this.completedDaysCount}, targetDaysCount: ${_this.targetDaysCount}, sessions: ${_this.sessions})';
+  return 'MilestoneProgressEntity(completedDaysCount: ${_this.completedDaysCount}, targetDaysCount: ${_this.targetDaysCount})';
 }
 
 
@@ -61,7 +61,7 @@ abstract mixin class $MilestoneProgressEntityCopyWith<$Res>  {
   factory $MilestoneProgressEntityCopyWith(MilestoneProgressEntity value, $Res Function(MilestoneProgressEntity) _then) = _$MilestoneProgressEntityCopyWithImpl;
 @useResult
 $Res call({
- int completedDaysCount, int targetDaysCount, List<ProfileSessionEntity> sessions
+ int completedDaysCount, int targetDaysCount
 });
 
 
@@ -78,12 +78,11 @@ class _$MilestoneProgressEntityCopyWithImpl<$Res>
 
 /// Create a copy of MilestoneProgressEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? completedDaysCount = null,Object? targetDaysCount = null,Object? sessions = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? completedDaysCount = null,Object? targetDaysCount = null,}) {
   return _then(MilestoneProgressEntity(
 completedDaysCount: null == completedDaysCount ? _self.completedDaysCount : completedDaysCount // ignore: cast_nullable_to_non_nullable
 as int,targetDaysCount: null == targetDaysCount ? _self.targetDaysCount : targetDaysCount // ignore: cast_nullable_to_non_nullable
-as int,sessions: null == sessions ? _self.sessions : sessions // ignore: cast_nullable_to_non_nullable
-as List<ProfileSessionEntity>,
+as int,
   ));
 }
 
@@ -165,10 +164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int completedDaysCount,  int targetDaysCount,  List<ProfileSessionEntity> sessions)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int completedDaysCount,  int targetDaysCount)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MilestoneProgressEntity() when $default != null:
-return $default(_that.completedDaysCount,_that.targetDaysCount,_that.sessions);case _:
+return $default(_that.completedDaysCount,_that.targetDaysCount);case _:
   return orElse();
 
 }
@@ -186,10 +185,10 @@ return $default(_that.completedDaysCount,_that.targetDaysCount,_that.sessions);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int completedDaysCount,  int targetDaysCount,  List<ProfileSessionEntity> sessions)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int completedDaysCount,  int targetDaysCount)  $default,) {final _that = this;
 switch (_that) {
 case _MilestoneProgressEntity():
-return $default(_that.completedDaysCount,_that.targetDaysCount,_that.sessions);}
+return $default(_that.completedDaysCount,_that.targetDaysCount);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -203,10 +202,10 @@ return $default(_that.completedDaysCount,_that.targetDaysCount,_that.sessions);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int completedDaysCount,  int targetDaysCount,  List<ProfileSessionEntity> sessions)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int completedDaysCount,  int targetDaysCount)?  $default,) {final _that = this;
 switch (_that) {
 case _MilestoneProgressEntity() when $default != null:
-return $default(_that.completedDaysCount,_that.targetDaysCount,_that.sessions);case _:
+return $default(_that.completedDaysCount,_that.targetDaysCount);case _:
   return null;
 
 }
@@ -218,18 +217,11 @@ return $default(_that.completedDaysCount,_that.targetDaysCount,_that.sessions);c
 
 @JsonSerializable(explicitToJson: true)
 class _MilestoneProgressEntity extends MilestoneProgressEntity with DiagnosticableTreeMixin {
-  const _MilestoneProgressEntity({this.completedDaysCount = 0, this.targetDaysCount = 7,  List<ProfileSessionEntity> sessions = const []}): _sessions = sessions,super._();
+  const _MilestoneProgressEntity({this.completedDaysCount = 0, this.targetDaysCount = 7}): super._();
   factory _MilestoneProgressEntity.fromJson(Map<String, dynamic> json) => _$MilestoneProgressEntityFromJson(json);
 
 @override@JsonKey() final  int completedDaysCount;
 @override@JsonKey() final  int targetDaysCount;
- final  List<ProfileSessionEntity> _sessions;
-@override@JsonKey() List<ProfileSessionEntity> get sessions {
-  if (_sessions is EqualUnmodifiableListView) return _sessions;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_sessions);
-}
-
 
 /// Create a copy of MilestoneProgressEntity
 /// with the given fields replaced by the non-null parameter values.
@@ -245,23 +237,23 @@ Map<String, dynamic> toJson() {
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     properties
     ..add(DiagnosticsProperty('type', 'MilestoneProgressEntity'))
-    ..add(DiagnosticsProperty('completedDaysCount', completedDaysCount))..add(DiagnosticsProperty('targetDaysCount', targetDaysCount))..add(DiagnosticsProperty('sessions', sessions));
+    ..add(DiagnosticsProperty('completedDaysCount', completedDaysCount))..add(DiagnosticsProperty('targetDaysCount', targetDaysCount));
 }
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MilestoneProgressEntity&&(identical(other.completedDaysCount, completedDaysCount) || other.completedDaysCount == completedDaysCount)&&(identical(other.targetDaysCount, targetDaysCount) || other.targetDaysCount == targetDaysCount)&&const DeepCollectionEquality().equals(other.sessions, _sessions));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MilestoneProgressEntity&&(identical(other.completedDaysCount, completedDaysCount) || other.completedDaysCount == completedDaysCount)&&(identical(other.targetDaysCount, targetDaysCount) || other.targetDaysCount == targetDaysCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,completedDaysCount,targetDaysCount,const DeepCollectionEquality().hash(_sessions));
+    return Object.hash(runtimeType,completedDaysCount,targetDaysCount);
 }
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'MilestoneProgressEntity(completedDaysCount: $completedDaysCount, targetDaysCount: $targetDaysCount, sessions: $sessions)';
+    return 'MilestoneProgressEntity(completedDaysCount: $completedDaysCount, targetDaysCount: $targetDaysCount)';
 }
 
 
@@ -272,7 +264,7 @@ abstract mixin class _$MilestoneProgressEntityCopyWith<$Res> implements $Milesto
   factory _$MilestoneProgressEntityCopyWith(_MilestoneProgressEntity value, $Res Function(_MilestoneProgressEntity) _then) = __$MilestoneProgressEntityCopyWithImpl;
 @override @useResult
 $Res call({
- int completedDaysCount, int targetDaysCount, List<ProfileSessionEntity> sessions
+ int completedDaysCount, int targetDaysCount
 });
 
 
@@ -289,12 +281,11 @@ class __$MilestoneProgressEntityCopyWithImpl<$Res>
 
 /// Create a copy of MilestoneProgressEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? completedDaysCount = null,Object? targetDaysCount = null,Object? sessions = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? completedDaysCount = null,Object? targetDaysCount = null,}) {
   return _then(_MilestoneProgressEntity(
 completedDaysCount: null == completedDaysCount ? _self.completedDaysCount : completedDaysCount // ignore: cast_nullable_to_non_nullable
 as int,targetDaysCount: null == targetDaysCount ? _self.targetDaysCount : targetDaysCount // ignore: cast_nullable_to_non_nullable
-as int,sessions: null == sessions ? _self._sessions : sessions // ignore: cast_nullable_to_non_nullable
-as List<ProfileSessionEntity>,
+as int,
   ));
 }
 

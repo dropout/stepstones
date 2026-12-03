@@ -43,7 +43,6 @@ export default beforeUserCreated(async (event:AuthBlockingEvent) => {
           // Update default targetDaysCount in
           // MilestoneProgress client model too
           targetDaysCount: 7,
-          sessions: [],
         },
         milestoneCount: 0,
         completedMinutesCount: 0,
