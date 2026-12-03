@@ -1,29 +1,21 @@
 import 'dart:async';
 
+import 'package:chanting/src/domain/entity/caching_progress_entity.dart';
 import 'package:chanting/src/domain/entity/chant_playback_state_entity.dart';
 import 'package:chanting/src/domain/entity/chant_track_entity.dart';
 import 'package:chanting/src/domain/entity/chanting_state_entity.dart';
 import 'package:chanting/src/domain/entity/lyrics_document_entity.dart';
 import 'package:chanting/src/domain/entity/lyrics_line_entity.dart';
 import 'package:chanting/src/chanting_module.dart';
-import 'package:chanting/src/domain/service/chanting_audio_service.dart';
 import 'package:chanting/src/domain/usecase/complete_chanting_use_case.dart';
-import 'package:chanting/src/domain/usecase/load_lyrics_use_case.dart';
 import 'package:chanting/src/domain/usecase/playback_state_change_use_case.dart';
-import 'package:chanting/src/domain/usecase/start_chanting_use_case.dart';
 import 'package:chanting/src/presentation/viewmodel/chanting_cubit.dart';
 import 'package:clock/clock.dart';
 import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockChantingAudioService extends Mock implements ChantingAudioService {}
-
-class MockSessionNavigator extends Mock implements SessionNavigator {}
-
-class MockStartChantingUseCase extends Mock implements StartChantingUseCase {}
-
-class MockLoadLyricsUseCase extends Mock implements LoadLyricsUseCase {}
+import '../../chanting_mock_definitions.dart';
 
 void main() {
   late MockChantingAudioService audioService;
@@ -42,6 +34,7 @@ void main() {
     registerFallbackValue(Duration.zero);
     registerFallbackValue(DateTime(2026));
     registerFallbackValue(ChantingStateEntity(playbackState: ChantPlaybackStateEntity(updateTime: DateTime(2026))));
+    registerFallbackValue(() => false);
   });
 
   setUp(() {
@@ -127,22 +120,44 @@ void main() {
         ),
       ],
     );
-    when(() => startChantingUseCase.execute(['chant', 'chant'])).thenAnswer((_) => const Stream.empty());
+    when(() => startChantingUseCase.execute(['chant', 'chant'], isCancelled: any(named: 'isCancelled')))
+        .thenAnswer((_) => const Stream.empty());
     final cubit = buildCubit(settings: settings);
     expect(cubit.state.playlist.map((item) => item.id), ['one', 'two']);
     expect(cubit.state.playlist.map((item) => item.name), ['First', 'Second']);
     expect(cubit.state.sessionDuration, const Duration(seconds: 30));
 
     await cubit.start();
-    verify(() => startChantingUseCase.execute(['chant', 'chant'])).called(1);
+    verify(() => startChantingUseCase.execute(['chant', 'chant'], isCancelled: any(named: 'isCancelled'))).called(1);
     expect(cubit.state.loadingState, ProcessingState.completed);
     await cubit.close();
+  });
+
+  test('startup is cancelled once the cubit is closed', () async {
+    final caching = StreamController<CachingProgressEntity>();
+    late bool Function() isCancelled;
+    when(() => startChantingUseCase.execute([], isCancelled: any(named: 'isCancelled'))).thenAnswer((invocation) {
+      isCancelled = invocation.namedArguments[#isCancelled] as bool Function();
+      return caching.stream;
+    });
+    final cubit = buildCubit();
+
+    final starting = cubit.start();
+    await pumpEventQueue();
+    expect(isCancelled(), isFalse);
+    await cubit.close();
+
+    expect(isCancelled(), isTrue);
+    await starting;
+    verify(() => audioService.stop()).called(1);
+    await caching.close();
   });
 
   test('reports startup errors and does not play', () async {
     final error = StateError('setup failed');
     final stackTrace = StackTrace.fromString('setup failure stack');
-    when(() => startChantingUseCase.execute([])).thenAnswer((_) => Stream.error(error, stackTrace));
+    when(() => startChantingUseCase.execute([], isCancelled: any(named: 'isCancelled')))
+        .thenAnswer((_) => Stream.error(error, stackTrace));
     final cubit = buildCubit();
 
     await cubit.start();

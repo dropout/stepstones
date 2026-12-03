@@ -1,20 +1,15 @@
 import 'package:chant_schema/chant_schema.dart';
-import 'package:chanting/src/domain/repository/chant_cache_data_repository.dart';
-import 'package:chanting/src/domain/service/chant_cache_services.dart';
 import 'package:chanting/src/domain/service/chant_cache_validator.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../chanting_mock_definitions.dart';
 import '../../support/cache_fixtures.dart';
-
-class MockCacheRepository extends Mock implements ChantCacheRepository {}
-
-class MockFileAccess extends Mock implements ChantCacheFileAccess {}
 
 void main() {
   test('preserves both existing entries when assets require replacement', () async {
-    final repository = MockCacheRepository();
-    final files = MockFileAccess();
+    final repository = MockChantCacheRepository();
+    final files = MockChantCacheFileAccess();
     final audio = cacheEntryFixture('chant', ChantAssetType.audio, '/old/audio');
     final lyrics = cacheEntryFixture('chant', ChantAssetType.lyrics, '/old/lyrics');
     when(() => repository.readEntry('chant', ChantAssetType.audio)).thenAnswer((_) async => audio);
@@ -31,8 +26,8 @@ void main() {
   });
 
   test('preserves valid and missing entries independently', () async {
-    final repository = MockCacheRepository();
-    final files = MockFileAccess();
+    final repository = MockChantCacheRepository();
+    final files = MockChantCacheFileAccess();
     final audio = cacheEntryFixture('chant', ChantAssetType.audio, '/audio', version: 2);
     when(() => repository.readEntry('chant', ChantAssetType.audio)).thenAnswer((_) async => audio);
     when(() => repository.readEntry('chant', ChantAssetType.lyrics)).thenAnswer((_) async => null);

@@ -7,10 +7,6 @@ import 'package:chanting/src/domain/entity/caching_progress_entity.dart';
 import 'package:chanting/src/domain/entity/chant_local_resources_entity.dart';
 import 'package:chanting/src/domain/entity/chant_playback_state_entity.dart';
 import 'package:chanting/src/domain/entity/chant_track_entity.dart';
-import 'package:chanting/src/domain/repository/chant_repository.dart';
-import 'package:chanting/src/domain/port/chanting_app_port.dart';
-import 'package:chanting/src/domain/service/chanting_audio_service.dart';
-import 'package:chanting/src/domain/usecase/cache_chants_use_case.dart';
 import 'package:chanting/src/domain/usecase/complete_chanting_use_case.dart';
 import 'package:chanting/src/domain/usecase/load_lyrics_use_case.dart';
 import 'package:chanting/src/domain/usecase/playback_state_change_use_case.dart';
@@ -21,17 +17,8 @@ import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../chanting_mock_definitions.dart';
 import '../support/cache_fixtures.dart';
-
-class MockChantRepository extends Mock implements ChantRepository {}
-
-class MockCacheChantsUseCase extends Mock implements CacheChantsUseCase {}
-
-class MockChantingAudioService extends Mock implements ChantingAudioService {}
-
-class MockChantingAppPort extends Mock implements ChantingAppPort {}
-
-class MockSessionNavigator extends Mock implements SessionNavigator {}
 
 const lyrics =
     '[Events]\n'

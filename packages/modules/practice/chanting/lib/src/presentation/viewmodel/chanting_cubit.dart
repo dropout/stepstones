@@ -78,7 +78,10 @@ class ChantingCubit({
   Future<void> start() async {
     try {
       emit(state.copyWith(loadingState: .processing));
-      final prepared = startChantingUseCase.execute(state.playlist.map((e) => e.chantId).toList(growable: false));
+      final prepared = startChantingUseCase.execute(
+        state.playlist.map((e) => e.chantId).toList(growable: false),
+        isCancelled: () => isClosed,
+      );
 
       // Update the state with caching progress as it occurs
       final done = _cachingDone = Completer<void>();

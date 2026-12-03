@@ -2,27 +2,18 @@ import 'package:chanting/src/domain/entity/cache_validation_result_entity.dart';
 import 'package:chanting/src/domain/entity/caching_progress_entity.dart';
 import 'package:chant_schema/chant_schema.dart';
 import 'package:chanting/src/domain/entity/chant_local_resources_entity.dart';
-import 'package:chanting/src/domain/repository/chant_cache_data_repository.dart';
-import 'package:chanting/src/domain/service/chant_cache_services.dart';
 import 'package:chanting/src/domain/usecase/cache_chants_use_case.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../chanting_mock_definitions.dart';
 import '../../support/cache_fixtures.dart';
 
-class MockCacheRepository extends Mock implements ChantCacheRepository {}
-
-class MockValidator extends Mock implements ChantCacheValidationService {}
-
-class MockDownloader extends Mock implements ChantAssetDownloadService {}
-
-class MockResolver extends Mock implements ChantLocalResourcesService {}
-
 void main() {
-  late MockCacheRepository repository;
-  late MockValidator validator;
-  late MockDownloader downloader;
-  late MockResolver resolver;
+  late MockChantCacheRepository repository;
+  late MockChantCacheValidationService validator;
+  late MockChantAssetDownloadService downloader;
+  late MockChantLocalResourcesService resolver;
   late CacheChantsUseCase useCase;
 
   setUpAll(() {
@@ -31,10 +22,10 @@ void main() {
   });
 
   setUp(() {
-    repository = MockCacheRepository();
-    validator = MockValidator();
-    downloader = MockDownloader();
-    resolver = MockResolver();
+    repository = MockChantCacheRepository();
+    validator = MockChantCacheValidationService();
+    downloader = MockChantAssetDownloadService();
+    resolver = MockChantLocalResourcesService();
     useCase = CacheChantsUseCase(
       chantCacheRepo: repository,
       chantCacheValidator: validator,

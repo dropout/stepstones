@@ -37,6 +37,9 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
 
   StreamSubscription<void>? _trackEndedSub;
 
+  // Bumped by stop() so a setup or track load still in flight knows it was abandoned.
+  int _stopGeneration = 0;
+
   SoLoudChantingAudioHandler({
     required this.soloud,
     SoChantingAudioResourceManager? audioResourceManager,
@@ -92,7 +95,11 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
 
   /// Loads all chants from local files into the playlist and returns the
   /// duration of the first track.
+  ///
+  /// A [stop] while setting up wins: the playlist is left empty and
+  /// [Duration.zero] is returned.
   Future<Duration?> setup(List<ChantLocalResources> resources) async {
+    final generation = _stopGeneration;
     await _clearPlaylist();
 
     // Guard against empty resources list
@@ -118,6 +125,10 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
     }
 
     await _playlistManager.setup(entries);
+    if (generation != _stopGeneration) {
+      await _playlistManager.clear();
+      return Duration.zero;
+    }
 
     final currentMediaItem = _playlistManager.currentMediaItem;
     if (currentMediaItem != null) {
@@ -138,7 +149,7 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
       _playbackReporter.start();
       _playbackReporter.emitCurrentState();
     } else {
-      await _playCurrentTrack();
+      await _playCurrentTrack(_stopGeneration);
     }
   }
 
@@ -163,6 +174,7 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
 
   @override
   Future<void> stop() async {
+    _stopGeneration++;
     _trackEndedSub?.cancel();
     _trackEndedSub = null;
 
@@ -178,6 +190,7 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
   @override
   Future<void> skipToPrevious() async {
     if (!_playlistManager.hasCurrent) return;
+    final generation = _stopGeneration;
     final wasPlaying = _isPlaying;
     await _stopCurrentHandle();
     try {
@@ -188,7 +201,7 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
     }
     _updateCurrentMediaItem();
     if (wasPlaying) {
-      await _playCurrentTrack();
+      await _playCurrentTrack(generation);
     } else {
       _playbackReporter.emitCurrentState();
     }
@@ -197,6 +210,7 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
   @override
   Future<void> skipToNext() async {
     if (!_playlistManager.hasCurrent) return;
+    final generation = _stopGeneration;
     final wasPlaying = _isPlaying;
     await _stopCurrentHandle();
     try {
@@ -207,7 +221,7 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
     }
     _updateCurrentMediaItem();
     if (wasPlaying) {
-      await _playCurrentTrack();
+      await _playCurrentTrack(generation);
     } else {
       _playbackReporter.emitCurrentState();
     }
@@ -219,8 +233,9 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
     return !soloud.getPause(_soundHandle!);
   }
 
-  Future<void> _playCurrentTrack() async {
-    if (!_playlistManager.hasCurrent) {
+  /// Starts the current track unless [stop] was called after [generation] was read.
+  Future<void> _playCurrentTrack(int generation) async {
+    if (!_playlistManager.hasCurrent || generation != _stopGeneration) {
       return;
     }
 
@@ -232,6 +247,7 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
     if (currentEntry == null) return;
 
     final source = await _audioResourceManager.load(currentEntry.source.audioLocalPath);
+    if (generation != _stopGeneration) return;
 
     if (source != null) {
       _soundHandle = soloud.play(source);
@@ -247,6 +263,7 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
   }
 
   Future<void> _onTrackEnded() async {
+    final generation = _stopGeneration;
     _trackEndedSub?.cancel();
     _trackEndedSub = null;
     _soundHandle = null;
@@ -260,7 +277,7 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
     try {
       await _playlistManager.skipToNext();
       _updateCurrentMediaItem();
-      await _playCurrentTrack(); // already emits current state on success
+      await _playCurrentTrack(generation); // already emits current state on success
     } on StateError {
       // StateError is thrown when there are no more tracks in the playlist.
       _playbackReporter.emitCompleted();

@@ -24,7 +24,11 @@ class StartChantingUseCase with LoggerMixin {
     required this.chantingAppPort,
   });
 
-  Stream<CachingProgressEntity> execute(List<String> selectedChantIds) async* {
+  /// Caches the chants, streaming progress, then starts playback and presence.
+  ///
+  /// [isCancelled] is checked before each audio step: once the last progress
+  /// is yielded, cancelling the subscription no longer stops this body.
+  Stream<CachingProgressEntity> execute(List<String> selectedChantIds, {required bool Function() isCancelled}) async* {
     logger.t('Starting chanting with ${selectedChantIds.length} chants');
 
     // Stop any existing playback before setting up new chants
@@ -52,11 +56,12 @@ class StartChantingUseCase with LoggerMixin {
     }
 
     // Take the final results and prepare the audio service
-    List<ChantLocalResourcesEntity> resources = cachingProgress.results
-        .map((r) => r.localResources)
-        .toList();
+    List<ChantLocalResourcesEntity> resources = cachingProgress.results.map((r) => r.localResources).toList();
+    if (isCancelled()) return;
     await chantingAudioService.setup(resources);
+    if (isCancelled()) return;
     await chantingAudioService.play();
+    if (isCancelled()) return;
     _showPresence();
 
     logger.t('Chanting setup complete with ${resources.length} chants');
@@ -85,8 +90,8 @@ class StartChantingUseCase with LoggerMixin {
         return;
       }
 
-      final (:id, :firstName, :lastName, :usePresenceFeature, :photoBlurhash, :location) =
-          await chantingAppPort.getPresenceProfile(userId, preferCache: true);
+      final (:id, :firstName, :lastName, :usePresenceFeature, :photoBlurhash, :location) = await chantingAppPort
+          .getPresenceProfile(userId, preferCache: true);
       if (!usePresenceFeature) {
         logger.t('User has disabled presence feature, skipping presence');
         return;

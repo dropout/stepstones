@@ -1,9 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:chanting/src/audio/so_chanting_audio_handler.dart';
 import 'package:chanting/src/audio/so_chanting_audio_resource_manager.dart';
-import 'package:chanting/src/audio/so_chanting_playback_reporter.dart';
 import 'package:chanting/src/audio/so_chanting_playlist_manager.dart';
 import 'package:chanting/src/data/mapper/chant_local_resources_mapper.dart';
 import 'package:chanting/src/domain/entity/chant_local_resources_entity.dart';
@@ -11,16 +11,8 @@ import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../chanting_mock_definitions.dart';
 import '../support/cache_fixtures.dart';
-
-class MockSoLoud extends Mock implements SoLoud {
-  @override
-  void setInaudibleBehavior(SoundHandle handle, bool mustTick, bool kill) => throw UnimplementedError();
-}
-
-class MockAudioResourceManager extends Mock implements SoChantingAudioResourceManager {}
-
-class MockPlaybackReporter extends Mock implements SoChantingPlaybackReporter {}
 
 class FailingPlaylistManager extends SoChantingPlaylistManager {
   final Object error;
@@ -36,18 +28,23 @@ class FailingPlaylistManager extends SoChantingPlaylistManager {
 
 void main() {
   late MockSoLoud soloud;
-  late MockPlaybackReporter reporter;
+  late MockSoChantingPlaybackReporter reporter;
+
+  setUpAll(() => registerFallbackValue(MockAudioSource()));
 
   setUp(() {
     soloud = MockSoLoud();
-    reporter = MockPlaybackReporter();
+    reporter = MockSoChantingPlaybackReporter();
     when(() => soloud.isInitialized).thenReturn(true);
     when(() => reporter.stop()).thenReturn(null);
   });
 
-  SoLoudChantingAudioHandler handler({SoChantingPlaylistManager? playlist}) => SoLoudChantingAudioHandler(
+  SoLoudChantingAudioHandler handler({
+    SoChantingPlaylistManager? playlist,
+    SoChantingAudioResourceManager? resources,
+  }) => SoLoudChantingAudioHandler(
     soloud: soloud,
-    audioResourceManager: MockAudioResourceManager(),
+    audioResourceManager: resources ?? MockSoChantingAudioResourceManager(),
     playlistManager: playlist ?? SoChantingPlaylistManager(),
     playbackReporter: reporter,
   );
@@ -134,5 +131,50 @@ void main() {
       expect(caught, same(error));
       expect(stack.toString(), stackTrace.toString());
     }
+  });
+
+  group('stop() while starting', () {
+    late Directory directory;
+    late String audioPath;
+    late MockSoChantingAudioResourceManager resources;
+
+    setUp(() async {
+      directory = await Directory.systemTemp.createTemp('chant-audio-test');
+      audioPath = '${directory.path}/chant.audio';
+      await File(audioPath).writeAsBytes([1]);
+      resources = MockSoChantingAudioResourceManager();
+      when(() => resources.isLoaded).thenReturn(false);
+      when(() => resources.invalidate()).thenAnswer((_) async {});
+    });
+
+    tearDown(() => directory.delete(recursive: true));
+
+    test('discards a setup that was still running', () async {
+      final audioHandler = handler(resources: resources);
+      addTearDown(audioHandler.close);
+
+      final pendingSetup = audioHandler.customAction(action, extrasFor(audioPath));
+      await audioHandler.stop();
+
+      expect(await pendingSetup, Duration.zero);
+      expect(audioHandler.mediaItem.value, isNull);
+      await audioHandler.play();
+      verifyNever(() => resources.load(any()));
+    });
+
+    test('does not start a track that was still loading', () async {
+      final load = Completer<AudioSource?>();
+      when(() => resources.load(audioPath)).thenAnswer((_) => load.future);
+      final audioHandler = handler(resources: resources);
+      addTearDown(audioHandler.close);
+      await audioHandler.customAction(action, extrasFor(audioPath));
+
+      final pendingPlay = audioHandler.play();
+      await audioHandler.stop();
+      load.complete(MockAudioSource());
+      await pendingPlay;
+
+      verifyNever(() => soloud.play(any()));
+    });
   });
 }

@@ -1,23 +1,16 @@
+import 'dart:async';
+
 import 'package:chanting/src/domain/entity/caching_progress_entity.dart';
 import 'package:chanting/src/domain/entity/chant_local_resources_entity.dart';
 import 'package:chanting/src/domain/exception/chants_unavailable_offline_exception.dart';
-import 'package:chanting/src/domain/repository/chant_repository.dart';
-import 'package:chanting/src/domain/port/chanting_app_port.dart';
-import 'package:chanting/src/domain/service/chanting_audio_service.dart';
-import 'package:chanting/src/domain/usecase/cache_chants_use_case.dart';
 import 'package:chanting/src/domain/usecase/start_chanting_use_case.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../chanting_mock_definitions.dart';
 import '../../support/cache_fixtures.dart';
 
-class MockRepository extends Mock implements ChantRepository {}
-
-class MockCache extends Mock implements CacheChantsUseCase {}
-
-class MockAudio extends Mock implements ChantingAudioService {}
-
-class MockAppPort extends Mock implements ChantingAppPort {}
+bool notCancelled() => false;
 
 void main() {
   test('stops, caches, sets up and plays before showing presence', () async {
@@ -30,10 +23,10 @@ void main() {
       lyricsVersion: 2,
     );
     final progress = CachingProgressEntity(progress: 1, results: [(chant: chant, localResources: resources)]);
-    final repository = MockRepository();
-    final cache = MockCache();
-    final audio = MockAudio();
-    final app = MockAppPort();
+    final repository = MockChantRepository();
+    final cache = MockCacheChantsUseCase();
+    final audio = MockChantingAudioService();
+    final app = MockChantingAppPort();
     when(() => audio.stop()).thenAnswer((_) async {});
     when(() => repository.queryAll()).thenAnswer((_) async => [chant]);
     when(() => cache.execute(['chant'], [chant])).thenAnswer((_) => Stream.value(progress));
@@ -47,7 +40,7 @@ void main() {
       chantingAppPort: app,
     );
 
-    expect(await useCase.execute(['chant']).toList(), [progress]);
+    expect(await useCase.execute(['chant'], isCancelled: notCancelled).toList(), [progress]);
     verifyInOrder([
       () => audio.stop(),
       () => repository.queryAll(),
@@ -67,10 +60,10 @@ void main() {
       audioVersion: 2,
       lyricsVersion: 2,
     );
-    final repository = MockRepository();
-    final cache = MockCache();
-    final audio = MockAudio();
-    final app = MockAppPort();
+    final repository = MockChantRepository();
+    final cache = MockCacheChantsUseCase();
+    final audio = MockChantingAudioService();
+    final app = MockChantingAppPort();
     when(() => audio.stop()).thenAnswer((_) async {});
     when(() => repository.queryAll()).thenAnswer((_) async => [chant]);
     when(() => cache.execute(['chant'], [chant])).thenAnswer(
@@ -86,25 +79,97 @@ void main() {
     );
 
     await expectLater(
-      useCase.execute(['chant']),
+      useCase.execute(['chant'], isCancelled: notCancelled),
       emitsInOrder([isA<CachingProgressEntity>(), emitsError(same(error))]),
     );
     verifyNever(() => audio.play());
     verifyNever(() => app.getAuthSession());
   });
 
-  group('offline', () {
-    late MockRepository repository;
-    late MockCache cache;
-    late MockAudio audio;
-    late MockAppPort app;
+  group('cancelled after caching', () {
+    final chant = chantFixture('chant');
+    final resources = ChantLocalResourcesEntity(
+      chant: chant,
+      audioLocalPath: '/audio',
+      lyricsLocalPath: '/lyrics',
+      audioVersion: 2,
+      lyricsVersion: 2,
+    );
+    final progress = CachingProgressEntity(progress: 1, results: [(chant: chant, localResources: resources)]);
+    late MockChantingAudioService audio;
+    late MockChantingAppPort app;
     late StartChantingUseCase useCase;
 
     setUp(() {
-      repository = MockRepository();
-      cache = MockCache();
-      audio = MockAudio();
-      app = MockAppPort();
+      final repository = MockChantRepository();
+      final cache = MockCacheChantsUseCase();
+      audio = MockChantingAudioService();
+      app = MockChantingAppPort();
+      when(() => audio.stop()).thenAnswer((_) async {});
+      when(() => repository.queryAll()).thenAnswer((_) async => [chant]);
+      when(() => cache.execute(['chant'], [chant])).thenAnswer((_) => Stream.value(progress));
+      when(() => audio.setup([resources])).thenAnswer((_) async => Duration.zero);
+      when(() => audio.play()).thenAnswer((_) async {});
+      when(() => app.getAuthSession()).thenAnswer((_) async => (userId: null, isAuthenticated: false));
+      useCase = StartChantingUseCase(
+        chantRepo: repository,
+        cacheChantsUseCase: cache,
+        chantingAudioService: audio,
+        chantingAppPort: app,
+      );
+    });
+
+    test('skips audio setup', () async {
+      expect(await useCase.execute(['chant'], isCancelled: () => true).toList(), [progress]);
+      verifyNever(() => audio.setup([resources]));
+      verifyNever(() => audio.play());
+      verifyNever(() => app.getAuthSession());
+    });
+
+    // Mirrors ChantingCubit.close() while the audio is being set up.
+    test('does not play when the subscription is cancelled during setup', () async {
+      final setup = Completer<Duration>();
+      when(() => audio.setup([resources])).thenAnswer((_) => setup.future);
+      var cancelled = false;
+      final subscription = useCase.execute(['chant'], isCancelled: () => cancelled).listen(null);
+      await untilCalled(() => audio.setup([resources]));
+
+      cancelled = true;
+      final cancelling = subscription.cancel();
+      setup.complete(Duration.zero);
+      await cancelling;
+
+      verifyNever(() => audio.play());
+      verifyNever(() => app.getAuthSession());
+    });
+
+    test('does not show presence when cancelled while play starts', () async {
+      final play = Completer<void>();
+      when(() => audio.play()).thenAnswer((_) => play.future);
+      var cancelled = false;
+      final done = useCase.execute(['chant'], isCancelled: () => cancelled).toList();
+      await untilCalled(() => audio.play());
+
+      cancelled = true;
+      play.complete();
+      await done;
+
+      verifyNever(() => app.getAuthSession());
+    });
+  });
+
+  group('offline', () {
+    late MockChantRepository repository;
+    late MockCacheChantsUseCase cache;
+    late MockChantingAudioService audio;
+    late MockChantingAppPort app;
+    late StartChantingUseCase useCase;
+
+    setUp(() {
+      repository = MockChantRepository();
+      cache = MockCacheChantsUseCase();
+      audio = MockChantingAudioService();
+      app = MockChantingAppPort();
       when(() => audio.stop()).thenAnswer((_) async {});
       when(() => repository.queryAll()).thenThrow(Exception('offline'));
       useCase = StartChantingUseCase(
@@ -131,14 +196,17 @@ void main() {
       when(() => audio.play()).thenAnswer((_) async {});
       when(() => app.getAuthSession()).thenAnswer((_) async => (userId: null, isAuthenticated: false));
 
-      expect(await useCase.execute(['chant']).toList(), [progress]);
+      expect(await useCase.execute(['chant'], isCancelled: notCancelled).toList(), [progress]);
       verify(() => audio.play()).called(1);
     });
 
     test('throws offline exception when cached chant list is empty', () async {
       when(() => repository.queryAll(preferCache: true)).thenAnswer((_) async => []);
 
-      await expectLater(useCase.execute(['chant']), emitsError(isA<ChantsUnavailableOfflineException>()));
+      await expectLater(
+        useCase.execute(['chant'], isCancelled: notCancelled),
+        emitsError(isA<ChantsUnavailableOfflineException>()),
+      );
       verifyNever(() => audio.play());
     });
 
@@ -147,7 +215,10 @@ void main() {
       when(() => repository.queryAll(preferCache: true)).thenAnswer((_) async => [chant]);
       when(() => cache.execute(['chant'], [chant])).thenAnswer((_) => Stream.error(Exception('network')));
 
-      await expectLater(useCase.execute(['chant']), emitsError(isA<ChantsUnavailableOfflineException>()));
+      await expectLater(
+        useCase.execute(['chant'], isCancelled: notCancelled),
+        emitsError(isA<ChantsUnavailableOfflineException>()),
+      );
       verifyNever(() => audio.play());
     });
   });

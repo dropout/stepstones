@@ -8,19 +8,14 @@ import 'package:chanting/src/domain/entity/cache_validation_result_entity.dart';
 import 'package:chanting/src/domain/entity/chant_cache_entity.dart';
 import 'package:chanting/src/domain/enum/cache_download_state.dart';
 import 'package:chant_schema/chant_schema.dart';
-import 'package:chanting/src/domain/repository/chant_cache_data_repository.dart';
 import 'package:chanting/src/domain/service/chant_cache_validator.dart';
 import 'package:chanting/src/domain/usecase/cache_chants_use_case.dart';
-import 'package:core/core.dart';
 import 'package:firebase_provider/firebase_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../chanting_mock_definitions.dart';
 import '../../support/cache_fixtures.dart';
-
-class MockCacheRepository extends Mock implements ChantCacheRepository {}
-
-class MockStorage extends Mock implements StorageDataProvider {}
 
 class FakeSnapshot extends Fake implements TaskSnapshot {
   @override
@@ -74,8 +69,8 @@ void main() {
     final oldEntry = cacheEntryFixture('chant', ChantAssetType.audio, oldFile.path);
     final lyricsEntry = cacheEntryFixture('chant', ChantAssetType.lyrics, '${directory.path}/lyrics.ass', version: 2);
     await File(lyricsEntry.localFilePath).writeAsString('abc');
-    final repository = MockCacheRepository();
-    final storage = MockStorage();
+    final repository = MockChantCacheRepository();
+    final storage = MockStorageDataProvider();
     final task = FakeDownloadTask();
     addTearDown(task.events.close);
     registerFallbackValue(oldEntry);
@@ -129,8 +124,8 @@ void main() {
   test('validation failure is propagated and marks the cache entry as failed', () async {
     final directory = await Directory.systemTemp.createTemp('chant-cache-test');
     addTearDown(() => directory.delete(recursive: true));
-    final repository = MockCacheRepository();
-    final storage = MockStorage();
+    final repository = MockChantCacheRepository();
+    final storage = MockStorageDataProvider();
     final task = FakeDownloadTask();
     addTearDown(task.events.close);
     final chant = chantFixture('chant');
@@ -183,8 +178,8 @@ void main() {
   test('a failed download cancels other transfers and records both failures', () async {
     final directory = await Directory.systemTemp.createTemp('chant-cache-test');
     addTearDown(() => directory.delete(recursive: true));
-    final repository = MockCacheRepository();
-    final storage = MockStorage();
+    final repository = MockChantCacheRepository();
+    final storage = MockStorageDataProvider();
     final audio = FakeDownloadTask();
     final lyrics = FakeDownloadTask();
     addTearDown(audio.events.close);
@@ -246,8 +241,8 @@ void main() {
   test('a failure starting a later transfer cancels and records the earlier one', () async {
     final directory = await Directory.systemTemp.createTemp('chant-cache-test');
     addTearDown(() => directory.delete(recursive: true));
-    final repository = MockCacheRepository();
-    final storage = MockStorage();
+    final repository = MockChantCacheRepository();
+    final storage = MockStorageDataProvider();
     final audio = FakeDownloadTask();
     addTearDown(audio.events.close);
     registerFallbackValue(cacheEntryFixture('chant', ChantAssetType.audio, '/old'));
@@ -307,8 +302,8 @@ void main() {
   test('cancelling the stream cancels the transfer and removes the partial file', () async {
     final directory = await Directory.systemTemp.createTemp('chant-cache-test');
     addTearDown(() => directory.delete(recursive: true));
-    final repository = MockCacheRepository();
-    final storage = MockStorage();
+    final repository = MockChantCacheRepository();
+    final storage = MockStorageDataProvider();
     final task = FakeDownloadTask();
     addTearDown(task.events.close);
     registerFallbackValue(cacheEntryFixture('chant', ChantAssetType.audio, '/old'));

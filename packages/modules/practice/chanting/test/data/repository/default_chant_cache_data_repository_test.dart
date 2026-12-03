@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:chanting/src/data/datasource/chant_cache_data_provider.dart';
 import 'package:chanting/src/data/mapper/chant_cache_mapper.dart';
 import 'package:chanting/src/data/repository/default_chant_cache_data_repository.dart';
 import 'package:chanting/src/data/service/chant_cache_file_system.dart';
@@ -8,13 +7,12 @@ import 'package:chant_schema/chant_schema.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../chanting_mock_definitions.dart';
 import '../../support/cache_fixtures.dart';
-
-class MockCacheDataProvider extends Mock implements ChantCacheDataProvider {}
 
 void main() {
   test('maps cache rows at the repository boundary', () async {
-    final provider = MockCacheDataProvider();
+    final provider = MockChantCacheDataProvider();
     final entry = cacheEntryFixture('chant', ChantAssetType.audio, '/cache/audio');
     final row = entry.toRow();
     registerFallbackValue(row);

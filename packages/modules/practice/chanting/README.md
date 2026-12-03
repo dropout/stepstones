@@ -43,7 +43,9 @@ app's documents directory. Clearing the cache removes those files; Drift
 metadata entries remain and are checked against the filesystem on reuse.
 
 Once prepared, the audio handler starts the playlist and the player loads the
-current chant's lyrics. A newer track selection supersedes pending lyrics
+current chant's lyrics. Closing the player during startup cancels the remaining
+steps: no setup, playback or presence happens after it is closed, and a
+`stop()` discards an audio setup or track load that is still running. A newer track selection supersedes pending lyrics
 requests so an older result cannot replace the current track's lyrics.
 
 ## Architecture

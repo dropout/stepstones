@@ -1,15 +1,10 @@
 import 'package:chanting/chanting.dart';
 import 'package:chanting/src/data/service/default_chanting_public_api.dart';
-import 'package:chanting/src/domain/repository/chant_cache_data_repository.dart';
-import 'package:chanting/src/domain/repository/chant_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../chanting_mock_definitions.dart';
 import '../support/cache_fixtures.dart';
-
-class MockChantRepository extends Mock implements ChantRepository {}
-
-class MockChantCacheRepository extends Mock implements ChantCacheRepository {}
 
 void main() {
   late MockChantRepository repository;

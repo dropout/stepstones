@@ -5,11 +5,7 @@ import 'package:chanting/src/data/service/default_lyrics_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockHttpClient extends Mock implements HttpClient {}
-
-class MockHttpRequest extends Mock implements HttpClientRequest {}
-
-class MockHttpResponse extends Mock implements HttpClientResponse {}
+import '../../chanting_mock_definitions.dart';
 
 const lyrics =
     '[Events]\n'
@@ -73,8 +69,8 @@ void main() {
 
   test('closes the client when the server returns an error', () async {
     final client = MockHttpClient();
-    final request = MockHttpRequest();
-    final response = MockHttpResponse();
+    final request = MockHttpClientRequest();
+    final response = MockHttpClientResponse();
     final uri = Uri.parse('https://example.test/lyrics');
     when(() => client.getUrl(uri)).thenAnswer((_) async => request);
     when(() => request.close()).thenAnswer((_) async => response);

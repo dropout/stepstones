@@ -17,6 +17,7 @@ Builds a chant playlist, caches chant audio and lyrics locally, plays them with 
 - Cache work is deduplicated by chant ID, but prepared resources keep playlist order and repeats.
 - Clearing the cache removes files only; Drift entries are rechecked against the filesystem on reuse.
 - A newer track selection supersedes pending lyrics loads.
+- Leaving the player must not start audio later: `StartChantingUseCase` checks `isCancelled` before each audio step, and the handler's `stop()` abandons a setup or track load still in flight.
 - Presence is best-effort: skipped when signed out or `usePresenceFeature` is off, and a failure is logged without stopping playback.
 - Widgetbook previews of internal widgets are a documented exception, not public API.
 
