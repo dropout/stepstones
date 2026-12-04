@@ -17,10 +17,8 @@ class ChantingSettingsView extends StatelessWidget {
   static Widget withCubit() {
     return SmartBlocProvider<ChantingSettingsCubit, ChantingSettingsState>(
       key: const ValueKey('chanting_settings_cubit'),
-      create: (context) =>
-          GetIt.I.get<ChantingSettingsCubit>()..loadAvailableChants(),
-      builder: (context, state) =>
-          ChantingSettingsView(availableChants: state.availableChants),
+      create: (context) => GetIt.I.get<ChantingSettingsCubit>()..loadAvailableChants(),
+      builder: (context, state) => ChantingSettingsView(availableChants: state.availableChants),
     );
   }
 
@@ -34,13 +32,10 @@ class ChantingSettingsView extends StatelessWidget {
   ) {
     final totalDuration = state.playlist.fold<Duration>(
       Duration.zero,
-      (previousValue, chantViewModel) =>
-          previousValue + chantViewModel.duration,
+      (previousValue, chantViewModel) => previousValue + chantViewModel.duration,
     );
     final minutes = totalDuration.inMinutes;
-    return ChantingLocalizations.of(context)
-        .minutesPluralWithNumber(minutes)
-        .toUpperCase();
+    return ChantingLocalizations.of(context).minutesPluralWithNumber(minutes).toUpperCase();
   }
 
   void _triggerAddChantSheet(
@@ -62,7 +57,6 @@ class ChantingSettingsView extends StatelessWidget {
         ),
       ),
     );
-    context.hapticsTap();
   }
 
   void _onChantSelected(BuildContext context, Chant chant) {
@@ -88,8 +82,7 @@ class ChantingSettingsView extends StatelessWidget {
   void _onStart(BuildContext context) {
     final selectedChants = context.read<ChantingSettingsCubit>().state.playlist;
     if (selectedChants.isNotEmpty) {
-      ChantingRoute($extra: ChantingSettings(selectedChants: selectedChants))
-          .push(context);
+      ChantingRoute($extra: ChantingSettings(selectedChants: selectedChants)).push(context);
     }
   }
 
@@ -130,7 +123,7 @@ class ChantingSettingsView extends StatelessWidget {
               Flexible(
                 child: ConstrainedBox(
                   constraints: BoxConstraints(
-                    maxWidth: DesignSpec.maxContentWidth, 
+                    maxWidth: DesignSpec.maxContentWidth,
                   ),
                   child: Padding(
                     padding: const EdgeInsets.only(
@@ -139,12 +132,9 @@ class ChantingSettingsView extends StatelessWidget {
                     ),
                     child: ChantList(
                       chants: state.playlist,
-                      onAddChant: () =>
-                        _triggerAddChantSheet(context, availableChants),
-                      onChantRemoved: (chant, index) =>
-                        _onChantRemoved(context, chant, index),
-                      onReorder: (oldIndex, newIndex) =>
-                        _onReorderSelectedChants(context, oldIndex, newIndex),
+                      onAddChant: () => _triggerAddChantSheet(context, availableChants),
+                      onChantRemoved: (chant, index) => _onChantRemoved(context, chant, index),
+                      onReorder: (oldIndex, newIndex) => _onReorderSelectedChants(context, oldIndex, newIndex),
                     ),
                   ),
                 ),
@@ -153,7 +143,8 @@ class ChantingSettingsView extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: DesignSpec.space20),
                 child: Center(
-                  child: AddChantButton(onTap: () => _triggerAddChantSheet(context, availableChants)).reveal(state.playlist.length + 2)
+                  child: AddChantButton(onTap: () => _triggerAddChantSheet(context, availableChants))
+                      .reveal(state.playlist.length + 2),
                 ),
               ),
 
@@ -178,13 +169,13 @@ class ChantingSettingsView extends StatelessWidget {
                     ],
                   ),
                 ),
-        
-              if (state.playlist.isNotEmpty) _StartButtonRow(
-                onStartButtonTap: () => _onStart(context),
-              ).reveal((state.playlist.isNotEmpty)
-                ? 4 + state.playlist.length
-                : 4, // from chantlist empty view
-              ),
+
+              if (state.playlist.isNotEmpty)
+                _StartButtonRow(
+                  onStartButtonTap: () => _onStart(context),
+                ).reveal(
+                  (state.playlist.isNotEmpty) ? 4 + state.playlist.length : 4, // from chantlist empty view
+                ),
             ],
           ),
         );
@@ -196,7 +187,6 @@ class ChantingSettingsView extends StatelessWidget {
 class const _StartButtonRow({
   required final VoidCallback onStartButtonTap,
 }) extends StatelessWidget {
-    
   @override
   Widget build(BuildContext context) {
     return Row(

@@ -6,14 +6,23 @@ class AddChantButton extends StatelessWidget {
 
   const AddChantButton({required this.onTap, super.key});
 
+  static const double _size = 52.0;
+  static const double _iconSize = 36.0;
+
   @override
   Widget build(BuildContext context) {
-    return IconButton.filled(
-      iconSize: 36,
-      color: AppColors.buttonForeground,
-      icon: const Icon(Icons.add_rounded),
-      onPressed: onTap,
-      style: IconButton.styleFrom(backgroundColor: AppColors.buttonBackground),
+    return Pressable(
+      onTap: onTap,
+      child: const DecoratedBox(
+        decoration: ShapeDecoration(
+          shape: CircleBorder(),
+          color: AppColors.buttonBackground,
+        ),
+        child: SizedBox.square(
+          dimension: _size,
+          child: Icon(Icons.add_rounded, size: _iconSize, color: AppColors.buttonForeground),
+        ),
+      ),
     );
   }
 }

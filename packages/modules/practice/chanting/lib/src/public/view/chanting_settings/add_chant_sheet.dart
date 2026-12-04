@@ -21,7 +21,6 @@ class AddChantSheet extends StatefulWidget {
 class _AddChantSheetState extends State<AddChantSheet> {
   void _onListItemTap(Chant chant) {
     widget.onChantSelected?.call(chant);
-    context.hapticsTap();
   }
 
   void _onOkayPressed(BuildContext context) {
@@ -120,13 +119,12 @@ class _AddChantButton extends StatefulWidget {
 }
 
 class _AddChantButtonState extends State<_AddChantButton> {
+  static const double _minHeight = 24.0;
+  static const double _iconSize = 18.0;
+
   bool _showCheckIcon = false;
 
   Future<void> _handleTap() async {
-    if (_showCheckIcon) {
-      return;
-    }
-
     widget.onTap?.call();
     setState(() {
       _showCheckIcon = true;
@@ -144,39 +142,40 @@ class _AddChantButtonState extends State<_AddChantButton> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      // height: 24,
-      child: DecoratedBox(
-        decoration: ShapeDecoration(shape: StadiumBorder()),
-        child: TextButton.icon(
-          style: TextButton.styleFrom(
-            backgroundColor: _showCheckIcon ? AppColors.buttonBackground : AppColors.gold,
-            padding: const EdgeInsets.symmetric(
-              horizontal: DesignSpec.space12,
-              vertical: DesignSpec.space8,
+    final l10n = ChantingLocalizations.of(context);
+    final foreground = _showCheckIcon ? AppColors.buttonForeground : Colors.black;
+    return Pressable(
+      // Inert while showing the added state, so a double tap adds once.
+      onTap: _showCheckIcon ? null : _handleTap,
+      child: AnimatedContainer(
+        duration: Durations.short4,
+        constraints: const BoxConstraints(minHeight: _minHeight),
+        padding: const EdgeInsets.symmetric(
+          horizontal: DesignSpec.space12,
+          vertical: DesignSpec.space8,
+        ),
+        decoration: ShapeDecoration(
+          shape: const StadiumBorder(),
+          color: _showCheckIcon ? AppColors.buttonBackground : AppColors.gold,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              _showCheckIcon ? Icons.check_circle_rounded : Icons.add_circle_outline_rounded,
+              size: _iconSize,
+              color: foreground,
             ),
-            minimumSize: const Size(0, 24),
-          ),
-          label: Text(
-            _showCheckIcon
-                ? ChantingLocalizations.of(context)
-                      .chantingAddChantListItemAddedAction
-                      .toUpperCase()
-                : ChantingLocalizations.of(context)
-                      .chantingAddChantListItemAddAction
-                      .toUpperCase(),
-            style: context.theme.textTheme.labelSmall!.copyWith(
-              color: _showCheckIcon ? AppColors.buttonForeground : Colors.black,
-              fontWeight: FontWeight.bold,
+            const Gap(size: DesignSpec.space8),
+            Text(
+              (_showCheckIcon ? l10n.chantingAddChantListItemAddedAction : l10n.chantingAddChantListItemAddAction)
+                  .toUpperCase(),
+              style: context.theme.textTheme.labelSmall!.copyWith(
+                color: foreground,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-          ),
-          icon: Icon(
-            _showCheckIcon
-                ? Icons.check_circle_rounded
-                : Icons.add_circle_outline_rounded,
-            color: _showCheckIcon ? AppColors.buttonForeground : Colors.black,
-          ),
-          onPressed: _handleTap,
+          ],
         ),
       ),
     );
