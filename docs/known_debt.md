@@ -12,7 +12,6 @@ The boundary script (`support/maintenance_scripts/check_module_boundaries.sh`) c
 | ID | Where | Rule broken | Notes |
 |---|---|---|---|
 | D3 | `packages/stepstones_lints` | Boundaries checked while editing | The analyzer plugin exists but isn't enabled; the script is the source of truth. |
-| D4 | `practice/chanting/pubspec.yaml` | No unnecessary dependencies | Declares `session` but never imports it; completion goes through core `SessionNavigator`. |
 | D5 | `core/lib/src/navigator/chanting_navigator.dart` | No dead code | Empty file, still exported from `core.dart`. |
 | D6 | `practice/timer`: `domain/service/timer_service.dart`, `data/service/default_timer_service.dart` | No dead code | Old timer kept "for reference"; not registered in DI but still tested in `test/service/`. |
 | D7 | `practice/chanting/lib/src/data/service/chant_asset_downloader.dart` | Rules and state live in the domain; data holds primitives | Mixes download orchestration with cache-entry state through `ChantCacheRepository`. Split as `ChantCacheValidator` already is. |
