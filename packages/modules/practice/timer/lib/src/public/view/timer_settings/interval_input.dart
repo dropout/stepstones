@@ -119,7 +119,6 @@ class _IntervalInputViewState extends State<IntervalInputView> {
     setState(() {
       selectedCount = newValue;
     });
-    context.services.hapticsService.select();
   }
 
   @override
@@ -271,16 +270,16 @@ class CustomToggleButtonItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final backgroundColor = isSelected
-        ? Colors.black
-        : AppColors.backgroundPaperLight;
+    final backgroundColor = isSelected ? Colors.black : AppColors.backgroundPaperLight;
     final textColor = isSelected ? AppColors.gold : Colors.black;
 
-    return Stack(
-      children: [
-        GestureDetector(
-          onTap: onTap,
-          child: TweenAnimationBuilder(
+    return Pressable(
+      onTap: onTap,
+      haptic: PressHaptic.select,
+      minTapTarget: 0,
+      child: Stack(
+        children: [
+          TweenAnimationBuilder(
             tween: ColorTween(
               begin: AppColors.backgroundPaperLight,
               end: backgroundColor,
@@ -333,18 +332,18 @@ class CustomToggleButtonItem extends StatelessWidget {
               );
             },
           ),
-        ),
 
-        Positioned(
-          top: DesignSpec.space12,
-          right: DesignSpec.space12,
-          child: AnimatedOpacity(
-            opacity: isSelected ? 1.0 : 0.0,
-            duration: Durations.short4,
-            child: Icon(Icons.check_circle, color: textColor, size: 24),
+          Positioned(
+            top: DesignSpec.space12,
+            right: DesignSpec.space12,
+            child: AnimatedOpacity(
+              opacity: isSelected ? 1.0 : 0.0,
+              duration: Durations.short4,
+              child: Icon(Icons.check_circle, color: textColor, size: 24),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

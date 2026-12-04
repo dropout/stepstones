@@ -22,16 +22,13 @@ class WarmupInputView extends StatefulWidget {
   State<WarmupInputView> createState() => _WarmupInputViewState();
 }
 
-class _WarmupInputViewState extends State<WarmupInputView>
-    with TickerProviderStateMixin {
+class _WarmupInputViewState extends State<WarmupInputView> with TickerProviderStateMixin {
   late int selectedMinutes;
-
 
   @override
   void initState() {
     super.initState();
     selectedMinutes = widget.initialValue ?? 0;
-
   }
 
   void _onSelectButtonPress(BuildContext context) {
@@ -63,7 +60,6 @@ class _WarmupInputViewState extends State<WarmupInputView>
                   onSelect: (minutes) {
                     setState(() {
                       selectedMinutes = minutes;
-                      context.services.hapticsService.select();
                     });
                   },
                 ),
@@ -74,7 +70,6 @@ class _WarmupInputViewState extends State<WarmupInputView>
       ),
     );
   }
-
 }
 
 // A widget that displays available and selectable warmup times.
@@ -90,9 +85,7 @@ class _WarmupTimeOptions extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final itemWidth =
-            (constraints.maxWidth - DesignSpec.space16 * (columnCount - 1)) /
-            columnCount;
+        final itemWidth = (constraints.maxWidth - DesignSpec.space16 * (columnCount - 1)) / columnCount;
         return Column(
           children: [
             SizedBox(
@@ -170,16 +163,14 @@ class _WarmupTimeOptionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final backgroundColor = isSelected
-        ? Colors.black
-        : AppColors.backgroundPaperLight;
+    final backgroundColor = isSelected ? Colors.black : AppColors.backgroundPaperLight;
 
-    final textColor = isSelected
-        ? AppColors.gold
-        : Colors.black;
+    final textColor = isSelected ? AppColors.gold : Colors.black;
 
-    return GestureDetector(
+    return Pressable(
       onTap: onTap,
+      haptic: PressHaptic.select,
+      minTapTarget: 0,
       child: TweenAnimationBuilder(
         tween: ColorTween(begin: backgroundColor, end: backgroundColor),
         duration: const Duration(milliseconds: 300),
@@ -205,11 +196,10 @@ class _WarmupTimeOptionItem extends StatelessWidget {
                       children: [
                         Text(
                           minutes.toString(),
-                          style: context.theme.textTheme.displayMedium
-                              ?.copyWith(
-                                color: textColor,
-                                fontWeight: FontWeight.bold,
-                              ),
+                          style: context.theme.textTheme.displayMedium?.copyWith(
+                            color: textColor,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         Text(
                           label ?? TimerLocalizations.of(context).minutesPlural(minutes),
