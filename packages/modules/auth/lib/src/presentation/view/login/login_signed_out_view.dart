@@ -14,19 +14,16 @@ class LoginSignedOutView extends StatelessWidget {
   void _onLoginWithGoogleTap(BuildContext context) {
     context.read<AuthStateCubit>().signinWithGoogle();
     context.logEvent(name: 'login_with_google_button_pressed');
-    context.hapticsTap();
   }
 
   void _onLoginWithAppleTap(BuildContext context) {
     context.read<AuthStateCubit>().signinWithApple();
     context.logEvent(name: 'login_with_apple_button_pressed');
-    context.hapticsTap();
   }
 
   void _onLoginWithEmailAndPasswordTap(BuildContext context) {
     context.services.authNavigator.navigateToLoginWithEmailAndPassword();
     context.logEvent(name: 'login_with_email_and_password_button_pressed');
-    context.hapticsTap();
   }
 
   void _onTermsTap(BuildContext context) {

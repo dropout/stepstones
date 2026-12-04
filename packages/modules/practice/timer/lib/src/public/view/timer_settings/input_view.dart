@@ -30,13 +30,14 @@ class InputView extends StatelessWidget {
             color: AppColors.backgroundPaper,
           ),
           child: SafeArea(
-            minimum: const EdgeInsets.only(
-              bottom: DesignSpec.space48,
-            ),
-            child: Column(              
+            bottom: false,
+            child: Column(
               children: [
                 buildContent(context),
-                buildActionButtons(context),
+                Padding(
+                  padding: BottomAction.inlinePadding(context),
+                  child: buildActionButtons(context),
+                ),
               ],
             ),
           ),

@@ -38,7 +38,6 @@ class IntervalInput extends StatelessWidget {
 
   void _onSelected(BuildContext context, int intervalCount) {
     onChange?.call(intervalCount);
-    context.hapticsTap();
     context.pop();
   }
 

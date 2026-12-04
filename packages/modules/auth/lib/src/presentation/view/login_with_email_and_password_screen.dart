@@ -64,10 +64,31 @@ class _LoginWithEmailAndPasswordScreenState
       key: const Key('login_with_email_and_password_screen'),
       title: AuthLocalizations.of(context).loginSigninEmailPasswordScreenTitle,
       scrollPhysics: const NeverScrollableScrollPhysics(),
+      // Stays above the keyboard so the form can be sent while typing.
+      bottomActionKeyboard: BottomActionKeyboard.lift,
+      bottomActionHeight: DesignSpec.buttonHeightLg + DesignSpec.space16 + DesignSpec.buttonHeightMd,
+      bottomAction: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ProcessingActionButton(
+            key: const Key('login_with_email_and_password_button'),
+            state: state,
+            label: AuthLocalizations.of(context).loginSigninEmailPasswordButtonText.toUpperCase(),
+            haptic: PressHaptic.tap,
+            onTap: () => _onSigninTap(context),
+          ),
+          Gap.medium(),
+          AppButton.medium(
+            text: AuthLocalizations.of(context).loginCreateAccountButtonText,
+            onTap: () => _onSignupTap(context),
+          ),
+        ],
+      ),
       slivers: [
         SliverFillRemaining(
           child: SafeArea(
             top: false,
+            bottom: false,
             child: Padding(
               padding: const EdgeInsets.all(DesignSpec.screenPadding),
               child: Column(
@@ -77,13 +98,6 @@ class _LoginWithEmailAndPasswordScreenState
                     formStateKey: formStateKey,
                     onChanged: () => _onFormChanged(context),
                   ),
-                  Spacer(),
-                  buildOverlayActionButton(context),
-                  Gap.medium(),
-                  AppButton(
-                    text: AuthLocalizations.of(context).loginCreateAccountButtonText,
-                    onTap: () => _onSignupTap(context),
-                  )
                 ],
               ),
             ),
@@ -91,41 +105,5 @@ class _LoginWithEmailAndPasswordScreenState
         ),
       ],
     );
-  }
-
-  Widget buildOverlayActionButton(BuildContext context) {
-    switch (state) {
-      case ProcessingState.idle:
-        return AppButton(
-          key: const Key('login_with_email_and_password_button'),
-          text: AuthLocalizations.of(
-            context,
-          ).loginSigninEmailPasswordButtonText.toUpperCase(),
-          onTap: () => _onSigninTap(context),
-        );
-      case ProcessingState.processing:
-        return AppButton(
-          key: const Key('login_with_email_and_password_button'),
-          text: AuthLocalizations.of(
-            context,
-          ).loginSigninEmailPasswordButtonText.toUpperCase(),
-        );
-      case ProcessingState.completed:      
-        return AppButton(
-          key: const Key('login_with_email_and_password_button'),
-          text: AuthLocalizations.of(
-            context,
-          ).loginSigninEmailPasswordButtonText.toUpperCase(),
-          bColor: Colors.green.shade600,
-        );
-      case ProcessingState.error:
-        return AppButton(
-          key: const Key('login_with_email_and_password_button'),
-          text: AuthLocalizations.of(
-            context,
-          ).loginSigninEmailPasswordButtonText.toUpperCase(),
-          onTap: () => _onSigninTap(context),
-        );
-    }
   }
 }

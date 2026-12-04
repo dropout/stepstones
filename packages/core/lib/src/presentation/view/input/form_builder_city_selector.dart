@@ -127,7 +127,6 @@ class _CitySelectorInputState extends State<CitySelectorInput> {
           Gap.medium(),
           buildMapArea(context),
         ],
-        DesignSpec.bottomActionSpacingWidget,
       ],
     );
   }
@@ -370,7 +369,6 @@ class _CitySelectorSheetState extends State<CitySelectorSheet> {
 
   void clearSelection(BuildContext context) {
     widget.onCitySelected?.call(null);
-    context.hapticsTap();
   }
 
   @override

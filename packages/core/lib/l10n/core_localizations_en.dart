@@ -139,13 +139,13 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get startTimerButtonText => 'Start';
 
   @override
-  String get profileSaveButtonIdle => 'Save';
+  String get processingActionButtonIdle => 'Continue';
 
   @override
-  String get profileSaveButtonSaving => 'Saving…';
+  String get processingActionButtonProcessing => 'Processing…';
 
   @override
-  String get profileSaveButtonSaved => 'Saved';
+  String get processingActionButtonCompleted => 'Done';
 
   @override
   String get errorHeadline => 'Something went wrong';

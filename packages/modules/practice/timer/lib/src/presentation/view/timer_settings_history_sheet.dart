@@ -14,7 +14,6 @@ class TimerSettingsHistorySheet extends StatelessWidget {
   const TimerSettingsHistorySheet({required this.profileId, super.key});
 
   void _close(BuildContext context) {
-    context.hapticsTap();
     Navigator.of(context, rootNavigator: true).pop();
   }
 

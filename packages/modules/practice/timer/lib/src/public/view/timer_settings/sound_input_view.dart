@@ -141,7 +141,6 @@ class SoundInputViewState extends State<SoundInputView> with TickerProviderState
 
   void _onSelectButtonPress() {
     widget.onSelect?.call(getEnumByIndex(selectedIndex, Sound.values));
-    context.hapticsTap();
   }
 
   void _onIndexChanged(int index) {

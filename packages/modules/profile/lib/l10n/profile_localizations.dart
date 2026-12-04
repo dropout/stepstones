@@ -679,6 +679,24 @@ abstract class ProfileLocalizations {
   /// In en, this message translates to:
   /// **'Your photo couldn\'t be uploaded. Please try again.'**
   String get profileImageUploadError;
+
+  /// No description provided for @profileSaveButtonIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get profileSaveButtonIdle;
+
+  /// No description provided for @profileSaveButtonSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get profileSaveButtonSaving;
+
+  /// No description provided for @profileSaveButtonSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get profileSaveButtonSaved;
 }
 
 class _ProfileLocalizationsDelegate extends LocalizationsDelegate<ProfileLocalizations> {

@@ -11,6 +11,7 @@ import 'package:core/src/presentation/view/util/app_loading_display.dart';
 import 'package:core/src/presentation/view/app_bar/custom_app_bar.dart';
 import 'package:core/src/presentation/view/app_bar/custom_back_button.dart';
 import 'package:core/src/presentation/design_spec.dart';
+import 'package:core/src/presentation/view/util/bottom_action.dart';
 
 /// A default screen setup widget that provides common UI elements and behaviors.
 /// This widget is designed to be flexible and customizable, allowing you
@@ -21,6 +22,11 @@ class const DefaultScreenSetup({
   final List<Widget> slivers = const [],
   final Widget? backButton,
   final Widget? overlay,
+  // Pinned to the bottom through [BottomAction]; the scroll view reserves
+  // room for it.
+  final Widget? bottomAction,
+  final double bottomActionHeight = DesignSpec.buttonHeightLg,
+  final BottomActionKeyboard bottomActionKeyboard = BottomActionKeyboard.hide,
   final bool enableAppBarSliver = false,
   final bool enableTitleSliver = true,
   final bool enableAppBar = true,
@@ -140,6 +146,11 @@ class _DefaultScreenSetupState extends State<DefaultScreenSetup>
               color: widget.titleColor,
             ),
           ...widget.slivers,
+          if (widget.bottomAction != null)
+            BottomAction.spacerSliver(
+              context,
+              actionHeight: widget.bottomActionHeight,
+            ),
         ],
       ),
     );
@@ -226,9 +237,21 @@ class _DefaultScreenSetupState extends State<DefaultScreenSetup>
     required BuildContext context,
     required Widget body,
   }) {
-    return widget.overlay == null
-      ? body
-      : Stack(children: [body, widget.overlay!]);
+    final bottomAction = widget.bottomAction;
+    if (widget.overlay == null && bottomAction == null) return body;
+    return Stack(
+      children: [
+        body,
+        ?widget.overlay,
+        if (bottomAction != null)
+          BottomAction(
+            keyboard: widget.bottomActionKeyboard,
+            // The Scaffold hides the keyboard inset from its body.
+            keyboardVisible: MediaQuery.viewInsetsOf(context).bottom > 0,
+            child: bottomAction,
+          ),
+      ],
+    );
   }
 
   @override

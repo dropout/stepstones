@@ -138,13 +138,13 @@ class CoreLocalizationsHu extends CoreLocalizations {
   String get startTimerButtonText => 'Start';
 
   @override
-  String get profileSaveButtonIdle => 'Mentés';
+  String get processingActionButtonIdle => 'Tovább';
 
   @override
-  String get profileSaveButtonSaving => 'Mentés…';
+  String get processingActionButtonProcessing => 'Folyamatban…';
 
   @override
-  String get profileSaveButtonSaved => 'Elmentve';
+  String get processingActionButtonCompleted => 'Kész';
 
   @override
   String get errorHeadline => 'Valami hiba történt';

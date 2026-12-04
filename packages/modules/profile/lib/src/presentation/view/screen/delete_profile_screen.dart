@@ -141,13 +141,13 @@ class DeleteProfileScreenContent extends StatelessWidget {
   }
 
   Widget buildCompletedScreen(BuildContext context) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(DesignSpec.space16),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Column(
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(DesignSpec.space16),
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
@@ -159,25 +159,21 @@ class DeleteProfileScreenContent extends StatelessWidget {
                 ),
               ],
             ),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: DesignSpec.space32,
-              child: Center(
-                child: AppButton(
-                  onTap: () {
-                    context.read<AuthStateCubit>().signOut();
-                    context.services.homeNavigator.navigateToHome(type: .go);  
-                  },
-                  text: ProfileLocalizations.of(
-                    context,
-                  ).deleteProfileScreenOkayButtonText.toUpperCase(),
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
-      ),
+        BottomAction(
+          child: AppButton.large(
+            onTap: () {
+              context.read<AuthStateCubit>().signOut();
+              context.services.homeNavigator.navigateToHome(type: .go);
+            },
+            text: ProfileLocalizations.of(
+              context,
+            ).deleteProfileScreenOkayButtonText.toUpperCase(),
+          ),
+        ),
+      ],
     );
   }
+
 }

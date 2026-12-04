@@ -19,7 +19,7 @@ class const Pressable({
   required final VoidCallback? onTap,
   final PressHaptic haptic = PressHaptic.tap,
   final bool scale = true,
-  final double pressedScale = 0.9,
+  final double pressedScale = 0.95,
   final String? semanticLabel,
   final double minTapTarget = kMinInteractiveDimension,
   super.key,

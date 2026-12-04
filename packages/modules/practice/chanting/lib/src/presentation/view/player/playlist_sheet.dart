@@ -42,7 +42,7 @@ class PlaylistSheet extends StatelessWidget {
                 physics: ClampingScrollPhysics(),
                 padding: EdgeInsets.only(
                   // top: 120,
-                  bottom: MediaQuery.of(context).viewPadding.bottom,
+                  bottom: BottomAction.reservedHeight(context),
                   left: DesignSpec.space16,
                   right: DesignSpec.space16,
                 ),
@@ -68,21 +68,10 @@ class PlaylistSheet extends StatelessWidget {
             ),
           ],
         ),
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: MediaQuery.of(context).viewInsets.bottom,
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: DesignSpec.space32),
-              child: AppButton.large(
-                onTap: () {
-                  context.pop();
-                  context.hapticsTap();
-                },
-                text: context.coreL10n.close.toUpperCase(),
-              ),
-            ),
+        BottomAction(
+          child: AppButton.large(
+            onTap: () => context.pop(),
+            text: context.coreL10n.close.toUpperCase(),
           ),
         ),
       ],

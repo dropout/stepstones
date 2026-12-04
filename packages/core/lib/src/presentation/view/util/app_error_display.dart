@@ -1,9 +1,9 @@
-import 'package:core/src/presentation/view/util/app_context.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:core/l10n/core_localizations.dart';
 import 'package:core/src/presentation/design_spec.dart';
 
 import 'app_button.dart';
+import 'bottom_action.dart';
 
 class AppErrorDisplay extends StatelessWidget {
 
@@ -24,7 +24,6 @@ class AppErrorDisplay extends StatelessWidget {
     final void Function()? onTap = onButtonTap;
     if (onTap != null) {
       onTap();
-      context.hapticsTap();
     }
   }
 
@@ -35,16 +34,17 @@ class AppErrorDisplay extends StatelessWidget {
     String textFinal = text ?? CoreLocalizations.of(context).errorText;
     String buttonTextFinal = buttonText ?? CoreLocalizations.of(context).errorButtonText;
 
-    return Container(
-      padding: const EdgeInsets.all(16.0),
+    return ColoredBox(
       color: Theme.of(context).colorScheme.error,
-      child: SafeArea(
-        top: false,
-        child: Stack(
-            fit: StackFit.expand,
-            clipBehavior: Clip.none,
-            children: [
-              Column(
+      child: Stack(
+        fit: StackFit.expand,
+        clipBehavior: Clip.none,
+        children: [
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.all(DesignSpec.space16),
+              child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -57,14 +57,14 @@ class AppErrorDisplay extends StatelessWidget {
                   _buildHeadLine(context, headlineFinal),
                   const SizedBox(height: DesignSpec.space8),
                   _buildText(context, textFinal),
-                ]
+                ],
               ),
-              if (onButtonTap != null) _buildButton(context, buttonTextFinal),
-            ]
-        ),
+            ),
+          ),
+          if (onButtonTap != null) _buildButton(context, buttonTextFinal),
+        ],
       ),
     );
-
   }
 
   Widget _buildHeadLine(BuildContext context, String text) {
@@ -89,19 +89,13 @@ class AppErrorDisplay extends StatelessWidget {
   }
 
   Widget _buildButton(BuildContext context, String buttonText) {
-    return Positioned(
-      left: 0,
-      right: 0,
-      bottom: DesignSpec.space32,
-      child: Center(
-        child: AppButton.large(
-          bColor: Theme.of(context).colorScheme.onError,
-          fColor: Theme.of(context).colorScheme.error,
-          onTap: () => _handleButtonTap(context),
-          text: buttonText.toUpperCase(),
-        ),
+    return BottomAction(
+      child: AppButton.large(
+        bColor: Theme.of(context).colorScheme.onError,
+        fColor: Theme.of(context).colorScheme.error,
+        onTap: () => _handleButtonTap(context),
+        text: buttonText.toUpperCase(),
       ),
     );
   }
-
 }

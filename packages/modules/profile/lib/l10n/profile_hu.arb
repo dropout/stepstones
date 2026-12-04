@@ -97,5 +97,8 @@
   "locationSavedTitle": "Köszönjük",
   "locationSavedBody": "{city} elmentve.\nMostantól a hozzád legközelebb gyakorlók jelennek meg elsőként a Jelenlétben.",
   "statsSinceDate": "{date} óta",
-  "profileImageUploadError": "Nem sikerült feltölteni a fotódat. Kérlek, próbáld újra."
+  "profileImageUploadError": "Nem sikerült feltölteni a fotódat. Kérlek, próbáld újra.",
+  "profileSaveButtonIdle": "Mentés",
+  "profileSaveButtonSaving": "Mentés…",
+  "profileSaveButtonSaved": "Elmentve"
 }

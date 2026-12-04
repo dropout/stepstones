@@ -27,6 +27,7 @@ void main() {
     authCubit = MockAuthStateCubit();
     final analytics = MockAnalyticsService();
     when(() => services.analyticsService).thenReturn(analytics);
+    when(() => services.hapticsService).thenReturn(MockHapticsService());
     when(
       () => analytics.logEvent(
         name: any(named: 'name'),

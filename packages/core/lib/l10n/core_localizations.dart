@@ -320,23 +320,23 @@ abstract class CoreLocalizations {
   /// **'Start'**
   String get startTimerButtonText;
 
-  /// No description provided for @profileSaveButtonIdle.
+  /// No description provided for @processingActionButtonIdle.
   ///
   /// In en, this message translates to:
-  /// **'Save'**
-  String get profileSaveButtonIdle;
+  /// **'Continue'**
+  String get processingActionButtonIdle;
 
-  /// No description provided for @profileSaveButtonSaving.
+  /// No description provided for @processingActionButtonProcessing.
   ///
   /// In en, this message translates to:
-  /// **'Saving…'**
-  String get profileSaveButtonSaving;
+  /// **'Processing…'**
+  String get processingActionButtonProcessing;
 
-  /// No description provided for @profileSaveButtonSaved.
+  /// No description provided for @processingActionButtonCompleted.
   ///
   /// In en, this message translates to:
-  /// **'Saved'**
-  String get profileSaveButtonSaved;
+  /// **'Done'**
+  String get processingActionButtonCompleted;
 
   /// No description provided for @errorHeadline.
   ///

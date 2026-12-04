@@ -56,30 +56,34 @@ class _DonateScreenState extends State<DonateScreen> {
       showDragHandle: false,
       builder: (context) => SizedBox(
         height: MediaQuery.of(context).size.height * 0.6,
-        child: SafeArea(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Expanded(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            SafeArea(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: DesignSpec.space16,
+                  right: DesignSpec.space16,
+                  bottom: BottomAction.reservedHeight(context),
+                ),
                 child: Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(DesignSpec.space16),
-                    child: Text(
-                      DonateLocalizations.of(context).donatePaymentUnavailable,
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontWeight: .w600,
-                      ),
-                      textAlign: TextAlign.center,
+                  child: Text(
+                    DonateLocalizations.of(context).donatePaymentUnavailable,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontWeight: .w600,
                     ),
+                    textAlign: TextAlign.center,
                   ),
                 ),
               ),
-              AppButton.large(
+            ),
+            BottomAction(
+              child: AppButton.large(
                 text: context.coreL10n.close.toUpperCase(),
                 onTap: () => Navigator.of(context).pop(),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -147,6 +151,7 @@ class _DonateScreenState extends State<DonateScreen> {
                 text: DonateLocalizations.of(context).donateCustomAmount.toUpperCase(),
                 onTap: () => _triggerCustomAmountSheet(context),
               ),
+              BottomAction.spacer(context),
             ],
           ),
         ),
@@ -155,40 +160,14 @@ class _DonateScreenState extends State<DonateScreen> {
   }
 
   Widget buildBottomArea(BuildContext context) {
-    return Align(
-      alignment: Alignment.bottomCenter,
-      child: Stack(
-        alignment: AlignmentDirectional.bottomCenter,
-        clipBehavior: Clip.none,
-        children: [
-          // can grab scrollable area underneath
-          IgnorePointer(
-            child: Container(
-              height: 160,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  stops: const [0.0, 0.8],
-                  colors: [
-                    AppColors.backgroundPaper.withValues(alpha: 0.0),
-                    AppColors.backgroundPaper,
-                  ],
-                ),
-              ),
-            ),
-          ),
-          SafeArea(
-            top: false,
-            child: AppButton.large(
-              key: const Key('donate_screen_donate_button'),
-              onTap: hasSelectedAmount ? () => _startPaymentProcess(context, selectedAmount) : null,
-              text: DonateLocalizations.of(context).donate.toUpperCase(),
-              bColor: AppColors.crimsonRed,
-              fColor: Colors.white,
-            ),
-          ),
-        ],
+    return BottomAction(
+      scrimColor: AppColors.backgroundPaper,
+      child: AppButton.large(
+        key: const Key('donate_screen_donate_button'),
+        onTap: hasSelectedAmount ? () => _startPaymentProcess(context, selectedAmount) : null,
+        text: DonateLocalizations.of(context).donate.toUpperCase(),
+        bColor: AppColors.crimsonRed,
+        fColor: Colors.white,
       ),
     );
   }

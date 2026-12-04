@@ -246,36 +246,22 @@ class _OnboardingWizardScreenState extends State<OnboardingWizardScreen> with De
             ),
           ),
         ),
-        SliverPadding(
-          padding: EdgeInsets.only(
-            bottom:
-                DesignSpec.bottomActionSpacing +
-                OnboardingWizardStepIndicator.touchTargetSize +
-                MediaQuery.viewPaddingOf(context).bottom,
-          ),
-        ),
       ],
-      overlay: SafeArea(
-        top: false,
-        child: Align(
-          alignment: const Alignment(0.0, 1.0),
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: DesignSpec.space16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                OnboardingWizardStepIndicator(
-                  step: step,
-                  isStepEnabled: wizardCubit.canOpen,
-                  onSelected: wizardState.saving == ProcessingState.processing
-                      ? null
-                      : (selectedStep) => _onSelectStep(context, step, selectedStep),
-                ),
-                _buildActionButton(context, profile, wizardState),
-              ],
-            ),
+      // Stays above the keyboard so a step can be submitted while typing.
+      bottomActionKeyboard: BottomActionKeyboard.lift,
+      bottomActionHeight: DesignSpec.buttonHeightLg + OnboardingWizardStepIndicator.touchTargetSize,
+      bottomAction: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          OnboardingWizardStepIndicator(
+            step: step,
+            isStepEnabled: wizardCubit.canOpen,
+            onSelected: wizardState.saving == ProcessingState.processing
+                ? null
+                : (selectedStep) => _onSelectStep(context, step, selectedStep),
           ),
-        ),
+          _buildActionButton(context, profile, wizardState),
+        ],
       ),
     );
   }
@@ -447,9 +433,11 @@ class _OnboardingWizardScreenState extends State<OnboardingWizardScreen> with De
       .location => l10n.profileWizardFinish,
     }.toUpperCase();
 
-    if (wizardState.saving == ProcessingState.processing) {
-      return AppButton(text: context.coreL10n.profileSaveButtonSaving.toUpperCase());
-    }
-    return AppButton(text: text, onTap: () => _onSubmit(context, profile, wizardState.step));
+    return ProcessingActionButton(
+      state: wizardState.saving == ProcessingState.processing ? ProcessingState.processing : ProcessingState.idle,
+      label: text,
+      processingLabel: l10n.profileSaveButtonSaving.toUpperCase(),
+      onTap: () => _onSubmit(context, profile, wizardState.step),
+    );
   }
 }

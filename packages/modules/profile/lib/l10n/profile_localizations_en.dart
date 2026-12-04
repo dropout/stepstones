@@ -380,4 +380,13 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
 
   @override
   String get profileImageUploadError => 'Your photo couldn\'t be uploaded. Please try again.';
+
+  @override
+  String get profileSaveButtonIdle => 'Save';
+
+  @override
+  String get profileSaveButtonSaving => 'Saving…';
+
+  @override
+  String get profileSaveButtonSaved => 'Saved';
 }

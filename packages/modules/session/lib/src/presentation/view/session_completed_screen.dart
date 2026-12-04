@@ -71,45 +71,18 @@ class const SessionCompletedScreen({
 class const CompletedScreenBottomArea({super.key}) extends StatelessWidget {
   void _onOkayButtonPressed(BuildContext context) {
     context.services.homeNavigator.navigateToHome(type: .go, gradientTransition: true);
-    context.hapticsTap();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.bottomCenter,
-      child: Stack(
-        alignment: AlignmentDirectional.bottomCenter,
-        clipBehavior: Clip.none,
-        children: [
-          // can grab scrollable area underneath
-          IgnorePointer(
-            child: Container(
-              height: 160,
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  stops: [0.0, 0.8],
-                  colors: [Colors.transparent, Colors.black],
-                ),
-              ),
-            ),
-          ),
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: DesignSpec.space24),
-              child: AppButton.large(
-                key: const Key('session_completed_screen_okay_button'),
-                onTap: () => _onOkayButtonPressed(context),
-                text: context.coreL10n.close.toUpperCase(),
-                bColor: Colors.white,
-                fColor: Colors.black,
-              ),
-            ),
-          ),
-        ],
+    return BottomAction(
+      scrimColor: Colors.black,
+      child: AppButton.large(
+        key: const Key('session_completed_screen_okay_button'),
+        onTap: () => _onOkayButtonPressed(context),
+        text: context.coreL10n.close.toUpperCase(),
+        bColor: Colors.white,
+        fColor: Colors.black,
       ),
     );
   }

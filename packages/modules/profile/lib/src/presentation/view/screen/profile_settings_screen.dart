@@ -23,11 +23,9 @@ class ProfileSettingsScreen extends StatefulWidget {
   State<ProfileSettingsScreen> createState() => _ProfileSettingsScreenState();
 }
 
-class _ProfileSettingsScreenState extends State<ProfileSettingsScreen>
-    with DefaultScreenSetupHelpersMixin, ScreenHelperMixin {
+class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> with DefaultScreenSetupHelpersMixin {
   ProcessingState loadingState = ProcessingState.idle;
-  final GlobalKey<FormBuilderState> formStateKey =
-      GlobalKey<FormBuilderState>();
+  final GlobalKey<FormBuilderState> formStateKey = GlobalKey<FormBuilderState>();
 
   void _onSave(BuildContext context, Profile profile) {
     FormBuilderState? formState = formStateKey.currentState;
@@ -62,147 +60,48 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen>
   Widget build(BuildContext context) {
     final screenTitle = ProfileLocalizations.of(context).profileSettings;
     return SmartBlocProvider<ProfileEditCubit, ProfileEditState>(
-      create: (context) => 
-        GetIt.I<ProfileEditCubit>()..loadProfile(widget.profileId),
-      builder: (context, state) =>
-        switch (state) {
-          ProfileEditLoadingState() =>
-            DefaultScreenSetup.loading(title: screenTitle),
-          ProfileEditErrorState() =>
-            DefaultScreenSetup.error(title: screenTitle),      
-          ProfileEditLoadedState() =>
-            DefaultScreenSetup(
-              title: screenTitle,
-              enableTitleSliver: true,
-              slivers: [
-                SliverSafeArea(
-                  top: false,
-                  minimum: const EdgeInsets.only(
-                    left: DesignSpec.space16,
-                    right: DesignSpec.space16,
-                  ),
-                  sliver: SliverToBoxAdapter(
-                    child: MaxwidthConstraints(
-                      child: ProfileSettingsForm(
-                        formStateKey: formStateKey,
-                        profile: state.profile,
-                        profileSettings: state.profile.settings,
-                        clearCacheCapability: widget.clearCacheCapability,
-                        onChanged: () => _onFormChanged(context),
-                      ),
-                    ),
-                  ),
-                ),
-                DesignSpec.bottomActionSpacingSliver,
-              ],
-              overlay: SafeArea(
-                top: false,
-                child: Align(
-                  alignment: const Alignment(0.0, 1.0),
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                      bottom: DesignSpec.space16,
-                    ),
-                    child: buildOverlayActionButton(
-                      context,
-                      loadingState,
-                      onAction: () => _onSave(context, state.profile),
-                    ),
+      create: (context) => GetIt.I<ProfileEditCubit>()..loadProfile(widget.profileId),
+      builder: (context, state) => switch (state) {
+        ProfileEditLoadingState() => DefaultScreenSetup.loading(title: screenTitle),
+        ProfileEditErrorState() => DefaultScreenSetup.error(title: screenTitle),
+        ProfileEditLoadedState() => DefaultScreenSetup(
+          title: screenTitle,
+          enableTitleSliver: true,
+          slivers: [
+            SliverSafeArea(
+              top: false,
+              bottom: false,
+              minimum: const EdgeInsets.only(
+                left: DesignSpec.space16,
+                right: DesignSpec.space16,
+              ),
+              sliver: SliverToBoxAdapter(
+                child: MaxwidthConstraints(
+                  child: ProfileSettingsForm(
+                    formStateKey: formStateKey,
+                    profile: state.profile,
+                    profileSettings: state.profile.settings,
+                    clearCacheCapability: widget.clearCacheCapability,
+                    onChanged: () => _onFormChanged(context),
                   ),
                 ),
               ),
             ),
-          _ => DefaultScreenSetup(
-            title: ProfileLocalizations.of(context).editProfile,
-            scrollPhysics: const NeverScrollableScrollPhysics(),
+          ],
+          bottomAction: ProcessingActionButton(
+            state: loadingState,
+            label: ProfileLocalizations.of(context).profileSaveButtonIdle.toUpperCase(),
+            processingLabel: ProfileLocalizations.of(context).profileSaveButtonSaving.toUpperCase(),
+            completedLabel: ProfileLocalizations.of(context).profileSaveButtonSaved.toUpperCase(),
+            haptic: PressHaptic.tap,
+            onTap: () => _onSave(context, state.profile),
           ),
-        }
+        ),
+        _ => DefaultScreenSetup(
+          title: ProfileLocalizations.of(context).editProfile,
+          scrollPhysics: const NeverScrollableScrollPhysics(),
+        ),
+      },
     );
-
-
-    
-
-
-
-    // return BlocBuilder<ProfileCubit, ProfileState>(
-    //   builder: (BuildContext context, ProfileState profileState) {
-    //     switch (profileState) {
-    //       case ProfileLoadingState():
-    //         return buildScaffolding(
-    //           context,
-    //           DefaultScreenSetup(
-    //             title: screenTitle,
-    //             scrollPhysics: const NeverScrollableScrollPhysics(),
-    //             enableScaffolding: false,
-    //             slivers: [buildLoadingSliver(context)],
-    //           ),
-    //         );
-    //       case ProfileLoadedState():
-    //         return DefaultScreenSetup(
-    //           title: screenTitle,
-    //           enableTitleSliver: true,
-    //           slivers: [
-    //             SliverSafeArea(
-    //               top: false,
-    //               minimum: const EdgeInsets.only(
-    //                 left: DesignSpec.space16,
-    //                 right: DesignSpec.space16,
-    //               ),
-    //               sliver: SliverToBoxAdapter(
-    //                 child: ProfileSettingsForm(
-    //                   formStateKey: formStateKey,
-    //                   profile: profileState.profile,
-    //                   profileSettings: profileState.profile.settings,
-    //                   clearCacheCapability: widget.clearCacheCapability,
-    //                   onChanged: () => _onFormChanged(context),
-    //                 ),
-    //               ),
-    //             ),
-    //             DesignSpec.bottomActionSpacingSliver,
-    //           ],
-    //           overlay: SafeArea(
-    //             top: false,
-    //             child: Align(
-    //               alignment: const Alignment(0.0, 1.0),
-    //               child: Padding(
-    //                 padding: const EdgeInsets.only(
-    //                   bottom: DesignSpec.space16,
-    //                 ),
-    //                 child: buildOverlayActionButton(
-    //                   context,
-    //                   loadingState,
-    //                   onAction: () => _onSave(context, profileState.profile),
-    //                 ),
-    //               ),
-    //             ),
-    //           ),
-    //         );
-    //       case ProfileStateInitial():
-    //         return buildScaffolding(
-    //           context,
-    //           DefaultScreenSetup(
-    //             title: screenTitle,
-    //             scrollPhysics: const NeverScrollableScrollPhysics(),
-    //             enableScaffolding: false,
-    //           ),
-    //         );
-    //       case ProfileErrorState():
-    //         return buildScaffolding(
-    //           context,
-    //           DefaultScreenSetup(
-    //             title: screenTitle,
-    //             titleColor: Colors.white,
-    //             enableTitleSliver: false,
-    //             scrollPhysics: const NeverScrollableScrollPhysics(),
-    //             enableScaffolding: false,
-    //             backgroundColor: Theme.of(context).colorScheme.error,
-    //             appBarBackgroundColor: Theme.of(context).colorScheme.error,
-    //             backButton: CustomBackButton.light(),
-    //             slivers: [buildErrorSliver(context)],
-    //           ),
-    //         );
-    //     }
-    //   },
-    // );
   }
 }

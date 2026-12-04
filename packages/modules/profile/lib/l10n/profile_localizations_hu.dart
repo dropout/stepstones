@@ -382,4 +382,13 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
 
   @override
   String get profileImageUploadError => 'Nem sikerült feltölteni a fotódat. Kérlek, próbáld újra.';
+
+  @override
+  String get profileSaveButtonIdle => 'Mentés';
+
+  @override
+  String get profileSaveButtonSaving => 'Mentés…';
+
+  @override
+  String get profileSaveButtonSaved => 'Elmentve';
 }

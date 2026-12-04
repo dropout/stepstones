@@ -26,48 +26,47 @@ class _AddChantSheetState extends State<AddChantSheet> {
 
   void _onOkayPressed(BuildContext context) {
     context.pop();
-    context.hapticsTap();
   }
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox.expand(
-      child: Column(
-        mainAxisSize: MainAxisSize.max,
-        children: [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: DesignSpec.space16),
-            child: Text(
-              ChantingLocalizations.of(context).chantingAddChantSheetTitle,
-              textAlign: TextAlign.center,
-              style: context.theme.textTheme.titleLarge!.copyWith(
-                fontWeight: FontWeight.bold,
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Column(
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: DesignSpec.space16),
+              child: Text(
+                ChantingLocalizations.of(context).chantingAddChantSheetTitle,
+                textAlign: TextAlign.center,
+                style: context.theme.textTheme.titleLarge!.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: DesignSpec.space16,
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: DesignSpec.space16,
+                ),
+                child: switch (widget.availableChants.isEmpty) {
+                  true => buildEmptyState(context),
+                  false => buildChantsAvailableState(context),
+                },
               ),
-              child: switch (widget.availableChants.isEmpty) {
-                true => buildEmptyState(context),
-                false => buildChantsAvailableState(context),
-              },
             ),
+            BottomAction.spacer(context),
+          ],
+        ),
+        BottomAction(
+          child: AppButton.large(
+            onTap: () => _onOkayPressed(context),
+            text: context.coreL10n.close.toUpperCase(),
           ),
-          Padding(
-            padding: const EdgeInsets.only(
-              top: DesignSpec.space32,
-              bottom: DesignSpec.space32,
-            ),
-            child: AppButton.large(
-              onTap: () => _onOkayPressed(context),
-              text: context.coreL10n.close.toUpperCase(),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 

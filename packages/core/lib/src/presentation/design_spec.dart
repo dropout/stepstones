@@ -46,11 +46,10 @@ class DesignSpec {
   static const double space64 = 64.0;
   static const double space96 = 96.0;
   static const double screenPadding = space16;
-  static const double bottomActionSpacing = buttonHeightLg + space32;
-  static const Widget bottomActionSpacingWidget = SizedBox(height: bottomActionSpacing);
-  static const Widget bottomActionSpacingSliver = SliverPadding(
-    padding: EdgeInsets.only(bottom: bottomActionSpacing),
-  );
+
+  // Bottom actions (see BottomAction): gap above the safe area or keyboard.
+  static const double bottomActionInset = space16;
+  static const double bottomActionHorizontalPadding = space20;
 
   // Border radius
   static const double borderRadiusSm = 4.0;
@@ -66,6 +65,9 @@ class DesignSpec {
   // Input fields
   static const double inputHeight = 48.0;
 
+  // Button heights (AppButtonSize)
+  static const double buttonHeightSm = 36.0;
+  static const double buttonHeightMd = 48.0;
   static const double buttonHeightLg = 60.0;
 
   // Effects

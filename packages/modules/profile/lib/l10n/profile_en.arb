@@ -104,5 +104,8 @@
   },
   "statsSinceDate": "Since {date}",
   "@statsSinceDate": {"placeholders": {"date": {"type": "String"}}},
-  "profileImageUploadError": "Your photo couldn't be uploaded. Please try again."
+  "profileImageUploadError": "Your photo couldn't be uploaded. Please try again.",
+  "profileSaveButtonIdle": "Save",
+  "profileSaveButtonSaving": "Saving…",
+  "profileSaveButtonSaved": "Saved"
 }

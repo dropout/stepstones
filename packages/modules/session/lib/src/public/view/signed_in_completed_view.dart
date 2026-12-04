@@ -33,6 +33,7 @@ class const SignedInCompletedView({
 
     return SingleChildScrollView(
       child: SafeArea(
+        bottom: false,
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(
@@ -96,11 +97,8 @@ class const SignedInCompletedView({
                         );
                       },
                     ),
-                  SizedBox(
-                    // as per size of bottom area gradient - safearea bottom
-                    // see [session_completed_screen.dart]
-                    height: 140,
-                  ),
+                  // Clears the close button of [SessionCompletedScreen].
+                  BottomAction.spacer(context),
                 ],
               ),
             ),

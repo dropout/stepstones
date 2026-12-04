@@ -1,146 +1,125 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:core/src/presentation/design_spec.dart';
+import 'package:core/src/presentation/view/util/pressable.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum AppButtonSize {
-  small,
-  medium,
-  large,
+  small(DesignSpec.buttonHeightSm),
+  medium(DesignSpec.buttonHeightMd),
+  large(DesignSpec.buttonHeightLg);
+
+  const AppButtonSize(this.height);
+
+  /// Minimum height; larger text scales still grow the button.
+  final double height;
 }
 
+/// The app's stadium-shaped text button, pressed through [Pressable].
+///
+/// A null [onTap] disables it; [dimWhenDisabled] fades it, which status states
+/// (saving, saved) turn off so they keep their colors.
 class AppButton extends StatelessWidget {
-
   final String text;
   final Color fColor;
   final Color bColor;
   final void Function()? onTap;
   final AppButtonSize buttonSize;
-  
+  final PressHaptic haptic;
+  final bool dimWhenDisabled;
+
   const AppButton({
     required this.text,
     this.fColor = Colors.white,
     this.bColor = Colors.black,
     this.buttonSize = AppButtonSize.medium,
     this.onTap,
-    super.key
+    this.haptic = PressHaptic.tap,
+    this.dimWhenDisabled = true,
+    super.key,
   });
 
-  factory AppButton.small({
-    required String text,
-    Color fColor = Colors.white,
-    Color bColor = Colors.black,
-    void Function()? onTap,
-    Key? key,
-  }) {
-    return AppButton(
-      key: key,
-      text: text,
-      fColor: fColor,
-      bColor: bColor,
-      onTap: onTap,
-      buttonSize: AppButtonSize.small,
-    );
-  }
+  const AppButton.small({
+    required this.text,
+    this.fColor = Colors.white,
+    this.bColor = Colors.black,
+    this.onTap,
+    this.haptic = PressHaptic.tap,
+    this.dimWhenDisabled = true,
+    super.key,
+  }) : buttonSize = AppButtonSize.small;
 
-  factory AppButton.medium({
-    required String text,
-    Color fColor = Colors.white,
-    Color bColor = Colors.black,
-    void Function()? onTap,
-    Key? key,
-  }) {
-    return AppButton(
-      key: key,
-      text: text,
-      fColor: fColor,
-      bColor: bColor,
-      onTap: onTap,
-      buttonSize: AppButtonSize.medium,
-    );
-  }
+  const AppButton.medium({
+    required this.text,
+    this.fColor = Colors.white,
+    this.bColor = Colors.black,
+    this.onTap,
+    this.haptic = PressHaptic.tap,
+    this.dimWhenDisabled = true,
+    super.key,
+  }) : buttonSize = AppButtonSize.medium;
 
-  factory AppButton.large({
-    required String text,
-    Color fColor = Colors.white,
-    Color bColor = Colors.black,
-    void Function()? onTap,
-    Key? key,
-  }) {
-    return AppButton(
-      key: key,
-      text: text,
-      fColor: fColor,
-      bColor: bColor,
-      onTap: onTap,
-      buttonSize: AppButtonSize.large,
-    );
-  }
+  const AppButton.large({
+    required this.text,
+    this.fColor = Colors.white,
+    this.bColor = Colors.black,
+    this.onTap,
+    this.haptic = PressHaptic.tap,
+    this.dimWhenDisabled = true,
+    super.key,
+  }) : buttonSize = AppButtonSize.large;
+
+  static const double _disabledOpacity = 0.5;
 
   @override
   Widget build(BuildContext context) {
-    final (textStyle, padding) = _getButtonParams(context, buttonSize);
-    return RawMaterialButton(
-      padding: padding,
-      onPressed: onTap,
-      elevation: 0,
-      hoverElevation: 0,
-      focusElevation: 0,
-      highlightElevation: 0,
-      disabledElevation: 0,
-      shape: const StadiumBorder(),
-      fillColor: bColor,
-      clipBehavior: Clip.none,
-      child: Text(text,
-        style: textStyle.copyWith(
-          // in case of missing handler apply disabled style
-          color: (onTap == null) 
-            ? Color.lerp(textStyle.color, Colors.black, 0.2)
-            : textStyle.color,
+    final (textStyle, horizontalPadding) = _buttonParams(context);
+    final dimmed = onTap == null && dimWhenDisabled;
+    return Pressable(
+      onTap: onTap,
+      haptic: haptic,
+      // Every size is already sized on purpose; don't let small ones grow.
+      minTapTarget: 0,
+      child: AnimatedOpacity(
+        duration: Durations.short4,
+        opacity: dimmed ? _disabledOpacity : 1.0,
+        child: AnimatedContainer(
+          duration: Durations.short4,
+          constraints: BoxConstraints(minHeight: buttonSize.height),
+          padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+          decoration: ShapeDecoration(
+            shape: const StadiumBorder(),
+            color: bColor,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                text,
+                textAlign: TextAlign.center,
+                style: textStyle,
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  (TextStyle textStyle, EdgeInsets padding) _getButtonParams(
-      BuildContext context, AppButtonSize size) {
-    switch (size) {
-      case AppButtonSize.small:
-        return (
-          Theme.of(context).textTheme.labelMedium!.copyWith(
-            color: fColor,
-            fontWeight: FontWeight.w900,
-          ),
-          const EdgeInsets.symmetric(
-            vertical: DesignSpec.space8,
-            horizontal: DesignSpec.space16,
-          ),
-        );
-      case AppButtonSize.medium:
-        return (
-          Theme.of(context).textTheme.titleMedium!.copyWith(
-            color: fColor,
-            fontWeight: FontWeight.w900,
-          ),
-          const EdgeInsets.symmetric(
-            vertical: DesignSpec.space12,
-            horizontal: DesignSpec.space20,
-          ),
-        );
-      case AppButtonSize.large:
-        return (
-          Theme.of(context).textTheme.titleLarge!.copyWith(
-            color: fColor,
-            fontWeight: FontWeight.w900,
-          ),
-          const EdgeInsets.symmetric(
-            vertical: DesignSpec.space16,
-            horizontal: DesignSpec.space32,
-          ),
-        );
-    }
+  (TextStyle textStyle, double horizontalPadding) _buttonParams(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return switch (buttonSize) {
+      AppButtonSize.small => (
+        textTheme.labelMedium!.copyWith(color: fColor, fontWeight: FontWeight.w900),
+        DesignSpec.space16,
+      ),
+      AppButtonSize.medium => (
+        textTheme.titleMedium!.copyWith(color: fColor, fontWeight: FontWeight.w900),
+        DesignSpec.space20,
+      ),
+      AppButtonSize.large => (
+        textTheme.titleLarge!.copyWith(color: fColor, fontWeight: FontWeight.w900),
+        DesignSpec.space32,
+      ),
+    };
   }
-
-
-
-
-
 }

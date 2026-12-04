@@ -80,21 +80,14 @@ class _CustomAmountSheetState extends State<CustomAmountSheet> {
             ),
           ],
         ),
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: MediaQuery.of(context).viewInsets.bottom,
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: DesignSpec.space32),
-              child: AppButton.large(
-                key: const Key('custom_amount_sheet_donate_button'),
-                onTap: hasSelectedAmount ? _onDonateButtonTap : null,
-                text: DonateLocalizations.of(context).donate.toUpperCase(),
-                bColor: AppColors.crimsonRed,
-                fColor: Colors.white,
-              ),
-            ),
+        BottomAction(
+          keyboard: BottomActionKeyboard.lift,
+          child: AppButton.large(
+            key: const Key('custom_amount_sheet_donate_button'),
+            onTap: hasSelectedAmount ? _onDonateButtonTap : null,
+            text: DonateLocalizations.of(context).donate.toUpperCase(),
+            bColor: AppColors.crimsonRed,
+            fColor: Colors.white,
           ),
         ),
       ],

@@ -1,60 +1,7 @@
 import 'dart:math' as math;
-import 'package:core/src/domain/enum/processing_state.dart';
-import 'package:core/src/presentation/design_spec.dart';
-import 'package:core/src/presentation/view/util/app_button.dart';
-import 'package:core/src/presentation/view/util/app_context.dart';
 import 'package:material_ui/material_ui.dart';
 
 mixin ScreenHelperMixin {
-
-  Widget buildScaffolding(
-    BuildContext context,
-    Widget contentLayer,
-    {Widget? actionButtonLayer}
-  ) {
-    return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      body: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          contentLayer,
-          actionButtonLayer ?? Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space20),
-              child: actionButtonLayer,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget buildOverlayActionButton(BuildContext context, ProcessingState state, {
-    required VoidCallback onAction,
-  }) {
-    switch (state) {
-      case ProcessingState.idle:
-        return AppButton.large(
-          text: context.coreL10n.profileSaveButtonIdle.toUpperCase(),
-          onTap: onAction,
-        );
-      case ProcessingState.processing:
-        return AppButton.large(
-          text: context.coreL10n.profileSaveButtonSaving.toUpperCase(),
-        );
-      case ProcessingState.completed:
-        return AppButton.large(
-          text: context.coreL10n.profileSaveButtonSaved.toUpperCase(),
-          bColor: Colors.green.shade600,
-        );
-      case ProcessingState.error:
-        return AppButton.large(
-          text: context.coreL10n.profileSaveButtonIdle.toUpperCase(),
-          onTap: onAction,
-        );
-    }
-  }
 
   double screenWidth(BuildContext context) =>
       MediaQuery.of(context).size.width;

@@ -54,26 +54,17 @@ class _LoginSignedInViewState extends State<LoginSignedInView> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const Expanded(child: SizedBox.shrink()),
-          Padding(
-            padding: const EdgeInsets.all(DesignSpec.space24),
-            child: AnimatedSwitcher(
-              duration: Durations.medium2,
-              child: _showButton
-                  ? AppButton(
-                      text: AuthLocalizations.of(context).loginGoToProfile.toUpperCase(),
-                      bColor: Colors.black,
-                      fColor: Colors.white,
-                      onTap: () => _onButtonTap(context),
-                    )
-                  : const SizedBox.shrink(),
-            ),
-          ),
-        ],
+    return BottomAction(
+      child: AnimatedSwitcher(
+        duration: Durations.medium2,
+        child: _showButton
+            ? AppButton.large(
+                text: AuthLocalizations.of(context).loginGoToProfile.toUpperCase(),
+                bColor: Colors.black,
+                fColor: Colors.white,
+                onTap: () => _onButtonTap(context),
+              )
+            : const SizedBox.shrink(),
       ),
     );
   }
