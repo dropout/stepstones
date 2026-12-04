@@ -19,7 +19,6 @@ The boundary script (`support/maintenance_scripts/check_module_boundaries.sh`) c
 | D9 | `TimerCubit` | Cubits don't depend on data; screens start work | Depends on a data mapper, takes `TimerSettings` and starts work in its constructor. |
 | D10 | `TimerSettingsHistoryCubit` | Sealed freezed states; no cubit-to-cubit dependencies | `initial()` bound to `_Initial`, `@freezed class`, depends on a repository and on `TimerSettingsCubit`. |
 | D11 | `ProfileScreen` | Load in `BlocProvider.create`; decisions in cubits or use cases | Loads in `initState` and signs out through `AuthStateCubit` from its error branch. |
-| D12 | `ProfileSettingsScreen` | No dead code | Commented-out `BlocBuilder`. |
 | D13 | `profile/lib/src/presentation/view/settings/profile_settings_reset_onboarding.dart` | Widget -> Cubit -> use case | The widget resolves `ResetOnboardingUseCase` through GetIt and calls it directly. |
 | D14 | Non-`Screen` widgets resolving cubits through GetIt | GetIt only in DI and `Screen` widgets | `admin_access_gate.dart`, `admin_chant_upload_dialog.dart`, `chanting_settings_view.dart`, `timer_settings_history_sheet.dart`, `timer_settings_view.dart`, `form_builder_profile_image_picker.dart`, `location_prompt_card.dart`, `presence_area.dart`, the stats `*_tab.dart` files; also `timer_routes.dart` and `profile_routes.dart`. |
 
