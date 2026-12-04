@@ -5,9 +5,11 @@ import 'package:social/src/domain/entity/social_profile_entity.dart';
 
 extension FakerSocialExtension on Faker {
   PresenceEntity createPresenceEntity() {
+    final startedAt = faker.date.dateTime();
     return PresenceEntity(
       id: faker.guid.guid(),
-      startedAt: faker.date.dateTime(),
+      startedAt: startedAt,
+      expireAt: startedAt.add(const Duration(hours: 24)),
       profile: SocialProfileEntity(
         id: faker.guid.guid(),
         firstName: faker.person.firstName(),

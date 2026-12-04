@@ -16,6 +16,7 @@ sealed class PresenceEntity with _$PresenceEntity implements SerializableEntity 
     required String id,
     required SocialProfileEntity profile,
     @DateTimeConverter() required DateTime startedAt,
+    @DateTimeConverter() required DateTime expireAt,
     Location? location,
   }) = _PresenceEntity;
 

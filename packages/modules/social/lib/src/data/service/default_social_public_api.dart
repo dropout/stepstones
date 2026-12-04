@@ -10,9 +10,11 @@ import 'package:social/src/public/model/presence.dart';
 class DefaultSocialPublicApi implements SocialPublicApi {
 
   final PresenceRepository presenceRepository;
+  final ShowPresenceUseCase showPresenceUseCase;
 
   const DefaultSocialPublicApi({
     required this.presenceRepository,
+    required this.showPresenceUseCase,
   });
 
   @override
@@ -23,7 +25,7 @@ class DefaultSocialPublicApi implements SocialPublicApi {
     String? photoBlurhash,
     Location? location,
     required DateTime startedAt,
-  }) async => ShowPresenceUseCase(presenceRepository).execute(
+  }) async => showPresenceUseCase.execute(
       profileId: profileId,
       firstName: firstName,
       lastName: lastName,

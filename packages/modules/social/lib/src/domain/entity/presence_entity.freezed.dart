@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PresenceEntity {
 
- String get id; SocialProfileEntity get profile;@DateTimeConverter() DateTime get startedAt; Location? get location;
+ String get id; SocialProfileEntity get profile;@DateTimeConverter() DateTime get startedAt;@DateTimeConverter() DateTime get expireAt; Location? get location;
 /// Create a copy of PresenceEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $PresenceEntityCopyWith<PresenceEntity> get copyWith => _$PresenceEntityCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as PresenceEntity;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PresenceEntity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.profile, _this.profile) || other.profile == _this.profile)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&(identical(other.location, _this.location) || other.location == _this.location));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PresenceEntity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.profile, _this.profile) || other.profile == _this.profile)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&(identical(other.expireAt, _this.expireAt) || other.expireAt == _this.expireAt)&&(identical(other.location, _this.location) || other.location == _this.location));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PresenceEntity;
-  return Object.hash(runtimeType,_this.id,_this.profile,_this.startedAt,_this.location);
+  return Object.hash(runtimeType,_this.id,_this.profile,_this.startedAt,_this.expireAt,_this.location);
 }
 
 @override
 String toString() {
   final _this = this as PresenceEntity;
-  return 'PresenceEntity(id: ${_this.id}, profile: ${_this.profile}, startedAt: ${_this.startedAt}, location: ${_this.location})';
+  return 'PresenceEntity(id: ${_this.id}, profile: ${_this.profile}, startedAt: ${_this.startedAt}, expireAt: ${_this.expireAt}, location: ${_this.location})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $PresenceEntityCopyWith<$Res>  {
   factory $PresenceEntityCopyWith(PresenceEntity value, $Res Function(PresenceEntity) _then) = _$PresenceEntityCopyWithImpl;
 @useResult
 $Res call({
- String id, SocialProfileEntity profile,@DateTimeConverter() DateTime startedAt, Location? location
+ String id, SocialProfileEntity profile,@DateTimeConverter() DateTime startedAt,@DateTimeConverter() DateTime expireAt, Location? location
 });
 
 
@@ -71,11 +71,12 @@ class _$PresenceEntityCopyWithImpl<$Res>
 
 /// Create a copy of PresenceEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? profile = null,Object? startedAt = null,Object? location = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? profile = null,Object? startedAt = null,Object? expireAt = null,Object? location = freezed,}) {
   return _then(PresenceEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,profile: null == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
 as SocialProfileEntity,startedAt: null == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,expireAt: null == expireAt ? _self.expireAt : expireAt // ignore: cast_nullable_to_non_nullable
 as DateTime,location: freezed == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
 as Location?,
   ));
@@ -180,10 +181,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  SocialProfileEntity profile, @DateTimeConverter()  DateTime startedAt,  Location? location)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  SocialProfileEntity profile, @DateTimeConverter()  DateTime startedAt, @DateTimeConverter()  DateTime expireAt,  Location? location)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PresenceEntity() when $default != null:
-return $default(_that.id,_that.profile,_that.startedAt,_that.location);case _:
+return $default(_that.id,_that.profile,_that.startedAt,_that.expireAt,_that.location);case _:
   return orElse();
 
 }
@@ -201,10 +202,10 @@ return $default(_that.id,_that.profile,_that.startedAt,_that.location);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  SocialProfileEntity profile, @DateTimeConverter()  DateTime startedAt,  Location? location)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  SocialProfileEntity profile, @DateTimeConverter()  DateTime startedAt, @DateTimeConverter()  DateTime expireAt,  Location? location)  $default,) {final _that = this;
 switch (_that) {
 case _PresenceEntity():
-return $default(_that.id,_that.profile,_that.startedAt,_that.location);}
+return $default(_that.id,_that.profile,_that.startedAt,_that.expireAt,_that.location);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -218,10 +219,10 @@ return $default(_that.id,_that.profile,_that.startedAt,_that.location);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  SocialProfileEntity profile, @DateTimeConverter()  DateTime startedAt,  Location? location)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  SocialProfileEntity profile, @DateTimeConverter()  DateTime startedAt, @DateTimeConverter()  DateTime expireAt,  Location? location)?  $default,) {final _that = this;
 switch (_that) {
 case _PresenceEntity() when $default != null:
-return $default(_that.id,_that.profile,_that.startedAt,_that.location);case _:
+return $default(_that.id,_that.profile,_that.startedAt,_that.expireAt,_that.location);case _:
   return null;
 
 }
@@ -233,12 +234,13 @@ return $default(_that.id,_that.profile,_that.startedAt,_that.location);case _:
 
 @JsonSerializable(explicitToJson: true)
 class _PresenceEntity extends PresenceEntity {
-  const _PresenceEntity({required this.id, required this.profile, @DateTimeConverter() required this.startedAt, this.location}): super._();
+  const _PresenceEntity({required this.id, required this.profile, @DateTimeConverter() required this.startedAt, @DateTimeConverter() required this.expireAt, this.location}): super._();
   factory _PresenceEntity.fromJson(Map<String, dynamic> json) => _$PresenceEntityFromJson(json);
 
 @override final  String id;
 @override final  SocialProfileEntity profile;
 @override@DateTimeConverter() final  DateTime startedAt;
+@override@DateTimeConverter() final  DateTime expireAt;
 @override final  Location? location;
 
 /// Create a copy of PresenceEntity
@@ -254,18 +256,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PresenceEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.location, location) || other.location == location));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PresenceEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.expireAt, expireAt) || other.expireAt == expireAt)&&(identical(other.location, location) || other.location == location));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,profile,startedAt,location);
+    return Object.hash(runtimeType,id,profile,startedAt,expireAt,location);
 }
 
 @override
 String toString() {
-    return 'PresenceEntity(id: $id, profile: $profile, startedAt: $startedAt, location: $location)';
+    return 'PresenceEntity(id: $id, profile: $profile, startedAt: $startedAt, expireAt: $expireAt, location: $location)';
 }
 
 
@@ -276,7 +278,7 @@ abstract mixin class _$PresenceEntityCopyWith<$Res> implements $PresenceEntityCo
   factory _$PresenceEntityCopyWith(_PresenceEntity value, $Res Function(_PresenceEntity) _then) = __$PresenceEntityCopyWithImpl;
 @override @useResult
 $Res call({
- String id, SocialProfileEntity profile,@DateTimeConverter() DateTime startedAt, Location? location
+ String id, SocialProfileEntity profile,@DateTimeConverter() DateTime startedAt,@DateTimeConverter() DateTime expireAt, Location? location
 });
 
 
@@ -293,11 +295,12 @@ class __$PresenceEntityCopyWithImpl<$Res>
 
 /// Create a copy of PresenceEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? profile = null,Object? startedAt = null,Object? location = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? profile = null,Object? startedAt = null,Object? expireAt = null,Object? location = freezed,}) {
   return _then(_PresenceEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,profile: null == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
 as SocialProfileEntity,startedAt: null == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,expireAt: null == expireAt ? _self.expireAt : expireAt // ignore: cast_nullable_to_non_nullable
 as DateTime,location: freezed == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
 as Location?,
   ));

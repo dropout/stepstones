@@ -12,14 +12,3 @@ extension PresenceMapper on PresenceEntity {
     );
   }
 }
-
-extension PresenceEntityMapper on Presence {
-  PresenceEntity toEntity() {
-    return PresenceEntity(
-      id: id,
-      profile: profile.toEntity(),
-      startedAt: startedAt,
-      location: location,
-    );
-  }
-}

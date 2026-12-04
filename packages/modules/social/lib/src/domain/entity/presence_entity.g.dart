@@ -15,6 +15,9 @@ _PresenceEntity _$PresenceEntityFromJson(Map<String, dynamic> json) =>
       startedAt: const DateTimeConverter().fromJson(
         (json['startedAt'] as num).toInt(),
       ),
+      expireAt: const DateTimeConverter().fromJson(
+        (json['expireAt'] as num).toInt(),
+      ),
       location: json['location'] == null
           ? null
           : Location.fromJson(json['location'] as Map<String, dynamic>),
@@ -25,5 +28,6 @@ Map<String, dynamic> _$PresenceEntityToJson(_PresenceEntity instance) =>
       'id': instance.id,
       'profile': instance.profile.toJson(),
       'startedAt': const DateTimeConverter().toJson(instance.startedAt),
+      'expireAt': const DateTimeConverter().toJson(instance.expireAt),
       'location': instance.location?.toJson(),
     };

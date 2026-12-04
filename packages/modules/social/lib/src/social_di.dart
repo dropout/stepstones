@@ -11,7 +11,10 @@ import 'package:social/src/data/datasource/presence_data_provider.dart';
 import 'package:social/src/data/repository/default_presence_repository.dart';
 import 'package:social/src/domain/repository/presence_repository.dart';
 import 'package:social/src/data/service/default_social_public_api.dart';
+import 'package:social/src/data/service/default_social_app_port.dart';
+import 'package:social/src/domain/port/social_app_port.dart';
 import 'package:social/src/domain/usecase/query_presence_use_case.dart';
+import 'package:social/src/domain/usecase/show_presence_use_case.dart';
 import 'package:social/src/public/viewmodel/presence_cubit.dart';
 
 extension SocialModuleDependencyInjection on GetIt {
@@ -34,7 +37,18 @@ extension SocialModuleDependencyInjection on GetIt {
       ),
     );
 
+    // Ports
+    registerLazySingleton<SocialAppPort>(
+      () => DefaultSocialAppPort(remoteConfig: get<FirebaseProvider>().remoteConfig),
+    );
+
     // Use Cases
+    registerLazySingleton(
+      () => ShowPresenceUseCase(
+        presenceRepository: get<PresenceRepository>(),
+        socialAppPort: get<SocialAppPort>(),
+      ),
+    );
     registerLazySingleton(
       () => QueryPresenceUseCase(
         presenceRepository: get<PresenceRepository>(),
@@ -53,6 +67,7 @@ extension SocialModuleDependencyInjection on GetIt {
     registerLazySingleton<SocialPublicApi>(
       () => DefaultSocialPublicApi(
         presenceRepository: get<PresenceRepository>(),
+        showPresenceUseCase: get<ShowPresenceUseCase>(),
       ),
     );
 

@@ -9,6 +9,7 @@ import 'package:social/src/data/datasource/presence_data_provider.dart';
 import 'package:social/src/domain/entity/presence_entity.dart';
 import 'package:social/src/domain/entity/presence_query_options_entity.dart';
 import 'package:social/src/domain/entity/social_profile_entity.dart';
+import 'package:social/src/domain/usecase/show_presence_use_case.dart';
 
 /// Swaps the registered presence data provider for a fake, keeping the rest of the module real.
 extension FakePresenceDependencyInjection on GetIt {
@@ -92,6 +93,7 @@ class FakePresenceDataProvider implements PresenceDataProvider {
           photoBlurhash: hasPhoto ? pick(_blurhashes) : null,
         ),
         startedAt: now.subtract(step * index),
+        expireAt: now.subtract(step * index).add(ShowPresenceUseCase.defaultRetention),
       );
     });
     return FakePresenceDataProvider._(items, portraits, latency, failQueries);

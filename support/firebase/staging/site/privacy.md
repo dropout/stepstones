@@ -80,7 +80,7 @@ We do not sell your data or share it with anyone else, except where required by 
 ## 5. How long we keep it
 
 - Account, profile and practice data: until you delete your account.
-- Presence entry: one entry per user, replaced each time you start a practice, visible to others for 3 hours and deleted with your account.
+- Presence entry: one entry per user, replaced each time you start a practice, visible to others for 3 hours, automatically deleted within two days after you start, and deleted with your account.
 - Analytics data: 2 months.
 - Crash reports: 90 days.
 

@@ -9,11 +9,35 @@ import '../../social_mock_definitions.dart';
 
 void main() {
 	late MockPresenceRepository presenceRepository;
+	late MockSocialAppPort socialAppPort;
 	late ShowPresenceUseCase useCase;
 
 	setUp(() {
 		presenceRepository = MockPresenceRepository();
-		useCase = ShowPresenceUseCase(presenceRepository);
+		socialAppPort = MockSocialAppPort();
+		when(() => socialAppPort.getPresenceRetention()).thenAnswer((_) async => null);
+		useCase = ShowPresenceUseCase(
+			presenceRepository: presenceRepository,
+			socialAppPort: socialAppPort,
+		);
+	});
+
+	group('ShowPresenceUseCase.getRetention', () {
+		test('defaults to 24 hours when not configured', () async {
+			expect(await useCase.getRetention(), const Duration(hours: 24));
+		});
+
+		test('uses the configured value within 3 to 24 hours', () async {
+			when(() => socialAppPort.getPresenceRetention()).thenAnswer((_) async => const Duration(hours: 6));
+			expect(await useCase.getRetention(), const Duration(hours: 6));
+		});
+
+		test('clamps configured values outside 3 to 24 hours', () async {
+			when(() => socialAppPort.getPresenceRetention()).thenAnswer((_) async => const Duration(hours: 1));
+			expect(await useCase.getRetention(), const Duration(hours: 3));
+			when(() => socialAppPort.getPresenceRetention()).thenAnswer((_) async => const Duration(hours: 48));
+			expect(await useCase.getRetention(), const Duration(hours: 24));
+		});
 	});
 
 	group('ShowPresenceUseCase.execute', () {
@@ -35,6 +59,7 @@ void main() {
 					location: location,
 				),
 				startedAt: startedAt,
+				expireAt: startedAt.add(const Duration(hours: 24)),
 				location: location,
 			);
 
@@ -53,7 +78,8 @@ void main() {
 			verifyNoMoreInteractions(presenceRepository);
 		});
 
-		test('creates presence with null optional fields', () async {
+		test('creates presence with null optional fields and configured retention', () async {
+			when(() => socialAppPort.getPresenceRetention()).thenAnswer((_) async => const Duration(hours: 6));
 			const profileId = 'profile-2';
 			final startedAt = DateTime(2026, 1, 11, 9, 0);
 			final expected = PresenceEntity(
@@ -66,6 +92,7 @@ void main() {
 					location: null,
 				),
 				startedAt: startedAt,
+				expireAt: startedAt.add(const Duration(hours: 6)),
 				location: null,
 			);
 
@@ -95,6 +122,7 @@ void main() {
 					location: null,
 				),
 				startedAt: startedAt,
+				expireAt: startedAt.add(const Duration(hours: 24)),
 				location: null,
 			);
 			final error = Exception('create failed');

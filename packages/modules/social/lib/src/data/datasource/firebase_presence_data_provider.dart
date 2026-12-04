@@ -7,7 +7,6 @@ import 'package:social/src/data/datasource/presence_data_provider.dart';
 import 'package:social/src/domain/entity/presence_entity.dart';
 import 'package:social/src/domain/entity/presence_query_options_entity.dart';
 
-
 class FirebasePresenceDataProvider extends FirebaseDataProvider<PresenceEntity>
     implements PresenceDataProvider {
   FirebasePresenceDataProvider(FirebaseFirestore fireStore)
@@ -15,11 +14,21 @@ class FirebasePresenceDataProvider extends FirebaseDataProvider<PresenceEntity>
         fireStore
             .collection('presence')
             .withConverter<PresenceEntity>(
-              fromFirestore: (snapshot, _) =>
-                  fromFireStore(snapshot, PresenceEntity.fromJson),
-              toFirestore: (presence, _) => presence.toFireStore(),
+              fromFirestore: (snapshot, _) => fromFirestoreData(snapshot.data()!),
+              toFirestore: (presence, _) => toFirestoreData(presence),
             ),
       );
+
+  // Firestore TTL policies require a Timestamp field.
+  static Map<String, dynamic> toFirestoreData(PresenceEntity presence) => {
+    ...presence.toFireStore(),
+    'expireAt': Timestamp.fromDate(presence.expireAt),
+  };
+
+  static PresenceEntity fromFirestoreData(Map<String, dynamic> data) => PresenceEntity.fromJson({
+    ...data,
+    'expireAt': (data['expireAt'] as Timestamp).millisecondsSinceEpoch,
+  });
 
   @override
   Future<List<PresenceEntity>> query(PresenceQueryOptionsEntity queryOptions) async {

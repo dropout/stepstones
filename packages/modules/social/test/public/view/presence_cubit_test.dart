@@ -56,6 +56,7 @@ void main() {
 				photoBlurhash: null,
 			),
 			startedAt: DateTime(2026, 1, 1),
+			expireAt: DateTime(2026, 1, 2),
 			location: Location(
 				name: 'Berlin',
 				latLng: const LatLng(latitude: 52.52, longitude: 13.405),

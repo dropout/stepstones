@@ -8,8 +8,8 @@ Practice presence: records who is practicing now and shows them in a screen, lis
 
 ## Layout
 - `public/`: `SocialPublicApi`, `Presence`, `SocialProfile`, presence views, `PresenceCubit`.
-- Use cases: `ShowPresence`, `QueryPresence`. No ports.
-- Firestore: top-level `presence` collection (also read by admin_presence).
+- Use cases: `ShowPresence`, `QueryPresence`. Port: `SocialAppPort` (application features the domain needs, e.g. presence retention from the `presence_retention_hours` Remote Config key; adapter `DefaultSocialAppPort`).
+- Firestore: top-level `presence` collection (also read by admin_presence). `PresenceEntity.expireAt` (`startedAt` + `ShowPresenceUseCase.retention`: the remote value clamped to 3-24h, default 24h) is stored as a Timestamp for the TTL policy; rules require it within that range, allow owner-only writes and limit non-admin reads to entries started within ~3h.
 - `src/testing/`: shared test fakes.
 
 ## Query behavior
