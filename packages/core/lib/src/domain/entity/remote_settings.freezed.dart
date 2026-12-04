@@ -220,7 +220,7 @@ return $default(_that.maintenanceModeEnabled,_that.minimumRequiredAppVersion,_th
 @JsonSerializable()
 
 class _RemoteSettings extends RemoteSettings with DiagnosticableTreeMixin {
-   _RemoteSettings({this.maintenanceModeEnabled = false, this.minimumRequiredAppVersion = "1.0.0", this.contactUrl = "https://lazits.app/kapcsolat", this.privacyPolicyUrl = "https://lazits.app/adatkezeles", this.termsOfServiceUrl = "https://lazits.app/aszf"}): super._();
+   _RemoteSettings({this.maintenanceModeEnabled = false, this.minimumRequiredAppVersion = "1.0.0", this.contactUrl = "https://stepstones-prod.web.app/support", this.privacyPolicyUrl = "https://stepstones-prod.web.app/privacy", this.termsOfServiceUrl = "https://stepstones-prod.web.app/terms"}): super._();
   factory _RemoteSettings.fromJson(Map<String, dynamic> json) => _$RemoteSettingsFromJson(json);
 
 @override@JsonKey() final  bool maintenanceModeEnabled;

@@ -1,1 +1,49 @@
-{}
+{
+  "parameterGroups": {
+    "app_availability": {
+      "description": "Gate access to the app.",
+      "parameters": {
+        "maintenance_mode_enabled": {
+          "defaultValue": {
+            "value": "false"
+          },
+          "description": "Shows the maintenance screen instead of the app when true.",
+          "valueType": "BOOLEAN"
+        },
+        "minimum_required_app_version": {
+          "defaultValue": {
+            "value": "1.0.0"
+          },
+          "description": "Semantic version below which the app asks the user to update.",
+          "valueType": "STRING"
+        }
+      }
+    },
+    "links": {
+      "description": "External pages opened from the app, served by Firebase Hosting from support/firebase/staging/site.",
+      "parameters": {
+        "contact_url": {
+          "defaultValue": {
+            "value": "https://stepstones-prod.web.app/support"
+          },
+          "description": "Support and contact page.",
+          "valueType": "STRING"
+        },
+        "privacy_policy_url": {
+          "defaultValue": {
+            "value": "https://stepstones-prod.web.app/privacy"
+          },
+          "description": "Privacy policy page.",
+          "valueType": "STRING"
+        },
+        "terms_of_service_url": {
+          "defaultValue": {
+            "value": "https://stepstones-prod.web.app/terms"
+          },
+          "description": "Terms of service page.",
+          "valueType": "STRING"
+        }
+      }
+    }
+  }
+}

@@ -12,9 +12,9 @@ sealed class RemoteSettings with _$RemoteSettings {
   factory RemoteSettings({
     @Default(false) bool maintenanceModeEnabled,
     @Default("1.0.0") String minimumRequiredAppVersion,
-    @Default("https://lazits.app/kapcsolat") String contactUrl,
-    @Default("https://lazits.app/adatkezeles") String privacyPolicyUrl,
-    @Default("https://lazits.app/aszf") String termsOfServiceUrl,
+    @Default("https://stepstones-prod.web.app/support") String contactUrl,
+    @Default("https://stepstones-prod.web.app/privacy") String privacyPolicyUrl,
+    @Default("https://stepstones-prod.web.app/terms") String termsOfServiceUrl,
   }) = _RemoteSettings;
 
   factory RemoteSettings.fromJson(Map<String, Object?> json) =>
