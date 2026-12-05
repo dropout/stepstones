@@ -2,7 +2,7 @@ import 'package:chanting/src/domain/entity/lyrics_line_entity.dart';
 import 'package:chanting/src/domain/entity/lyrics_word_entity.dart';
 import 'package:chanting/src/presentation/view/player/lyric_text_style.dart';
 import 'package:chanting/src/presentation/view/player/lyric_word.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'admin_stats_localizations_en.dart';
@@ -62,44 +62,32 @@ import 'admin_stats_localizations_hu.dart';
 /// be consistent with the languages listed in the AdminStatsLocalizations.supportedLocales
 /// property.
 abstract class AdminStatsLocalizations {
-  AdminStatsLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AdminStatsLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static AdminStatsLocalizations of(BuildContext context) {
-    return Localizations.of<AdminStatsLocalizations>(
-      context,
-      AdminStatsLocalizations,
-    )!;
+    return Localizations.of<AdminStatsLocalizations>(context, AdminStatsLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AdminStatsLocalizations> delegate =
-      _AdminStatsLocalizationsDelegate();
+  static const LocalizationsDelegate<AdminStatsLocalizations> delegate = _AdminStatsLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('hu'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hu')];
 
   /// No description provided for @statsTitle.
   ///
@@ -252,20 +240,16 @@ abstract class AdminStatsLocalizations {
   String get noSessionsYet;
 }
 
-class _AdminStatsLocalizationsDelegate
-    extends LocalizationsDelegate<AdminStatsLocalizations> {
+class _AdminStatsLocalizationsDelegate extends LocalizationsDelegate<AdminStatsLocalizations> {
   const _AdminStatsLocalizationsDelegate();
 
   @override
   Future<AdminStatsLocalizations> load(Locale locale) {
-    return SynchronousFuture<AdminStatsLocalizations>(
-      lookupAdminStatsLocalizations(locale),
-    );
+    return SynchronousFuture<AdminStatsLocalizations>(lookupAdminStatsLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AdminStatsLocalizationsDelegate old) => false;

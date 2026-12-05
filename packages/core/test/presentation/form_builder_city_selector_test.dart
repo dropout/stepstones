@@ -8,7 +8,6 @@ import 'package:core/src/testing/mock_definitions.dart';
 import 'package:core/src/util/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
-import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:provider/provider.dart';
@@ -34,9 +33,7 @@ void main() {
           locale: Locale('en'),
           localizationsDelegates: [
             CoreLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
           ],
           home: Scaffold(body: CitySelectorSheet(location: null, onCitySelected: null)),
         ),
@@ -54,9 +51,7 @@ void main() {
       locale: const Locale('en'),
       localizationsDelegates: const [
         CoreLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ],
       home: Scaffold(
         body: SingleChildScrollView(

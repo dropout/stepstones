@@ -27,6 +27,7 @@ dependencies:
   admin_chants: ^0.0.1
   admin_presence: ^0.0.1
   admin_stats: ^0.0.1
+  cupertino_ui: ^1.1.7
 
 dev_dependencies:
   flutter_test:

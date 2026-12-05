@@ -21,8 +21,7 @@ class AdminPresenceLocalizationsHu extends AdminPresenceLocalizations {
   String get presenceLive => 'Élő';
 
   @override
-  String get presenceEmpty =>
-      'Ebben az időszakban senki sem kezdett gyakorolni.';
+  String get presenceEmpty => 'Ebben az időszakban senki sem kezdett gyakorolni.';
 
   @override
   String get presenceError => 'A jelenlét betöltése nem sikerült.';

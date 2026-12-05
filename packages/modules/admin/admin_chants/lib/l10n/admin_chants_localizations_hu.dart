@@ -83,8 +83,7 @@ class AdminChantsLocalizationsHu extends AdminChantsLocalizations {
   String get idLabel => 'Azonosító';
 
   @override
-  String get idHelper =>
-      'Kisbetűk, számok és kötőjelek. Később nem módosítható.';
+  String get idHelper => 'Kisbetűk, számok és kötőjelek. Később nem módosítható.';
 
   @override
   String get chooseFileButton => 'Tallózás…';
@@ -102,8 +101,7 @@ class AdminChantsLocalizationsHu extends AdminChantsLocalizations {
   String get replaceButton => 'Csere…';
 
   @override
-  String get uploadFailed =>
-      'A feltöltés nem sikerült. Semmi nem került a katalógusba.';
+  String get uploadFailed => 'A feltöltés nem sikerült. Semmi nem került a katalógusba.';
 
   @override
   String get failureEmptyName => 'Adj meg egy nevet.';
@@ -112,15 +110,13 @@ class AdminChantsLocalizationsHu extends AdminChantsLocalizations {
   String get failureNameTooLong => 'A név túl hosszú.';
 
   @override
-  String get failureInvalidId =>
-      'Az azonosító csak kisbetűket, számokat és egyszeres kötőjeleket tartalmazhat.';
+  String get failureInvalidId => 'Az azonosító csak kisbetűket, számokat és egyszeres kötőjeleket tartalmazhat.';
 
   @override
   String get failureDuplicateId => 'Már létezik ének ezzel az azonosítóval.';
 
   @override
-  String get failureMissingFile =>
-      'Válaszd ki a hang-, a szöveg- és a borítófájlt.';
+  String get failureMissingFile => 'Válaszd ki a hang-, a szöveg- és a borítófájlt.';
 
   @override
   String get failureEmptyFile => 'Az egyik fájl üres.';

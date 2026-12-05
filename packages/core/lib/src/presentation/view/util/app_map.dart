@@ -1,6 +1,6 @@
 import 'package:core/src/domain/entity/location.dart';
 import 'package:core/src/util/app_info.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 
 // For now instead of adding another latlong dependency, we are relying

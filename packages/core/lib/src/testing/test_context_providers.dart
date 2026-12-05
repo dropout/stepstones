@@ -1,14 +1,11 @@
 import 'package:core/core.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations;
 import 'package:provider/provider.dart';
 
 List<LocalizationsDelegate> getLocalizationDelegates() {
   return const [
     CoreLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 }
 
@@ -50,9 +47,7 @@ class CoreTestHelper {
   static List<LocalizationsDelegate> getLocalizationDelegates() {
     return const [
       CoreLocalizations.delegate,
-      GlobalWidgetsLocalizations.delegate,
-      GlobalMaterialLocalizations.delegate,
-      GlobalCupertinoLocalizations.delegate,
+      ...GlobalMaterialLocalizations.delegates,
     ];
   }
 

@@ -3,7 +3,7 @@ import 'dart:math' as math;
 
 import 'package:core/src/presentation/view/parchment_background.dart';
 import 'package:core/src/presentation/view/util/maxwidth_constraints.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:core/src/presentation/view/util/app_error_display.dart';

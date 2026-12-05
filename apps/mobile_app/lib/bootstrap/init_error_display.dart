@@ -1,5 +1,5 @@
 import 'package:core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mobile_app/l10n/app_localizations.dart';
 
 /// This widget is used when the app fails to initialize

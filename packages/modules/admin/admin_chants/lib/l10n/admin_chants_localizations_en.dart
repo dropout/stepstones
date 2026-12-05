@@ -65,8 +65,7 @@ class AdminChantsLocalizationsEn extends AdminChantsLocalizations {
   }
 
   @override
-  String get notLoadableByMobileApp =>
-      'The mobile app cannot load this chant: required fields are missing.';
+  String get notLoadableByMobileApp => 'The mobile app cannot load this chant: required fields are missing.';
 
   @override
   String chantSubtitle(String length, int plays) {
@@ -83,8 +82,7 @@ class AdminChantsLocalizationsEn extends AdminChantsLocalizations {
   String get idLabel => 'ID';
 
   @override
-  String get idHelper =>
-      'Lowercase letters, numbers and dashes. Cannot be changed later.';
+  String get idHelper => 'Lowercase letters, numbers and dashes. Cannot be changed later.';
 
   @override
   String get chooseFileButton => 'Choose…';
@@ -102,8 +100,7 @@ class AdminChantsLocalizationsEn extends AdminChantsLocalizations {
   String get replaceButton => 'Replace…';
 
   @override
-  String get uploadFailed =>
-      'The upload failed. Nothing was added to the catalog.';
+  String get uploadFailed => 'The upload failed. Nothing was added to the catalog.';
 
   @override
   String get failureEmptyName => 'Enter a name.';
@@ -112,8 +109,7 @@ class AdminChantsLocalizationsEn extends AdminChantsLocalizations {
   String get failureNameTooLong => 'The name is too long.';
 
   @override
-  String get failureInvalidId =>
-      'The ID may only contain lowercase letters, numbers and single dashes.';
+  String get failureInvalidId => 'The ID may only contain lowercase letters, numbers and single dashes.';
 
   @override
   String get failureDuplicateId => 'A chant with this ID already exists.';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:particle_field/particle_field.dart';
 import 'package:profile/src/public/view/stats/milestone_progress_view_item.dart';

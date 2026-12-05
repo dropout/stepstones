@@ -67,6 +67,7 @@ dependencies:
   flutter_mindful_minutes:
     git:
       url: git@github.com:dropout/flutter_mindful_minutes.git
+  cupertino_ui: ^1.1.7
 
 
 dev_dependencies:
