@@ -37,6 +37,10 @@ If no build mode specified, use `debug`.
 - Preview those pages locally with live reload (run from `support/firebase/staging/site`): `npm install && npm run serve` (http://localhost:8080)
     - A new project first needs the Maps key secret: `firebase functions:secrets:set GOOGLE_MAPS_API_KEY --project <staging|prod>`
 - Grant or revoke the admin claim (run from `support/maintenance_scripts`): `node src/set_admin_claim.mjs --project=<firebase-project-id> (--email=<email>|--uid=<uid>) [--revoke] (--confirm|--dry-run)`
+- Set a user's password (run from `support/maintenance_scripts`): `node src/set_user_password.mjs --project=<firebase-project-id> (--email=<email>|--uid=<uid>) (--confirm|--dry-run)`; the password is prompted for (hidden) or read from `STEPSTONES_NEW_PASSWORD`, never passed as an argument
+    - Both scripts authenticate with the project's Admin SDK service account key, passed as JSON content in `FIREBASE_SERVICE_ACCOUNT`: `FIREBASE_SERVICE_ACCOUNT="$(cat <path-to>/<project>-firebase-adminsdk-<id>.json)" node src/set_user_password.mjs --project=<firebase-project-id> ...`
+    - Get the key from Firebase console > Project settings > Service accounts > Generate new private key; keep it outside the repo and never commit it.
+    - Use the key of the same project as `--project`; without `FIREBASE_SERVICE_ACCOUNT` the scripts fall back to Application Default Credentials (`gcloud auth application-default login`).
 - Integration Tests: `flutter test integration_test/<test_file>.dart --flavor <flavor> --dart-define=IS_TEST=true --dart-define=TEST_USER_EMAIL=<email> --dart-define=TEST_USER_PASSWORD=<password>`
 - Format: `melos run format` (passes `--page-width 120 --trailing-commas preserve`, which package configs do not inherit from the root)
 - Clean: `flutter clean`
