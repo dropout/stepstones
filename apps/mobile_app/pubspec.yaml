@@ -20,7 +20,7 @@ dependencies:
     sdk: flutter
   
   material_ui: ^1.1.1
-  cupertino_icons: ^1.0.2
+  cupertino_icons: ^2.0.0
   intl: ^0.20.3
 
   # System and architectural  
@@ -35,7 +35,7 @@ dependencies:
   audio_session: ^0.2.3
   flutter_soloud: ^5.2.0
   flutter_native_splash: ^2.4.8
-  flutter_launcher_icons: ^0.13.0
+  flutter_launcher_icons: ^0.14.4
 
   # Internal packages
   firebase_provider: ^1.0.0
