@@ -27,15 +27,15 @@ class LoginSignedOutView extends StatelessWidget {
   }
 
   void _onTermsTap(BuildContext context) {
-    // TODO: Replace with actual terms of service URL
-    context.services.urlLauncher.launchInAppWebView('https://google.com');
+    final settings = context.read<RemoteSettingsCubit>().state.settings;
+    context.services.urlLauncher.launchInAppWebView(settings.termsOfServiceUrl);
     context.logEvent(name: 'view_tou_pressed');
     context.hapticsTap();
   }
 
   void _onPrivacyTap(BuildContext context) {
-    // TODO: Replace with actual privacy policy URL
-    context.services.urlLauncher.launchInAppWebView('https://google.com');
+    final settings = context.read<RemoteSettingsCubit>().state.settings;
+    context.services.urlLauncher.launchInAppWebView(settings.privacyPolicyUrl);
     context.logEvent(name: 'view_privacy_policy_pressed');
     context.hapticsTap();
   }
@@ -62,9 +62,7 @@ class LoginSignedOutView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       // Animated headline text
-                      Expanded(
-                        child: _buildHeadline(context)                        
-                      ),
+                      Expanded(child: _buildHeadline(context)),
 
                       // Why sign in? section
                       _buildSignupBenefits(context),
@@ -234,7 +232,6 @@ class const SignupBenefit({
   final IconData? icon,
   super.key,
 }) extends StatelessWidget {
-
   @override
   Widget build(BuildContext context) {
     return Padding(

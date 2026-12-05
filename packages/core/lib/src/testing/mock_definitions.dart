@@ -15,6 +15,7 @@ import 'package:core/src/service/crashlytics_service.dart';
 import 'package:core/src/service/haptics_service.dart';
 import 'package:core/src/service/id_generator_service.dart';
 import 'package:core/src/service/overlay_service.dart';
+import 'package:core/src/service/remote_settings_service.dart';
 import 'package:core/src/service/resource_resolver.dart';
 import 'package:core/src/service/wakelock_service.dart';
 import 'package:core/src/util/launch_url.dart';
@@ -35,6 +36,7 @@ class MockStorageRepository extends Mock implements StorageRepository {}
 class MockResourceResolver extends Mock implements ResourceResolver {}
 class MockCrashlyticsService extends Mock implements CrashlyticsService {}
 class MockAnalyticsService extends Mock implements AnalyticsService {}
+class MockRemoteSettingsService extends Mock implements RemoteSettingsService {}
 
 
 class MockAuthStateCubit extends MockCubit<AuthState> implements AuthStateCubit {}
