@@ -156,6 +156,7 @@ export 'src/testing/mock_definitions.dart';
 
 export 'src/util/app_info.dart';
 export 'src/util/blurhash.dart';
+export 'src/util/bundled_asset_file.dart';
 export 'src/util/date_time_utils.dart';
 export 'src/util/debounce_stream_transformer.dart';
 export 'src/util/default_profile_data.dart';

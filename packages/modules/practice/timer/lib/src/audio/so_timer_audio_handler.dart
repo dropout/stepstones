@@ -26,9 +26,7 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
 
   /// Shared with the sound previews; this handler never disposes its sources.
   final SoundSourceCache sources;
-  final AssetBundle _assetBundle;
-  final Future<Directory> Function() temporaryDirectoryProvider;
-  Future<Uri?>? _artworkUri;
+  final BundledAssetFile _artwork;
 
   /// Active [SoundHandle] for the looping background audio.
   SoundHandle? _bgHandle;
@@ -51,8 +49,13 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
     required this.soloud,
     required this.sources,
     AssetBundle? assetBundle,
-    this.temporaryDirectoryProvider = getTemporaryDirectory,
-  }) : _assetBundle = assetBundle ?? rootBundle,
+    Future<Directory> Function() temporaryDirectoryProvider = getTemporaryDirectory,
+  }) : _artwork = BundledAssetFile(
+         assetKey: Assets.timerSessionArtwork,
+         fileName: 'timer_session_artwork.jpg',
+         temporaryDirectoryProvider: temporaryDirectoryProvider,
+         assetBundle: assetBundle,
+       ),
        assert(
          soloud.isInitialized,
          'SoLoud instance must be initialized before creating the handler',
@@ -156,7 +159,7 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
       await sources.get(sound);
     }
 
-    final artworkUri = await _getArtworkUri();
+    final artworkUri = await _artwork.uri();
     // A stop() during setup already stopped the loop; don't reopen the media session.
     if (cancelled()) return;
     final l10n = _systemLocalizations();
@@ -183,42 +186,6 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
         updatePosition: Duration.zero,
       ),
     );
-  }
-
-  Future<Uri?> _getArtworkUri() async {
-    final cachedArtwork = _artworkUri;
-    if (cachedArtwork != null) {
-      final uri = await cachedArtwork;
-      if (uri != null && await File.fromUri(uri).exists()) return uri;
-    }
-
-    final materialization = _materializeArtwork();
-    _artworkUri = materialization;
-    final uri = await materialization;
-    if (uri == null && identical(_artworkUri, materialization)) {
-      _artworkUri = null;
-    }
-    return uri;
-  }
-
-  Future<Uri?> _materializeArtwork() async {
-    try {
-      final bytes = await _assetBundle.load(Assets.timerSessionArtwork);
-      final directory = await temporaryDirectoryProvider();
-      final file = File('${directory.path}/timer_session_artwork.jpg');
-      await file.writeAsBytes(
-        bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
-        flush: true,
-      );
-      return file.uri;
-    } catch (e, stack) {
-      logger.w(
-        'Timer artwork unavailable; continuing without lock-screen artwork',
-        error: e,
-        stackTrace: stack,
-      );
-      return null;
-    }
   }
 
   Future<void> _playSound(Sound sound) async {
