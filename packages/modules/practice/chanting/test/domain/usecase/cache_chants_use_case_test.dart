@@ -53,6 +53,7 @@ void main() {
         chant: invocation.positionalArguments.single as ChantEntity,
         isAudioCacheValid: true,
         isLyricsCacheValid: true,
+        isCoverCacheValid: true,
       ),
     );
 
@@ -108,5 +109,20 @@ void main() {
 
     await expectLater(useCase.execute(['a'], [chant]), emitsError(isA<StateError>()));
     verifyNever(() => resolver.resolve(any()));
+  });
+
+  test('downloads a missing cover even when required assets are valid', () async {
+    final chant = chantFixture('a');
+    final coverOnly = CacheValidationResultEntity(chant: chant, isAudioCacheValid: true, isLyricsCacheValid: true);
+    when(() => validator.validate(chant)).thenAnswer((_) async => coverOnly);
+    when(() => downloader.download([coverOnly])).thenAnswer(
+      (_) => Stream.value(const CachingProgressEntity(progress: 0, totalTasks: 0, completedTasks: 0)),
+    );
+
+    final progress = await useCase.execute(['a'], [chant]).toList();
+
+    verify(() => downloader.download([coverOnly])).called(1);
+    expect(progress.last.progress, 1);
+    expect(progress.last.results.single.chant.id, 'a');
   });
 }

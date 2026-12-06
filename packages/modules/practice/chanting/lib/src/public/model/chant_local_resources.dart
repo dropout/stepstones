@@ -17,6 +17,8 @@ sealed class ChantLocalResources
     required String lyricsLocalPath,
     required int audioVersion,
     required int lyricsVersion,
+    // Null when the cover is not cached; playback falls back to default artwork.
+    String? coverLocalPath,
     @Default(false) bool usedStaleCache,
   }) = _ChantLocalResources;
 

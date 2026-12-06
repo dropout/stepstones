@@ -12,8 +12,10 @@ _CacheValidationResultEntity _$CacheValidationResultEntityFromJson(
   chant: ChantEntity.fromJson(json['chant'] as Map<String, dynamic>),
   isAudioCacheValid: json['isAudioCacheValid'] as bool,
   isLyricsCacheValid: json['isLyricsCacheValid'] as bool,
+  isCoverCacheValid: json['isCoverCacheValid'] as bool? ?? false,
   audioCachePath: json['audioCachePath'] as String?,
   lyricsCachePath: json['lyricsCachePath'] as String?,
+  coverCachePath: json['coverCachePath'] as String?,
   audioCacheEntry: json['audioCacheEntry'] == null
       ? null
       : ChantCacheEntity.fromJson(
@@ -24,6 +26,11 @@ _CacheValidationResultEntity _$CacheValidationResultEntityFromJson(
       : ChantCacheEntity.fromJson(
           json['lyricsCacheEntry'] as Map<String, dynamic>,
         ),
+  coverCacheEntry: json['coverCacheEntry'] == null
+      ? null
+      : ChantCacheEntity.fromJson(
+          json['coverCacheEntry'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$CacheValidationResultEntityToJson(
@@ -32,8 +39,11 @@ Map<String, dynamic> _$CacheValidationResultEntityToJson(
   'chant': instance.chant,
   'isAudioCacheValid': instance.isAudioCacheValid,
   'isLyricsCacheValid': instance.isLyricsCacheValid,
+  'isCoverCacheValid': instance.isCoverCacheValid,
   'audioCachePath': instance.audioCachePath,
   'lyricsCachePath': instance.lyricsCachePath,
+  'coverCachePath': instance.coverCachePath,
   'audioCacheEntry': instance.audioCacheEntry,
   'lyricsCacheEntry': instance.lyricsCacheEntry,
+  'coverCacheEntry': instance.coverCacheEntry,
 };

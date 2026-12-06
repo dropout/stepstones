@@ -16,10 +16,13 @@ sealed class CacheValidationResultEntity
     required ChantEntity chant,
     required bool isAudioCacheValid,
     required bool isLyricsCacheValid,
+    @Default(false) bool isCoverCacheValid,
     String? audioCachePath,
     String? lyricsCachePath,
+    String? coverCachePath,
     ChantCacheEntity? audioCacheEntry,
     ChantCacheEntity? lyricsCacheEntry,
+    ChantCacheEntity? coverCacheEntry,
   }) = _CacheValidationResultEntity;
 
   factory CacheValidationResultEntity.fromJson(Map<String, Object?> json) =>
@@ -28,24 +31,27 @@ sealed class CacheValidationResultEntity
   @override
   String get id => chant.id;
 
+  /// Audio and lyrics are required to play; the cover is best-effort.
   bool get isValid => isAudioCacheValid && isLyricsCacheValid;
+
+  bool get hasInvalidAssets => !isValid || !isCoverCacheValid;
 
   bool getAssetValidity(ChantAssetType type) => switch (type) {
     .audio => isAudioCacheValid,
     .lyrics => isLyricsCacheValid,
-    _ => false,
+    .cover => isCoverCacheValid,
   };
 
   ChantCacheEntity? getCacheEntryForType(ChantAssetType type) =>
       switch (type) {
         .audio => audioCacheEntry,
         .lyrics => lyricsCacheEntry,
-        _ => null,
+        .cover => coverCacheEntry,
       };
 
   String? getCachePathForType(ChantAssetType type) => switch (type) {
     .audio => audioCachePath,
     .lyrics => lyricsCachePath,
-    _ => null,
+    .cover => coverCachePath,
   };
 }

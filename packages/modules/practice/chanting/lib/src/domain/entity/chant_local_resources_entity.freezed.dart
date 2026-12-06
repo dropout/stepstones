@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ChantLocalResourcesEntity {
 
- ChantEntity get chant; String get audioLocalPath; String get lyricsLocalPath; int get audioVersion; int get lyricsVersion; bool get usedStaleCache;
+ ChantEntity get chant; String get audioLocalPath; String get lyricsLocalPath; int get audioVersion; int get lyricsVersion; String? get coverLocalPath; bool get usedStaleCache;
 /// Create a copy of ChantLocalResourcesEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $ChantLocalResourcesEntityCopyWith<ChantLocalResourcesEntity> get copyWith => _$
 @override
 bool operator ==(Object other) {
   final _this = this as ChantLocalResourcesEntity;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChantLocalResourcesEntity&&(identical(other.chant, _this.chant) || other.chant == _this.chant)&&(identical(other.audioLocalPath, _this.audioLocalPath) || other.audioLocalPath == _this.audioLocalPath)&&(identical(other.lyricsLocalPath, _this.lyricsLocalPath) || other.lyricsLocalPath == _this.lyricsLocalPath)&&(identical(other.audioVersion, _this.audioVersion) || other.audioVersion == _this.audioVersion)&&(identical(other.lyricsVersion, _this.lyricsVersion) || other.lyricsVersion == _this.lyricsVersion)&&(identical(other.usedStaleCache, _this.usedStaleCache) || other.usedStaleCache == _this.usedStaleCache));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChantLocalResourcesEntity&&(identical(other.chant, _this.chant) || other.chant == _this.chant)&&(identical(other.audioLocalPath, _this.audioLocalPath) || other.audioLocalPath == _this.audioLocalPath)&&(identical(other.lyricsLocalPath, _this.lyricsLocalPath) || other.lyricsLocalPath == _this.lyricsLocalPath)&&(identical(other.audioVersion, _this.audioVersion) || other.audioVersion == _this.audioVersion)&&(identical(other.lyricsVersion, _this.lyricsVersion) || other.lyricsVersion == _this.lyricsVersion)&&(identical(other.coverLocalPath, _this.coverLocalPath) || other.coverLocalPath == _this.coverLocalPath)&&(identical(other.usedStaleCache, _this.usedStaleCache) || other.usedStaleCache == _this.usedStaleCache));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ChantLocalResourcesEntity;
-  return Object.hash(runtimeType,_this.chant,_this.audioLocalPath,_this.lyricsLocalPath,_this.audioVersion,_this.lyricsVersion,_this.usedStaleCache);
+  return Object.hash(runtimeType,_this.chant,_this.audioLocalPath,_this.lyricsLocalPath,_this.audioVersion,_this.lyricsVersion,_this.coverLocalPath,_this.usedStaleCache);
 }
 
 @override
 String toString() {
   final _this = this as ChantLocalResourcesEntity;
-  return 'ChantLocalResourcesEntity(chant: ${_this.chant}, audioLocalPath: ${_this.audioLocalPath}, lyricsLocalPath: ${_this.lyricsLocalPath}, audioVersion: ${_this.audioVersion}, lyricsVersion: ${_this.lyricsVersion}, usedStaleCache: ${_this.usedStaleCache})';
+  return 'ChantLocalResourcesEntity(chant: ${_this.chant}, audioLocalPath: ${_this.audioLocalPath}, lyricsLocalPath: ${_this.lyricsLocalPath}, audioVersion: ${_this.audioVersion}, lyricsVersion: ${_this.lyricsVersion}, coverLocalPath: ${_this.coverLocalPath}, usedStaleCache: ${_this.usedStaleCache})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $ChantLocalResourcesEntityCopyWith<$Res>  {
   factory $ChantLocalResourcesEntityCopyWith(ChantLocalResourcesEntity value, $Res Function(ChantLocalResourcesEntity) _then) = _$ChantLocalResourcesEntityCopyWithImpl;
 @useResult
 $Res call({
- ChantEntity chant, String audioLocalPath, String lyricsLocalPath, int audioVersion, int lyricsVersion, bool usedStaleCache
+ ChantEntity chant, String audioLocalPath, String lyricsLocalPath, int audioVersion, int lyricsVersion, String? coverLocalPath, bool usedStaleCache
 });
 
 
@@ -71,14 +71,15 @@ class _$ChantLocalResourcesEntityCopyWithImpl<$Res>
 
 /// Create a copy of ChantLocalResourcesEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? chant = null,Object? audioLocalPath = null,Object? lyricsLocalPath = null,Object? audioVersion = null,Object? lyricsVersion = null,Object? usedStaleCache = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? chant = null,Object? audioLocalPath = null,Object? lyricsLocalPath = null,Object? audioVersion = null,Object? lyricsVersion = null,Object? coverLocalPath = freezed,Object? usedStaleCache = null,}) {
   return _then(ChantLocalResourcesEntity(
 chant: null == chant ? _self.chant : chant // ignore: cast_nullable_to_non_nullable
 as ChantEntity,audioLocalPath: null == audioLocalPath ? _self.audioLocalPath : audioLocalPath // ignore: cast_nullable_to_non_nullable
 as String,lyricsLocalPath: null == lyricsLocalPath ? _self.lyricsLocalPath : lyricsLocalPath // ignore: cast_nullable_to_non_nullable
 as String,audioVersion: null == audioVersion ? _self.audioVersion : audioVersion // ignore: cast_nullable_to_non_nullable
 as int,lyricsVersion: null == lyricsVersion ? _self.lyricsVersion : lyricsVersion // ignore: cast_nullable_to_non_nullable
-as int,usedStaleCache: null == usedStaleCache ? _self.usedStaleCache : usedStaleCache // ignore: cast_nullable_to_non_nullable
+as int,coverLocalPath: freezed == coverLocalPath ? _self.coverLocalPath : coverLocalPath // ignore: cast_nullable_to_non_nullable
+as String?,usedStaleCache: null == usedStaleCache ? _self.usedStaleCache : usedStaleCache // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -170,10 +171,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ChantEntity chant,  String audioLocalPath,  String lyricsLocalPath,  int audioVersion,  int lyricsVersion,  bool usedStaleCache)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ChantEntity chant,  String audioLocalPath,  String lyricsLocalPath,  int audioVersion,  int lyricsVersion,  String? coverLocalPath,  bool usedStaleCache)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ChantLocalResourcesEntity() when $default != null:
-return $default(_that.chant,_that.audioLocalPath,_that.lyricsLocalPath,_that.audioVersion,_that.lyricsVersion,_that.usedStaleCache);case _:
+return $default(_that.chant,_that.audioLocalPath,_that.lyricsLocalPath,_that.audioVersion,_that.lyricsVersion,_that.coverLocalPath,_that.usedStaleCache);case _:
   return orElse();
 
 }
@@ -191,10 +192,10 @@ return $default(_that.chant,_that.audioLocalPath,_that.lyricsLocalPath,_that.aud
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ChantEntity chant,  String audioLocalPath,  String lyricsLocalPath,  int audioVersion,  int lyricsVersion,  bool usedStaleCache)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ChantEntity chant,  String audioLocalPath,  String lyricsLocalPath,  int audioVersion,  int lyricsVersion,  String? coverLocalPath,  bool usedStaleCache)  $default,) {final _that = this;
 switch (_that) {
 case _ChantLocalResourcesEntity():
-return $default(_that.chant,_that.audioLocalPath,_that.lyricsLocalPath,_that.audioVersion,_that.lyricsVersion,_that.usedStaleCache);}
+return $default(_that.chant,_that.audioLocalPath,_that.lyricsLocalPath,_that.audioVersion,_that.lyricsVersion,_that.coverLocalPath,_that.usedStaleCache);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -208,10 +209,10 @@ return $default(_that.chant,_that.audioLocalPath,_that.lyricsLocalPath,_that.aud
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ChantEntity chant,  String audioLocalPath,  String lyricsLocalPath,  int audioVersion,  int lyricsVersion,  bool usedStaleCache)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ChantEntity chant,  String audioLocalPath,  String lyricsLocalPath,  int audioVersion,  int lyricsVersion,  String? coverLocalPath,  bool usedStaleCache)?  $default,) {final _that = this;
 switch (_that) {
 case _ChantLocalResourcesEntity() when $default != null:
-return $default(_that.chant,_that.audioLocalPath,_that.lyricsLocalPath,_that.audioVersion,_that.lyricsVersion,_that.usedStaleCache);case _:
+return $default(_that.chant,_that.audioLocalPath,_that.lyricsLocalPath,_that.audioVersion,_that.lyricsVersion,_that.coverLocalPath,_that.usedStaleCache);case _:
   return null;
 
 }
@@ -223,7 +224,7 @@ return $default(_that.chant,_that.audioLocalPath,_that.lyricsLocalPath,_that.aud
 @JsonSerializable()
 
 class _ChantLocalResourcesEntity extends ChantLocalResourcesEntity {
-  const _ChantLocalResourcesEntity({required this.chant, required this.audioLocalPath, required this.lyricsLocalPath, required this.audioVersion, required this.lyricsVersion, this.usedStaleCache = false}): super._();
+  const _ChantLocalResourcesEntity({required this.chant, required this.audioLocalPath, required this.lyricsLocalPath, required this.audioVersion, required this.lyricsVersion, this.coverLocalPath, this.usedStaleCache = false}): super._();
   factory _ChantLocalResourcesEntity.fromJson(Map<String, dynamic> json) => _$ChantLocalResourcesEntityFromJson(json);
 
 @override final  ChantEntity chant;
@@ -231,6 +232,7 @@ class _ChantLocalResourcesEntity extends ChantLocalResourcesEntity {
 @override final  String lyricsLocalPath;
 @override final  int audioVersion;
 @override final  int lyricsVersion;
+@override final  String? coverLocalPath;
 @override@JsonKey() final  bool usedStaleCache;
 
 /// Create a copy of ChantLocalResourcesEntity
@@ -246,18 +248,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChantLocalResourcesEntity&&(identical(other.chant, chant) || other.chant == chant)&&(identical(other.audioLocalPath, audioLocalPath) || other.audioLocalPath == audioLocalPath)&&(identical(other.lyricsLocalPath, lyricsLocalPath) || other.lyricsLocalPath == lyricsLocalPath)&&(identical(other.audioVersion, audioVersion) || other.audioVersion == audioVersion)&&(identical(other.lyricsVersion, lyricsVersion) || other.lyricsVersion == lyricsVersion)&&(identical(other.usedStaleCache, usedStaleCache) || other.usedStaleCache == usedStaleCache));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChantLocalResourcesEntity&&(identical(other.chant, chant) || other.chant == chant)&&(identical(other.audioLocalPath, audioLocalPath) || other.audioLocalPath == audioLocalPath)&&(identical(other.lyricsLocalPath, lyricsLocalPath) || other.lyricsLocalPath == lyricsLocalPath)&&(identical(other.audioVersion, audioVersion) || other.audioVersion == audioVersion)&&(identical(other.lyricsVersion, lyricsVersion) || other.lyricsVersion == lyricsVersion)&&(identical(other.coverLocalPath, coverLocalPath) || other.coverLocalPath == coverLocalPath)&&(identical(other.usedStaleCache, usedStaleCache) || other.usedStaleCache == usedStaleCache));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,chant,audioLocalPath,lyricsLocalPath,audioVersion,lyricsVersion,usedStaleCache);
+    return Object.hash(runtimeType,chant,audioLocalPath,lyricsLocalPath,audioVersion,lyricsVersion,coverLocalPath,usedStaleCache);
 }
 
 @override
 String toString() {
-    return 'ChantLocalResourcesEntity(chant: $chant, audioLocalPath: $audioLocalPath, lyricsLocalPath: $lyricsLocalPath, audioVersion: $audioVersion, lyricsVersion: $lyricsVersion, usedStaleCache: $usedStaleCache)';
+    return 'ChantLocalResourcesEntity(chant: $chant, audioLocalPath: $audioLocalPath, lyricsLocalPath: $lyricsLocalPath, audioVersion: $audioVersion, lyricsVersion: $lyricsVersion, coverLocalPath: $coverLocalPath, usedStaleCache: $usedStaleCache)';
 }
 
 
@@ -268,7 +270,7 @@ abstract mixin class _$ChantLocalResourcesEntityCopyWith<$Res> implements $Chant
   factory _$ChantLocalResourcesEntityCopyWith(_ChantLocalResourcesEntity value, $Res Function(_ChantLocalResourcesEntity) _then) = __$ChantLocalResourcesEntityCopyWithImpl;
 @override @useResult
 $Res call({
- ChantEntity chant, String audioLocalPath, String lyricsLocalPath, int audioVersion, int lyricsVersion, bool usedStaleCache
+ ChantEntity chant, String audioLocalPath, String lyricsLocalPath, int audioVersion, int lyricsVersion, String? coverLocalPath, bool usedStaleCache
 });
 
 
@@ -285,14 +287,15 @@ class __$ChantLocalResourcesEntityCopyWithImpl<$Res>
 
 /// Create a copy of ChantLocalResourcesEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? chant = null,Object? audioLocalPath = null,Object? lyricsLocalPath = null,Object? audioVersion = null,Object? lyricsVersion = null,Object? usedStaleCache = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? chant = null,Object? audioLocalPath = null,Object? lyricsLocalPath = null,Object? audioVersion = null,Object? lyricsVersion = null,Object? coverLocalPath = freezed,Object? usedStaleCache = null,}) {
   return _then(_ChantLocalResourcesEntity(
 chant: null == chant ? _self.chant : chant // ignore: cast_nullable_to_non_nullable
 as ChantEntity,audioLocalPath: null == audioLocalPath ? _self.audioLocalPath : audioLocalPath // ignore: cast_nullable_to_non_nullable
 as String,lyricsLocalPath: null == lyricsLocalPath ? _self.lyricsLocalPath : lyricsLocalPath // ignore: cast_nullable_to_non_nullable
 as String,audioVersion: null == audioVersion ? _self.audioVersion : audioVersion // ignore: cast_nullable_to_non_nullable
 as int,lyricsVersion: null == lyricsVersion ? _self.lyricsVersion : lyricsVersion // ignore: cast_nullable_to_non_nullable
-as int,usedStaleCache: null == usedStaleCache ? _self.usedStaleCache : usedStaleCache // ignore: cast_nullable_to_non_nullable
+as int,coverLocalPath: freezed == coverLocalPath ? _self.coverLocalPath : coverLocalPath // ignore: cast_nullable_to_non_nullable
+as String?,usedStaleCache: null == usedStaleCache ? _self.usedStaleCache : usedStaleCache // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

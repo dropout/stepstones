@@ -7,6 +7,7 @@ import 'package:chanting/src/audio/so_chanting_audio_resource_manager.dart';
 import 'package:chanting/src/audio/so_chanting_playlist_manager.dart';
 import 'package:chanting/src/data/mapper/chant_local_resources_mapper.dart';
 import 'package:chanting/src/domain/entity/chant_local_resources_entity.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -26,8 +27,22 @@ class FailingPlaylistManager extends SoChantingPlaylistManager {
   }
 }
 
+class FakeAssetBundle extends CachingAssetBundle {
+  final List<int>? bytes;
+
+  FakeAssetBundle([this.bytes]);
+
+  @override
+  Future<ByteData> load(String key) async {
+    final data = bytes;
+    if (data == null) throw StateError('Unable to load asset: $key');
+    return ByteData.sublistView(Uint8List.fromList(data));
+  }
+}
+
 void main() {
   late MockSoLoud soloud;
+  late Directory tempDirectory;
   late MockSoChantingPlaybackReporter reporter;
 
   setUpAll(() => registerFallbackValue(MockAudioSource()));
@@ -39,23 +54,32 @@ void main() {
     when(() => reporter.stop()).thenReturn(null);
   });
 
+  setUp(() async {
+    tempDirectory = await Directory.systemTemp.createTemp('chant-artwork-test');
+    addTearDown(() => tempDirectory.delete(recursive: true));
+  });
+
   SoLoudChantingAudioHandler handler({
     SoChantingPlaylistManager? playlist,
     SoChantingAudioResourceManager? resources,
+    AssetBundle? assetBundle,
   }) => SoLoudChantingAudioHandler(
     soloud: soloud,
     audioResourceManager: resources ?? MockSoChantingAudioResourceManager(),
     playlistManager: playlist ?? SoChantingPlaylistManager(),
     playbackReporter: reporter,
+    assetBundle: assetBundle ?? FakeAssetBundle([7]),
+    temporaryDirectoryProvider: () async => tempDirectory,
   );
 
-  Map<String, dynamic> extrasFor(String path) {
+  Map<String, dynamic> extrasFor(String path, {String? coverPath}) {
     final resource = ChantLocalResourcesEntity(
       chant: chantFixture('chant'),
       audioLocalPath: path,
       lyricsLocalPath: '$path.lyrics',
       audioVersion: 2,
       lyricsVersion: 2,
+      coverLocalPath: coverPath,
     );
     return {
       'resources': jsonEncode([resource.toApi()]),
@@ -175,6 +199,56 @@ void main() {
       await pendingPlay;
 
       verifyNever(() => soloud.play(any()));
+    });
+  });
+
+  group('lock screen artwork', () {
+    late File audio;
+
+    setUp(() async {
+      audio = File('${tempDirectory.path}/chant.audio');
+      await audio.writeAsBytes([1]);
+    });
+
+    test('uses the cached chant cover', () async {
+      final cover = File('${tempDirectory.path}/cover.jpg');
+      await cover.writeAsBytes([1]);
+      final audioHandler = handler();
+      addTearDown(audioHandler.close);
+
+      await audioHandler.customAction(action, extrasFor(audio.path, coverPath: cover.path));
+
+      expect(audioHandler.mediaItem.value?.artUri, Uri.file(cover.path));
+      expect(audioHandler.mediaItem.value?.artist, isNotEmpty);
+      expect(audioHandler.mediaItem.value?.album, isNotEmpty);
+    });
+
+    test('falls back to the bundled artwork when the cover is not cached', () async {
+      final audioHandler = handler();
+      addTearDown(audioHandler.close);
+
+      await audioHandler.customAction(action, extrasFor(audio.path));
+
+      final artUri = audioHandler.mediaItem.value?.artUri;
+      expect(artUri, Uri.file('${tempDirectory.path}/chanting_session_artwork.jpg'));
+      expect(await File.fromUri(artUri!).readAsBytes(), [7]);
+    });
+
+    test('falls back to the bundled artwork when the cover file is gone', () async {
+      final audioHandler = handler();
+      addTearDown(audioHandler.close);
+
+      await audioHandler.customAction(action, extrasFor(audio.path, coverPath: '${tempDirectory.path}/missing.jpg'));
+
+      expect(audioHandler.mediaItem.value?.artUri, Uri.file('${tempDirectory.path}/chanting_session_artwork.jpg'));
+    });
+
+    test('plays without artwork when the bundled artwork cannot be loaded', () async {
+      final audioHandler = handler(assetBundle: FakeAssetBundle());
+      addTearDown(audioHandler.close);
+
+      expect(await audioHandler.customAction(action, extrasFor(audio.path)), const Duration(minutes: 1));
+      expect(audioHandler.mediaItem.value?.artUri, isNull);
     });
   });
 }

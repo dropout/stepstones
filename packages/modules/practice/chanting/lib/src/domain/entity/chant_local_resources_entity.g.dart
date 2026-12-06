@@ -14,6 +14,7 @@ _ChantLocalResourcesEntity _$ChantLocalResourcesEntityFromJson(
   lyricsLocalPath: json['lyricsLocalPath'] as String,
   audioVersion: (json['audioVersion'] as num).toInt(),
   lyricsVersion: (json['lyricsVersion'] as num).toInt(),
+  coverLocalPath: json['coverLocalPath'] as String?,
   usedStaleCache: json['usedStaleCache'] as bool? ?? false,
 );
 
@@ -25,5 +26,6 @@ Map<String, dynamic> _$ChantLocalResourcesEntityToJson(
   'lyricsLocalPath': instance.lyricsLocalPath,
   'audioVersion': instance.audioVersion,
   'lyricsVersion': instance.lyricsVersion,
+  'coverLocalPath': instance.coverLocalPath,
   'usedStaleCache': instance.usedStaleCache,
 };

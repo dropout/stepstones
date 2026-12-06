@@ -1,8 +1,7 @@
 library;
 
-/// This file contains all the assets used in the app.
-/// Assets should be not referenced directly in the code with inline strings,
-/// but instead should be referenced through this class.
+/// Contains references to all assets used in the app, including images, sounds, shaders, and ML models.
+/// The references are path strings pointing to the respective asset files.
 class Assets {
 
   // Images
@@ -13,6 +12,8 @@ class Assets {
   static const String qMark = 'packages/assets/images/q.png';
   static const String timerSessionArtwork =
       'packages/assets/images/timer_session_artwork.jpg';
+  static const String chantingSessionArtwork =
+      'packages/assets/images/chanting_session_artwork.jpg';
 
   // Sounds
   static const String noSoundResourceUrl =

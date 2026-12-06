@@ -31,6 +31,7 @@ class ChantAssetDownloader with LoggerMixin implements ChantAssetDownloadService
   @override
   Stream<CachingProgressEntity> download(List<CacheValidationResultEntity> chants) async* {
     final pending = <_PendingDownload>[];
+    final coverDownloads = <_PendingDownload>[];
     final validations = <Future<void>>[];
     final subscriptions = <StreamSubscription<TaskSnapshot>>[];
     final progressController = StreamController<CachingProgressEntity>();
@@ -61,9 +62,12 @@ class ChantAssetDownloader with LoggerMixin implements ChantAssetDownloadService
         if (!result.isLyricsCacheValid) {
           trackDownload(await _startDownload(result.chant, ChantAssetType.lyrics, result.lyricsCacheEntry));
         }
+        if (!result.isCoverCacheValid) {
+          await _trackCoverDownload(result, coverDownloads, validations);
+        }
       }
 
-      if (pending.isEmpty) {
+      if (pending.isEmpty && coverDownloads.isEmpty) {
         throw StateError('No invalid chant assets to download.');
       }
 
@@ -108,7 +112,7 @@ class ChantAssetDownloader with LoggerMixin implements ChantAssetDownloadService
         await subscription.cancel();
       }
       if (!finished) {
-        for (final item in pending) {
+        for (final item in [...pending, ...coverDownloads]) {
           if (item.task.snapshot.state == TaskState.running || item.task.snapshot.state == TaskState.paused) {
             await item.task.cancel();
           }
@@ -205,4 +209,21 @@ class ChantAssetDownloader with LoggerMixin implements ChantAssetDownloadService
       await File(path).deleteIfExists();
     }
   }
+
+  // Covers are best-effort: kept out of progress and never fail the run.
+  Future<void> _trackCoverDownload(CacheValidationResultEntity result, List<_PendingDownload> coverDownloads, List<Future<void>> validations) async {
+    try {
+      final item = await _startDownload(result.chant, ChantAssetType.cover, result.coverCacheEntry);
+      coverDownloads.add(item);
+      validations.add(
+        _validateDownload(item).catchError((Object error, StackTrace stack) {
+          logger.w('Cover download failed for chant ${result.chant.id}', error: error, stackTrace: stack);
+        }),
+      );
+    } catch (error, stack) {
+      logger.w('Cover download could not start for chant ${result.chant.id}', error: error, stackTrace: stack);
+    }
+  }
+
+
 }

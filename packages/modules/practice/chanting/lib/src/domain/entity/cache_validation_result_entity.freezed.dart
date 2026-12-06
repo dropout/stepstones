@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CacheValidationResultEntity {
 
- ChantEntity get chant; bool get isAudioCacheValid; bool get isLyricsCacheValid; String? get audioCachePath; String? get lyricsCachePath; ChantCacheEntity? get audioCacheEntry; ChantCacheEntity? get lyricsCacheEntry;
+ ChantEntity get chant; bool get isAudioCacheValid; bool get isLyricsCacheValid; bool get isCoverCacheValid; String? get audioCachePath; String? get lyricsCachePath; String? get coverCachePath; ChantCacheEntity? get audioCacheEntry; ChantCacheEntity? get lyricsCacheEntry; ChantCacheEntity? get coverCacheEntry;
 /// Create a copy of CacheValidationResultEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $CacheValidationResultEntityCopyWith<CacheValidationResultEntity> get copyWith =
 @override
 bool operator ==(Object other) {
   final _this = this as CacheValidationResultEntity;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CacheValidationResultEntity&&(identical(other.chant, _this.chant) || other.chant == _this.chant)&&(identical(other.isAudioCacheValid, _this.isAudioCacheValid) || other.isAudioCacheValid == _this.isAudioCacheValid)&&(identical(other.isLyricsCacheValid, _this.isLyricsCacheValid) || other.isLyricsCacheValid == _this.isLyricsCacheValid)&&(identical(other.audioCachePath, _this.audioCachePath) || other.audioCachePath == _this.audioCachePath)&&(identical(other.lyricsCachePath, _this.lyricsCachePath) || other.lyricsCachePath == _this.lyricsCachePath)&&(identical(other.audioCacheEntry, _this.audioCacheEntry) || other.audioCacheEntry == _this.audioCacheEntry)&&(identical(other.lyricsCacheEntry, _this.lyricsCacheEntry) || other.lyricsCacheEntry == _this.lyricsCacheEntry));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CacheValidationResultEntity&&(identical(other.chant, _this.chant) || other.chant == _this.chant)&&(identical(other.isAudioCacheValid, _this.isAudioCacheValid) || other.isAudioCacheValid == _this.isAudioCacheValid)&&(identical(other.isLyricsCacheValid, _this.isLyricsCacheValid) || other.isLyricsCacheValid == _this.isLyricsCacheValid)&&(identical(other.isCoverCacheValid, _this.isCoverCacheValid) || other.isCoverCacheValid == _this.isCoverCacheValid)&&(identical(other.audioCachePath, _this.audioCachePath) || other.audioCachePath == _this.audioCachePath)&&(identical(other.lyricsCachePath, _this.lyricsCachePath) || other.lyricsCachePath == _this.lyricsCachePath)&&(identical(other.coverCachePath, _this.coverCachePath) || other.coverCachePath == _this.coverCachePath)&&(identical(other.audioCacheEntry, _this.audioCacheEntry) || other.audioCacheEntry == _this.audioCacheEntry)&&(identical(other.lyricsCacheEntry, _this.lyricsCacheEntry) || other.lyricsCacheEntry == _this.lyricsCacheEntry)&&(identical(other.coverCacheEntry, _this.coverCacheEntry) || other.coverCacheEntry == _this.coverCacheEntry));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as CacheValidationResultEntity;
-  return Object.hash(runtimeType,_this.chant,_this.isAudioCacheValid,_this.isLyricsCacheValid,_this.audioCachePath,_this.lyricsCachePath,_this.audioCacheEntry,_this.lyricsCacheEntry);
+  return Object.hash(runtimeType,_this.chant,_this.isAudioCacheValid,_this.isLyricsCacheValid,_this.isCoverCacheValid,_this.audioCachePath,_this.lyricsCachePath,_this.coverCachePath,_this.audioCacheEntry,_this.lyricsCacheEntry,_this.coverCacheEntry);
 }
 
 @override
 String toString() {
   final _this = this as CacheValidationResultEntity;
-  return 'CacheValidationResultEntity(chant: ${_this.chant}, isAudioCacheValid: ${_this.isAudioCacheValid}, isLyricsCacheValid: ${_this.isLyricsCacheValid}, audioCachePath: ${_this.audioCachePath}, lyricsCachePath: ${_this.lyricsCachePath}, audioCacheEntry: ${_this.audioCacheEntry}, lyricsCacheEntry: ${_this.lyricsCacheEntry})';
+  return 'CacheValidationResultEntity(chant: ${_this.chant}, isAudioCacheValid: ${_this.isAudioCacheValid}, isLyricsCacheValid: ${_this.isLyricsCacheValid}, isCoverCacheValid: ${_this.isCoverCacheValid}, audioCachePath: ${_this.audioCachePath}, lyricsCachePath: ${_this.lyricsCachePath}, coverCachePath: ${_this.coverCachePath}, audioCacheEntry: ${_this.audioCacheEntry}, lyricsCacheEntry: ${_this.lyricsCacheEntry}, coverCacheEntry: ${_this.coverCacheEntry})';
 }
 
 
@@ -54,11 +54,11 @@ abstract mixin class $CacheValidationResultEntityCopyWith<$Res>  {
   factory $CacheValidationResultEntityCopyWith(CacheValidationResultEntity value, $Res Function(CacheValidationResultEntity) _then) = _$CacheValidationResultEntityCopyWithImpl;
 @useResult
 $Res call({
- ChantEntity chant, bool isAudioCacheValid, bool isLyricsCacheValid, String? audioCachePath, String? lyricsCachePath, ChantCacheEntity? audioCacheEntry, ChantCacheEntity? lyricsCacheEntry
+ ChantEntity chant, bool isAudioCacheValid, bool isLyricsCacheValid, bool isCoverCacheValid, String? audioCachePath, String? lyricsCachePath, String? coverCachePath, ChantCacheEntity? audioCacheEntry, ChantCacheEntity? lyricsCacheEntry, ChantCacheEntity? coverCacheEntry
 });
 
 
-$ChantEntityCopyWith<$Res> get chant;$ChantCacheEntityCopyWith<$Res>? get audioCacheEntry;$ChantCacheEntityCopyWith<$Res>? get lyricsCacheEntry;
+$ChantEntityCopyWith<$Res> get chant;$ChantCacheEntityCopyWith<$Res>? get audioCacheEntry;$ChantCacheEntityCopyWith<$Res>? get lyricsCacheEntry;$ChantCacheEntityCopyWith<$Res>? get coverCacheEntry;
 
 }
 /// @nodoc
@@ -71,15 +71,18 @@ class _$CacheValidationResultEntityCopyWithImpl<$Res>
 
 /// Create a copy of CacheValidationResultEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? chant = null,Object? isAudioCacheValid = null,Object? isLyricsCacheValid = null,Object? audioCachePath = freezed,Object? lyricsCachePath = freezed,Object? audioCacheEntry = freezed,Object? lyricsCacheEntry = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? chant = null,Object? isAudioCacheValid = null,Object? isLyricsCacheValid = null,Object? isCoverCacheValid = null,Object? audioCachePath = freezed,Object? lyricsCachePath = freezed,Object? coverCachePath = freezed,Object? audioCacheEntry = freezed,Object? lyricsCacheEntry = freezed,Object? coverCacheEntry = freezed,}) {
   return _then(CacheValidationResultEntity(
 chant: null == chant ? _self.chant : chant // ignore: cast_nullable_to_non_nullable
 as ChantEntity,isAudioCacheValid: null == isAudioCacheValid ? _self.isAudioCacheValid : isAudioCacheValid // ignore: cast_nullable_to_non_nullable
 as bool,isLyricsCacheValid: null == isLyricsCacheValid ? _self.isLyricsCacheValid : isLyricsCacheValid // ignore: cast_nullable_to_non_nullable
+as bool,isCoverCacheValid: null == isCoverCacheValid ? _self.isCoverCacheValid : isCoverCacheValid // ignore: cast_nullable_to_non_nullable
 as bool,audioCachePath: freezed == audioCachePath ? _self.audioCachePath : audioCachePath // ignore: cast_nullable_to_non_nullable
 as String?,lyricsCachePath: freezed == lyricsCachePath ? _self.lyricsCachePath : lyricsCachePath // ignore: cast_nullable_to_non_nullable
+as String?,coverCachePath: freezed == coverCachePath ? _self.coverCachePath : coverCachePath // ignore: cast_nullable_to_non_nullable
 as String?,audioCacheEntry: freezed == audioCacheEntry ? _self.audioCacheEntry : audioCacheEntry // ignore: cast_nullable_to_non_nullable
 as ChantCacheEntity?,lyricsCacheEntry: freezed == lyricsCacheEntry ? _self.lyricsCacheEntry : lyricsCacheEntry // ignore: cast_nullable_to_non_nullable
+as ChantCacheEntity?,coverCacheEntry: freezed == coverCacheEntry ? _self.coverCacheEntry : coverCacheEntry // ignore: cast_nullable_to_non_nullable
 as ChantCacheEntity?,
   ));
 }
@@ -115,6 +118,18 @@ $ChantCacheEntityCopyWith<$Res>? get lyricsCacheEntry {
 
   return $ChantCacheEntityCopyWith<$Res>(_self.lyricsCacheEntry!, (value) {
     return _then(_self.copyWith(lyricsCacheEntry: value));
+  });
+}/// Create a copy of CacheValidationResultEntity
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ChantCacheEntityCopyWith<$Res>? get coverCacheEntry {
+    if (_self.coverCacheEntry == null) {
+    return null;
+  }
+
+  return $ChantCacheEntityCopyWith<$Res>(_self.coverCacheEntry!, (value) {
+    return _then(_self.copyWith(coverCacheEntry: value));
   });
 }
 }
@@ -195,10 +210,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ChantEntity chant,  bool isAudioCacheValid,  bool isLyricsCacheValid,  String? audioCachePath,  String? lyricsCachePath,  ChantCacheEntity? audioCacheEntry,  ChantCacheEntity? lyricsCacheEntry)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ChantEntity chant,  bool isAudioCacheValid,  bool isLyricsCacheValid,  bool isCoverCacheValid,  String? audioCachePath,  String? lyricsCachePath,  String? coverCachePath,  ChantCacheEntity? audioCacheEntry,  ChantCacheEntity? lyricsCacheEntry,  ChantCacheEntity? coverCacheEntry)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CacheValidationResultEntity() when $default != null:
-return $default(_that.chant,_that.isAudioCacheValid,_that.isLyricsCacheValid,_that.audioCachePath,_that.lyricsCachePath,_that.audioCacheEntry,_that.lyricsCacheEntry);case _:
+return $default(_that.chant,_that.isAudioCacheValid,_that.isLyricsCacheValid,_that.isCoverCacheValid,_that.audioCachePath,_that.lyricsCachePath,_that.coverCachePath,_that.audioCacheEntry,_that.lyricsCacheEntry,_that.coverCacheEntry);case _:
   return orElse();
 
 }
@@ -216,10 +231,10 @@ return $default(_that.chant,_that.isAudioCacheValid,_that.isLyricsCacheValid,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ChantEntity chant,  bool isAudioCacheValid,  bool isLyricsCacheValid,  String? audioCachePath,  String? lyricsCachePath,  ChantCacheEntity? audioCacheEntry,  ChantCacheEntity? lyricsCacheEntry)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ChantEntity chant,  bool isAudioCacheValid,  bool isLyricsCacheValid,  bool isCoverCacheValid,  String? audioCachePath,  String? lyricsCachePath,  String? coverCachePath,  ChantCacheEntity? audioCacheEntry,  ChantCacheEntity? lyricsCacheEntry,  ChantCacheEntity? coverCacheEntry)  $default,) {final _that = this;
 switch (_that) {
 case _CacheValidationResultEntity():
-return $default(_that.chant,_that.isAudioCacheValid,_that.isLyricsCacheValid,_that.audioCachePath,_that.lyricsCachePath,_that.audioCacheEntry,_that.lyricsCacheEntry);}
+return $default(_that.chant,_that.isAudioCacheValid,_that.isLyricsCacheValid,_that.isCoverCacheValid,_that.audioCachePath,_that.lyricsCachePath,_that.coverCachePath,_that.audioCacheEntry,_that.lyricsCacheEntry,_that.coverCacheEntry);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -233,10 +248,10 @@ return $default(_that.chant,_that.isAudioCacheValid,_that.isLyricsCacheValid,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ChantEntity chant,  bool isAudioCacheValid,  bool isLyricsCacheValid,  String? audioCachePath,  String? lyricsCachePath,  ChantCacheEntity? audioCacheEntry,  ChantCacheEntity? lyricsCacheEntry)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ChantEntity chant,  bool isAudioCacheValid,  bool isLyricsCacheValid,  bool isCoverCacheValid,  String? audioCachePath,  String? lyricsCachePath,  String? coverCachePath,  ChantCacheEntity? audioCacheEntry,  ChantCacheEntity? lyricsCacheEntry,  ChantCacheEntity? coverCacheEntry)?  $default,) {final _that = this;
 switch (_that) {
 case _CacheValidationResultEntity() when $default != null:
-return $default(_that.chant,_that.isAudioCacheValid,_that.isLyricsCacheValid,_that.audioCachePath,_that.lyricsCachePath,_that.audioCacheEntry,_that.lyricsCacheEntry);case _:
+return $default(_that.chant,_that.isAudioCacheValid,_that.isLyricsCacheValid,_that.isCoverCacheValid,_that.audioCachePath,_that.lyricsCachePath,_that.coverCachePath,_that.audioCacheEntry,_that.lyricsCacheEntry,_that.coverCacheEntry);case _:
   return null;
 
 }
@@ -248,16 +263,19 @@ return $default(_that.chant,_that.isAudioCacheValid,_that.isLyricsCacheValid,_th
 @JsonSerializable()
 
 class _CacheValidationResultEntity extends CacheValidationResultEntity {
-  const _CacheValidationResultEntity({required this.chant, required this.isAudioCacheValid, required this.isLyricsCacheValid, this.audioCachePath, this.lyricsCachePath, this.audioCacheEntry, this.lyricsCacheEntry}): super._();
+  const _CacheValidationResultEntity({required this.chant, required this.isAudioCacheValid, required this.isLyricsCacheValid, this.isCoverCacheValid = false, this.audioCachePath, this.lyricsCachePath, this.coverCachePath, this.audioCacheEntry, this.lyricsCacheEntry, this.coverCacheEntry}): super._();
   factory _CacheValidationResultEntity.fromJson(Map<String, dynamic> json) => _$CacheValidationResultEntityFromJson(json);
 
 @override final  ChantEntity chant;
 @override final  bool isAudioCacheValid;
 @override final  bool isLyricsCacheValid;
+@override@JsonKey() final  bool isCoverCacheValid;
 @override final  String? audioCachePath;
 @override final  String? lyricsCachePath;
+@override final  String? coverCachePath;
 @override final  ChantCacheEntity? audioCacheEntry;
 @override final  ChantCacheEntity? lyricsCacheEntry;
+@override final  ChantCacheEntity? coverCacheEntry;
 
 /// Create a copy of CacheValidationResultEntity
 /// with the given fields replaced by the non-null parameter values.
@@ -272,18 +290,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CacheValidationResultEntity&&(identical(other.chant, chant) || other.chant == chant)&&(identical(other.isAudioCacheValid, isAudioCacheValid) || other.isAudioCacheValid == isAudioCacheValid)&&(identical(other.isLyricsCacheValid, isLyricsCacheValid) || other.isLyricsCacheValid == isLyricsCacheValid)&&(identical(other.audioCachePath, audioCachePath) || other.audioCachePath == audioCachePath)&&(identical(other.lyricsCachePath, lyricsCachePath) || other.lyricsCachePath == lyricsCachePath)&&(identical(other.audioCacheEntry, audioCacheEntry) || other.audioCacheEntry == audioCacheEntry)&&(identical(other.lyricsCacheEntry, lyricsCacheEntry) || other.lyricsCacheEntry == lyricsCacheEntry));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CacheValidationResultEntity&&(identical(other.chant, chant) || other.chant == chant)&&(identical(other.isAudioCacheValid, isAudioCacheValid) || other.isAudioCacheValid == isAudioCacheValid)&&(identical(other.isLyricsCacheValid, isLyricsCacheValid) || other.isLyricsCacheValid == isLyricsCacheValid)&&(identical(other.isCoverCacheValid, isCoverCacheValid) || other.isCoverCacheValid == isCoverCacheValid)&&(identical(other.audioCachePath, audioCachePath) || other.audioCachePath == audioCachePath)&&(identical(other.lyricsCachePath, lyricsCachePath) || other.lyricsCachePath == lyricsCachePath)&&(identical(other.coverCachePath, coverCachePath) || other.coverCachePath == coverCachePath)&&(identical(other.audioCacheEntry, audioCacheEntry) || other.audioCacheEntry == audioCacheEntry)&&(identical(other.lyricsCacheEntry, lyricsCacheEntry) || other.lyricsCacheEntry == lyricsCacheEntry)&&(identical(other.coverCacheEntry, coverCacheEntry) || other.coverCacheEntry == coverCacheEntry));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,chant,isAudioCacheValid,isLyricsCacheValid,audioCachePath,lyricsCachePath,audioCacheEntry,lyricsCacheEntry);
+    return Object.hash(runtimeType,chant,isAudioCacheValid,isLyricsCacheValid,isCoverCacheValid,audioCachePath,lyricsCachePath,coverCachePath,audioCacheEntry,lyricsCacheEntry,coverCacheEntry);
 }
 
 @override
 String toString() {
-    return 'CacheValidationResultEntity(chant: $chant, isAudioCacheValid: $isAudioCacheValid, isLyricsCacheValid: $isLyricsCacheValid, audioCachePath: $audioCachePath, lyricsCachePath: $lyricsCachePath, audioCacheEntry: $audioCacheEntry, lyricsCacheEntry: $lyricsCacheEntry)';
+    return 'CacheValidationResultEntity(chant: $chant, isAudioCacheValid: $isAudioCacheValid, isLyricsCacheValid: $isLyricsCacheValid, isCoverCacheValid: $isCoverCacheValid, audioCachePath: $audioCachePath, lyricsCachePath: $lyricsCachePath, coverCachePath: $coverCachePath, audioCacheEntry: $audioCacheEntry, lyricsCacheEntry: $lyricsCacheEntry, coverCacheEntry: $coverCacheEntry)';
 }
 
 
@@ -294,11 +312,11 @@ abstract mixin class _$CacheValidationResultEntityCopyWith<$Res> implements $Cac
   factory _$CacheValidationResultEntityCopyWith(_CacheValidationResultEntity value, $Res Function(_CacheValidationResultEntity) _then) = __$CacheValidationResultEntityCopyWithImpl;
 @override @useResult
 $Res call({
- ChantEntity chant, bool isAudioCacheValid, bool isLyricsCacheValid, String? audioCachePath, String? lyricsCachePath, ChantCacheEntity? audioCacheEntry, ChantCacheEntity? lyricsCacheEntry
+ ChantEntity chant, bool isAudioCacheValid, bool isLyricsCacheValid, bool isCoverCacheValid, String? audioCachePath, String? lyricsCachePath, String? coverCachePath, ChantCacheEntity? audioCacheEntry, ChantCacheEntity? lyricsCacheEntry, ChantCacheEntity? coverCacheEntry
 });
 
 
-@override $ChantEntityCopyWith<$Res> get chant;@override $ChantCacheEntityCopyWith<$Res>? get audioCacheEntry;@override $ChantCacheEntityCopyWith<$Res>? get lyricsCacheEntry;
+@override $ChantEntityCopyWith<$Res> get chant;@override $ChantCacheEntityCopyWith<$Res>? get audioCacheEntry;@override $ChantCacheEntityCopyWith<$Res>? get lyricsCacheEntry;@override $ChantCacheEntityCopyWith<$Res>? get coverCacheEntry;
 
 }
 /// @nodoc
@@ -311,15 +329,18 @@ class __$CacheValidationResultEntityCopyWithImpl<$Res>
 
 /// Create a copy of CacheValidationResultEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? chant = null,Object? isAudioCacheValid = null,Object? isLyricsCacheValid = null,Object? audioCachePath = freezed,Object? lyricsCachePath = freezed,Object? audioCacheEntry = freezed,Object? lyricsCacheEntry = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? chant = null,Object? isAudioCacheValid = null,Object? isLyricsCacheValid = null,Object? isCoverCacheValid = null,Object? audioCachePath = freezed,Object? lyricsCachePath = freezed,Object? coverCachePath = freezed,Object? audioCacheEntry = freezed,Object? lyricsCacheEntry = freezed,Object? coverCacheEntry = freezed,}) {
   return _then(_CacheValidationResultEntity(
 chant: null == chant ? _self.chant : chant // ignore: cast_nullable_to_non_nullable
 as ChantEntity,isAudioCacheValid: null == isAudioCacheValid ? _self.isAudioCacheValid : isAudioCacheValid // ignore: cast_nullable_to_non_nullable
 as bool,isLyricsCacheValid: null == isLyricsCacheValid ? _self.isLyricsCacheValid : isLyricsCacheValid // ignore: cast_nullable_to_non_nullable
+as bool,isCoverCacheValid: null == isCoverCacheValid ? _self.isCoverCacheValid : isCoverCacheValid // ignore: cast_nullable_to_non_nullable
 as bool,audioCachePath: freezed == audioCachePath ? _self.audioCachePath : audioCachePath // ignore: cast_nullable_to_non_nullable
 as String?,lyricsCachePath: freezed == lyricsCachePath ? _self.lyricsCachePath : lyricsCachePath // ignore: cast_nullable_to_non_nullable
+as String?,coverCachePath: freezed == coverCachePath ? _self.coverCachePath : coverCachePath // ignore: cast_nullable_to_non_nullable
 as String?,audioCacheEntry: freezed == audioCacheEntry ? _self.audioCacheEntry : audioCacheEntry // ignore: cast_nullable_to_non_nullable
 as ChantCacheEntity?,lyricsCacheEntry: freezed == lyricsCacheEntry ? _self.lyricsCacheEntry : lyricsCacheEntry // ignore: cast_nullable_to_non_nullable
+as ChantCacheEntity?,coverCacheEntry: freezed == coverCacheEntry ? _self.coverCacheEntry : coverCacheEntry // ignore: cast_nullable_to_non_nullable
 as ChantCacheEntity?,
   ));
 }
@@ -356,6 +377,18 @@ $ChantCacheEntityCopyWith<$Res>? get lyricsCacheEntry {
 
   return $ChantCacheEntityCopyWith<$Res>(_self.lyricsCacheEntry!, (value) {
     return _then(_self.copyWith(lyricsCacheEntry: value));
+  });
+}/// Create a copy of CacheValidationResultEntity
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ChantCacheEntityCopyWith<$Res>? get coverCacheEntry {
+    if (_self.coverCacheEntry == null) {
+    return null;
+  }
+
+  return $ChantCacheEntityCopyWith<$Res>(_self.coverCacheEntry!, (value) {
+    return _then(_self.copyWith(coverCacheEntry: value));
   });
 }
 }

@@ -1,14 +1,20 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui';
 
+import 'package:assets/assets.dart';
 import 'package:audio_service/audio_service.dart';
+import 'package:chanting/l10n/chanting_localizations.dart';
 import 'package:chanting/src/audio/so_chanting_audio_resource_manager.dart';
 import 'package:chanting/src/audio/so_chanting_playlist_manager.dart';
 import 'package:chanting/src/audio/so_chanting_playback_reporter.dart';
 import 'package:chanting/src/public/model/chant_local_resources.dart';
+import 'package:core/core.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
+import 'package:path_provider/path_provider.dart';
 
 enum SoLoudChantingAudioHandlerCustomAction { setup }
 
@@ -28,6 +34,7 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
   static const handlerId = 'SoLoudChantingAudioHandler';
 
   final SoLoud soloud;
+  final BundledAssetFile _defaultArtwork;
 
   late final SoChantingAudioResourceManager _audioResourceManager;
   late final SoChantingPlaylistManager _playlistManager;
@@ -45,7 +52,15 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
     SoChantingAudioResourceManager? audioResourceManager,
     SoChantingPlaylistManager? playlistManager,
     SoChantingPlaybackReporter? playbackReporter,
-  }) : assert(soloud.isInitialized, 'SoLoud instance must be initialized before creating the audio handler') {
+    AssetBundle? assetBundle,
+    Future<Directory> Function() temporaryDirectoryProvider = getTemporaryDirectory,
+  }) : _defaultArtwork = BundledAssetFile(
+         assetKey: Assets.chantingSessionArtwork,
+         fileName: 'chanting_session_artwork.jpg',
+         temporaryDirectoryProvider: temporaryDirectoryProvider,
+         assetBundle: assetBundle,
+       ),
+       assert(soloud.isInitialized, 'SoLoud instance must be initialized before creating the audio handler') {
     _audioResourceManager = audioResourceManager ?? SoLoudSoChantingAudioResourceManager(soloud: soloud);
     _playlistManager =
         playlistManager ?? SoChantingPlaylistManager(onCurrentIndexChanged: _audioResourceManager.invalidate);
@@ -107,6 +122,7 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
       return Duration.zero;
     }
 
+    final l10n = _systemLocalizations();
     final entries = <SoChantingPlaylistEntry>[];
     for (final r in resources) {
       final chant = r.chant;
@@ -119,7 +135,14 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
       entries.add(
         SoChantingPlaylistEntry(
           source: r,
-          mediaItem: MediaItem(id: chant.id, title: chant.name, duration: chant.length),
+          mediaItem: MediaItem(
+            id: chant.id,
+            title: chant.name,
+            artist: AppInfo.name,
+            album: l10n.chantingTitle,
+            duration: chant.length,
+            artUri: await _artUriFor(r),
+          ),
         ),
       );
     }
@@ -136,6 +159,19 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
       return currentMediaItem.duration;
     }
     return Duration.zero;
+  }
+
+  ChantingLocalizations _systemLocalizations() {
+    final locale = PlatformDispatcher.instance.locale;
+    final isSupported = ChantingLocalizations.supportedLocales.any((l) => l.languageCode == locale.languageCode);
+    return lookupChantingLocalizations(isSupported ? locale : const Locale('en'));
+  }
+
+  /// The chant's cached cover, or the bundled default artwork when it is missing.
+  Future<Uri?> _artUriFor(ChantLocalResources resources) async {
+    final coverPath = resources.coverLocalPath;
+    if (coverPath != null && await File(coverPath).exists()) return Uri.file(coverPath);
+    return _defaultArtwork.uri();
   }
 
   @override

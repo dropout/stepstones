@@ -30,15 +30,30 @@ class ChantCacheValidator with LoggerMixin implements ChantCacheValidationServic
       chantCacheRepo: chantCacheRepo,
     );
 
+    final coverAssetValidation = await _validateCoverCache(chant);
+
     return CacheValidationResultEntity(
       chant: chant,
       isAudioCacheValid: audioAssetValidation.isValid,
       isLyricsCacheValid: lyricsAssetValidation.isValid,
+      isCoverCacheValid: coverAssetValidation.isValid,
       audioCachePath: audioAssetValidation.localAssetPath,
       lyricsCachePath: lyricsAssetValidation.localAssetPath,
+      coverCachePath: coverAssetValidation.localAssetPath,
       audioCacheEntry: audioAssetValidation.entry,
       lyricsCacheEntry: lyricsAssetValidation.entry,
+      coverCacheEntry: coverAssetValidation.entry,
     );
+  }
+
+  // The cover is best-effort: a failed check marks it invalid instead of failing validation.
+  Future<AssetValidationResult> _validateCoverCache(ChantEntity chant) async {
+    try {
+      return await validateChantAssetCache(chant: chant, type: .cover, chantCacheRepo: chantCacheRepo);
+    } catch (e, stack) {
+      logger.w('Cover cache validation failed for chant ${chant.id}', error: e, stackTrace: stack);
+      return (isValid: false, localAssetPath: null, entry: null);
+    }
   }
 
   Future<AssetValidationResult> validateChantAssetCache({

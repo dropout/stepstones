@@ -40,8 +40,8 @@ class CacheChantsUseCase with LoggerMixin {
       validationResults.add(validationResult);
     }
 
-    // Collect invalid chants that need to be cached
-    final invalidChants = validationResults.where((validationResult) => (validationResult.isValid == false)).toList();
+    // Collect chants with any asset to download, including a missing cover
+    final invalidChants = validationResults.where((validationResult) => validationResult.hasInvalidAssets).toList();
 
     // If there are no invalid chants, yield a final progress update with all
     // the prepared chant local resources
@@ -65,9 +65,8 @@ class CacheChantsUseCase with LoggerMixin {
       downloadProgress = progress;
       yield progress.copyWith(progress: progress.progress.clamp(0.0, 0.99), results: []);
     }
-    if (downloadProgress == null ||
-        downloadProgress.totalTasks == 0 ||
-        downloadProgress.completedTasks != downloadProgress.totalTasks) {
+    // totalTasks counts required assets only, so a cover-only run completes with zero tasks.
+    if (downloadProgress == null || downloadProgress.completedTasks != downloadProgress.totalTasks) {
       throw StateError('Chant asset downloads did not complete.');
     }
 

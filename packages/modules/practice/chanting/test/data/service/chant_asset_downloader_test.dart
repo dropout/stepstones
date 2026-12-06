@@ -69,6 +69,8 @@ void main() {
     final oldEntry = cacheEntryFixture('chant', ChantAssetType.audio, oldFile.path);
     final lyricsEntry = cacheEntryFixture('chant', ChantAssetType.lyrics, '${directory.path}/lyrics.ass', version: 2);
     await File(lyricsEntry.localFilePath).writeAsString('abc');
+    final coverEntry = cacheEntryFixture('chant', ChantAssetType.cover, '${directory.path}/cover.jpg');
+    await File(coverEntry.localFilePath).create();
     final repository = MockChantCacheRepository();
     final storage = MockStorageDataProvider();
     final task = FakeDownloadTask();
@@ -78,6 +80,7 @@ void main() {
     when(() => repository.ensureCacheDirectories()).thenAnswer((_) async {});
     when(() => repository.readEntry('chant', ChantAssetType.audio)).thenAnswer((_) async => oldEntry);
     when(() => repository.readEntry('chant', ChantAssetType.lyrics)).thenAnswer((_) async => lyricsEntry);
+    when(() => repository.readEntry('chant', ChantAssetType.cover)).thenAnswer((_) async => coverEntry);
     when(() => repository.upsertEntry(any())).thenAnswer((invocation) async {
       writes.add(invocation.positionalArguments.single as ChantCacheEntity);
     });
@@ -158,7 +161,12 @@ void main() {
       storageDataProvider: storage,
     );
     final progress = downloader.download([
-      CacheValidationResultEntity(chant: chant, isAudioCacheValid: false, isLyricsCacheValid: true),
+      CacheValidationResultEntity(
+        chant: chant,
+        isAudioCacheValid: false,
+        isLyricsCacheValid: true,
+        isCoverCacheValid: true,
+      ),
     ]).toList();
     await task.listening.future;
     task.succeed();
@@ -211,7 +219,12 @@ void main() {
       storageDataProvider: storage,
     );
     final progress = downloader.download([
-      CacheValidationResultEntity(chant: chantFixture('chant'), isAudioCacheValid: false, isLyricsCacheValid: false),
+      CacheValidationResultEntity(
+        chant: chantFixture('chant'),
+        isAudioCacheValid: false,
+        isLyricsCacheValid: false,
+        isCoverCacheValid: true,
+      ),
     ]).toList();
     final assertion = expectLater(progress, throwsA(isA<StateError>()));
     await Future.wait([audio.listening.future, lyrics.listening.future]);
@@ -275,7 +288,12 @@ void main() {
 
     await expectLater(
       downloader.download([
-        CacheValidationResultEntity(chant: chantFixture('chant'), isAudioCacheValid: false, isLyricsCacheValid: false),
+        CacheValidationResultEntity(
+          chant: chantFixture('chant'),
+          isAudioCacheValid: false,
+          isLyricsCacheValid: false,
+          isCoverCacheValid: true,
+        ),
       ]),
       emitsError(isA<StateError>()),
     );
@@ -336,7 +354,12 @@ void main() {
     );
     final subscription = downloader
         .download([
-          CacheValidationResultEntity(chant: chantFixture('chant'), isAudioCacheValid: false, isLyricsCacheValid: true),
+          CacheValidationResultEntity(
+            chant: chantFixture('chant'),
+            isAudioCacheValid: false,
+            isLyricsCacheValid: true,
+            isCoverCacheValid: true,
+          ),
         ])
         .listen((_) {});
     await task.listening.future;
@@ -352,5 +375,121 @@ void main() {
         lastError: any(named: 'lastError'),
       ),
     ).called(1);
+  });
+
+  group('cover', () {
+    late Directory directory;
+    late MockChantCacheRepository repository;
+    late MockStorageDataProvider storage;
+    late FakeDownloadTask audio;
+    late FakeDownloadTask cover;
+    late ChantAssetDownloader downloader;
+
+    setUp(() async {
+      directory = await Directory.systemTemp.createTemp('chant-cache-test');
+      repository = MockChantCacheRepository();
+      storage = MockStorageDataProvider();
+      audio = FakeDownloadTask();
+      cover = FakeDownloadTask();
+      addTearDown(() => directory.delete(recursive: true));
+      addTearDown(audio.events.close);
+      addTearDown(cover.events.close);
+      registerFallbackValue(cacheEntryFixture('chant', ChantAssetType.audio, '/old'));
+      registerFallbackValue(ChantAssetType.audio);
+      registerFallbackValue(CacheDownloadState.failed);
+      when(() => repository.upsertEntry(any())).thenAnswer((_) async {});
+      when(
+        () => repository.markState(
+          contentId: any(named: 'contentId'),
+          assetType: any(named: 'assetType'),
+          state: any(named: 'state'),
+          lastError: any(named: 'lastError'),
+        ),
+      ).thenAnswer((_) async {});
+      downloader = ChantAssetDownloader(
+        chantCacheRepo: repository,
+        chantCacheFileSystem: ChantCacheFileSystem(documentsDirectoryProvider: () async => directory),
+        storageDataProvider: storage,
+      );
+    });
+
+    void stubDownloads({bool coverStartFails = false}) {
+      when(
+        () => storage.downloadFile(
+          storagePath: any(named: 'storagePath'),
+          destinationPath: any(named: 'destinationPath'),
+        ),
+      ).thenAnswer((invocation) async {
+        final path = invocation.namedArguments[#destinationPath] as String;
+        if (path.endsWith('.jpg')) {
+          if (coverStartFails) throw StateError('could not start cover');
+          await File(path).writeAsString('abc');
+          return cover;
+        }
+        await File(path).writeAsString('abc');
+        return audio;
+      });
+    }
+
+    test('a failed cover download does not fail the run or count as a task', () async {
+      stubDownloads();
+      final progress = downloader.download([
+        CacheValidationResultEntity(chant: chantFixture('chant'), isAudioCacheValid: false, isLyricsCacheValid: true),
+      ]).toList();
+      await audio.listening.future;
+      cover.currentSnapshot.state = TaskState.error;
+      cover.completion.completeError(StateError('cover failed'));
+      audio.succeed();
+
+      final events = await progress;
+
+      expect(events.last.totalTasks, 1);
+      expect(events.last.completedTasks, 1);
+      verify(
+        () => repository.markState(
+          contentId: 'chant',
+          assetType: ChantAssetType.cover,
+          state: CacheDownloadState.failed,
+          lastError: any(named: 'lastError'),
+        ),
+      ).called(1);
+    });
+
+    test('a cover that cannot start is skipped', () async {
+      stubDownloads(coverStartFails: true);
+      final progress = downloader.download([
+        CacheValidationResultEntity(chant: chantFixture('chant'), isAudioCacheValid: false, isLyricsCacheValid: true),
+      ]).toList();
+      await audio.listening.future;
+      audio.succeed();
+
+      final events = await progress;
+
+      expect(events.last.completedTasks, events.last.totalTasks);
+    });
+
+    test('a cover-only run completes with no required tasks and stores the cover', () async {
+      stubDownloads();
+      final writes = <ChantCacheEntity>[];
+      when(() => repository.upsertEntry(any())).thenAnswer((invocation) async {
+        writes.add(invocation.positionalArguments.single as ChantCacheEntity);
+      });
+      final base = chantFixture('chant');
+      final chant = base.copyWith(
+        metaData: base.metaData.copyWith(coverSha256: base.metaData.audioSha256, coverBytes: 3),
+      );
+      final progress = downloader.download([
+        CacheValidationResultEntity(chant: chant, isAudioCacheValid: true, isLyricsCacheValid: true),
+      ]).toList();
+      await pumpEventQueue();
+      cover.succeed();
+
+      final events = await progress;
+
+      expect(events.single.totalTasks, 0);
+      expect(events.single.completedTasks, 0);
+      expect(writes.last.assetType, ChantAssetType.cover);
+      expect(writes.last.isValid, isTrue);
+    });
   });
 }

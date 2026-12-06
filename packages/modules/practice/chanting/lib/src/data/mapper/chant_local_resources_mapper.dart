@@ -10,6 +10,7 @@ extension ChantLocalResourcesEntityMapper on ChantLocalResourcesEntity {
       lyricsLocalPath: lyricsLocalPath,
       audioVersion: audioVersion,
       lyricsVersion: lyricsVersion,
+      coverLocalPath: coverLocalPath,
       usedStaleCache: usedStaleCache,
     );
   }
@@ -23,6 +24,7 @@ extension ChantLocalResourcesMapper on ChantLocalResources {
       lyricsLocalPath: lyricsLocalPath,
       audioVersion: audioVersion,
       lyricsVersion: lyricsVersion,
+      coverLocalPath: coverLocalPath,
       usedStaleCache: usedStaleCache,
     );
   }

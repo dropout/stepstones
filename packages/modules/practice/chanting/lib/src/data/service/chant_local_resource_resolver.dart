@@ -3,7 +3,7 @@ import 'package:chant_schema/chant_schema.dart';
 import 'package:chanting/src/domain/entity/chant_local_resources_entity.dart';
 import 'package:chanting/src/domain/service/chant_cache_services.dart';
 
-/// Maps chants to their expected local cache file paths.
+/// Maps chants to their expected local cache file paths; the cover only when it is cached.
 class ChantLocalResourceResolver implements ChantLocalResourcesService {
   final ChantCacheFileSystem chantCacheFileSystem;
 
@@ -25,6 +25,13 @@ class ChantLocalResourceResolver implements ChantLocalResourcesService {
       assetType: .lyrics,
       version: metadata.lyricsVersion,
     );
+    final coverPath = await chantCacheFileSystem.buildCacheFilePath(
+      contentId: chant.id,
+      assetType: .cover,
+      version: metadata.coverVersion,
+    );
+    // Failed cover downloads are deleted, so an existing file is a validated one.
+    final coverExists = await chantCacheFileSystem.exists(coverPath);
     return (
       chantId: chant.id,
       localResources: ChantLocalResourcesEntity(
@@ -33,6 +40,7 @@ class ChantLocalResourceResolver implements ChantLocalResourcesService {
         lyricsLocalPath: lyricsPath,
         audioVersion: metadata.audioVersion,
         lyricsVersion: metadata.lyricsVersion,
+        coverLocalPath: coverExists ? coverPath : null,
       ),
     );
   }
