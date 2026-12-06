@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -171,7 +173,7 @@ class LoginSignedOutView extends StatelessWidget {
             onTap: () => _onLoginWithGoogleTap(context),
           ).reveal(3),
           Gap.medium(),
-          AppButton(
+          if (Platform.isIOS || Platform.isMacOS) AppButton(
             key: const Key('login_with_apple_button'),
             text: AuthLocalizations.of(context).loginSigninApple,
             bColor: Colors.black,
