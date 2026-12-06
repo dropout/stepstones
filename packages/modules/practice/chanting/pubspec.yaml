@@ -61,6 +61,7 @@ dev_dependencies:
   drift_dev: ^2.34.6
   freezed: ^4.0.1
   json_serializable: ^6.7.1
+  sqlite3: ^3.0.0
 
 flutter:
   generate: true

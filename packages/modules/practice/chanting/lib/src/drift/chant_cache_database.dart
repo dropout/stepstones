@@ -36,7 +36,7 @@ class ChantCacheEntries extends Table {
 
   @override
   List<String> get customConstraints => const [
-    'CHECK(asset_type IN (\'audio\', \'lyrics\'))',
+    'CHECK(asset_type IN (\'audio\', \'lyrics\', \'cover\'))',
   ];
 }
 
@@ -44,6 +44,18 @@ class ChantCacheEntries extends Table {
 class ChantCacheDatabase extends _$ChantCacheDatabase {
   ChantCacheDatabase() : super(openChantCacheConnection());
 
+  ChantCacheDatabase.forTesting(super.executor);
+
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        // SQLite cannot alter a CHECK constraint, so the table is rebuilt to allow cover entries.
+        await m.alterTable(TableMigration(chantCacheEntries));
+      }
+    },
+  );
 }
