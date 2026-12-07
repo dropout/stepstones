@@ -37,10 +37,10 @@ class const OnboardingFeaturesStep({
           _FeatureSection(
             explanation: l10n.onboardingStatsExplanation,
             toggle: ProfileSettingsSwitch(
-              key: const Key('onboarding_wizard_show_stats_switch'),
-              name: ProfileSettings.showStatsKey,
-              title: l10n.showStatsOnFinishScreenTitle,
-              initialValue: settings.showStats,
+              key: const Key('onboarding_wizard_stats_enabled_switch'),
+              name: ProfileSettings.statsEnabledKey,
+              title: l10n.statsEnabledTitle,
+              initialValue: settings.statsEnabled,
             ),
           ),
           Gap.large(),
@@ -75,10 +75,8 @@ class const _FeatureSection({
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                explanation, 
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: .w500
-                ),
+                explanation,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: .w500),
               ),
             ],
           ),

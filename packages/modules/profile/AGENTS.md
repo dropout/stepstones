@@ -13,7 +13,7 @@ User profiles and settings, profile statistics (streaks, milestones, totals), th
 - `data/event/session_completed_handler.dart`: `SessionCompletedHandler` listens for `SessionCompletedEvent`, applies it via `ApplySessionToProfileUseCase` and publishes `ProfileStatsUpdatedEvent` (public) only when applied. Started by `GetIt.startProfileEventHandlers()`.
 
 ## Rules
-- Session totals reach the profile only through `SessionCompletedEvent` on the bus. `FirebaseSessionStatsChangeRepository` reads the profile and record from the cache and writes the updated profile plus the record in one batch; an existing record means already applied. It does not await server confirmation (offline works); commit errors go to Crashlytics.
+- Session totals reach the profile only through `SessionCompletedEvent` on the bus. With `settings.statsEnabled` off, `ApplySessionToProfileUseCase` records nothing (no profile stats, record, audit or `ProfileStatsUpdatedEvent`); the switch covers both recording and showing statistics. Session docs are still saved by session. `FirebaseSessionStatsChangeRepository` reads the profile and record from the cache and writes the updated profile plus the record in one batch; an existing record means already applied. It does not await server confirmation (offline works); commit errors go to Crashlytics.
 - The profile document JSON mapping lives in `data/datasource/profile_firestore_codec.dart`; every writer of `profiles/{id}` uses it.
 - The handler processes events sequentially, records errors and never throws into the bus.
 - Other modules read the record through `ProfilePublicApi.watchSessionStatsChange` (null until applied).

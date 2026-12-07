@@ -38,7 +38,7 @@ class FirebaseSessionStatsChangeRepository implements SessionStatsChangeReposito
   Future<SessionStatsChangeEntity?> applySession(
     String profileId,
     String sessionId,
-    ProfileEntity Function(ProfileEntity original) apply,
+    ProfileEntity? Function(ProfileEntity original) apply,
   ) async {
     final recordRef = _statsChangeRecordRef(profileId, sessionId);
 
@@ -59,6 +59,7 @@ class FirebaseSessionStatsChangeRepository implements SessionStatsChangeReposito
     }
 
     final updated = apply(original);
+    if (updated == null) return null;
     final change = SessionStatsChangeEntity(
       sessionId: sessionId,
       before: original.statsReport,

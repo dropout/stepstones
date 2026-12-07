@@ -9,7 +9,7 @@ part of 'profile_settings_entity.dart';
 _ProfileSettingsEntity _$ProfileSettingsEntityFromJson(
   Map<String, dynamic> json,
 ) => _ProfileSettingsEntity(
-  showStats: json['showStats'] as bool? ?? true,
+  statsEnabled: json['statsEnabled'] as bool? ?? true,
   usePresenceFeature: json['usePresenceFeature'] as bool? ?? true,
   statsAuditEnabled: json['statsAuditEnabled'] as bool? ?? false,
 );
@@ -17,7 +17,7 @@ _ProfileSettingsEntity _$ProfileSettingsEntityFromJson(
 Map<String, dynamic> _$ProfileSettingsEntityToJson(
   _ProfileSettingsEntity instance,
 ) => <String, dynamic>{
-  'showStats': instance.showStats,
+  'statsEnabled': instance.statsEnabled,
   'usePresenceFeature': instance.usePresenceFeature,
   'statsAuditEnabled': instance.statsAuditEnabled,
 };

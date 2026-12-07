@@ -54,7 +54,7 @@ class ProfileView extends StatelessWidget {
   }
 
   List<Widget> buildProfileStats() {
-    if (profile.settings.showStats == false) return [];
+    if (profile.settings.statsEnabled == false) return [];
     return [
       MilestoneProgressView(statsReport: profile.statsReport).reveal(2),
       Gap.large(),

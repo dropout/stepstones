@@ -55,10 +55,10 @@ class _ProfileSettingsFormState extends State<ProfileSettingsForm> {
         children: [
           Gap.medium(),
           ProfileSettingsSwitch(
-            name: ProfileSettings.showStatsKey,
-            title: ProfileLocalizations.of(context).showStatsOnFinishScreenTitle,
-            helperText: ProfileLocalizations.of(context).showStatsOnFinishScreenDescription,
-            initialValue: widget.profileSettings.showStats,
+            name: ProfileSettings.statsEnabledKey,
+            title: ProfileLocalizations.of(context).statsEnabledTitle,
+            helperText: ProfileLocalizations.of(context).statsEnabledDescription,
+            initialValue: widget.profileSettings.statsEnabled,
           ).reveal(1),
           Gap.large(),
           ProfileSettingsSwitch(

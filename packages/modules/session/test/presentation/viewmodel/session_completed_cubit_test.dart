@@ -128,4 +128,23 @@ void main() {
       ),
     );
   });
+
+  blocTest<SessionCompletedCubit, SessionCompletedState>(
+    'cancel stops watching without emitting or recording an error',
+    build: () => build(timeout: const Duration(milliseconds: 10)),
+    act: (cubit) async {
+      await cubit.watchProgress('p1', 's1');
+      await cubit.cancel();
+      controller.add(change);
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+    },
+    expect: () => <SessionCompletedState>[],
+    verify: (_) => verifyNever(
+      () => crashlytics.recordError(
+        exception: any(named: 'exception'),
+        stackTrace: any(named: 'stackTrace'),
+        reason: any(named: 'reason'),
+      ),
+    ),
+  );
 }

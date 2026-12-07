@@ -20,7 +20,7 @@ Widget buildProfileView(BuildContext context) {
     label: 'Last name',
     initialValue: 'Pang',
   );
-  final showStats = context.knobs.boolean(
+  final statsEnabled = context.knobs.boolean(
     label: 'Show stats',
     initialValue: true,
   );
@@ -29,7 +29,7 @@ Widget buildProfileView(BuildContext context) {
     id: 'widgetbook-profile',
     firstName: firstName,
     lastName: lastName,
-    settings: ProfileSettings(showStats: showStats),
+    settings: ProfileSettings(statsEnabled: statsEnabled),
     statsReport: const ProfileStatsReport(
       consecutiveDays: ConsecutiveDays(current: 12, longest: 23),
       milestoneProgress: MilestoneProgress(

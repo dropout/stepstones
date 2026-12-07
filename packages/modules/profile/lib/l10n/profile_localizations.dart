@@ -449,17 +449,17 @@ abstract class ProfileLocalizations {
   /// **'N/A'**
   String get notAvailableAbbr;
 
-  /// No description provided for @showStatsOnFinishScreenTitle.
+  /// No description provided for @statsEnabledTitle.
   ///
   /// In en, this message translates to:
-  /// **'Show statistics'**
-  String get showStatsOnFinishScreenTitle;
+  /// **'Use Statistics'**
+  String get statsEnabledTitle;
 
-  /// No description provided for @showStatsOnFinishScreenDescription.
+  /// No description provided for @statsEnabledDescription.
   ///
   /// In en, this message translates to:
-  /// **'When this is off, statistics are hidden everywhere.'**
-  String get showStatsOnFinishScreenDescription;
+  /// **'When this is on, your practice time, consecutive days and stepstones are counted and shown. When it\'s off, nothing new is counted and Statistics are hidden. Your sessions are still saved.'**
+  String get statsEnabledDescription;
 
   /// No description provided for @usePresenceFeatureTitle.
   ///

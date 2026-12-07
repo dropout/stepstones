@@ -15,7 +15,7 @@ Records completed sitting and chanting sessions from the app event bus, and pres
 ## Completion flow
 Recording: `SessionCompletedEvent` -> handler -> `RecordCompletedSessionUseCase` (create session doc, then Mindful Minutes only when authorized). `SessionPublicApi.saveSession` persists the record only.
 
-Screen: a pure presenter, it triggers no writes. In the signed-in branch `SessionCompletedCubit` is created with the profile ID and `session.id` and calls `watchProgress` at once (not waiting for `ProfileCubit`); it watches the profile-owned stats change record: `waiting` -> `progress(change)` or, after 20 s or a stream error, `unavailable` (recorded to Crashlytics). `SessionResult` shows immediately; stats widgets (`MilestoneProgressView`, `ProgressSummary`) render only with a `statsChange`; no full-screen error when stats are unavailable.
+Screen: a pure presenter, it triggers no writes. In the signed-in branch `SessionCompletedCubit` is created with the profile ID and `session.id` and calls `watchProgress` at once (not waiting for `ProfileCubit`); it watches the profile-owned stats change record: `waiting` -> `progress(change)` or, after 20 s or a stream error, `unavailable` (recorded to Crashlytics). If the loaded profile has `statsEnabled` off, the cubit doesn't start or is `cancel()`led (no record will come, so no timeout error). `SessionResult` shows immediately; stats widgets (`MilestoneProgressView`, `ProgressSummary`) render only with a `statsChange`; no full-screen error when stats are unavailable.
 
 ## Codegen
 freezed, json_serializable, go_router_builder, l10n (`session_en.arb`, `session_hu.arb`).

@@ -11,11 +11,7 @@ import 'package:session/src/public/view/session_result.dart';
 import 'package:session/src/public/view/signed_in_completed_view.dart';
 import 'package:session/src/public/view/signed_out_completed_view.dart';
 
-class const SessionCompletedScreen({
-  required final Session session, 
-  super.key
-}) extends StatelessWidget {
-  
+class const SessionCompletedScreen({required final Session session, super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -38,22 +34,29 @@ class const SessionCompletedScreen({
   Widget buildSignedIn(BuildContext context, String profileId) {
     return SmartBlocProvider<SessionCompletedCubit, SessionCompletedState>(
       key: ValueKey(session.id),
-      create: (context) =>
-          GetIt.I.get<SessionCompletedCubit>()
-            ..watchProgress(profileId, session.id),
+      create: (context) {
+        final cubit = GetIt.I.get<SessionCompletedCubit>();
+        // Starts before the profile loads so stats appear quickly; cancelled below if they're off.
+        if (!_statsDisabled(context.read<ProfileCubit>().state)) {
+          cubit.watchProgress(profileId, session.id);
+        }
+        return cubit;
+      },
       builder: (context, completedState) {
         final statsChange = switch (completedState) {
           SessionCompletedProgressState(:final change) => change,
           _ => null,
         };
-        return BlocBuilder<ProfileCubit, ProfileState>(
+        return BlocConsumer<ProfileCubit, ProfileState>(
+          listenWhen: (_, profileState) => _statsDisabled(profileState),
+          listener: (context, _) => context.read<SessionCompletedCubit>().cancel(),
           builder: (context, profileState) {
             return switch (profileState) {
               ProfileLoadedState(:final profile) => SignedInCompletedView(
                 profile: profile,
                 session: session,
                 statsChange: statsChange,
-                showStatsOnFinishScreen: profile.settings.showStats,
+                statsEnabled: profile.settings.statsEnabled,
                 usePresenceFeature: profile.settings.usePresenceFeature,
               ),
               // The result needs no profile, so it shows while the profile loads or fails.
@@ -66,6 +69,9 @@ class const SessionCompletedScreen({
       },
     );
   }
+
+  /// Profile records no stats change for this session, so there is nothing to wait for.
+  static bool _statsDisabled(ProfileState state) => state is ProfileLoadedState && !state.profile.settings.statsEnabled;
 }
 
 class const CompletedScreenBottomArea({super.key}) extends StatelessWidget {

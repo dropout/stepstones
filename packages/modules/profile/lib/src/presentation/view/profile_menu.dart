@@ -5,14 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:profile/src/public/model/profile.dart';
 import 'package:profile/src/public/viewmodel/profile_cubit.dart';
 
-class ProfileMenu extends StatelessWidget {
-
-  final Profile profile;
-
-  const ProfileMenu({
-    required this.profile,
-    super.key
-  });
+class const ProfileMenu({
+  required final Profile profile,
+  super.key,
+}) extends StatelessWidget {
 
   void _onSessionHistoryTapped(BuildContext context) {
     context.services.sessionNavigator.navigateToSessionHistory(profile.id);
@@ -40,9 +36,12 @@ class ProfileMenu extends StatelessWidget {
   }
 
   void _onSignoutTapped(BuildContext context) {
-    showAppDialog(context, SignoutDialog(
-      onSignOut: () async => context.read<ProfileCubit>().clearData(),
-    ));
+    showAppDialog(
+      context,
+      SignoutDialog(
+        onSignOut: () async => context.read<ProfileCubit>().clearData(),
+      ),
+    );
     context.hapticsTap();
   }
 
@@ -75,15 +74,16 @@ class ProfileMenu extends StatelessWidget {
           const Divider(height: 0),
 
           // Profile statistics menu item
-          if (profile.settings.showStats) ProfileMenuTile(
-            title: Text(
-              ProfileLocalizations.of(context).profileStats,
-              style: textStyle,
+          if (profile.settings.statsEnabled)
+            ProfileMenuTile(
+              title: Text(
+                ProfileLocalizations.of(context).profileStats,
+                style: textStyle,
+              ),
+              onTap: () => _onStatisticsTapped(context),
+              key: const Key('profile_menu_statistics_tile'),
             ),
-            onTap: () => _onStatisticsTapped(context),
-            key: const Key('profile_menu_statistics_tile'),
-          ),
-          if (profile.settings.showStats) const Divider(height: 0),
+          if (profile.settings.statsEnabled) const Divider(height: 0),
 
           ProfileMenuTile(
             title: Text(
@@ -112,15 +112,12 @@ class ProfileMenu extends StatelessWidget {
             key: const Key('profile_menu_signout_tile'),
           ),
         ],
-      )
+      ),
     );
-
   }
-
 }
 
 class ProfileMenuTile extends StatelessWidget {
-
   final Widget title;
   final VoidCallback onTap;
 
@@ -154,4 +151,3 @@ class ProfileMenuTile extends StatelessWidget {
     );
   }
 }
-

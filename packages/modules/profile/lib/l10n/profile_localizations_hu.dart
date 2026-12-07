@@ -251,10 +251,11 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
   String get notAvailableAbbr => 'N/A';
 
   @override
-  String get showStatsOnFinishScreenTitle => 'Statisztika megjelenítése';
+  String get statsEnabledTitle => 'Statisztika használata';
 
   @override
-  String get showStatsOnFinishScreenDescription => 'Ha ki van kapcsolva, a statisztika sehol sem jelenik meg.';
+  String get statsEnabledDescription =>
+      'Ha be van kapcsolva, számoljuk és mutatjuk a gyakorlással töltött időt, az egymást követő napokat és a lépőköveket. Ha ki van kapcsolva, nem számolunk újat, és a Statisztika rejtve marad. A gyakorlásaidat ilyenkor is mentjük.';
 
   @override
   String get usePresenceFeatureTitle => 'Jelenlét használata';

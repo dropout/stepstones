@@ -4,6 +4,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:profile/src/data/datasource/faker_profile_extension.dart';
 import 'package:profile/src/domain/entity/profile_entity.dart';
 import 'package:profile/src/domain/entity/profile_session_entity.dart';
+import 'package:profile/src/domain/entity/profile_settings_entity.dart';
 import 'package:profile/src/domain/entity/session_stats_change_entity.dart';
 import 'package:profile/src/domain/usecase/apply_session_to_profile_use_case.dart';
 
@@ -62,7 +63,7 @@ void main() {
       appliedAt: DateTime(2026, 1, 10, 8),
     );
     when(() => repository.applySession(original.id, session.id, any())).thenAnswer((invocation) async {
-      final apply = invocation.positionalArguments[2] as ProfileEntity Function(ProfileEntity);
+      final apply = invocation.positionalArguments[2] as ProfileEntity? Function(ProfileEntity);
       expect(apply(original), updated);
       return change;
     });
@@ -78,6 +79,20 @@ void main() {
         usedCache: true,
       ),
     ).called(1);
+  });
+
+  test('stats disabled: apply writes nothing and nothing is audited', () async {
+    final disabled = original.copyWith(settings: const ProfileSettingsEntity(statsEnabled: false));
+    when(() => repository.applySession(disabled.id, session.id, any())).thenAnswer((invocation) async {
+      final apply = invocation.positionalArguments[2] as ProfileEntity? Function(ProfileEntity);
+      // The repository writes nothing and returns null when apply returns null.
+      return apply(disabled) == null ? null : throw StateError('should not apply');
+    });
+
+    expect(await useCase.execute(disabled.id, session), isNull);
+
+    verifyZeroInteractions(statsUpdater);
+    verifyZeroInteractions(auditService);
   });
 
   test('skipped: returns null and does not audit', () async {

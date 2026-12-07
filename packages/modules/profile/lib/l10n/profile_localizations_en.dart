@@ -251,10 +251,11 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
   String get notAvailableAbbr => 'N/A';
 
   @override
-  String get showStatsOnFinishScreenTitle => 'Show statistics';
+  String get statsEnabledTitle => 'Use Statistics';
 
   @override
-  String get showStatsOnFinishScreenDescription => 'When this is off, statistics are hidden everywhere.';
+  String get statsEnabledDescription =>
+      'When this is on, your practice time, consecutive days and stepstones are counted and shown. When it\'s off, nothing new is counted and Statistics are hidden. Your sessions are still saved.';
 
   @override
   String get usePresenceFeatureTitle => 'Use Presence';

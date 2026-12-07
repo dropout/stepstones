@@ -16,8 +16,6 @@ import 'package:profile/src/public/model/profile_settings.dart';
 
 import '../../profile_mock_definitions.dart';
 
-
-
 void main() {
   late MockLoadProfileUseCase loadProfileUseCase;
   late MockUpdateProfileUseCase updateProfileUseCase;
@@ -230,10 +228,10 @@ void main() {
       act: (cubit) async {
         final profile = fakeModelFactory.createProfileEntity();
         final updatedProfile = profile.copyWith(
-          settings: profile.settings.copyWith(showStats: false),
+          settings: profile.settings.copyWith(statsEnabled: false),
         );
         const settingsFormData = <String, dynamic>{
-          'showStats': false,
+          'statsEnabled': false,
           'usePresenceFeature': true,
         };
 
@@ -249,7 +247,7 @@ void main() {
         cubit.updateProfileSettings(
           profile: profile.toApi(),
           settingsFormData: settingsFormData,
-          onComplete: (settings) {            
+          onComplete: (settings) {
             callbackCompleter.complete(settings);
           },
         );
@@ -276,7 +274,7 @@ void main() {
         final profile = fakeModelFactory.createProfile();
         updatedSettingsProfileId = profile.id;
         const settingsFormData = <String, dynamic>{
-          'showStats': false,
+          'statsEnabled': false,
           'usePresenceFeature': false,
         };
         final exception = Exception('settings update failed');
@@ -309,8 +307,7 @@ void main() {
           () => crashlyticsService.recordError(
             exception: any(named: 'exception'),
             stackTrace: any(named: 'stackTrace'),
-            reason:
-                'Unable to update profile settings for profile: $updatedSettingsProfileId',
+            reason: 'Unable to update profile settings for profile: $updatedSettingsProfileId',
           ),
         ).called(1);
       },

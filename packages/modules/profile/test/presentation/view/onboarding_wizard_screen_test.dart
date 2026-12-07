@@ -484,7 +484,7 @@ void main() {
     testWidgets('shows the features step after basics are saved', (WidgetTester tester) async {
       await mockNetworkImages(() async {
         final profile = Faker().createProfile().copyWith(
-          settings: const ProfileSettings(showStats: false, usePresenceFeature: true),
+          settings: const ProfileSettings(statsEnabled: false, usePresenceFeature: true),
         );
         await pumpWizardThroughBasics(tester, profile);
 
@@ -493,7 +493,7 @@ void main() {
         final l10n = ProfileLocalizations.of(tester.element(find.byType(OnboardingWizardScreen)));
         for (final text in [
           l10n.onboardingFeaturesTitle,
-          l10n.showStatsOnFinishScreenTitle,
+          l10n.statsEnabledTitle,
           l10n.onboardingStatsExplanation,
           l10n.usePresenceFeatureTitle,
           l10n.onboardingPresenceExplanation,
@@ -503,7 +503,7 @@ void main() {
         bool switchValue(String key) => tester
             .widget<FormBuilderField<bool>>(find.byWidgetPredicate((w) => w is FormBuilderField<bool> && w.name == key))
             .initialValue!;
-        expect(switchValue(ProfileSettings.showStatsKey), isFalse);
+        expect(switchValue(ProfileSettings.statsEnabledKey), isFalse);
         expect(switchValue(ProfileSettings.usePresenceFeatureKey), isTrue);
         expect(tester.widget<AnimatedSmoothIndicator>(find.byType(AnimatedSmoothIndicator)).activeIndex, 2);
         expect(find.text('TOVÁBB'), findsOneWidget);
@@ -515,7 +515,7 @@ void main() {
         final profile = Faker().createProfile().copyWith(settings: const ProfileSettings());
         await pumpWizardThroughBasics(tester, profile);
 
-        await setSwitch(tester, ProfileSettings.showStatsKey, false);
+        await setSwitch(tester, ProfileSettings.statsEnabledKey, false);
         await tester.tap(find.byType(AppButton));
         await tester.pumpAndSettle();
 
@@ -529,7 +529,7 @@ void main() {
                   ),
                 ).captured.single
                 as Map<String, dynamic>;
-        expect(saved[ProfileSettings.showStatsKey], isFalse);
+        expect(saved[ProfileSettings.statsEnabledKey], isFalse);
         expect(saved[ProfileSettings.usePresenceFeatureKey], isTrue);
         expect(find.byType(ProfileLocationField), findsOneWidget);
         expect(find.text('BEFEJEZÉS'), findsOneWidget);
@@ -575,7 +575,7 @@ void main() {
 
         await tester.tap(find.byKey(const Key('onboarding_wizard_step_features')));
         await tester.pumpAndSettle();
-        await setSwitch(tester, ProfileSettings.showStatsKey, false);
+        await setSwitch(tester, ProfileSettings.statsEnabledKey, false);
         await tester.tap(find.byKey(const Key('onboarding_wizard_step_location')));
         await tester.pumpAndSettle();
         expect(find.byType(OnboardingFeaturesStep), findsOneWidget);

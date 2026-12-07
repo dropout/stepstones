@@ -41,7 +41,7 @@ class SessionCompletedCubit extends Cubit<SessionCompletedState> with LoggerMixi
     // Cancel any existing subscriptions and timers before starting a new watch.
     await _cancel();
 
-    // Start a timer that will emit unavailable state if 
+    // Start a timer that will emit unavailable state if
     // no stats change is recorded within the timeout.
     _timer = Timer(timeout, () {
       _cancel();
@@ -79,10 +79,13 @@ class SessionCompletedCubit extends Cubit<SessionCompletedState> with LoggerMixi
         );
   }
 
+  /// Stops watching without emitting or recording an error, for profiles with statistics turned off.
+  Future<void> cancel() => _cancel();
+
   /// Cancels any active session stats change subscriptions and timers.
   Future<void> _cancel() async {
     _timer?.cancel();
-    _timer = null;      
+    _timer = null;
     final subscription = _subscription;
     _subscription = null;
     await subscription?.cancel();

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:faker/faker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -30,7 +32,7 @@ void main() {
   late MockResourceResolver mockResourceResolver;
 
   const quietSettings = ProfileSettings(
-    showStats: false,
+    statsEnabled: false,
     usePresenceFeature: false,
   );
 
@@ -69,6 +71,7 @@ void main() {
     when(() => sessionCompletedCubit.stream).thenAnswer((_) => const Stream<SessionCompletedState>.empty());
     when(() => sessionCompletedCubit.state).thenReturn(const SessionCompletedState.waiting());
     when(() => sessionCompletedCubit.watchProgress(any(), any())).thenAnswer((_) async {});
+    when(() => sessionCompletedCubit.cancel()).thenAnswer((_) async {});
     when(() => sessionCompletedCubit.close()).thenAnswer((_) async {});
     when(() => mockServices.hapticsService).thenReturn(mockHapticsService);
     when(() => mockServices.homeNavigator).thenReturn(mockHomeNavigator);
@@ -100,6 +103,55 @@ void main() {
     verify(() => sessionCompletedCubit.watchProgress('profile-1', session.id)).called(1);
     expect(find.byType(SessionResult), findsOneWidget);
     expect(find.byType(AppLoadingDisplay), findsNothing);
+  });
+
+  testWidgets('does not watch progress when the loaded profile has stats turned off', (tester) async {
+    final profile = Faker().createProfile().copyWith(settings: quietSettings);
+    signIn(profile.id);
+    when(() => profileCubit.state).thenReturn(ProfileState.loaded(profile: profile));
+
+    await pumpScreen(tester, Faker().createSessionEntity());
+
+    verifyNever(() => sessionCompletedCubit.watchProgress(any(), any()));
+  });
+
+  testWidgets('cancels watching when the profile loads with stats turned off', (tester) async {
+    final profile = Faker().createProfile().copyWith(settings: quietSettings);
+    final profileStates = StreamController<ProfileState>.broadcast();
+    addTearDown(profileStates.close);
+    signIn(profile.id);
+    when(() => profileCubit.state).thenReturn(const ProfileState.loading());
+    when(() => profileCubit.stream).thenAnswer((_) => profileStates.stream);
+
+    await pumpScreen(tester, Faker().createSessionEntity());
+    verify(() => sessionCompletedCubit.watchProgress(profile.id, any())).called(1);
+
+    final loaded = ProfileState.loaded(profile: profile);
+    when(() => profileCubit.state).thenReturn(loaded);
+    profileStates.add(loaded);
+    await tester.pump();
+
+    verify(() => sessionCompletedCubit.cancel()).called(1);
+  });
+
+  testWidgets('keeps watching when the profile loads with stats turned on', (tester) async {
+    final profile = Faker().createProfile().copyWith(
+      settings: quietSettings.copyWith(statsEnabled: true),
+    );
+    final profileStates = StreamController<ProfileState>.broadcast();
+    addTearDown(profileStates.close);
+    signIn(profile.id);
+    when(() => profileCubit.state).thenReturn(const ProfileState.loading());
+    when(() => profileCubit.stream).thenAnswer((_) => profileStates.stream);
+
+    await pumpScreen(tester, Faker().createSessionEntity());
+    final loaded = ProfileState.loaded(profile: profile);
+    when(() => profileCubit.state).thenReturn(loaded);
+    profileStates.add(loaded);
+    await tester.pump();
+
+    verify(() => sessionCompletedCubit.watchProgress(profile.id, any())).called(1);
+    verifyNever(() => sessionCompletedCubit.cancel());
   });
 
   testWidgets('shows the result without an error when the profile fails to load', (tester) async {

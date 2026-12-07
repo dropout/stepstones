@@ -67,7 +67,7 @@ void main() {
 
   Future<void> pumpView(
     WidgetTester tester, {
-    required bool showStats,
+    required bool statsEnabled,
     required bool usePresence,
     bool withChange = true,
     Location? updatedLocation,
@@ -93,7 +93,7 @@ void main() {
             profile: profile,
             session: session.toApi(),
             statsChange: change,
-            showStatsOnFinishScreen: showStats,
+            statsEnabled: statsEnabled,
             usePresenceFeature: usePresence,
           ),
         ),
@@ -104,7 +104,7 @@ void main() {
 
   group('SignedInCompletedView settings', () {
     testWidgets('shows result, stats and presence when both enabled', (tester) async {
-      await pumpView(tester, showStats: true, usePresence: true);
+      await pumpView(tester, statsEnabled: true, usePresence: true);
 
       expect(find.byType(SessionResult), findsOneWidget);
       expect(find.byType(MilestoneProgressView), findsOneWidget);
@@ -117,7 +117,7 @@ void main() {
       addTearDown(states.close);
       whenListen(mockPresenceCubit, states.stream, initialState: const PresenceState.loading());
 
-      await pumpView(tester, showStats: false, usePresence: true);
+      await pumpView(tester, statsEnabled: false, usePresence: true);
 
       expect(find.byType(LocationPromptCard), findsNothing);
       states.add(const PresenceState.loaded(presenceList: []));
@@ -157,7 +157,7 @@ void main() {
       );
       await pumpView(
         tester,
-        showStats: false,
+        statsEnabled: false,
         usePresence: true,
         updatedLocation: const Location(
           name: 'Budapest',
@@ -170,7 +170,7 @@ void main() {
     });
 
     testWidgets('loads presence data for the updated profile', (tester) async {
-      await pumpView(tester, showStats: true, usePresence: true);
+      await pumpView(tester, statsEnabled: true, usePresence: true);
 
       verify(
         () => mockPresenceCubit.loadPresenceData(
@@ -182,7 +182,7 @@ void main() {
     });
 
     testWidgets('hides presence when presence feature disabled', (tester) async {
-      await pumpView(tester, showStats: true, usePresence: false);
+      await pumpView(tester, statsEnabled: true, usePresence: false);
 
       expect(find.byType(SessionResult), findsOneWidget);
       expect(find.byType(MilestoneProgressView), findsOneWidget);
@@ -199,7 +199,7 @@ void main() {
     });
 
     testWidgets('hides stats until the stats change is available', (tester) async {
-      await pumpView(tester, showStats: true, usePresence: true, withChange: false);
+      await pumpView(tester, statsEnabled: true, usePresence: true, withChange: false);
 
       expect(find.byType(SessionResult), findsOneWidget);
       expect(find.byType(MilestoneProgressView), findsNothing);
@@ -208,7 +208,7 @@ void main() {
     });
 
     testWidgets('hides stats when stats disabled', (tester) async {
-      await pumpView(tester, showStats: false, usePresence: true);
+      await pumpView(tester, statsEnabled: false, usePresence: true);
 
       expect(find.byType(SessionResult), findsOneWidget);
       expect(find.byType(MilestoneProgressView), findsNothing);
@@ -217,7 +217,7 @@ void main() {
     });
 
     testWidgets('shows only the result when both disabled', (tester) async {
-      await pumpView(tester, showStats: false, usePresence: false);
+      await pumpView(tester, statsEnabled: false, usePresence: false);
 
       expect(find.byType(SessionResult), findsOneWidget);
       expect(find.byType(MilestoneProgressView), findsNothing);

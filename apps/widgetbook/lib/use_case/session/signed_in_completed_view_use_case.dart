@@ -9,8 +9,7 @@ import 'package:core/core.dart';
 import 'package:profile/profile.dart';
 import 'package:session/session.dart';
 
-class _MockLocationPromptCubit extends MockCubit<LocationPromptState>
-  implements LocationPromptCubit {}
+class _MockLocationPromptCubit extends MockCubit<LocationPromptState> implements LocationPromptCubit {}
 
 @widgetbook.UseCase(
   name: 'Default',
@@ -57,9 +56,7 @@ Widget buildSignedInCompletedView(BuildContext context) {
         whenListen(
           cubit,
           const Stream<LocationPromptState>.empty(),
-          initialState: showLocationPrompt
-            ? const LocationPromptState.prompt()
-            : const LocationPromptState.hidden(),
+          initialState: showLocationPrompt ? const LocationPromptState.prompt() : const LocationPromptState.hidden(),
         );
         when(cubit.load).thenAnswer((_) async {});
         when(cubit.dismiss).thenAnswer((_) async {});
@@ -72,22 +69,22 @@ Widget buildSignedInCompletedView(BuildContext context) {
         profile: profile,
         session: session,
         statsChange: statsAvailable
-          ? SessionStatsChange(
-              sessionId: session.id,
-              before: const ProfileStatsReport(
-                completedSessionsCount: 10,
-                completedMinutesCount: 150,
-                completedDaysCount: 6,
-              ),
-              after: ProfileStatsReport(
-                completedSessionsCount: 11,
-                completedMinutesCount: 150 + durationMinutes,
-                completedDaysCount: 7,
-              ),
-              appliedAt: endTime,
-            )
-          : null,
-        showStatsOnFinishScreen: true,
+            ? SessionStatsChange(
+                sessionId: session.id,
+                before: const ProfileStatsReport(
+                  completedSessionsCount: 10,
+                  completedMinutesCount: 150,
+                  completedDaysCount: 6,
+                ),
+                after: ProfileStatsReport(
+                  completedSessionsCount: 11,
+                  completedMinutesCount: 150 + durationMinutes,
+                  completedDaysCount: 7,
+                ),
+                appliedAt: endTime,
+              )
+            : null,
+        statsEnabled: true,
         usePresenceFeature: true,
       ),
     ),

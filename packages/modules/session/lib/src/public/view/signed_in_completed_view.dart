@@ -7,19 +7,19 @@ import 'package:social/social.dart';
 import 'package:session/src/public/model/session.dart';
 import 'package:session/src/public/view/session_result.dart';
 
-
 class const SignedInCompletedView({
   required final Profile profile,
   required final Session session,
+
   /// Null until profile has recorded the session's stats change.
   final SessionStatsChange? statsChange,
-  final bool showStatsOnFinishScreen = true,
+  final bool statsEnabled = true,
   final bool usePresenceFeature = true,
   super.key,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final change = showStatsOnFinishScreen ? statsChange : null;
+    final change = statsEnabled ? statsChange : null;
     if (usePresenceFeature == false && change == null) {
       return SizedBox.expand(
         child: Center(

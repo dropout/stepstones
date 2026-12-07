@@ -67,7 +67,7 @@ class _OnboardingWizardScreenState extends State<OnboardingWizardScreen> with De
         parameters: {
           'step': step.name,
           if (step == OnboardingWizardStep.features)
-            for (final key in [ProfileSettings.showStatsKey, ProfileSettings.usePresenceFeatureKey])
+            for (final key in [ProfileSettings.statsEnabledKey, ProfileSettings.usePresenceFeatureKey])
               key: '${formData[key]}',
         },
       );
@@ -381,7 +381,7 @@ class _OnboardingWizardScreenState extends State<OnboardingWizardScreen> with De
       settings: draft == null
           ? profile.settings
           : profile.settings.copyWith(
-              showStats: draft[ProfileSettings.showStatsKey] as bool? ?? profile.settings.showStats,
+              statsEnabled: draft[ProfileSettings.statsEnabledKey] as bool? ?? profile.settings.statsEnabled,
               usePresenceFeature:
                   draft[ProfileSettings.usePresenceFeatureKey] as bool? ?? profile.settings.usePresenceFeature,
             ),
