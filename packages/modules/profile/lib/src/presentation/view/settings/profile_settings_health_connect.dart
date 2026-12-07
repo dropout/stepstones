@@ -1,9 +1,10 @@
-import 'package:profile/l10n/profile_localizations.dart';
 import 'dart:io';
 
-import 'package:core/core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mindful_minutes/flutter_mindful_minutes.dart';
+
+import 'package:core/core.dart';
+import 'package:profile/l10n/profile_localizations.dart';
 
 enum _WidgetState {
   initializing,
@@ -78,12 +79,10 @@ class ProfileSettingsHealthConnect extends StatefulWidget {
   });
 
   @override
-  State<ProfileSettingsHealthConnect> createState() =>
-      _ProfileSettingsHealthConnectState();
+  State<ProfileSettingsHealthConnect> createState() => _ProfileSettingsHealthConnectState();
 }
 
-class _ProfileSettingsHealthConnectState
-    extends State<ProfileSettingsHealthConnect> {
+class _ProfileSettingsHealthConnectState extends State<ProfileSettingsHealthConnect> {
   /// Indicates whether the widget is still initializing and checking the service status.
   bool _initializing = true;
 
@@ -110,17 +109,15 @@ class _ProfileSettingsHealthConnectState
   void _updateServiceStatus() async {
     try {
       await widget.mindfulMinutesService.checkAvailability();
-      final requestStatus = await widget.mindfulMinutesService
-          .getRequestForAuthorizationStatus();
-      final authorizationStatus = await widget.mindfulMinutesService
-          .getAuthorizationStatus();
+      final requestStatus = await widget.mindfulMinutesService.getRequestForAuthorizationStatus();
+      final authorizationStatus = await widget.mindfulMinutesService.getAuthorizationStatus();
 
       setState(() {
         _isServiceAvailable = true;
         _requestStatus = requestStatus;
         _authorizationStatus = authorizationStatus;
         _initializing = false;
-      });          
+      });
     } catch (e) {
       setState(() {
         _isServiceAvailable = false;
@@ -155,8 +152,7 @@ class _ProfileSettingsHealthConnectState
 
   bool get isToggleEnabled => widgetState == _WidgetState.ready;
 
-  bool get initialValue =>
-      _authorizationStatus == AuthorizationStatus.authorized;
+  bool get initialValue => _authorizationStatus == AuthorizationStatus.authorized;
 
   void _requestAuthorization(BuildContext context) async {
     await widget.mindfulMinutesService.requestAuthorization();
@@ -170,43 +166,40 @@ class _ProfileSettingsHealthConnectState
       widgetState,
     );
 
+    // It has to be complicated because we don't want to write a new 
+    // custom widget for this simple switch and the formbuilderswitch
+    // uses material tile
     return Column(
       children: [
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: AppColors.backgroundPaperLight,
-            borderRadius: BorderRadius.circular(50),
-          ),
+        // A Material, not a DecoratedBox: ListTile paints its ripple on the nearest Material.
+        Material(
+          color: AppColors.backgroundPaperLight,
+          shape: const StadiumBorder(),
+          clipBehavior: Clip.antiAlias,
+          // Same layout as FormBuilderSwitch in ProfileSettingsSwitch: outer padding, dense tile.
           child: Padding(
-            padding: const EdgeInsets.all(0),
-            child: Wrap(
-              children: [
-                SwitchListTile(
-                  title: Text(
-                    localizationDto.title,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: .w600,
-                    ),                    
-                  ),
-                  tileColor: AppColors.backgroundPaperLight,
-                  inactiveThumbColor: AppColors.backgroundPaperDark,
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: DesignSpec.space20,
-                    vertical: DesignSpec.space16,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(50),
-                  ),
-                  value: initialValue,
-                  onChanged: isToggleEnabled
-                      ? (value) {
-                          if (value == true) {
-                            _requestAuthorization(context);
-                          }
-                        }
-                      : null,
+            padding: const EdgeInsets.symmetric(
+              horizontal: DesignSpec.space24,
+              vertical: DesignSpec.space16,
+            ),
+            child: SwitchListTile(
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              title: Text(
+                localizationDto.title,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontWeight: .w600,
                 ),
-              ],
+              ),
+              inactiveThumbColor: AppColors.backgroundPaperDark,
+              value: initialValue,
+              onChanged: isToggleEnabled
+                  ? (value) {
+                      if (value == true) {
+                        _requestAuthorization(context);
+                      }
+                    }
+                  : null,
             ),
           ),
         ),
@@ -222,5 +215,5 @@ class _ProfileSettingsHealthConnectState
         ),
       ],
     );
-  }  
+  }
 }
