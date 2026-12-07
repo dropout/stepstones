@@ -61,7 +61,7 @@ class ChantingLocalizationsHu extends ChantingLocalizations {
   String get chantingPlaylistEmptyDescription => 'A + gombbal adhatsz hozzá énekeket.';
 
   @override
-  String get chantingPlayerLoading => 'Az éneklés előkészítése…';
+  String get chantingPlayerLoading => 'A gyakorlat előkészítése…';
 
   @override
   String get chantingExitFinishOrDiscardTitle => 'Befejezed az éneklést?';

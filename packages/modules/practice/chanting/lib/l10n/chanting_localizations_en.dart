@@ -61,7 +61,7 @@ class ChantingLocalizationsEn extends ChantingLocalizations {
   String get chantingPlaylistEmptyDescription => 'You can add chants with the + button.';
 
   @override
-  String get chantingPlayerLoading => 'Preparing your session…';
+  String get chantingPlayerLoading => 'Preparing session…';
 
   @override
   String get chantingExitFinishOrDiscardTitle => 'End session?';

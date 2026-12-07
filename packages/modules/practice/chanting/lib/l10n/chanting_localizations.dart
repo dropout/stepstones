@@ -170,7 +170,7 @@ abstract class ChantingLocalizations {
   /// No description provided for @chantingPlayerLoading.
   ///
   /// In en, this message translates to:
-  /// **'Preparing your session…'**
+  /// **'Preparing session…'**
   String get chantingPlayerLoading;
 
   /// No description provided for @chantingExitFinishOrDiscardTitle.
