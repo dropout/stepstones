@@ -18,22 +18,26 @@ class ChantingFinishOrDiscardDialog extends StatelessWidget {
       content: Text(l10n.chantingExitFinishOrDiscardMessage),
       backgroundColor: AppColors.backgroundPaperLight,
       actions: [
-        DialogButton.secondary(
-          key: const Key('chanting_exit_dialog_cancel_button'),
-          text: l10n.chantingExitCancel,
-          onPressed: () => _close(context, null),
-        ),
-        DialogButton.primary(
-          key: const Key('chanting_exit_dialog_discard_button'),
-          text: l10n.chantingExitDiscard,
-          onPressed: () => _close(context, ChantingExitAction.discard),
-        ),
-        DialogButton(
-          key: const Key('chanting_exit_dialog_finish_button'),
-          text: l10n.chantingExitFinish,
-          backgroundColor: Colors.black,
-          foregroundColor: Colors.white,
-          onPressed: () => _close(context, ChantingExitAction.finish),
+        DialogActions(
+          children: [
+            DialogButton.secondary(
+              key: const Key('chanting_exit_dialog_cancel_button'),
+              text: l10n.chantingExitCancel,
+              onPressed: () => _close(context, null),
+            ),
+            DialogButton.primary(
+              key: const Key('chanting_exit_dialog_discard_button'),
+              text: l10n.chantingExitDiscard,
+              onPressed: () => _close(context, ChantingExitAction.discard),
+            ),
+            DialogButton(
+              key: const Key('chanting_exit_dialog_finish_button'),
+              text: l10n.chantingExitFinish,
+              backgroundColor: Colors.black,
+              foregroundColor: Colors.white,
+              onPressed: () => _close(context, ChantingExitAction.finish),
+            ),
+          ],
         ),
       ],
     );
@@ -53,15 +57,19 @@ class ChantingEndSessionDialog extends StatelessWidget {
       content: Text(l10n.chantingExitEndSessionMessage),
       backgroundColor: AppColors.backgroundPaperLight,
       actions: [
-        DialogButton.secondary(
-          key: const Key('chanting_exit_dialog_cancel_button'),
-          text: l10n.chantingExitCancel,
-          onPressed: () => _close(context, null),
-        ),
-        DialogButton.primary(
-          key: const Key('chanting_exit_dialog_end_button'),
-          text: l10n.chantingExitEndSession,
-          onPressed: () => _close(context, ChantingExitAction.discard),
+        DialogActions(
+          children: [
+            DialogButton.secondary(
+              key: const Key('chanting_exit_dialog_cancel_button'),
+              text: l10n.chantingExitCancel,
+              onPressed: () => _close(context, null),
+            ),
+            DialogButton.primary(
+              key: const Key('chanting_exit_dialog_end_button'),
+              text: l10n.chantingExitEndSession,
+              onPressed: () => _close(context, ChantingExitAction.discard),
+            ),
+          ],
         ),
       ],
     );

@@ -76,6 +76,7 @@ export 'src/presentation/view/app_bar/presence_button.dart';
 export 'src/presentation/view/session_start_button.dart';
 export 'src/presentation/view/default_screen_setup.dart';
 export 'src/presentation/view/dialog/delete_profile_dialog.dart';
+export 'src/presentation/view/dialog/dialog_actions.dart';
 export 'src/presentation/view/dialog/dialog_button.dart';
 export 'src/presentation/view/dialog/image_upload_not_safe_dialog.dart';
 export 'src/presentation/view/dialog/photo_access_denied_dialog.dart';

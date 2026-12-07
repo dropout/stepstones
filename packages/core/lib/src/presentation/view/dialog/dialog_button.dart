@@ -1,3 +1,4 @@
+import 'package:core/src/presentation/design_spec.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DialogButton extends StatelessWidget {
@@ -29,7 +30,7 @@ class DialogButton extends StatelessWidget {
     this.onPressed,
     super.key,
   }) :
-     backgroundColor = Colors.transparent,
+     backgroundColor = AppColors.backgroundPaper,
      foregroundColor = Colors.black;
 
   @override
@@ -38,12 +39,12 @@ class DialogButton extends StatelessWidget {
       style: TextButton.styleFrom(
         backgroundColor: backgroundColor,
         foregroundColor: foregroundColor,
-        textStyle: Theme.of(context).textTheme.labelLarge!.copyWith(
+        textStyle: Theme.of(context).textTheme.bodyLarge!.copyWith(
           fontWeight: FontWeight.bold,
         ),
       ),
       onPressed: onPressed,
-      child: Text(text),
+      child: Text(text.toUpperCase()),
     );
   }
 
