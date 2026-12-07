@@ -84,16 +84,6 @@ class const ProfileMenu({
               key: const Key('profile_menu_statistics_tile'),
             ),
           if (profile.settings.statsEnabled) const Divider(height: 0),
-
-          ProfileMenuTile(
-            title: Text(
-              ProfileLocalizations.of(context).donate,
-              style: textStyle,
-            ),
-            onTap: () => _onDonateTapped(context),
-            key: const Key('profile_menu_donate_tile'),
-          ),
-          const Divider(height: 0),
           ProfileMenuTile(
             title: Text(
               ProfileLocalizations.of(context).profileSettings,
@@ -101,6 +91,15 @@ class const ProfileMenu({
             ),
             onTap: () => _onSettingsTapped(context),
             key: const Key('profile_menu_settings_tile'),
+          ),
+          const Divider(height: 0),
+          ProfileMenuTile(
+            title: Text(
+              ProfileLocalizations.of(context).donate,
+              style: textStyle,
+            ),
+            onTap: () => _onDonateTapped(context),
+            key: const Key('profile_menu_donate_tile'),
           ),
           const Divider(height: 0),
           ProfileMenuTile(
