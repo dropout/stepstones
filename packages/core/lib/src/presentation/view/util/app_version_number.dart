@@ -33,10 +33,12 @@ class _AppVersionNumber extends State<AppVersionNumber> {
 
   @override
   Widget build(BuildContext context) {
-    return Text('v${_packageInfo.version}'
+    return Text('${_packageInfo.version}'
           '+${_packageInfo.buildNumber} ',
-      style: const TextStyle(
-        color: Colors.black54
+      textAlign: .center,
+      style: const TextStyle(      
+        color: Colors.black,
+        fontWeight: FontWeight.bold,
       ),
     );
   }

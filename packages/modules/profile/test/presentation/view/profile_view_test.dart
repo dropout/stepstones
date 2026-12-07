@@ -11,7 +11,6 @@ import 'package:profile/src/public/view/profile_image.dart';
 import 'package:profile/src/public/viewmodel/profile_cubit.dart';
 import 'package:provider/provider.dart';
 
-import 'package:profile/src/presentation/view/profile_footer.dart';
 import 'package:profile/src/presentation/view/profile_menu.dart';
 import 'package:profile/src/presentation/view/profile_view.dart';
 
@@ -80,7 +79,6 @@ void main() {
             expect(find.byKey(const Key('milestones_view')), findsOneWidget);
             expect(find.byKey(const Key('summary_view')), findsOneWidget);
             expect(find.byType(ProfileMenu), findsOneWidget);
-            expect(find.byType(ProfileFooter), findsOneWidget);
           });
     });
   });

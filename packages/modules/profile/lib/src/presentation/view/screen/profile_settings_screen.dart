@@ -77,12 +77,19 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> with Defa
               ),
               sliver: SliverToBoxAdapter(
                 child: MaxwidthConstraints(
-                  child: ProfileSettingsForm(
-                    formStateKey: formStateKey,
-                    profile: state.profile,
-                    profileSettings: state.profile.settings,
-                    clearCacheCapability: widget.clearCacheCapability,
-                    onChanged: () => _onFormChanged(context),
+                  child: Column(
+                    children: [
+                      ProfileSettingsForm(
+                        formStateKey: formStateKey,
+                        profile: state.profile,
+                        profileSettings: state.profile.settings,
+                        clearCacheCapability: widget.clearCacheCapability,
+                        onChanged: () => _onFormChanged(context),
+                      ),
+                      SeparatorGem(count: 1).reveal(7),                      
+                      AppVersionNumber(),
+                      Gap.large(),
+                    ],
                   ),
                 ),
               ),

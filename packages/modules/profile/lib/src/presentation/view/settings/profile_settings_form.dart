@@ -84,11 +84,10 @@ class _ProfileSettingsFormState extends State<ProfileSettingsForm> {
           SeparatorGem(count: 1).reveal(5),
           AppButton.small(
             fColor: Colors.black,
-            bColor: Colors.transparent,
+            bColor: Colors.transparent,            
             text: context.coreL10n.profileDeleteTitle.toUpperCase(),
             onTap: () => _onDeleteProfileTapped(context),
           ).reveal(6),
-          Gap.large(),
         ],
       ),
     );

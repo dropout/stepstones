@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:core/core.dart';
-import 'package:profile/src/presentation/view/profile_footer.dart';
 import 'package:profile/src/presentation/view/profile_menu.dart';
 import 'package:profile/src/public/model/profile.dart';
 import 'package:profile/src/public/view/profile_avatar.dart';
@@ -42,8 +41,6 @@ class ProfileView extends StatelessWidget {
                 Gap.large(),
 
                 ProfileMenu(profile: profile).reveal(5),
-                Gap.large(),
-                const ProfileFooter().reveal(6),
                 Gap.large(),
               ],
             ),

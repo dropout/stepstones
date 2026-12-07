@@ -23,6 +23,7 @@ class AppButton extends StatelessWidget {
   final Color bColor;
   final void Function()? onTap;
   final AppButtonSize buttonSize;
+  final BorderSide borderSide;
   final PressHaptic haptic;
   final bool dimWhenDisabled;
 
@@ -31,6 +32,7 @@ class AppButton extends StatelessWidget {
     this.fColor = Colors.white,
     this.bColor = Colors.black,
     this.buttonSize = AppButtonSize.medium,
+    this.borderSide = _defaultBorderSide,
     this.onTap,
     this.haptic = PressHaptic.tap,
     this.dimWhenDisabled = true,
@@ -41,6 +43,7 @@ class AppButton extends StatelessWidget {
     required this.text,
     this.fColor = Colors.white,
     this.bColor = Colors.black,
+    this.borderSide = _defaultBorderSide,
     this.onTap,
     this.haptic = PressHaptic.tap,
     this.dimWhenDisabled = true,
@@ -51,6 +54,7 @@ class AppButton extends StatelessWidget {
     required this.text,
     this.fColor = Colors.white,
     this.bColor = Colors.black,
+    this.borderSide = _defaultBorderSide,
     this.onTap,
     this.haptic = PressHaptic.tap,
     this.dimWhenDisabled = true,
@@ -61,6 +65,7 @@ class AppButton extends StatelessWidget {
     required this.text,
     this.fColor = Colors.white,
     this.bColor = Colors.black,
+    this.borderSide = _defaultBorderSide,
     this.onTap,
     this.haptic = PressHaptic.tap,
     this.dimWhenDisabled = true,
@@ -68,6 +73,11 @@ class AppButton extends StatelessWidget {
   }) : buttonSize = AppButtonSize.large;
 
   static const double _disabledOpacity = 0.5;
+  static const BorderSide _defaultBorderSide = BorderSide(
+    color: Colors.black,
+    width: 3,
+    strokeAlign: BorderSide.strokeAlignOutside,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +96,7 @@ class AppButton extends StatelessWidget {
           constraints: BoxConstraints(minHeight: buttonSize.height),
           padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
           decoration: ShapeDecoration(
-            shape: const StadiumBorder(),
+            shape: StadiumBorder(side: borderSide),
             color: bColor,
           ),
           child: Column(
