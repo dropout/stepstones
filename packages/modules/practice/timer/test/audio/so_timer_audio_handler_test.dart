@@ -38,6 +38,8 @@ void main() {
     soloud = MockSoLoud();
     when(() => soloud.isInitialized).thenReturn(true);
     when(() => soloud.getIsValidVoiceHandle(any())).thenReturn(true);
+    when(() => soloud.getAudioDeviceState()).thenReturn(AudioDeviceState.started);
+    when(() => soloud.startAudioDevice()).thenAnswer((_) async {});
     when(
       () => soloud.loadAsset(Sound.smallBell.assetPath, mode: any(named: 'mode')),
     ).thenAnswer((_) async => bellSource);
@@ -89,6 +91,15 @@ void main() {
     verifyNever(() => soloud.play(bgSource, looping: any(named: 'looping')));
     expect(handler.playbackState.value.processingState, AudioProcessingState.idle);
     expect(handler.mediaItem.value, isNull);
+  });
+
+  test('play restarts an output device left stopped by an interruption', () async {
+    when(() => soloud.getAudioDeviceState()).thenReturn(AudioDeviceState.stopped);
+
+    await handler.play();
+    await handler.pause();
+
+    verify(() => soloud.startAudioDevice()).called(1);
   });
 
   test('close leaves the shared sources loaded', () async {

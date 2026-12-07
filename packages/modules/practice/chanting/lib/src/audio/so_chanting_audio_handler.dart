@@ -180,12 +180,17 @@ class SoLoudChantingAudioHandler extends BaseAudioHandler {
       debugPrint('No track to play. Playlist is empty or index is invalid.');
       return;
     }
+    // Guard against the case where the stop generation 
+    // has changed before starting the device.
+    final generation = _stopGeneration;
+    await soloud.ensureAudioDeviceStarted();
+    if (generation != _stopGeneration) return;
     if (_soundHandle != null && soloud.getIsValidVoiceHandle(_soundHandle!)) {
       soloud.setPause(_soundHandle!, false);
       _playbackReporter.start();
       _playbackReporter.emitCurrentState();
     } else {
-      await _playCurrentTrack(_stopGeneration);
+      await _playCurrentTrack(generation);
     }
   }
 

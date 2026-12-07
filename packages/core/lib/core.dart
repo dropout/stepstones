@@ -5,6 +5,7 @@ export 'l10n/core_localizations.dart';
 export 'src/core_di.dart';
 
 export 'src/audio/app_audio_handler.dart';
+export 'src/audio/soloud_audio_device.dart';
 export 'src/audio/soloud_fade_out.dart';
 export 'src/audio/sound_source_cache.dart';
 

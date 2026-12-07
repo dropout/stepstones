@@ -51,6 +51,8 @@ void main() {
     soloud = MockSoLoud();
     reporter = MockSoChantingPlaybackReporter();
     when(() => soloud.isInitialized).thenReturn(true);
+    when(() => soloud.getAudioDeviceState()).thenReturn(AudioDeviceState.started);
+    when(() => soloud.startAudioDevice()).thenAnswer((_) async {});
     when(() => reporter.stop()).thenReturn(null);
   });
 
@@ -198,6 +200,61 @@ void main() {
       load.complete(MockAudioSource());
       await pendingPlay;
 
+      verifyNever(() => soloud.play(any()));
+    });
+  });
+
+  group('after an interruption', () {
+    late Directory directory;
+    late String audioPath;
+    late MockSoChantingAudioResourceManager resources;
+
+    setUp(() async {
+      directory = await Directory.systemTemp.createTemp('chant-audio-test');
+      audioPath = '${directory.path}/chant.audio';
+      await File(audioPath).writeAsBytes([1]);
+      resources = MockSoChantingAudioResourceManager();
+      when(() => resources.invalidate()).thenAnswer((_) async {});
+      when(() => soloud.getAudioDeviceState()).thenReturn(AudioDeviceState.stopped);
+    });
+
+    tearDown(() => directory.delete(recursive: true));
+
+    test('play restarts the output device before resuming', () async {
+      const voice = SoundHandle(1);
+      final source = MockAudioSource();
+      when(() => resources.isLoaded).thenReturn(false);
+      when(() => resources.load(audioPath)).thenAnswer((_) async => source);
+      when(() => source.allInstancesFinished).thenAnswer((_) => const Stream.empty());
+      when(() => soloud.play(source)).thenReturn(voice);
+      when(() => reporter.emitLoading()).thenReturn(null);
+      when(() => soloud.getIsValidVoiceHandle(voice)).thenReturn(true);
+      when(() => soloud.stop(voice)).thenAnswer((_) async {});
+      when(() => reporter.start()).thenReturn(null);
+      when(() => reporter.emitCurrentState()).thenReturn(null);
+      final audioHandler = handler(resources: resources);
+      addTearDown(audioHandler.close);
+      await audioHandler.customAction(action, extrasFor(audioPath));
+
+      await audioHandler.play();
+
+      verifyInOrder([() => soloud.startAudioDevice(), () => soloud.play(source)]);
+    });
+
+    test('a stop during the device start still wins', () async {
+      final starting = Completer<void>();
+      when(() => soloud.startAudioDevice()).thenAnswer((_) => starting.future);
+      when(() => resources.isLoaded).thenReturn(false);
+      final audioHandler = handler(resources: resources);
+      addTearDown(audioHandler.close);
+      await audioHandler.customAction(action, extrasFor(audioPath));
+
+      final pendingPlay = audioHandler.play();
+      await audioHandler.stop();
+      starting.complete();
+      await pendingPlay;
+
+      verifyNever(() => resources.load(any()));
       verifyNever(() => soloud.play(any()));
     });
   });

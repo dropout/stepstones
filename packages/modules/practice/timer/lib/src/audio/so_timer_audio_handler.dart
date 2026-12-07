@@ -98,6 +98,7 @@ class SoTimerAudioHandler extends BaseAudioHandler with LoggerMixin {
 
   @override
   Future<void> play() async {
+    await soloud.ensureAudioDeviceStarted();
     if (_bgHandle != null && soloud.getIsValidVoiceHandle(_bgHandle!)) {
       soloud.setPause(_bgHandle!, false);
     }
