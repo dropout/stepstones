@@ -198,25 +198,31 @@ class _LyricsViewState extends State<LyricsView>
       context.read<ChantingCubit>().pause();
       setState(() => _mode = _Mode.userScrolling);
     } else if (!scrolling && _mode == _Mode.userScrolling) {
-      setState(() => _mode = _Mode.resuming);
-      _resumeTimer?.cancel();
-      _resumeTimer = Timer(_resumeDelay, _onResumeTimer);
-      // A touch that stops a fling holds the list; snap once it is released.
-      if (!_isPointerDown) _snapToNearestLine();
+      // A touch that stops a fling ends the scroll before our Listener sees
+      // the pointer down, so decide once the whole pointer event is handled.
+      scheduleMicrotask(_endUserScrollIfReleased);
     }
   }
 
-  void _onPointerUp() {
-    _isPointerDown = false;
-    if (_mode != _Mode.resuming ||
+  /// Hands back to auto-follow once the finger is up and the list is still.
+  void _endUserScrollIfReleased() {
+    if (!mounted ||
+        _isPointerDown ||
+        _mode == _Mode.synced ||
         !_scrollController.hasClients ||
         _scrollController.position.isScrollingNotifier.value) {
       return;
     }
-    // Pointer down cancelled the timer, so restart it for the held list.
+    // A touch during resuming cancelled the timer, so it is restarted here too.
+    if (_mode != _Mode.resuming) setState(() => _mode = _Mode.resuming);
     _resumeTimer?.cancel();
     _resumeTimer = Timer(_resumeDelay, _onResumeTimer);
     _snapToNearestLine();
+  }
+
+  void _onPointerUp() {
+    _isPointerDown = false;
+    _endUserScrollIfReleased();
   }
 
   /// Aligns the line nearest the anchor to [LyricsView.topOffset] and seeks to
@@ -420,7 +426,7 @@ class _LyricsViewState extends State<LyricsView>
         _stopWorm();
       },
       onPointerUp: (_) => _onPointerUp(),
-      onPointerCancel: (_) => _isPointerDown = false,
+      onPointerCancel: (_) => _onPointerUp(),
       child: LyricTextStyle(
         style: _lyricsTextStyle,
         child: CustomScrollView(
