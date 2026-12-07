@@ -10,6 +10,12 @@ void main() {
       }
     });
 
+    test('lines with the full delay still end at 1', () {
+      for (final index in [23, 40]) {
+        expect(wormProgress(index: index, anchor: 3, t: 1, delayPerLine: 0.05, maxDelay: 1.0), 1);
+      }
+    });
+
     test('is monotonic over time', () {
       var previous = 0.0;
       for (var t = 0.0; t <= 1.0; t += 0.05) {

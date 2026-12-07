@@ -11,6 +11,8 @@ double wormProgress({
   double delayPerLine = 0.06,
   double maxDelay = 0.4,
 }) {
+  // Every line has arrived once the animation ends, even with a full delay.
+  if (t >= 1) return 1;
   final distance = math.max(0, index - anchor);
   final delay = math.min(distance * delayPerLine, maxDelay);
   if (t <= delay) return 0;

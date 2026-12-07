@@ -3,6 +3,8 @@ import 'package:chanting/src/domain/entity/chanting_state_entity.dart';
 import 'package:chanting/src/domain/entity/lyrics_document_entity.dart';
 import 'package:chanting/src/domain/entity/lyrics_line_entity.dart';
 import 'package:chanting/src/domain/entity/lyrics_word_entity.dart';
+import 'package:chanting/src/presentation/view/player/chanting_player_view.dart';
+import 'package:chanting/src/presentation/view/player/lyric_focus.dart';
 import 'package:chanting/src/presentation/view/player/lyrics_effects_config.dart';
 import 'package:chanting/src/presentation/view/player/lyrics_view.dart';
 import 'package:chanting/src/presentation/viewmodel/chanting_cubit.dart';
@@ -52,7 +54,11 @@ void main() {
     when(() => cubit.seekToLine(any())).thenAnswer((inv) async => seeks.add(inv.positionalArguments.first as int));
   });
 
-  Future<Offset> pumpLyrics(WidgetTester tester) async {
+  Future<Offset> pumpLyrics(
+    WidgetTester tester, {
+    LyricsEffectsConfig effects = LyricsEffectsConfig.disabled,
+    ChantingStateEntity? chantingState,
+  }) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: DesignSpec().themeData,
@@ -63,10 +69,10 @@ void main() {
               width: 390,
               height: 700,
               child: LyricsView(
-                chantingState: state,
+                chantingState: chantingState ?? state,
                 maxWidth: 390,
                 topOffset: _topOffset,
-                effects: LyricsEffectsConfig.disabled,
+                effects: effects,
               ),
             ),
           ),
@@ -118,5 +124,29 @@ void main() {
 
     expect(seeks.length, greaterThan(seeksBeforeTouch));
     expect('line ${seeks.last}', restingLine(tester));
+  });
+
+  testWidgets('after a far fling the active line is painted at the top offset', (tester) async {
+    // The player's worm delay reaches its cap 20 lines below the anchor.
+    await pumpLyrics(tester, effects: ChantingPlayerView.lyricsEffectsConfig);
+    await pumpLyrics(
+      tester,
+      effects: ChantingPlayerView.lyricsEffectsConfig,
+      chantingState: state.copyWith(
+        activeLineIndex: 3,
+        playbackState: state.playbackState.copyWith(playing: true),
+      ),
+    );
+    final center = tester.getCenter(find.byType(LyricsView));
+    await tester.pumpAndSettle();
+
+    await tester.flingFrom(center, const Offset(0, -300), 6000);
+    await tester.pumpAndSettle();
+
+    final active = seeks.last;
+    expect(active, greaterThan(3 + 20));
+    final viewTop = tester.getTopLeft(find.byType(LyricsView)).dy;
+    final activeTop = tester.getTopLeft(find.byWidgetPredicate((w) => w is LyricFocus && w.index == active)).dy;
+    expect(activeTop - viewTop, moreOrLessEquals(_topOffset, epsilon: 1));
   });
 }

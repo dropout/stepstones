@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:clock/clock.dart';
+
 import 'package:chanting/src/domain/entity/chanting_state_entity.dart';
 import 'package:chanting/src/presentation/viewmodel/chanting_cubit.dart';
 import 'package:chanting/src/presentation/view/player/lyric_focus.dart';
@@ -267,7 +269,7 @@ class _LyricsViewState extends State<LyricsView>
   void _onScroll() {
     if (_mode != _Mode.userScrolling) return;
 
-    final now = DateTime.now();
+    final now = clock.now();
     if (now.difference(_lastSeek) < _seekThrottle) return;
     _lastSeek = now;
 
