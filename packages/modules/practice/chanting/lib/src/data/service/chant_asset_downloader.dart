@@ -67,8 +67,13 @@ class ChantAssetDownloader with LoggerMixin implements ChantAssetDownloadService
         }
       }
 
-      if (pending.isEmpty && coverDownloads.isEmpty) {
+      if (chants.isEmpty) {
         throw StateError('No invalid chant assets to download.');
+      }
+      // Only covers were missing and none could start; required assets are ready, so the run is done.
+      if (pending.isEmpty && coverDownloads.isEmpty) {
+        yield const CachingProgressEntity();
+        return;
       }
 
       void reportProgress() {
@@ -211,7 +216,11 @@ class ChantAssetDownloader with LoggerMixin implements ChantAssetDownloadService
   }
 
   // Covers are best-effort: kept out of progress and never fail the run.
-  Future<void> _trackCoverDownload(CacheValidationResultEntity result, List<_PendingDownload> coverDownloads, List<Future<void>> validations) async {
+  Future<void> _trackCoverDownload(
+    CacheValidationResultEntity result,
+    List<_PendingDownload> coverDownloads,
+    List<Future<void>> validations,
+  ) async {
     try {
       final item = await _startDownload(result.chant, ChantAssetType.cover, result.coverCacheEntry);
       coverDownloads.add(item);
@@ -224,6 +233,4 @@ class ChantAssetDownloader with LoggerMixin implements ChantAssetDownloadService
       logger.w('Cover download could not start for chant ${result.chant.id}', error: error, stackTrace: stack);
     }
   }
-
-
 }

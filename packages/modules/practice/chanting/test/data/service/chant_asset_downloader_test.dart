@@ -468,6 +468,21 @@ void main() {
       expect(events.last.completedTasks, events.last.totalTasks);
     });
 
+    test('a cover-only run whose cover cannot start still completes', () async {
+      stubDownloads(coverStartFails: true);
+
+      final events = await downloader.download([
+        CacheValidationResultEntity(chant: chantFixture('chant'), isAudioCacheValid: true, isLyricsCacheValid: true),
+      ]).toList();
+
+      expect(events.single.totalTasks, 0);
+      expect(events.single.completedTasks, 0);
+    });
+
+    test('an empty request is rejected', () async {
+      await expectLater(downloader.download([]), emitsError(isA<StateError>()));
+    });
+
     test('a cover-only run completes with no required tasks and stores the cover', () async {
       stubDownloads();
       final writes = <ChantCacheEntity>[];
