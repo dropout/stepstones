@@ -3,7 +3,6 @@ import 'package:core/core.dart';
 
 
 class InputView extends StatelessWidget {
-
   final Widget child;
   final String title;
   final VoidCallback? onSave;
@@ -41,7 +40,7 @@ class InputView extends StatelessWidget {
               ],
             ),
           ),
-        )
+        ),
       ],
     );
   }
@@ -57,8 +56,9 @@ class InputView extends StatelessWidget {
           title,
           style: Theme.of(context).textTheme.headlineSmall!.copyWith(
             fontWeight: FontWeight.bold,
-          )
+          ),
         ),
+        centerTitle: true,
         automaticallyImplyLeading: false,
       ),
     );
@@ -75,5 +75,4 @@ class InputView extends StatelessWidget {
       onTap: () => onSave?.call(),
     );
   }
-
 }
