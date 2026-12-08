@@ -30,8 +30,7 @@ import 'app_di.dart';
 
 /// Manages the initialization process.
 class Initializer with LoggerMixin {
-
-  /// Initializes the application and returns 
+  /// Initializes the application and returns
   /// the result of the initialization process.
   Future<InitResult> init(FirebaseProvider firebaseProvider) async {
     logger.t('Starting initialization process...');
@@ -52,6 +51,7 @@ class Initializer with LoggerMixin {
           sources: SoundSourceCache.instance,
         ),
         SoLoudChantingAudioHandler(soloud: SoLoud.instance),
+        soloud: SoLoud.instance,
       ),
       config: const audio_service.AudioServiceConfig(
         androidNotificationChannelId: 'com.stepstonesapp.audio',
@@ -104,12 +104,10 @@ class Initializer with LoggerMixin {
     await FirebaseRemoteSettingsService.configureDefaults(
       firebaseProvider.remoteConfig,
     );
-    final remoteSettings = await services.remoteSettingsService
-        .fetchRemoteSettings();
+    final remoteSettings = await services.remoteSettingsService.fetchRemoteSettings();
 
     logger.t('Fetching user ID');
-    String? userId =
-        (await GetIt.I<AuthPublicApi>().authSessionStream.first).userId;
+    String? userId = (await GetIt.I<AuthPublicApi>().authSessionStream.first).userId;
 
     return InitResult(
       userId: userId,
