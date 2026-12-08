@@ -70,14 +70,9 @@ class _AddChantSheetState extends State<AddChantSheet> {
   }
 
   Widget buildEmptyState(BuildContext context) {
-    return Center(
-      child: Text(
-        ChantingLocalizations.of(context).chantingAddChantSheetEmptyState,
-        textAlign: TextAlign.center,
-        style: context.theme.textTheme.titleLarge!.copyWith(
-          fontWeight: FontWeight.bold,
-        ),
-      ),
+    return AppMessageDisplay.empty(
+      headline: ChantingLocalizations.of(context).chantingAddChantSheetEmptyState,
+      compact: true,
     );
   }
 

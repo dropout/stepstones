@@ -25,9 +25,10 @@ class const SessionHistoryScreen({required final String profileId, super.key})
     return BlocBuilder<SessionsCubit, SessionsState>(
       builder: (context, state) {
         return switch (state) {
-          SessionsLoaded() => DefaultScreenSetup(
+          SessionsLoaded(:final sessions) => DefaultScreenSetup(
               title: SessionLocalizations.of(context).sessionsHistory,
               enableAppBarSliver: false,
+              scrollPhysics: sessions.isEmpty ? const NeverScrollableScrollPhysics() : null,
               slivers: [
                 SliverSafeArea(
                   top: false,

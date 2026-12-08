@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:core/src/presentation/view/util/app_error_display.dart';
 import 'package:core/src/presentation/view/util/app_loading_display.dart';
+import 'package:core/src/presentation/view/util/app_message_display.dart';
 import 'package:core/src/presentation/view/app_bar/custom_app_bar.dart';
 import 'package:core/src/presentation/view/app_bar/custom_back_button.dart';
 import 'package:core/src/presentation/design_spec.dart';
@@ -51,29 +52,36 @@ class const DefaultScreenSetup({
     titleColor: Colors.white,
     appBarBackgroundColor: AppColors.errorColor,
     scrollPhysics: const NeverScrollableScrollPhysics(),
-    slivers:
-        slivers ??
-        [SliverFillRemaining(hasScrollBody: false, child: AppErrorDisplay())],
+    slivers: slivers ?? [SliverFillRemaining(hasScrollBody: false, child: AppErrorDisplay())],
     key: key,
   );
 
-  factory DefaultScreenSetup.loading({required String title, Key? key}) =>
-      DefaultScreenSetup(
-        title: title, // used for generating procedural background
-        enableTitleSliver: false, // not shown while loading
-        scrollPhysics: const NeverScrollableScrollPhysics(),
-        slivers: [
-          SliverFillRemaining(hasScrollBody: false, child: AppLoadingDisplay()),
-        ],
-        key: key,
-      );
+  factory DefaultScreenSetup.message({
+    required String title,
+    required AppMessageDisplay message,
+    Key? key,
+  }) => DefaultScreenSetup(
+    title: title,
+    scrollPhysics: const NeverScrollableScrollPhysics(),
+    slivers: [SliverFillRemaining(hasScrollBody: false, child: message)],
+    key: key,
+  );
+
+  factory DefaultScreenSetup.loading({required String title, Key? key}) => DefaultScreenSetup(
+    title: title, // used for generating procedural background
+    enableTitleSliver: false, // not shown while loading
+    scrollPhysics: const NeverScrollableScrollPhysics(),
+    slivers: [
+      SliverFillRemaining(hasScrollBody: false, child: AppLoadingDisplay()),
+    ],
+    key: key,
+  );
 
   @override
   State<DefaultScreenSetup> createState() => _DefaultScreenSetupState();
 }
 
-class _DefaultScreenSetupState extends State<DefaultScreenSetup>
-    with DefaultScreenSetupHelpersMixin {
+class _DefaultScreenSetupState extends State<DefaultScreenSetup> with DefaultScreenSetupHelpersMixin {
   // Used by parchment background to determine scroll offset
   ValueNotifier<double> scrollOffset = ValueNotifier<double>(0.0);
 
@@ -122,7 +130,7 @@ class _DefaultScreenSetupState extends State<DefaultScreenSetup>
       CustomScrollView(
         key: const ValueKey('default_screen_setup_custom_scroll_view'),
         controller: titleEffectScrollController,
-        physics: widget.scrollPhysics,        
+        physics: widget.scrollPhysics,
         slivers: [
           if (widget.enableAppBarSliver)
             buildTitleEffectAppBar(
@@ -199,11 +207,8 @@ class _DefaultScreenSetupState extends State<DefaultScreenSetup>
                 scrollOffset: scrollOffset,
                 child: ShaderMask(
                   shaderCallback: (Rect bounds) {
-                    final double fadeStart =
-                        appBarHeightWithTopPadding / bounds.height;
-                    final double fadeEnd =
-                        (appBarHeightWithTopPadding + fadeLength) /
-                        bounds.height;
+                    final double fadeStart = appBarHeightWithTopPadding / bounds.height;
+                    final double fadeEnd = (appBarHeightWithTopPadding + fadeLength) / bounds.height;
 
                     return LinearGradient(
                       begin: Alignment.topCenter,
@@ -302,8 +307,7 @@ mixin DefaultScreenSetupHelpersMixin {
       backgroundColor: Colors.transparent,
       floating: false,
       pinned: true,
-      scrolledUnderElevation:
-          0.0, // Turn off material design weird transparency effect
+      scrolledUnderElevation: 0.0, // Turn off material design weird transparency effect
       // Custom back button is sizing depends on leading padding
       // and leading width for now
       leading: Padding(
@@ -339,7 +343,7 @@ mixin DefaultScreenSetupHelpersMixin {
         child: Text(
           titleText,
           maxLines: 1,
-          overflow: .ellipsis,          
+          overflow: .ellipsis,
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.bold,
             fontSize: 26,
@@ -357,10 +361,7 @@ mixin DefaultScreenSetupHelpersMixin {
   }) {
     return Text(
       title,
-      style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-        fontWeight: FontWeight.bold, 
-        color: color
-      ),
+      style: Theme.of(context).textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.bold, color: color),
     );
   }
 

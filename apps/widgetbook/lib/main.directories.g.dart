@@ -25,6 +25,8 @@ import 'package:stepstones_widgetbook/use_case/chanting/playlist_sheet_use_case.
     as _stepstones_widgetbook_use_case_chanting_playlist_sheet_use_case;
 import 'package:stepstones_widgetbook/use_case/core/app_map_use_case.dart'
     as _stepstones_widgetbook_use_case_core_app_map_use_case;
+import 'package:stepstones_widgetbook/use_case/core/app_message_display_use_case.dart'
+    as _stepstones_widgetbook_use_case_core_app_message_display_use_case;
 import 'package:stepstones_widgetbook/use_case/core/custom_app_bar_use_case.dart'
     as _stepstones_widgetbook_use_case_core_custom_app_bar_use_case;
 import 'package:stepstones_widgetbook/use_case/core/session_start_button_use_case.dart'
@@ -210,6 +212,23 @@ final directories = <_widgetbook.WidgetbookNode>[
                     builder:
                         _stepstones_widgetbook_use_case_core_app_map_use_case
                             .buildAppMapUseCase,
+                  ),
+                ],
+              ),
+              _widgetbook.WidgetbookComponent(
+                name: 'AppMessageDisplay',
+                useCases: [
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Empty',
+                    builder:
+                        _stepstones_widgetbook_use_case_core_app_message_display_use_case
+                            .buildAppMessageDisplayEmpty,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Success',
+                    builder:
+                        _stepstones_widgetbook_use_case_core_app_message_display_use_case
+                            .buildAppMessageDisplaySuccess,
                   ),
                 ],
               ),

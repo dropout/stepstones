@@ -28,21 +28,9 @@ class const SessionHistoryList({
     if (groups.isEmpty) {
       return SliverFillRemaining(
         hasScrollBody: false,
-        child: Column(
-          mainAxisAlignment: .start,
-          children: [
-            Gap.xxl(),
-            const Icon(Icons.info_rounded, size: 64),
-            Gap.medium(),
-            Text(
-              SessionLocalizations.of(context).sessionsHistoryEmpty,
-              key: const Key('sessions_history_empty'),
-              textAlign: .center,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: .w500,
-              ),
-            ),
-          ],
+        child: AppMessageDisplay.empty(
+          key: const Key('sessions_history_empty'),
+          headline: SessionLocalizations.of(context).sessionsHistoryEmpty,
         ),
       );
     }

@@ -47,7 +47,10 @@ class TimerSettingsHistorySheet extends StatelessWidget {
     switch (state) {
       case TimerSettingsHistoryLoaded(:final timerSettingsList):
         if (timerSettingsList.isEmpty) {
-          return _message(context, l10n.timerSettingsHistoryEmpty);
+          return AppMessageDisplay.empty(
+            headline: l10n.timerSettingsHistoryEmpty,
+            compact: true,
+          );
         }
         return Padding(
           padding: const EdgeInsets.only(bottom: DesignSpec.space16),

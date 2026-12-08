@@ -58,38 +58,11 @@ class TimerSettingsHistoryScreen extends StatelessWidget
     TimerSettingsHistoryLoaded state
   ) {
     if (state.timerSettingsList.isEmpty) {
-      return DefaultScreenSetup(
+      return DefaultScreenSetup.message(
         title: TimerLocalizations.of(context).timerSettingsHistory,
-        scrollPhysics: const NeverScrollableScrollPhysics(),
-        enableAppBarSliver: false,
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.only(
-              left: DesignSpec.space16,
-              right: DesignSpec.space16,
-            ),
-            sliver: SliverFillRemaining(
-              hasScrollBody: false,
-              child: Column(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.info_rounded,
-                    color: Colors.black,
-                    size: 96,
-                  ),
-                  const SizedBox(height: DesignSpec.space16),
-                  Text(TimerLocalizations.of(context).timerSettingsHistoryEmpty,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                ]
-              )
-            )
-          )
-        ],
+        message: AppMessageDisplay.empty(
+          headline: TimerLocalizations.of(context).timerSettingsHistoryEmpty,
+        ),
       );
     } else {
       return DefaultScreenSetup(
