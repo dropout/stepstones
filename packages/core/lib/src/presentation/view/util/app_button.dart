@@ -34,7 +34,7 @@ class AppButton extends StatelessWidget {
     this.buttonSize = AppButtonSize.medium,
     this.borderSide = _defaultBorderSide,
     this.onTap,
-    this.haptic = PressHaptic.tap,
+    this.haptic = .tap,
     this.dimWhenDisabled = true,
     super.key,
   });
@@ -45,7 +45,7 @@ class AppButton extends StatelessWidget {
     this.bColor = Colors.black,
     this.borderSide = _defaultBorderSide,
     this.onTap,
-    this.haptic = PressHaptic.tap,
+    this.haptic = .tap,
     this.dimWhenDisabled = true,
     super.key,
   }) : buttonSize = AppButtonSize.small;
@@ -67,17 +67,13 @@ class AppButton extends StatelessWidget {
     this.bColor = Colors.black,
     this.borderSide = _defaultBorderSide,
     this.onTap,
-    this.haptic = PressHaptic.tap,
+    this.haptic = .tap,
     this.dimWhenDisabled = true,
     super.key,
   }) : buttonSize = AppButtonSize.large;
 
   static const double _disabledOpacity = 0.5;
-  static const BorderSide _defaultBorderSide = BorderSide(
-    color: Colors.black,
-    width: 3,
-    strokeAlign: BorderSide.strokeAlignOutside,
-  );
+  static const BorderSide _defaultBorderSide = BorderSide.none;
 
   @override
   Widget build(BuildContext context) {

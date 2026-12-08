@@ -87,6 +87,11 @@ class _ProfileSettingsFormState extends State<ProfileSettingsForm> {
             bColor: Colors.transparent,            
             text: context.coreL10n.profileDeleteTitle.toUpperCase(),
             onTap: () => _onDeleteProfileTapped(context),
+            borderSide: BorderSide(
+              color: Colors.black,
+              width: 3,
+              strokeAlign: BorderSide.strokeAlignOutside,
+            ),
           ).reveal(6),
         ],
       ),
