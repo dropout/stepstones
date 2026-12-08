@@ -48,8 +48,12 @@ class _ProfileBasicsFieldsState extends State<ProfileBasicsFields> {
   }
 
   void _showImageErrorSnackBar(BuildContext context) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(ProfileLocalizations.of(context).profileImageUploadError), duration: const Duration(seconds: 3)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(ProfileLocalizations.of(context).profileImageUploadError),
+        duration: const Duration(seconds: 3),
+      ),
+    );
   }
 
   void _onProfileImagePickerError(BuildContext context, ProfileImagePickerError errorType, dynamic error) {
@@ -94,49 +98,35 @@ class _ProfileBasicsFieldsState extends State<ProfileBasicsFields> {
 
   // First name first or last name first depending on locale
   List<Widget> _buildNameInputs(BuildContext context) {
-    Locale locale = Localizations.localeOf(context);
-    if (locale.languageCode.toLowerCase() == 'hu') {
-      return [
-        AppTextInput(
-          name: 'lastName',
-          keyboardType: .name,
-          label: ProfileLocalizations.of(context).profileLastnameLabel,
-          key: const Key('profile_edit_form_last_name_input'),
-          initialValue: profile.lastName,
-          validator: FormBuilderValidators.compose([FormBuilderValidators.required()]),
-          onChanged: _onLastNameChanged,
-        ),
-        Gap.medium(),
-        AppTextInput(
-          name: 'firstName',
-          keyboardType: .name,
-          label: ProfileLocalizations.of(context).profileFirstnameLabel,
-          key: const Key('profile_edit_form_first_name_input'),
-          initialValue: profile.firstName,
-          validator: FormBuilderValidators.compose([FormBuilderValidators.required()]),
-          onChanged: _onFirstNameChanged,
-        ),
-      ];
-    } else {
-      return [
-        AppTextInput(
-          name: 'firstName',
-          label: ProfileLocalizations.of(context).profileFirstnameLabel,
-          key: const Key('profile_edit_form_first_name_input'),
-          initialValue: profile.firstName,
-          validator: FormBuilderValidators.compose([FormBuilderValidators.required()]),
-          onChanged: _onFirstNameChanged,
-        ),
-        Gap.medium(),
-        AppTextInput(
-          name: 'lastName',
-          label: ProfileLocalizations.of(context).profileLastnameLabel,
-          key: const Key('profile_edit_form_last_name_input'),
-          initialValue: profile.lastName,
-          validator: FormBuilderValidators.compose([FormBuilderValidators.required()]),
-          onChanged: _onLastNameChanged,
-        ),
-      ];
-    }
+    final l10n = ProfileLocalizations.of(context);
+    final lastNameFirst = Localizations.localeOf(context).languageCode.toLowerCase() == 'hu';
+
+
+    return lastNameFirst
+        ? [_buildLastname(.next, l10n), Gap.medium(), _buildFirstname(.done, l10n)]
+        : [_buildFirstname(.next, l10n), Gap.medium(), _buildLastname(.done, l10n)];
   }
+
+  Widget _buildLastname(TextInputAction action, ProfileLocalizations l10n) => AppTextInput(
+    name: 'lastName',
+    keyboardType: .name,
+    textInputAction: action,
+    label: l10n.profileLastnameLabel,
+    key: const Key('profile_edit_form_last_name_input'),
+    initialValue: profile.lastName,
+    validator: FormBuilderValidators.compose([FormBuilderValidators.required()]),
+    onChanged: _onLastNameChanged,
+  );
+
+  Widget _buildFirstname(TextInputAction action, ProfileLocalizations l10n) => AppTextInput(
+    name: 'firstName',
+    keyboardType: .name,
+    textInputAction: action,
+    label: l10n.profileFirstnameLabel,
+    key: const Key('profile_edit_form_first_name_input'),
+    initialValue: profile.firstName,
+    validator: FormBuilderValidators.compose([FormBuilderValidators.required()]),
+    onChanged: _onFirstNameChanged,
+  );
+
 }

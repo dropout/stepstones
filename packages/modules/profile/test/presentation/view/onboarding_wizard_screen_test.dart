@@ -12,11 +12,23 @@ import 'package:profile/src/presentation/view/wizard/onboarding_features_step.da
 import 'package:profile/src/presentation/view/wizard/onboarding_wizard_step_indicator.dart';
 import 'package:profile/src/presentation/view/screen/onboarding_wizard_screen.dart';
 
+import 'package:profile/src/presentation/viewmodel/onboarding_wizard_cubit.dart';
 import 'package:profile/src/presentation/viewmodel/profile_edit_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter/widgets.dart'
-    show AnimatedSwitcher, EditableText, Key, Locale, Offset, Overlay, OverlayEntry, Size, Text;
+    show
+        AnimatedOpacity,
+        AnimatedSwitcher,
+        EditableText,
+        IgnorePointer,
+        Key,
+        Locale,
+        Offset,
+        Overlay,
+        OverlayEntry,
+        Size,
+        Text;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:mocktail_image_network/mocktail_image_network.dart';
@@ -203,6 +215,107 @@ void main() {
         // Content column is maxContentWidth wide, inset by the screen padding on both sides.
         expect(card.width, DesignSpec.maxContentWidth - 2 * DesignSpec.space16);
         expect(card.center.dx, 512);
+      });
+    });
+
+    testWidgets('hides the bottom action while the keyboard is open', (WidgetTester tester) async {
+      addTearDown(tester.view.resetViewInsets);
+      await mockNetworkImages(() async {
+        final profile = Faker().createProfile();
+        when(() => mockProfileEditCubit.state).thenReturn(ProfileEditState.loaded(profile: profile));
+        when(() => mockProfileEditCubit.stream)
+            .thenAnswer((_) => Stream<ProfileEditState>.fromIterable([ProfileEditState.loaded(profile: profile)]));
+
+        await tester.pumpWidget(
+          ProfileTestHelper.withLocalizationProvider(
+            MultiProvider(
+              providers: [
+                Provider<Services>.value(value: mockServices),
+                BlocProvider<ProfileEditCubit>(create: (context) => mockProfileEditCubit),
+              ],
+              child: ShaderRenderingScope(
+                enabled: false,
+                child: OnboardingWizardScreen(profileId: 'test_profile_id', initialStep: OnboardingWizardStep.basics),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        double actionOpacity() => tester
+            .widget<AnimatedOpacity>(find.ancestor(of: find.byType(AppButton), matching: find.byType(AnimatedOpacity)))
+            .opacity;
+        bool actionIgnored() => tester
+            .widget<IgnorePointer>(
+              find.ancestor(of: find.byType(AnimatedOpacity), matching: find.byType(IgnorePointer)).first,
+            )
+            .ignoring;
+        expect(actionOpacity(), 1.0);
+        expect(actionIgnored(), isFalse);
+
+        tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+        await tester.pump();
+        expect(actionOpacity(), 0.0);
+        expect(actionIgnored(), isTrue);
+
+        tester.view.resetViewInsets();
+        await tester.pumpAndSettle();
+        expect(actionOpacity(), 1.0);
+        expect(actionIgnored(), isFalse);
+      });
+    });
+
+    testWidgets('next on the first name field moves focus to the second, done closes the keyboard', (
+      WidgetTester tester,
+    ) async {
+      await mockNetworkImages(() async {
+        final profile = Faker().createProfile();
+        when(() => mockProfileEditCubit.state).thenReturn(ProfileEditState.loaded(profile: profile));
+        when(() => mockProfileEditCubit.stream)
+            .thenAnswer((_) => Stream<ProfileEditState>.fromIterable([ProfileEditState.loaded(profile: profile)]));
+
+        await tester.pumpWidget(
+          ProfileTestHelper.withLocalizationProvider(
+            // Text fields need an Overlay for their selection handles.
+            Overlay(
+              initialEntries: [
+                OverlayEntry(
+                  builder: (_) => MultiProvider(
+                    providers: [
+                      Provider<Services>.value(value: mockServices),
+                      BlocProvider<ProfileEditCubit>(create: (context) => mockProfileEditCubit),
+                    ],
+                    child: ShaderRenderingScope(
+                      enabled: false,
+                      child: OnboardingWizardScreen(
+                        profileId: 'test_profile_id',
+                        initialStep: OnboardingWizardStep.basics,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        EditableText field(int index) => tester.widget<EditableText>(find.byType(EditableText).at(index));
+        expect(find.byType(EditableText), findsNWidgets(2));
+        expect(field(0).textInputAction, TextInputAction.next);
+        expect(field(1).textInputAction, TextInputAction.done);
+
+        await tester.showKeyboard(find.byType(EditableText).at(0));
+        expect(field(0).focusNode.hasFocus, isTrue);
+
+        await tester.testTextInput.receiveAction(TextInputAction.next);
+        await tester.pump();
+        expect(field(0).focusNode.hasFocus, isFalse);
+        expect(field(1).focusNode.hasFocus, isTrue);
+
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await tester.pump();
+        expect(field(1).focusNode.hasFocus, isFalse);
       });
     });
 
