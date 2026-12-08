@@ -7,8 +7,7 @@ import 'package:social/src/data/datasource/presence_data_provider.dart';
 import 'package:social/src/domain/entity/presence_entity.dart';
 import 'package:social/src/domain/entity/presence_query_options_entity.dart';
 
-class FirebasePresenceDataProvider extends FirebaseDataProvider<PresenceEntity>
-    implements PresenceDataProvider {
+class FirebasePresenceDataProvider extends FirebaseDataProvider<PresenceEntity> implements PresenceDataProvider {
   FirebasePresenceDataProvider(FirebaseFirestore fireStore)
     : super(
         fireStore
@@ -19,10 +18,13 @@ class FirebasePresenceDataProvider extends FirebaseDataProvider<PresenceEntity>
             ),
       );
 
-  // Firestore TTL policies require a Timestamp field.
+  // Firestore TTL policies require a Timestamp field; millisecond precision
+  // matches startedAt, so the rules' 24h upper bound is not exceeded by micros.
   static Map<String, dynamic> toFirestoreData(PresenceEntity presence) => {
     ...presence.toFireStore(),
-    'expireAt': Timestamp.fromDate(presence.expireAt),
+    'expireAt': Timestamp.fromMillisecondsSinceEpoch(
+      presence.expireAt.millisecondsSinceEpoch,
+    ),
   };
 
   static PresenceEntity fromFirestoreData(Map<String, dynamic> data) => PresenceEntity.fromJson({
@@ -72,13 +74,8 @@ class FirebasePresenceDataProvider extends FirebaseDataProvider<PresenceEntity>
       throw UnimplementedError('Not implemented to avoid complexity and cost!');
 
   Query<PresenceEntity> _buildTimeBasedQuery(Duration windowSize, int limit) {
-    final timeThreshold = clock
-        .now()
-        .subtract(windowSize)
-        .millisecondsSinceEpoch;
-    return collectionRef
-        .where('startedAt', isGreaterThanOrEqualTo: timeThreshold)
-        .limit(limit);
+    final timeThreshold = clock.now().subtract(windowSize).millisecondsSinceEpoch;
+    return collectionRef.where('startedAt', isGreaterThanOrEqualTo: timeThreshold).limit(limit);
   }
 
   Query<PresenceEntity> _buildLocationAndTimeBasedQuery({
@@ -115,10 +112,7 @@ class FirebasePresenceDataProvider extends FirebaseDataProvider<PresenceEntity>
         )
         .where(
           'startedAt',
-          isGreaterThanOrEqualTo: clock
-              .now()
-              .subtract(windowSize)
-              .millisecondsSinceEpoch,
+          isGreaterThanOrEqualTo: clock.now().subtract(windowSize).millisecondsSinceEpoch,
         )
         .limit(limit);
 
@@ -142,13 +136,8 @@ class FirebasePresenceDataProvider extends FirebaseDataProvider<PresenceEntity>
     List<PresenceEntity> presenceList,
     Location location,
   ) {
-    final withLocation = presenceList
-        .where((presence) => presence.location != null)
-        .toList();
-
-    final withoutLocation = presenceList
-        .where((presence) => presence.location == null)
-        .toList();
+    final withLocation = presenceList.where((presence) => presence.location != null).toList();
+    final withoutLocation = presenceList.where((presence) => presence.location == null).toList();
 
     withLocation.sort((a, b) {
       final distanceA = location.distanceTo(a.location!);

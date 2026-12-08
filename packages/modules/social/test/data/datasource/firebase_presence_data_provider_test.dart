@@ -20,6 +20,23 @@ void main() {
     expect(data['expireAt'], Timestamp.fromDate(presence.expireAt));
   });
 
+  test('toFirestoreData drops sub-millisecond precision from expireAt', () {
+    final preciseStart = DateTime(2026, 12, 4, 8, 0, 0, 123, 456);
+    final data = FirebasePresenceDataProvider.toFirestoreData(
+      presence.copyWith(
+        startedAt: preciseStart,
+        expireAt: preciseStart.add(const Duration(hours: 24)),
+      ),
+    );
+
+    final expireAt = data['expireAt'] as Timestamp;
+    expect(
+      expireAt.millisecondsSinceEpoch - (data['startedAt'] as int),
+      const Duration(hours: 24).inMilliseconds,
+    );
+    expect(expireAt.nanoseconds % 1000000, 0);
+  });
+
   test('fromFirestoreData reads back what toFirestoreData wrote', () {
     final data = FirebasePresenceDataProvider.toFirestoreData(presence);
 
