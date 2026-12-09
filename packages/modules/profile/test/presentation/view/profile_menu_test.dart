@@ -51,7 +51,7 @@ void main() {
         expect(find.byKey(const Key('profile_menu_edit_profile_tile')), findsOneWidget);
         expect(find.byKey(const Key('profile_menu_session_history_tile')), findsOneWidget);
         expect(find.byKey(const Key('profile_menu_statistics_tile')), findsOneWidget);
-        expect(find.byKey(const Key('profile_menu_donate_tile')), findsOneWidget);
+        expect(find.byKey(const Key('profile_menu_support_tile')), findsOneWidget);
         expect(find.byKey(const Key('profile_menu_settings_tile')), findsOneWidget);
         expect(find.byKey(const Key('profile_menu_signout_tile')), findsOneWidget);
       });

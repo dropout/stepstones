@@ -66,7 +66,7 @@ export 'src/navigator/session_navigator.dart';
 export 'src/navigator/social_navigator.dart';
 export 'src/navigator/timer_navigator.dart';
 export 'src/navigator/stats_navigator.dart';
-export 'src/navigator/donate_navigator.dart';
+export 'src/navigator/support_navigator.dart';
 
 export 'src/presentation/app_keys.dart';
 export 'src/presentation/auth_guarded_route_data.dart';

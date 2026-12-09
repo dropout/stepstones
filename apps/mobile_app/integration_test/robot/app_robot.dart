@@ -6,7 +6,7 @@ import 'package:firebase_provider/firebase_provider.dart';
 import 'package:mobile_app/app.dart';
 import 'package:mobile_app/bootstrap/init_result.dart';
 import 'package:mobile_app/bootstrap/initializer.dart';
-import 'package:mobile_app/bootstrap/donate_configs.dart';
+import 'package:mobile_app/bootstrap/support_configs.dart';
 
 
 class AppRobot {
@@ -19,7 +19,7 @@ class AppRobot {
     final testPlatformErrorHandler = PlatformDispatcher.instance.onError;
     InitResult initResult = await Initializer().init(
       firebaseProvider,
-      donateConfig: DonateConfigs.off,
+      supportConfig: SupportConfigs.off,
     );
     FlutterError.onError = testErrorHandler;
     PlatformDispatcher.instance.onError = testPlatformErrorHandler;

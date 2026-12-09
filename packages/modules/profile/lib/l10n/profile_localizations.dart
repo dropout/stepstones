@@ -107,11 +107,11 @@ abstract class ProfileLocalizations {
   /// **'Edit profile'**
   String get editProfile;
 
-  /// No description provided for @donate.
+  /// No description provided for @support.
   ///
   /// In en, this message translates to:
   /// **'Support Stepstones'**
-  String get donate;
+  String get support;
 
   /// No description provided for @profileImageLabel.
   ///

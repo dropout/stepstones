@@ -17,7 +17,7 @@ workspace:
   - packages/modules/admin/admin_stats
   - packages/modules/app_events
   - packages/modules/auth
-  - packages/modules/donate
+  - packages/modules/support
   - packages/modules/home
   - packages/modules/practice/timer
   - packages/modules/practice/chanting    

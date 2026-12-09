@@ -19,7 +19,7 @@ class ProfileLocalizationsEn extends ProfileLocalizations {
   String get editProfile => 'Edit profile';
 
   @override
-  String get donate => 'Support Stepstones';
+  String get support => 'Support Stepstones';
 
   @override
   String get profileImageLabel => 'Profile image';

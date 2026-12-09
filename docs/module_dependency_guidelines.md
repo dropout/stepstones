@@ -26,7 +26,6 @@ Keep modules cohesive, testable, and easy to evolve by avoiding unnecessary or c
 - `packages/core/` (shared foundation, depends on no feature module)
 - `packages/modules/app_events`
 - `packages/modules/auth`
-- `packages/modules/donate`
 - `packages/modules/home`
 - `packages/modules/practice/chanting`
 - `packages/modules/session`
@@ -34,6 +33,7 @@ Keep modules cohesive, testable, and easy to evolve by avoiding unnecessary or c
 - `packages/modules/profile`
 - `packages/modules/social`
 - `packages/modules/stats`
+- `packages/modules/support`
 
 Feature modules are separate packages. Their internal structure is described in the [module development guidelines](./module_development_guidelines.md#package-structure).
 
@@ -68,7 +68,7 @@ flowchart TB
    chanting --> social
    chanting --> app_events
    profile --> app_events
-   donate --> auth
+   support --> auth
 ```
 
 The `practice` box groups packages by folder; it is not itself a package. In this feature-to-feature graph, `auth` is the lowest-level feature dependency. `app_events` has no declared dependencies on other feature packages.

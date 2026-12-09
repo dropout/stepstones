@@ -32,7 +32,7 @@ Stepstones reads like a page from a temple manuscript: a warm, procedurally text
 |---|---|---|---|
 | Seal Crimson | `#BB0A11` | `--color-seal` | Start-session button gradient stop A. The one call to begin. |
 | Ember | `#E4002B` | `--color-ember` | Start-session gradient stop B; animated by the `gradient_flow` shader. |
-| Crimson | `#B22222` | `--color-crimson` | Theme seed color, stadium base under the shader, donate buttons. **Target:** fold into Seal Crimson. |
+| Crimson | `#B22222` | `--color-crimson` | Theme seed color, stadium base under the shader, the support screen's tip button. **Target:** fold into Seal Crimson. |
 | Gilt | `#EFBF04` | `--color-gilt` | "Lit" state only: the chanted word, a selected interval/warm-up value, an add affordance. |
 
 ### Status
@@ -179,7 +179,7 @@ Chalk text and icons over dark imagery; disabled controls at white 54%. The acti
 ## Do's and Don'ts
 
 ### Do
-- Use Seal Crimson for one action per screen: starting a session (donate is the only other exception).
+- Use Seal Crimson for one action per screen: starting a session (the support screen's tip button is the only other exception).
 - Put content on Vellum cards over the Parchment canvas; use Ochre Well to recess, never to raise.
 - Use Roboto Condensed for every changing number: timers, durations, counts.
 - Reveal lists with the stagger helpers (`reveal(order)`, `revealListAnimation`): 640ms ease-out fade, 64ms apart.

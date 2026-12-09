@@ -15,10 +15,10 @@ Order matters; later steps depend on earlier ones:
 5. Shader preloading, remote settings defaults and fetch, initial auth session.
 
 ## DI order (`app_di.dart`)
-core -> auth -> profile -> social -> session -> stats -> timer -> chanting -> home -> donate. A new module registers after everything it resolves at registration time.
+core -> auth -> profile -> social -> session -> stats -> timer -> chanting -> home -> support. A new module registers after everything it resolves at registration time.
 
 After all registrations, `registerDependencies()` starts the app event bus handlers (`startSessionEventHandlers()`, `startProfileEventHandlers()`, `startStatsEventHandlers()`) before any UI runs; a handler that is never started misses events silently.
-Then `startDonateModule()` configures RevenueCat with the flavor's `DonateConfigs` key and links purchases to the signed-in account; an empty key keeps purchases off.
+Then `startSupportModule()` configures RevenueCat with the flavor's `SupportConfigs` key and links purchases to the signed-in account; an empty key keeps purchases off.
 
 ## Integration tests
 `integration_test/` uses journeys + robots; signed-in journeys log in with a test account. Run from `apps/mobile_app`: `flutter test integration_test/<file>.dart --flavor <flavor> --dart-define=IS_TEST=true --dart-define=TEST_USER_EMAIL=<email> --dart-define=TEST_USER_PASSWORD=<password>`.

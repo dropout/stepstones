@@ -24,7 +24,7 @@ Stepstones is a Flutter meditation timer app (Dart) built as feature modules fol
 - `apps/mobile_app/`: mobile app shell; flavor entry points `lib/main_<flavor>.dart`, DI and routes in `lib/bootstrap/`, `integration_test/`.
 - `apps/admin_app/`: macOS admin app shell. `apps/widgetbook/`: widget catalog.
 - `packages/core/`: shared foundation (app entry point, DI, utilities); depends on no other module.
-- `packages/modules/`: feature modules: `auth`, `app_events`, `donate`, `home`, `profile`, `session`, `social`, `stats`, `practice/timer`, `practice/chanting`.
+- `packages/modules/`: feature modules: `auth`, `app_events`, `home`, `profile`, `session`, `social`, `stats`, `support`, `practice/timer`, `practice/chanting`.
 - `packages/modules/admin/`: admin-app-only modules (`admin_access`, `admin_chants`, `admin_presence`, `admin_stats`); never a dependency of `mobile_app`.
 - `packages/`: shared libraries `chant_schema`, `firebase_provider` (incl. emulator config), `assets`, `bar_chart`, `particle_field`, `stepstones_lints` (boundary lint plugin, not enabled yet).
 - `support/firebase/`: per-flavor backend source and config; `staging/rules_test/` tests the security rules.

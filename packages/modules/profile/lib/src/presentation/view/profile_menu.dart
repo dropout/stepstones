@@ -25,8 +25,8 @@ class const ProfileMenu({
     context.hapticsTap();
   }
 
-  void _onDonateTapped(BuildContext context) {
-    context.services.donateNavigator.navigateToDonateScreen();
+  void _onSupportTapped(BuildContext context) {
+    context.services.supportNavigator.navigateToSupportScreen();
     context.hapticsTap();
   }
 
@@ -95,11 +95,11 @@ class const ProfileMenu({
           const Divider(height: 0),
           ProfileMenuTile(
             title: Text(
-              ProfileLocalizations.of(context).donate,
+              ProfileLocalizations.of(context).support,
               style: textStyle,
             ),
-            onTap: () => _onDonateTapped(context),
-            key: const Key('profile_menu_donate_tile'),
+            onTap: () => _onSupportTapped(context),
+            key: const Key('profile_menu_support_tile'),
           ),
           const Divider(height: 0),
           ProfileMenuTile(

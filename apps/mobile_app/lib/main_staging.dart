@@ -7,7 +7,7 @@ import 'package:mobile_app/bootstrap/init_error_display.dart';
 
 import 'bootstrap/init_result.dart';
 import 'bootstrap/initializer.dart';
-import 'bootstrap/donate_configs.dart';
+import 'bootstrap/support_configs.dart';
 
 
 void main() async {
@@ -33,7 +33,7 @@ void main() async {
 
     InitResult initResult = await Initializer().init(
       firebaseProvider,
-      donateConfig: DonateConfigs.staging,
+      supportConfig: SupportConfigs.staging,
     );
     runApp(App(
       initResult: initResult,

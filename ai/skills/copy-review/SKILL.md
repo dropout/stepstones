@@ -19,7 +19,7 @@ description: 'Review user-facing copy (ARB strings, native permission strings) i
 
 - Review only the packages you were assigned. One writer per package.
 - English (`*_en.arb`) only, unless the brief says otherwise. Leave `*_hu.arb` untouched; Hungarian is a later step.
-- Skip the donate module unless it is your assigned scope; it has its own review.
+- Skip the support module unless it is your assigned scope; it has its own review.
 - Never edit generated files (`*_localizations*.dart`); regenerate.
 - Do not rename ARB keys or change placeholders/plural structure unless a plural branch is broken.
 

@@ -247,7 +247,7 @@ packages/
   assets/              Fonts, images, sounds, haptics, shaders
   firebase_provider/   Firebase SDK access and emulator configuration
   modules/             Feature modules: auth, home, profile, session, social,
-                       stats, donate, practice/timer, practice/chanting
+                       stats, support, practice/timer, practice/chanting
   particle_field/      Particle system package
   bar_chart/           Bar chart package
   stepstones_lints/    Analyzer plugin for module boundary rules

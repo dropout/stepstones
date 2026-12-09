@@ -86,7 +86,7 @@ The mobile app is the composition root: it initializes shared services, register
 flowchart TB
     user["User"]
     app["mobile_app<br/>Flutter shell and composition root"]
-    features["Feature packages<br/>auth · home · profile · timer · chanting<br/>session · social · stats · donate"]
+    features["Feature packages<br/>auth · home · profile · timer · chanting<br/>session · social · stats · support"]
     shared["Shared packages<br/>core · assets · firebase_provider"]
     firebase["Firebase services<br/>Auth · Firestore · Storage · Remote Config<br/>Analytics · Crashlytics · Cloud Functions"]
     device["Device resources<br/>Drift chant cache · local files · audio/OS services<br/>HydratedBloc storage"]

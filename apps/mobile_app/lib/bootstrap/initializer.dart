@@ -18,7 +18,7 @@ import 'package:profile/profile.dart';
 import 'package:timer/timer.dart';
 import 'package:chanting/chanting.dart';
 import 'package:session/session.dart';
-import 'package:donate/donate.dart';
+import 'package:support/support.dart';
 import 'package:stats/stats.dart';
 import 'package:social/social.dart';
 
@@ -34,7 +34,7 @@ class Initializer with LoggerMixin {
   /// the result of the initialization process.
   Future<InitResult> init(
     FirebaseProvider firebaseProvider, {
-    required DonateConfig donateConfig,
+    required SupportConfig supportConfig,
   }) async {
     logger.t('Starting initialization process...');
 
@@ -81,7 +81,7 @@ class Initializer with LoggerMixin {
         ...$sessionRoutes,
         ...$socialRoutes,
         ...$statsRoutes,
-        ...$donateRoutes,
+        ...$supportRoutes,
       ],
       // errorBuilder: (context, state) => ErrorPage(error: state.error.toString()),
     );
@@ -90,7 +90,7 @@ class Initializer with LoggerMixin {
     GetIt.I.registerSingleton<FirebaseProvider>(FirebaseProvider());
     GetIt.I.registerSingleton<GoRouter>(router);
     GetIt.I.registerSingleton<AppAudioHandler>(audioHandler);
-    await GetIt.I.registerDependencies(donateConfig: donateConfig);
+    await GetIt.I.registerDependencies(supportConfig: supportConfig);
 
     logger.t('Installing global error handlers');
     installGlobalErrorHandlers(GetIt.I<CrashlyticsService>());

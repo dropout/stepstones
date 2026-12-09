@@ -1,4 +1,4 @@
-import 'package:core/src/navigator/donate_navigator.dart';
+import 'package:core/src/navigator/support_navigator.dart';
 import 'package:core/src/navigator/stats_navigator.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:get_it/get_it.dart';
@@ -47,7 +47,7 @@ class Services {
   final SocialNavigator socialNavigator;
   final TimerNavigator timerNavigator;
   final StatsNavigator statsNavigator;
-  final DonateNavigator donateNavigator;
+  final SupportNavigator supportNavigator;
 
   /// Injectable so widget tests can avoid the sqflite / path_provider backed default.
   final BaseCacheManager imageCacheManager;
@@ -73,7 +73,7 @@ class Services {
     required this.socialNavigator,
     required this.timerNavigator,
     required this.statsNavigator,
-    required this.donateNavigator,
+    required this.supportNavigator,
   });
 }
 
@@ -101,7 +101,7 @@ class ServicesBuilder {
       socialNavigator: GetIt.I.get<SocialNavigator>(),
       timerNavigator: GetIt.I.get<TimerNavigator>(),
       statsNavigator: GetIt.I.get<StatsNavigator>(),
-      donateNavigator: GetIt.I.get<DonateNavigator>(),
+      supportNavigator: GetIt.I.get<SupportNavigator>(),
 
       shaderService: GetIt.I.get<ShaderService>(),
       functionsService: GetIt.I.get<FunctionsService>(),

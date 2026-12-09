@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:core/core.dart';
 import 'package:auth/auth.dart';
-import 'package:donate/donate.dart';
+import 'package:support/support.dart';
 import 'package:stats/stats.dart';
 import 'package:social/social.dart';
 import 'package:profile/profile.dart';
@@ -71,7 +71,7 @@ class App extends StatelessWidget {
           AppLocalizations.delegate,
           AuthLocalizations.delegate,
           CoreLocalizations.delegate,
-          DonateLocalizations.delegate,
+          SupportLocalizations.delegate,
           StatsLocalizations.delegate,
           SocialLocalizations.delegate,
           ProfileLocalizations.delegate,
