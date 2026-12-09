@@ -89,47 +89,173 @@ abstract class DonateLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hu')];
 
-  /// No description provided for @donate.
-  ///
-  /// In en, this message translates to:
-  /// **'Donate'**
-  String get donate;
-
-  /// No description provided for @donatePromptTitle.
+  /// No description provided for @supportTitle.
   ///
   /// In en, this message translates to:
   /// **'Support {appName}'**
-  String donatePromptTitle(String appName);
+  String supportTitle(String appName);
 
-  /// No description provided for @donateBody1.
+  /// No description provided for @supportBody1.
   ///
   /// In en, this message translates to:
-  /// **'{appName} is free, with no ads. Donations help pay for running costs and further development.'**
-  String donateBody1(String appName);
+  /// **'{appName} is free, with no ads. Your support helps pay for running costs and further development.'**
+  String supportBody1(String appName);
 
-  /// No description provided for @donateBody2.
+  /// No description provided for @supportBody2.
   ///
   /// In en, this message translates to:
-  /// **'Giving is optional. Every feature stays the same, whether or not you donate.'**
-  String get donateBody2;
+  /// **'Supporting is optional. Every feature stays the same, whether or not you do.'**
+  String get supportBody2;
 
-  /// No description provided for @donateCustomAmount.
+  /// No description provided for @supportStatusActive.
   ///
   /// In en, this message translates to:
-  /// **'Other amount'**
-  String get donateCustomAmount;
+  /// **'You\'re a monthly supporter. Thank you.'**
+  String get supportStatusActive;
 
-  /// No description provided for @donateCustomAmountTitle.
+  /// No description provided for @supportStatusPast.
   ///
   /// In en, this message translates to:
-  /// **'Enter an amount'**
-  String get donateCustomAmountTitle;
+  /// **'Thank you for supporting {appName}.'**
+  String supportStatusPast(String appName);
 
-  /// No description provided for @donatePaymentUnavailable.
+  /// No description provided for @supportTipTitle.
   ///
   /// In en, this message translates to:
-  /// **'Donations aren\'t available yet. Thanks for thinking of it.'**
-  String get donatePaymentUnavailable;
+  /// **'One-time tip'**
+  String get supportTipTitle;
+
+  /// No description provided for @supportTipButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Send tip'**
+  String get supportTipButton;
+
+  /// No description provided for @supportMonthlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly support'**
+  String get supportMonthlyTitle;
+
+  /// No description provided for @supportMonthlyTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} per month. Renews automatically until you cancel. You can cancel at any time in your store account settings.'**
+  String supportMonthlyTerms(String price);
+
+  /// No description provided for @supportMonthlyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Support monthly'**
+  String get supportMonthlyButton;
+
+  /// No description provided for @supportManageSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage subscription'**
+  String get supportManageSubscription;
+
+  /// No description provided for @supportRestorePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get supportRestorePurchases;
+
+  /// No description provided for @supportTermsOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get supportTermsOfUse;
+
+  /// No description provided for @supportPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get supportPrivacyPolicy;
+
+  /// No description provided for @supportUnavailableHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Support isn\'t available right now'**
+  String get supportUnavailableHeadline;
+
+  /// No description provided for @supportUnavailableText.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection, then try again.'**
+  String get supportUnavailableText;
+
+  /// No description provided for @supportTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get supportTryAgain;
+
+  /// No description provided for @supportThanksHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you'**
+  String get supportThanksHeadline;
+
+  /// No description provided for @supportTipThanksText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tip helps keep {appName} running.'**
+  String supportTipThanksText(String appName);
+
+  /// No description provided for @supportSubscribedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your monthly support is active. You can cancel at any time in your store account settings.'**
+  String get supportSubscribedText;
+
+  /// No description provided for @supportPendingHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment pending'**
+  String get supportPendingHeadline;
+
+  /// No description provided for @supportPendingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchase completes once it\'s approved.'**
+  String get supportPendingText;
+
+  /// No description provided for @supportNotAllowedHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases are turned off'**
+  String get supportNotAllowedHeadline;
+
+  /// No description provided for @supportNotAllowedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases aren\'t allowed on this device. You can change this in your device settings.'**
+  String get supportNotAllowedText;
+
+  /// No description provided for @supportRestoredHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases restored'**
+  String get supportRestoredHeadline;
+
+  /// No description provided for @supportRestoredText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your earlier support is linked to this account.'**
+  String get supportRestoredText;
+
+  /// No description provided for @supportNothingToRestoreHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to restore'**
+  String get supportNothingToRestoreHeadline;
+
+  /// No description provided for @supportNothingToRestoreText.
+  ///
+  /// In en, this message translates to:
+  /// **'No earlier purchases were found for this store account.'**
+  String get supportNothingToRestoreText;
 }
 
 class _DonateLocalizationsDelegate extends LocalizationsDelegate<DonateLocalizations> {

@@ -6,6 +6,7 @@ import 'package:firebase_provider/firebase_provider.dart';
 import 'package:mobile_app/app.dart';
 import 'package:mobile_app/bootstrap/init_result.dart';
 import 'package:mobile_app/bootstrap/initializer.dart';
+import 'package:mobile_app/bootstrap/donate_configs.dart';
 
 
 class AppRobot {
@@ -16,7 +17,10 @@ class AppRobot {
     // The app routes errors to Crashlytics; the test binding needs its own handlers back.
     final testErrorHandler = FlutterError.onError;
     final testPlatformErrorHandler = PlatformDispatcher.instance.onError;
-    InitResult initResult = await Initializer().init(firebaseProvider);
+    InitResult initResult = await Initializer().init(
+      firebaseProvider,
+      donateConfig: DonateConfigs.off,
+    );
     FlutterError.onError = testErrorHandler;
     PlatformDispatcher.instance.onError = testPlatformErrorHandler;
     final app = App(initResult: initResult);

@@ -110,7 +110,7 @@ abstract class ProfileLocalizations {
   /// No description provided for @donate.
   ///
   /// In en, this message translates to:
-  /// **'Donate'**
+  /// **'Support Stepstones'**
   String get donate;
 
   /// No description provided for @profileImageLabel.

@@ -32,7 +32,10 @@ import 'app_di.dart';
 class Initializer with LoggerMixin {
   /// Initializes the application and returns
   /// the result of the initialization process.
-  Future<InitResult> init(FirebaseProvider firebaseProvider) async {
+  Future<InitResult> init(
+    FirebaseProvider firebaseProvider, {
+    required DonateConfig donateConfig,
+  }) async {
     logger.t('Starting initialization process...');
 
     logger.t('Configuring HydratedBloc storage');
@@ -87,7 +90,7 @@ class Initializer with LoggerMixin {
     GetIt.I.registerSingleton<FirebaseProvider>(FirebaseProvider());
     GetIt.I.registerSingleton<GoRouter>(router);
     GetIt.I.registerSingleton<AppAudioHandler>(audioHandler);
-    await GetIt.I.registerDependencies();
+    await GetIt.I.registerDependencies(donateConfig: donateConfig);
 
     logger.t('Installing global error handlers');
     installGlobalErrorHandlers(GetIt.I<CrashlyticsService>());

@@ -1,78 +1,40 @@
 import 'package:core/core.dart';
+import 'package:donate/src/domain/entity/support_product_entity.dart';
 import 'package:material_ui/material_ui.dart';
 
-class AmountSelector extends StatefulWidget {
-
-  final Function(double)? onChange;
-  final AmountSelectorController? controller;
+/// Tip choices labelled with the store's localized prices.
+class AmountSelector extends StatelessWidget {
+  final List<SupportProductEntity> tips;
+  final String? selectedTipId;
+  final ValueChanged<String>? onSelect;
 
   const AmountSelector({
-    this.onChange,
-    this.controller,
-    super.key
+    required this.tips,
+    this.selectedTipId,
+    this.onSelect,
+    super.key,
   });
 
   @override
-  State<AmountSelector> createState() => _AmountSelectorState();
-}
-
-class _AmountSelectorState
-  extends State<AmountSelector>
-  implements AmountSelectorControllerDelegate {
-
-  final availableAmounts = [5.0, 10.0, 25.0, 50.0, 100.0, 200.0];
-  double selectedAmount = 0.0;
-
-  bool get hasSelectedAmount => selectedAmount > 0.0;
-
-  @override
-  void initState() {
-    widget.controller?.attachDelegate(this);
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    widget.controller?.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return Column(
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: DesignSpec.space16,
+      runSpacing: DesignSpec.space16,
       children: [
-        Wrap(
-          spacing: DesignSpec.space16,
-          runSpacing: DesignSpec.space16,
-          children: availableAmounts.map((amount) => AmountSelectorItem(
-            text: '\$${amount.toStringAsFixed(0)}',
-            isSelected: selectedAmount == amount,
-            onTap: () {
-              if (selectedAmount == amount) {
-                amount = 0.0; // Deselect if tapped again
-              }
-              setState(() {
-                selectedAmount = amount;
-              });
-              widget.onChange?.call(amount);
-            },
-          )).toList(),
-        ),
+        for (final tip in tips)
+          AmountSelectorItem(
+            key: Key('amount_selector_item_${tip.id}'),
+            text: tip.priceLabel,
+            isSelected: tip.id == selectedTipId,
+            onTap: onSelect == null ? null : () => onSelect!(tip.id),
+          ),
       ],
     );
-  }
-
-  @override
-  void clearSelection() {
-    setState(() {
-      selectedAmount = 0.0;
-    });
-    widget.onChange?.call(0.0);
   }
 }
 
 class AmountSelectorItem extends StatelessWidget {
-
   final String text;
   final bool isSelected;
   final VoidCallback? onTap;
@@ -93,7 +55,6 @@ class AmountSelectorItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     final bColor = isSelected ? AppColors.redAccent : Colors.black;
     final fColor = Colors.white;
 
@@ -101,9 +62,7 @@ class AmountSelectorItem extends StatelessWidget {
       onTap: () => _tapped(context),
       child: AnimatedContainer(
         duration: Durations.short4,
-        constraints: BoxConstraints(
-          minWidth: 96,
-        ),
+        constraints: BoxConstraints(minWidth: 96),
         padding: EdgeInsets.symmetric(
           vertical: DesignSpec.space12,
           horizontal: DesignSpec.space16,
@@ -119,31 +78,8 @@ class AmountSelectorItem extends StatelessWidget {
             color: fColor,
             fontWeight: FontWeight.w900,
           ),
-        )
+        ),
       ),
     );
   }
-
-}
-
-abstract interface class AmountSelectorControllerDelegate {
-  void clearSelection();
-}
-
-class AmountSelectorController {
-
-  AmountSelectorControllerDelegate? _delegate;
-  
-  void attachDelegate(AmountSelectorControllerDelegate delegate) {
-    _delegate = delegate;
-  }
-
-  void clearSelection() {
-    _delegate?.clearSelection();
-  }
-  
-  void dispose() {
-    _delegate = null;
-  }
-
 }

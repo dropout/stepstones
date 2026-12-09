@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:mobile_app/bootstrap/init_result.dart';
 import 'package:mobile_app/bootstrap/initializer.dart';
+import 'package:mobile_app/bootstrap/donate_configs.dart';
 
 
 void main() async {
@@ -24,7 +25,10 @@ void main() async {
 
   // Bloc.observer = DebugPrintBlocObserver();
 
-  InitResult initResult = await Initializer().init(firebaseProvider);
+  InitResult initResult = await Initializer().init(
+    firebaseProvider,
+    donateConfig: DonateConfigs.off,
+  );
   runApp(App(
     initResult: initResult,
   ));

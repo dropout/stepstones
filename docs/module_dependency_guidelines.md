@@ -68,9 +68,10 @@ flowchart TB
    chanting --> social
    chanting --> app_events
    profile --> app_events
+   donate --> auth
 ```
 
-The `practice` box groups packages by folder; it is not itself a package. In this feature-to-feature graph, `auth` is the lowest-level feature dependency. `donate` and `app_events` have no declared dependencies on other feature packages.
+The `practice` box groups packages by folder; it is not itself a package. In this feature-to-feature graph, `auth` is the lowest-level feature dependency. `app_events` has no declared dependencies on other feature packages.
 
 ## Layering inside a module
 

@@ -19,7 +19,7 @@ class ProfileLocalizationsHu extends ProfileLocalizations {
   String get editProfile => 'Profil szerkesztése';
 
   @override
-  String get donate => 'Adományozás';
+  String get donate => 'Támogatás';
 
   @override
   String get profileImageLabel => 'Profilkép';

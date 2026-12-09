@@ -16,7 +16,7 @@ import 'package:social/social.dart';
 
 extension AppDependencyInjection on GetIt {
 
-  Future<void> registerDependencies() async {
+  Future<void> registerDependencies({required DonateConfig donateConfig}) async {
     await registerCoreDependencies();
     registerAuthModuleDependencies();
     registerProfileModuleDependencies();
@@ -27,12 +27,15 @@ extension AppDependencyInjection on GetIt {
     registerTimerModuleDependencies();
     registerChantingModuleDependencies();
     registerHomeModuleDependencies();
-    registerDonateModuleDependencies();
+    registerDonateModuleDependencies(donateConfig);
 
     // Bus handlers start before any UI runs so no completion event is missed.
     startSessionEventHandlers();
     startProfileEventHandlers();
     startStatsEventHandlers();
+
+    // Links store purchases to the signed-in account from the first auth event.
+    await startDonateModule();
 
     // Demo recording: fake presence list with portrait photos.
     // await useFakePresenceForRecording();

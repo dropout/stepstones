@@ -1,24 +1,67 @@
 {
   "@@locale": "en",
-  "donate": "Donate",
-  "donatePromptTitle": "Support {appName}",
-  "@donatePromptTitle": {
+  "supportTitle": "Support {appName}",
+  "@supportTitle": {
     "placeholders": {
       "appName": {
         "type": "String"
       }
     }
   },
-  "donateBody1": "{appName} is free, with no ads. Donations help pay for running costs and further development.",
-  "@donateBody1": {
+  "supportBody1": "{appName} is free, with no ads. Your support helps pay for running costs and further development.",
+  "@supportBody1": {
     "placeholders": {
       "appName": {
         "type": "String"
       }
     }
   },
-  "donateBody2": "Giving is optional. Every feature stays the same, whether or not you donate.",
-  "donateCustomAmount": "Other amount",
-  "donateCustomAmountTitle": "Enter an amount",
-  "donatePaymentUnavailable": "Donations aren't available yet. Thanks for thinking of it."
+  "supportBody2": "Supporting is optional. Every feature stays the same, whether or not you do.",
+  "supportStatusActive": "You're a monthly supporter. Thank you.",
+  "supportStatusPast": "Thank you for supporting {appName}.",
+  "@supportStatusPast": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "supportTipTitle": "One-time tip",
+  "supportTipButton": "Send tip",
+  "supportMonthlyTitle": "Monthly support",
+  "supportMonthlyTerms": "{price} per month. Renews automatically until you cancel. You can cancel at any time in your store account settings.",
+  "@supportMonthlyTerms": {
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "€2.99"
+      }
+    }
+  },
+  "supportMonthlyButton": "Support monthly",
+  "supportManageSubscription": "Manage subscription",
+  "supportRestorePurchases": "Restore purchases",
+  "supportTermsOfUse": "Terms of use",
+  "supportPrivacyPolicy": "Privacy policy",
+  "supportUnavailableHeadline": "Support isn't available right now",
+  "supportUnavailableText": "Check your connection, then try again.",
+  "supportTryAgain": "Try again",
+  "supportThanksHeadline": "Thank you",
+  "supportTipThanksText": "Your tip helps keep {appName} running.",
+  "@supportTipThanksText": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "supportSubscribedText": "Your monthly support is active. You can cancel at any time in your store account settings.",
+  "supportPendingHeadline": "Payment pending",
+  "supportPendingText": "Your purchase completes once it's approved.",
+  "supportNotAllowedHeadline": "Purchases are turned off",
+  "supportNotAllowedText": "Purchases aren't allowed on this device. You can change this in your device settings.",
+  "supportRestoredHeadline": "Purchases restored",
+  "supportRestoredText": "Your earlier support is linked to this account.",
+  "supportNothingToRestoreHeadline": "Nothing to restore",
+  "supportNothingToRestoreText": "No earlier purchases were found for this store account."
 }
