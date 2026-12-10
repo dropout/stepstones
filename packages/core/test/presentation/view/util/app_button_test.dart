@@ -7,16 +7,9 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: AppButton(
-            text: 'Continue',
-            borderSide:
-                borderSide ??
-                const BorderSide(
-                  color: Colors.black,
-                  width: 3,
-                  strokeAlign: BorderSide.strokeAlignOutside,
-                ),
-          ),
+          body: borderSide == null
+              ? const AppButton(text: 'Continue')
+              : AppButton(text: 'Continue', borderSide: borderSide),
         ),
       ),
     );
@@ -26,26 +19,8 @@ void main() {
     return (decoration.shape as StadiumBorder).side;
   }
 
-  testWidgets('uses the existing border by default', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: Scaffold(
-          body: AppButton(text: 'Continue'),
-        ),
-      ),
-    );
-
-    final container = tester.widget<AnimatedContainer>(find.byType(AnimatedContainer));
-    final decoration = container.decoration! as ShapeDecoration;
-
-    expect(
-      (decoration.shape as StadiumBorder).side,
-      const BorderSide(
-        color: Colors.black,
-        width: 3,
-        strokeAlign: BorderSide.strokeAlignOutside,
-      ),
-    );
+  testWidgets('has no border by default', (tester) async {
+    expect(await buildSubject(tester), BorderSide.none);
   });
 
   testWidgets('uses the configured border side', (tester) async {

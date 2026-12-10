@@ -15,20 +15,21 @@ class const AppTextInput({
   final Function(String?)? onChanged,
   final FormFieldValidator<String>? validator,
   final TextInputType keyboardType = TextInputType.text,
+  // Next moves focus to the following field; null keeps the platform default.
+  final TextInputAction? textInputAction,
   super.key,
 }) extends StatelessWidget {
-
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label, 
+          label,
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
             fontWeight: FontWeight.w500,
             color: AppColors.charcoal,
-          )
+          ),
         ),
         Gap.xs(),
         FormBuilderTextField(
@@ -37,6 +38,7 @@ class const AppTextInput({
           obscureText: obscureText,
           initialValue: initialValue,
           keyboardType: keyboardType,
+          textInputAction: textInputAction,
           style: Theme.of(context).textTheme.titleLarge!.copyWith(
             fontWeight: FontWeight.bold,
             fontSize: 20,
@@ -70,7 +72,7 @@ class const AppTextInput({
               padding: EdgeInsets.symmetric(horizontal: DesignSpec.space12),
               child: Text(
                 errorText,
-                style: Theme.of(context).textTheme.bodySmall!.copyWith(                  
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(
                   color: Theme.of(context).colorScheme.error,
                   fontWeight: FontWeight.bold,
                 ),

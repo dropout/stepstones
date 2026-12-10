@@ -247,8 +247,6 @@ class _OnboardingWizardScreenState extends State<OnboardingWizardScreen> with De
           ),
         ),
       ],
-      // Stays above the keyboard so a step can be submitted while typing.
-      bottomActionKeyboard: BottomActionKeyboard.lift,
       bottomActionHeight: DesignSpec.buttonHeightLg + OnboardingWizardStepIndicator.touchTargetSize,
       bottomAction: Column(
         mainAxisSize: MainAxisSize.min,

@@ -9,8 +9,7 @@ import 'package:profile/src/public/view/location_pitch.dart';
 import 'package:profile/src/public/viewmodel/location_prompt_cubit.dart';
 
 /// One-time nudge to add a city; thanks the user once saved.
-class const LocationPromptCard({required final Profile profile, super.key})
-    extends StatelessWidget {
+class const LocationPromptCard({required final Profile profile, super.key}) extends StatelessWidget {
   void _onAdd(BuildContext context) {
     context.hapticsTap();
     context.logEvent(name: 'location_prompt_add_pressed');
@@ -70,8 +69,7 @@ class const LocationPromptCard({required final Profile profile, super.key})
           final Widget? content = switch (state) {
             LocationPromptHidden() => null,
             LocationPromptVisible() => _buildPrompt(context),
-            LocationPromptSaved(:final location) =>
-              _LocationSavedMessage(cityName: location.name),
+            LocationPromptSaved(:final location) => _LocationSavedMessage(cityName: location.name),
           };
           if (content == null) return const SizedBox.shrink();
           return Padding(
@@ -110,14 +108,16 @@ class const LocationPromptCard({required final Profile profile, super.key})
       children: [
         const LocationPitch(),
         Gap.medium(),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
+        // Wraps so longer labels never overflow a narrow card.
+        Wrap(
+          alignment: WrapAlignment.end,
+          spacing: DesignSpec.space8,
+          runSpacing: DesignSpec.space8,
           children: [
             DialogButton.secondary(
               text: l10n.profileWizardSkip,
               onPressed: () => _onSkip(context),
             ),
-            Gap.small(),
             DialogButton.primary(
               text: l10n.locationPromptAction,
               onPressed: () => _onAdd(context),
@@ -129,8 +129,7 @@ class const LocationPromptCard({required final Profile profile, super.key})
   }
 }
 
-class const _LocationSavedMessage({required final String cityName})
-    extends StatelessWidget {
+class const _LocationSavedMessage({required final String cityName}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = ProfileLocalizations.of(context);
