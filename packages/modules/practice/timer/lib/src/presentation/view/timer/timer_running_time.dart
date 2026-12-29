@@ -47,17 +47,22 @@ class TimerRunningTime extends StatelessWidget {
         alignment: Alignment.center,
         clipBehavior: Clip.none,
         children: [
-          Center(
-            child: Text(
-              _getRemainingFormattedTime(),
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Colors.white,
-                fontFamily: DesignSpec.condensedFontFamilyName,
-                fontWeight: FontWeight.w100,
-                fontSize: 96.0,
-              )
-            )
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: DesignSpec.space16),
+            // Durations of 100 minutes and more are wider than the circle.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                _getRemainingFormattedTime(),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontFamily: DesignSpec.bodyFontFamilyName,
+                  fontWeight: FontWeight.w300,
+                  fontSize: 96.0,
+                ),
+              ),
+            ),
           ),
         ],
       ),

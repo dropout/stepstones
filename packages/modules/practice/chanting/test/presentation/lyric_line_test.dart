@@ -19,15 +19,15 @@ void main() {
     var directory = Directory.current;
     late File font;
     while (true) {
-      font = File('${directory.path}/packages/assets/fonts/Roboto_Slab/static/RobotoSlab-Bold.ttf');
+      font = File('${directory.path}/packages/assets/fonts/Bitter/Bitter-VariableFont_wght.ttf');
       if (font.existsSync()) break;
       final parent = directory.parent;
       if (parent.path == directory.path) {
-        throw StateError('Roboto Slab font not found');
+        throw StateError('Bitter font not found');
       }
       directory = parent;
     }
-    final loader = FontLoader(DesignSpec.fontFamilyName)..addFont(font.readAsBytes().then(ByteData.sublistView));
+    final loader = FontLoader(DesignSpec.titleFontFamilyName)..addFont(font.readAsBytes().then(ByteData.sublistView));
     await loader.load();
   });
 

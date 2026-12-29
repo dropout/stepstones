@@ -58,7 +58,6 @@ class const PlayerControls({
 
     final TextStyle? timeTextStyle = context.theme.textTheme.titleMedium
         ?.copyWith(
-          fontFamily: DesignSpec.condensedFontFamilyName,
           color: AppColors.appWhite,
           fontWeight: FontWeight.bold,
         );
@@ -239,7 +238,6 @@ class _PlayerTitleInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final titleStyle = context.theme.textTheme.titleMedium?.copyWith(
-      fontFamily: DesignSpec.condensedFontFamilyName,
       color: AppColors.appWhite,
       fontWeight: FontWeight.bold,
     );

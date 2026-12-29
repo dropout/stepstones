@@ -92,7 +92,6 @@ class LoginSignedOutView extends StatelessWidget {
       fontSize: 80,
       color: Colors.black,
       height: 1.0,
-      // fontFamily: DesignSpec.condensedFontFamilyName,
     );
 
     return SafeArea(

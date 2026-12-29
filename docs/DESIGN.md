@@ -6,7 +6,7 @@
 
 Values are taken from `packages/core/lib/src/presentation/design_spec.dart` and the shared widgets in `packages/core/lib/src/presentation/view/`. Items marked **Target** are agreed tidy-ups not yet in code; the rest describes the code as it is.
 
-Stepstones reads like a page from a temple manuscript: a warm, procedurally textured parchment canvas, ink-black type set in a slab serif, and a single crimson seal reserved for the act of beginning a session. Surfaces are paper tones stacked by lightness rather than by shadow; cards are lighter vellum lifted by a faint 1px highlight, wells are darker ochre pressed in by an inset shadow. Shapes are soft: 8px cards, stadium pills for every button. Motion is slow and staggered, elements fade in one after another like ink settling into paper. Gold appears only where something is lit: the word being chanted, the selected option.
+Stepstones reads like a page from a temple manuscript: a warm, procedurally textured parchment canvas, ink-black type with slab serif titles over a plain sans serif, and a single crimson seal reserved for the act of beginning a session. Surfaces are paper tones stacked by lightness rather than by shadow; cards are lighter vellum lifted by a faint 1px highlight, wells are darker ochre pressed in by an inset shadow. Shapes are soft: 8px cards, stadium pills for every button. Motion is slow and staggered, elements fade in one after another like ink settling into paper. Gold appears only where something is lit: the word being chanted, the selected option.
 
 ## Tokens — Colors
 
@@ -47,43 +47,39 @@ Stepstones reads like a page from a temple manuscript: a warm, procedurally text
 
 ## Tokens — Typography
 
-### Roboto Slab — primary
-- **Token:** `--font-slab`
-- **Weights:** 100–900 bundled; used 400 (body), 500 (titles/labels), 700 (card titles), 900 (buttons)
+### Bitter — titles
+- **Token:** `--font-title`, `DesignSpec.titleFontFamilyName`
+- **Weights:** 100–900 (variable font); used 400, 700 (titles), 800 (chant titles), 900 (login headline)
 - **Fallback:** Georgia, serif
-- **Role:** Everything by default. The slab gives the manuscript voice without the fragility of a fine serif at small sizes.
+- **Role:** Display, headline and `title-lg` roles, and chant lyrics. The slab serif keeps the manuscript voice. It has the Hungarian letters and all Sanskrit accents except ṝ.
 
-### Roboto Condensed — numerals
-- **Token:** `--font-condensed`
-- **Weights:** 300, 400, 700
-- **Fallback:** Arial Narrow, sans-serif
-- **Role:** Running timer, timer titles, history grid durations, player controls. Use for numbers that change or need to fit tight columns.
-
-Merriweather and Noto Serif are bundled in `packages/assets/fonts/` but unused. **Target:** remove them or pick one for long-form chant text.
+### Open Sans — body
+- **Token:** `--font-body`, `DesignSpec.bodyFontFamilyName`
+- **Weights:** 300–800 (variable font); used 300 (running timer), 400 (body), 500 (labels), 700 (numerals), 800 (buttons)
+- **Fallback:** system sans-serif
+- **Role:** All other text, all button labels, the running timer and the player times. All digits have the same width, so changing numbers stay still. It has the Hungarian letters but not the Sanskrit letters with a dot below (ṃ, ṣ, ṇ).
 
 ### Type Scale
 
-Material 3 default sizes on Roboto Slab (decided 2026-11-28). Use `Theme.of(context).textTheme` roles; override weight or color with `copyWith`, never the size.
+Material 3 default sizes (decided 2026-11-28) on Bitter and Open Sans (decided 2026-12-29). Use `Theme.of(context).textTheme` roles; override weight or color with `copyWith`, never the size.
 
 | Role | Family | Weight | Size | Line Height | Letter Spacing | Token |
 |---|---|---|---|---|---|---|
-| display-lg | Slab | 400 | 57 | 64 | -0.25 | `--text-display-lg` |
-| headline-lg | Slab | 400 | 32 | 40 | 0 | `--text-headline-lg` |
-| headline-md | Slab | 400 | 28 | 36 | 0 | `--text-headline-md` |
-| headline-sm | Slab | 400 | 24 | 32 | 0 | `--text-headline-sm` |
-| title-lg | Slab | 400 | 22 | 28 | 0 | `--text-title-lg` |
-| title-md | Slab | 500 | 16 | 24 | 0.15 | `--text-title-md` |
-| title-sm | Slab | 500 | 14 | 20 | 0.1 | `--text-title-sm` |
-| body-lg | Slab | 400 | 16 | 24 | 0.5 | `--text-body-lg` |
-| body-md | Slab | 400 | 14 | 20 | 0.25 | `--text-body-md` |
-| body-sm | Slab | 400 | 12 | 16 | 0.4 | `--text-body-sm` |
-| label-md | Slab | 500 | 12 | 16 | 0.5 | `--text-label-md` |
-| timer | Condensed | 300 | 96 | 1.0 | 0 | `--text-timer` |
-| numeral | Condensed | 700 | 16 | 20 | 0 | `--text-numeral` |
+| display-lg | Bitter | 400 | 57 | 64 | -0.25 | `--text-display-lg` |
+| headline-lg | Bitter | 400 | 32 | 40 | 0 | `--text-headline-lg` |
+| headline-md | Bitter | 400 | 28 | 36 | 0 | `--text-headline-md` |
+| headline-sm | Bitter | 400 | 24 | 32 | 0 | `--text-headline-sm` |
+| title-lg | Bitter | 400 | 22 | 28 | 0 | `--text-title-lg` |
+| title-md | Open Sans | 500 | 16 | 24 | 0.15 | `--text-title-md` |
+| title-sm | Open Sans | 500 | 14 | 20 | 0.1 | `--text-title-sm` |
+| body-lg | Open Sans | 400 | 16 | 24 | 0.5 | `--text-body-lg` |
+| body-md | Open Sans | 400 | 14 | 20 | 0.25 | `--text-body-md` |
+| body-sm | Open Sans | 400 | 12 | 16 | 0.4 | `--text-body-sm` |
+| label-md | Open Sans | 500 | 12 | 16 | 0.5 | `--text-label-md` |
+| timer | Open Sans | 300 | 96 | 1.0 | 0 | `--text-timer` |
+| numeral | Open Sans | 700 | 16 | 20 | 0 | `--text-numeral` |
 
-The running timer asks for weight 100, but only 300/400/700 of Roboto Condensed are bundled, so 300 renders.
-
-Button labels reuse `label-md` / `title-md` / `title-lg` at weight 900.
+Button labels reuse `label-md` / `title-md` / `title-lg` in Open Sans at its heaviest weight (800); the code asks for 900.
 
 ## Tokens — Spacing & Shapes
 
@@ -181,7 +177,7 @@ Chalk text and icons over dark imagery; disabled controls at white 54%. The acti
 ### Do
 - Use Seal Crimson for one action per screen: starting a session (the support screen's tip button is the only other exception).
 - Put content on Vellum cards over the Parchment canvas; use Ochre Well to recess, never to raise.
-- Use Roboto Condensed for every changing number: timers, durations, counts.
+- Use Open Sans for every number that changes while the user looks at it, such as the running timer and the player times.
 - Reveal lists with the stagger helpers (`reveal(order)`, `revealListAnimation`): 640ms ease-out fade, 64ms apart.
 - Keep content within 480px and pad screens by 16px.
 - Use tokens from `DesignSpec` and `AppColors`; add a token before adding a value.
@@ -241,7 +237,7 @@ Single column, centered, max 480px. Primary action pinned at the bottom with 92p
 
 **Example component prompts**
 - "Build a settings card: `AppCard` with a `title-sm` bold title, rows of `body-md` Ink text with Charcoal helper text, 16px padding, separated by `Gap.medium()`."
-- "Add a duration picker as a row of selection cards; numbers in Roboto Condensed, the selected card Ink with Gilt text, the rest Vellum with Ink text."
+- "Add a duration picker as a row of selection cards; numbers in Bitter, the selected card Ink with Gilt text, the rest Vellum with Ink text."
 - "Bottom of the timer setup screen: one `SessionStartButton`, full width within 480px, with `DesignSpec.bottomActionSpacingSliver` above the scroll end."
 - "Stats list: each item an `AppCard`, revealed with `.reveal(index)`; empty state centered `body-lg` Charcoal text with a 3-gem `SeparatorGem` above."
 
@@ -261,8 +257,8 @@ Single column, centered, max 480px. Primary action pinned at the bottom with 92p
   --color-gilt: #EFBF04;
   --color-error: #BA1B1A;
 
-  --font-slab: "Roboto Slab", Georgia, serif;
-  --font-condensed: "Roboto Condensed", "Arial Narrow", sans-serif;
+  --font-title: "Bitter", Georgia, serif;
+  --font-body: "Open Sans", system-ui, sans-serif;
 
   --radius-sm: 4px;
   --radius-md: 8px;

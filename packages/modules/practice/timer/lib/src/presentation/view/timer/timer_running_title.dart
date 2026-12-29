@@ -42,7 +42,7 @@ class _TimerRunningTitleState extends State<TimerRunningTitle> {
 
   Widget? buildText(BuildContext context, TimerStateEntity timerState) {
     TextStyle style = Theme.of(context).textTheme.titleLarge!.copyWith(
-      fontFamily: DesignSpec.condensedFontFamilyName,
+      fontFamily: DesignSpec.bodyFontFamilyName,
       fontWeight: FontWeight.bold,
       color: Colors.white,
     );

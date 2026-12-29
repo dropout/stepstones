@@ -103,10 +103,7 @@ class _DurationInputViewState extends State<DurationInputView>
                         titleGap: false,
                         child: Text(
                           startTime.toFormattedTimeString(context),
-                          style: Theme.of(context).textTheme.headlineMedium
-                              ?.copyWith(
-                                // fontFamily: DesignSpec.condensedFontFamilyName,
-                              ),
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ),
                     ),

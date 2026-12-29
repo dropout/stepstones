@@ -123,7 +123,11 @@ class AppButton extends StatelessWidget {
         DesignSpec.space20,
       ),
       AppButtonSize.large => (
-        textTheme.titleLarge!.copyWith(color: fColor, fontWeight: FontWeight.w900),
+        textTheme.titleLarge!.copyWith(
+          fontFamily: DesignSpec.bodyFontFamilyName,
+          color: fColor,
+          fontWeight: FontWeight.w900,
+        ),
         DesignSpec.space32,
       ),
     };

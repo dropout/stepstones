@@ -26,9 +26,8 @@ class DesignSpec {
   static const AppColors colors = AppColors();
 
   // Fonts
-  static const String fontFamilyName = 'packages/assets/RobotoSlab';
-  static const String condensedFontFamilyName =
-      'packages/assets/RobotoCondensed';      
+  static const String titleFontFamilyName = 'packages/assets/Bitter';
+  static const String bodyFontFamilyName = 'packages/assets/OpenSans';
 
   // Responsive spacing and sizing
   static const double maxContentWidth = 480.0;
@@ -104,8 +103,18 @@ class DesignSpec {
       seedColor: AppColors.crimsonRed,
       surface: AppColors.backgroundPaper,
     );
+    const titleStyle = TextStyle(fontFamily: DesignSpec.titleFontFamilyName);
     ThemeData themeData = ThemeData(
-      fontFamily: DesignSpec.fontFamilyName,
+      fontFamily: DesignSpec.bodyFontFamilyName,
+      textTheme: const TextTheme(
+        displayLarge: titleStyle,
+        displayMedium: titleStyle,
+        displaySmall: titleStyle,
+        headlineLarge: titleStyle,
+        headlineMedium: titleStyle,
+        headlineSmall: titleStyle,
+        titleLarge: titleStyle,
+      ),
       appBarTheme: AppBarTheme(
         foregroundColor: Colors.black,
         backgroundColor: AppColors.backgroundPaper,

@@ -1,8 +1,14 @@
-/* Stepstones design system (docs/DESIGN.md): parchment canvas, vellum sheet, ink type in Roboto Slab, ink gems. */
+/* Stepstones design system (docs/DESIGN.md): parchment canvas, vellum sheet, ink type in Bitter and Open Sans, ink gems. */
 @font-face {
-  font-family: "Roboto Slab";
-  src: url("/fonts/RobotoSlab.ttf") format("truetype");
+  font-family: "Bitter";
+  src: url("/fonts/Bitter.ttf") format("truetype");
   font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("/fonts/OpenSans.ttf") format("truetype");
+  font-weight: 300 800;
   font-display: swap;
 }
 
@@ -18,7 +24,8 @@
   --underline: rgba(0, 0, 0, 0.35);
   --shadow-card: 1px 2px 1px rgba(0, 0, 0, 0.26);
   --grain-opacity: 0.18;
-  --font-slab: "Roboto Slab", Georgia, serif;
+  --font-title: "Bitter", Georgia, serif;
+  --font-body: "Open Sans", system-ui, sans-serif;
   --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-20: 20px;
   --space-24: 24px; --space-32: 32px; --space-48: 48px; --space-64: 64px;
   --radius-sm: 4px; --radius-md: 8px;
@@ -45,7 +52,7 @@ body {
   min-height: 100vh;
   background-color: var(--parchment);
   color: var(--ink);
-  font: 400 17px/1.65 var(--font-slab);
+  font: 400 17px/1.65 var(--font-body);
   padding: 0 max(var(--space-8), env(safe-area-inset-right)) var(--space-48) max(var(--space-8), env(safe-area-inset-left));
 }
 /* Fibre grain standing in for the app's parchment shader. */
@@ -76,6 +83,7 @@ body::before {
   gap: var(--space-8);
   color: var(--ink);
   text-decoration: none;
+  font-family: var(--font-title);
   font-weight: 900;
   font-size: 1.15rem;
   letter-spacing: -0.01em;
@@ -106,7 +114,7 @@ main {
   main { padding: var(--space-32) var(--space-20) var(--space-48); }
 }
 
-h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-title); line-height: 1.25; text-wrap: balance; }
 h1 { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 var(--space-8); }
 h2 {
   position: relative;
@@ -218,7 +226,7 @@ th:last-child { border-top-right-radius: var(--radius-sm); }
   text-decoration: none;
   font-weight: 700;
 }
-.home ul a::after { content: "→"; color: var(--charcoal); transition: transform 160ms ease-out; }
+.home ul a::after { content: "→"; font-family: var(--font-title); color: var(--charcoal); transition: transform 160ms ease-out; }
 .home ul a:hover::after { transform: translateX(4px); color: var(--ink); }
 
 footer { max-width: 46rem; margin: 0 auto; padding-top: var(--space-24); text-align: center; color: var(--charcoal); font-size: 0.85rem; }

@@ -200,7 +200,6 @@ class TimerSettingsHistoryGridItem extends StatelessWidget {
     return Text(
       displayText, 
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-        fontFamily: DesignSpec.condensedFontFamilyName,
         color: AppColors.charcoal.withValues(alpha: 0.66),
         fontWeight: FontWeight.bold,        
       ),

@@ -110,6 +110,7 @@ class _SessionStartButtonState extends State<SessionStartButton> with SingleTick
               child: Text(
                 context.coreL10n.startTimerButtonText.toUpperCase(),
                 style: context.theme.textTheme.titleLarge?.copyWith(
+                  fontFamily: DesignSpec.bodyFontFamilyName,
                   color: widget.textColor,
                   fontWeight: FontWeight.w900,
                   fontSize: 24,
