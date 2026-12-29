@@ -1,5 +1,5 @@
 // Builds the static legal and support pages into ../public for Firebase Hosting.
-const repo = "../../../..";
+const repo = "../../..";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("style.css");
